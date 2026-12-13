@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Cozy Home - HTML & CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="theme-day">
+
+  <!-- Top Navigation & Controls Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/>
+          <path d="M9 21v-6h6v6"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="project-title">MAPLEWOOD COTTAGE // 3D HOME MODEL</h1>
+        <p class="project-subtitle">Pure HTML & CSS 3D • Balanced Architectural Fenestration</p>
+      </div>
+    </div>
+
+    <!-- Quick House Stats HUD -->
+    <div class="stats-hud">
+      <div class="stat-badge">
+        <span class="stat-label">STYLE</span>
+        <span class="stat-val">CRAFTSMAN HOME</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">WINDOWS</span>
+        <span class="stat-val">UNIFIED 4-PANE SILL</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">ACTIVE VIEW</span>
+        <span class="stat-val active-view-name" id="activeViewText">3D ISOMETRIC</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">COORDS</span>
+        <span class="stat-val" id="angleReadout">RX: -24° RY: 42°</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport / 3D Canvas Container -->
+  <main class="viewport-container" id="viewport">
+
+    <!-- View Overlay Reticle & Compass -->
+    <div class="view-reticle">
+      <div class="reticle-line reticle-h"></div>
+      <div class="reticle-line reticle-v"></div>
+      <div class="reticle-compass">
+        <span class="compass-pt north">N (BACKYARD)</span>
+        <span class="compass-pt south">S (FRONT PORCH)</span>
+        <span class="compass-pt west">W (LIVING ROOM & CHIMNEY / LEFT)</span>
+        <span class="compass-pt east">E (GARAGE & KITCHEN / RIGHT)</span>
+      </div>
+    </div>
+
+    <!-- 3D Perspective Scene -->
+    <div class="scene-stage" id="stage">
+      <div class="camera-rig" id="cameraRig">
+        <div class="world-space" id="world">
+
+          <!-- Ground Ambient Shadow -->
+          <div class="ground-shadow"></div>
+
+          <!-- Yard & Property Lot (Ground Level) -->
+          <div class="cuboid yard-base" style="--w: 480px; --h: 18px; --d: 420px; --x: 0px; --y: 112px; --z: 0px;">
+            <div class="face face-front"><div class="yard-curb"></div></div>
+            <div class="face face-back"><div class="yard-curb"></div></div>
+            <div class="face face-left"><div class="yard-curb"></div></div>
+            <div class="face face-right"><div class="yard-curb"></div></div>
+            <div class="face face-top yard-top">
+              <div class="lawn-grass">
+                <div class="lawn-patch lawn-north"></div>
+                <div class="lawn-patch lawn-south"></div>
+                <div class="lawn-patch lawn-west"></div>
+                <div class="lawn-patch lawn-east"></div>
+                <div class="driveway-paving"></div>
+                <div class="stone-path">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <!-- Luxury Inground Swimming Pool & Paved Sun Deck (West / Left Side of House - Terrace Aligned) -->
+          <div class="swimming-pool-assembly">
+            <!-- Paved Travertine Sun Deck Pad for Loungers (North Side of Pool - Flushed to Terrace Living Deck) -->
+            <div class="cuboid pool-sundeck-pad" style="--w: 92px; --h: 3px; --d: 36px; --x: -184px; --y: 101.5px; --z: -138px;">
+              <div class="face face-front pool-paving-edge"></div>
+              <div class="face face-back pool-paving-edge"></div>
+              <div class="face face-left pool-paving-edge"></div>
+              <div class="face face-right pool-paving-edge"></div>
+              <div class="face face-top pool-paving-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- Poolside Sun Lounger 1 (West Lounger) -->
+            <div class="cuboid pool-lounger" style="--w: 15px; --h: 3px; --d: 26px; --x: -202px; --y: 98.5px; --z: -138px;">
+              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-cushion"></div><div class="face face-bottom lounger-frame"></div>
+            </div>
+            <div class="cuboid lounger-headrest" style="--w: 15px; --h: 6px; --d: 8px; --x: -202px; --y: 95.5px; --z: -148px;">
+              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-cushion"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Poolside Sun Lounger 2 (East Lounger) -->
+            <div class="cuboid pool-lounger" style="--w: 15px; --h: 3px; --d: 26px; --x: -166px; --y: 98.5px; --z: -138px;">
+              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-cushion"></div><div class="face face-bottom lounger-frame"></div>
+            </div>
+            <div class="cuboid lounger-headrest" style="--w: 15px; --h: 6px; --d: 8px; --x: -166px; --y: 95.5px; --z: -148px;">
+              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-cushion"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Pool Drinks Side Table -->
+            <div class="cuboid pool-drink-table" style="--w: 8px; --h: 5px; --d: 8px; --x: -184px; --y: 97.5px; --z: -138px;">
+              <div class="face face-front patio-table-edge"></div><div class="face face-back patio-table-edge"></div>
+              <div class="face face-left patio-table-edge"></div><div class="face face-right patio-table-edge"></div>
+              <div class="face face-top patio-table-top">
+                <div class="pool-glass-tumbler tumbler-1"></div>
+                <div class="pool-glass-tumbler tumbler-2"></div>
+              </div>
+              <div class="face face-bottom patio-table-edge"></div>
+            </div>
+
+            <!-- 1. Real 3D Travertine Coping Perimeter Rim (4 Raised Border Curbs on Lawn) -->
+            <div class="cuboid pool-coping-curb curb-north" style="--w: 92px; --h: 4px; --d: 6px; --x: -184px; --y: 101px; --z: -117px;">
+              <div class="face face-front pool-coping-inner"></div>
+              <div class="face face-back pool-coping-edge"></div>
+              <div class="face face-left pool-coping-edge"></div>
+              <div class="face face-right pool-coping-edge"></div>
+              <div class="face face-top pool-coping-top"></div>
+              <div class="face face-bottom pool-coping-bottom"></div>
+            </div>
+            <div class="cuboid pool-coping-curb curb-south" style="--w: 92px; --h: 4px; --d: 6px; --x: -184px; --y: 101px; --z: 37px;">
+              <div class="face face-front pool-coping-edge"></div>
+              <div class="face face-back pool-coping-inner"></div>
+              <div class="face face-left pool-coping-edge"></div>
+              <div class="face face-right pool-coping-edge"></div>
+              <div class="face face-top pool-coping-top"></div>
+              <div class="face face-bottom pool-coping-bottom"></div>
+            </div>
+            <div class="cuboid pool-coping-curb curb-west" style="--w: 6px; --h: 4px; --d: 148px; --x: -227px; --y: 101px; --z: -40px;">
+              <div class="face face-front pool-coping-edge"></div>
+              <div class="face face-back pool-coping-edge"></div>
+              <div class="face face-left pool-coping-edge"></div>
+              <div class="face face-right pool-coping-inner"></div>
+              <div class="face face-top pool-coping-top"></div>
+              <div class="face face-bottom pool-coping-bottom"></div>
+            </div>
+            <div class="cuboid pool-coping-curb curb-east" style="--w: 6px; --h: 4px; --d: 148px; --x: -141px; --y: 101px; --z: -40px;">
+              <div class="face face-front pool-coping-edge"></div>
+              <div class="face face-back pool-coping-edge"></div>
+              <div class="face face-left pool-coping-inner"></div>
+              <div class="face face-right pool-coping-edge"></div>
+              <div class="face face-top pool-coping-top"></div>
+              <div class="face face-bottom pool-coping-bottom"></div>
+            </div>
+
+            <!-- 2. True 3D Interior Vertical Pool Basin Walls (Ceramic Mosaic Tiled Cavity) -->
+            <!-- North Wall (Shallow End / Steps Side - Terrace Aligned) -->
+            <div class="cuboid pool-basin-wall wall-north" style="--w: 80px; --h: 16px; --d: 2px; --x: -184px; --y: 107px; --z: -113px;">
+              <div class="face face-front pool-mosaic-wall">
+                <div class="waterline-tile-strip"></div>
+              </div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-outer-shell"></div>
+              <div class="face face-right pool-outer-shell"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <!-- South Wall (Deep End / Ladder Side) -->
+            <div class="cuboid pool-basin-wall wall-south" style="--w: 80px; --h: 16px; --d: 2px; --x: -184px; --y: 107px; --z: 33px;">
+              <div class="face face-front pool-outer-shell"></div>
+              <div class="face face-back pool-mosaic-wall">
+                <div class="waterline-tile-strip"></div>
+              </div>
+              <div class="face face-left pool-outer-shell"></div>
+              <div class="face face-right pool-outer-shell"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <!-- West Wall -->
+            <div class="cuboid pool-basin-wall wall-west" style="--w: 2px; --h: 16px; --d: 148px; --x: -223px; --y: 107px; --z: -40px;">
+              <div class="face face-front pool-outer-shell"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-outer-shell"></div>
+              <div class="face face-right pool-mosaic-wall">
+                <div class="waterline-tile-strip"></div>
+                <!-- Recessed Submerged LED Lights on West Wall -->
+                <div class="pool-wall-led led-w1"></div>
+                <div class="pool-wall-led led-w2"></div>
+                <div class="pool-wall-led led-w3"></div>
+              </div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <!-- East Wall (House Side) -->
+            <div class="cuboid pool-basin-wall wall-east" style="--w: 2px; --h: 16px; --d: 148px; --x: -145px; --y: 107px; --z: -40px;">
+              <div class="face face-front pool-outer-shell"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-mosaic-wall">
+                <div class="waterline-tile-strip"></div>
+                <!-- Recessed Submerged LED Lights on East Wall -->
+                <div class="pool-wall-led led-e1"></div>
+                <div class="pool-wall-led led-e2"></div>
+                <div class="pool-wall-led led-e3"></div>
+              </div>
+              <div class="face face-right pool-outer-shell"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- 3. True 3D Sunken Pool Floor Slab (12px Below Lawn Level) -->
+            <div class="cuboid pool-floor-slab" style="--w: 80px; --h: 2px; --d: 148px; --x: -184px; --y: 115px; --z: -40px;">
+              <div class="face face-front pool-outer-shell"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-outer-shell"></div>
+              <div class="face face-right pool-outer-shell"></div>
+              <div class="face face-top pool-mosaic-floor">
+                <!-- Submerged Racing Swimming Lane Centerline with Cross T-Bars -->
+                <div class="floor-swim-lane">
+                  <div class="lane-t-bar lane-t-north"></div>
+                  <div class="lane-t-bar lane-t-south"></div>
+                </div>
+                <!-- Deep-End Dual Suction Main Drain Grates (South End) -->
+                <div class="pool-main-drain drain-1"></div>
+                <div class="pool-main-drain drain-2"></div>
+              </div>
+              <div class="face face-bottom pool-outer-shell"></div>
+            </div>
+
+            <!-- 4. True 3D Solid Submerged Baja Shelf & Graduated Entry Steps (North End - Aligned with Terrace) -->
+            <!-- Step 1: Submerged Baja Tanning Shelf Platform -->
+            <div class="cuboid pool-step-3d step-baja-3d" style="--w: 76px; --h: 11px; --d: 32px; --x: -184px; --y: 109.5px; --z: -98px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-right pool-step-side"></div>
+              <div class="face face-top pool-step-tread tread-baja"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <!-- Step 2: Intermediate Submerged Step -->
+            <div class="cuboid pool-step-3d step-mid-3d" style="--w: 76px; --h: 7px; --d: 14px; --x: -184px; --y: 111.5px; --z: -75px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-right pool-step-side"></div>
+              <div class="face face-top pool-step-tread tread-mid"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <!-- Step 3: Transition Step into Deep Pool Floor -->
+            <div class="cuboid pool-step-3d step-deep-3d" style="--w: 76px; --h: 3px; --d: 12px; --x: -184px; --y: 113.5px; --z: -62px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-back pool-outer-shell"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-right pool-step-side"></div>
+              <div class="face face-top pool-step-tread tread-deep"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- 5. 3D Polished Stainless Steel Deep-End Ladder with Steps & Curved Grab Handles (South End) -->
+            <div class="cuboid pool-ladder-rail rail-l" style="--w: 2px; --h: 20px; --d: 2px; --x: -190px; --y: 104px; --z: 31px;">
+              <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid pool-ladder-rail rail-r" style="--w: 2px; --h: 20px; --d: 2px; --x: -178px; --y: 104px; --z: 31px;">
+              <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom"></div>
+            </div>
+            <!-- Top Arch Loops Over South Coping -->
+            <div class="cuboid pool-ladder-arch arch-l" style="--w: 2px; --h: 2px; --d: 6px; --x: -190px; --y: 94px; --z: 34px;">
+              <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
+            </div>
+            <div class="cuboid pool-ladder-arch arch-r" style="--w: 2px; --h: 2px; --d: 6px; --x: -178px; --y: 94px; --z: 34px;">
+              <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
+            </div>
+            <!-- Horizontal Submerged Chrome Ladder Rungs -->
+            <div class="cuboid pool-ladder-rung rung-1" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 103px; --z: 31px;">
+              <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
+              <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
+            </div>
+            <div class="cuboid pool-ladder-rung rung-2" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 107px; --z: 31px;">
+              <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
+              <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
+            </div>
+            <div class="cuboid pool-ladder-rung rung-3" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 111px; --z: 31px;">
+              <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
+              <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
+            </div>
+
+            <!-- 6. Recessed Translucent Crystalline Water Surface (2.5px Below Coping) -->
+            <div class="cuboid pool-water-plane" style="--w: 79px; --h: 1px; --d: 147px; --x: -184px; --y: 101.5px; --z: -40px;">
+              <div class="face face-front pool-water-side"></div>
+              <div class="face face-back pool-water-side"></div>
+              <div class="face face-left pool-water-side"></div>
+              <div class="face face-right pool-water-side"></div>
+              <div class="face face-top pool-water-surface"></div>
+              <div class="face face-bottom"></div>
+            </div>
+          </div>
+
+          <!-- Extended Backyard Raised Wooden Terrace (Spacious Outdoor Living Deck) -->
+          <div class="cuboid back-deck" style="--w: 164px; --h: 8px; --d: 85px; --x: -15px; --y: 99px; --z: -116.5px;">
+            <div class="face face-front"></div>
+            <div class="face face-back deck-wood-edge"></div>
+            <div class="face face-left deck-wood-edge"></div>
+            <div class="face face-right deck-wood-edge"></div>
+            <div class="face face-top deck-wood-planks"></div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <div class="cuboid deck-railing" style="--w: 164px; --h: 18px; --d: 85px; --x: -15px; --y: 86px; --z: -116.5px;">
+            <div class="face face-front"></div>
+            <div class="face face-back white-railing"></div>
+            <div class="face face-left white-railing"></div>
+            <div class="face face-right white-railing"></div>
+            <div class="face face-top"></div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <!-- Extended Covered Glass Terrace Canopy System (Posts, Beams & Full-Coverage Glass Roof) -->
+          <div class="terrace-veranda-assembly">
+            <!-- Architectural Support Posts (Outer Deck Perimeter at Z = -156px) -->
+            <div class="cuboid terrace-post post-left" style="--w: 6px; --h: 65px; --d: 6px; --x: -94px; --y: 62.5px; --z: -156px;">
+              <div class="face face-front white-pillar"></div>
+              <div class="face face-back white-pillar"></div>
+              <div class="face face-left white-pillar"></div>
+              <div class="face face-right white-pillar"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid terrace-post post-mid" style="--w: 6px; --h: 65px; --d: 6px; --x: -15px; --y: 62.5px; --z: -156px;">
+              <div class="face face-front white-pillar"></div>
+              <div class="face face-back white-pillar"></div>
+              <div class="face face-left white-pillar"></div>
+              <div class="face face-right white-pillar"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid terrace-post post-right" style="--w: 6px; --h: 65px; --d: 6px; --x: 64px; --y: 62.5px; --z: -156px;">
+              <div class="face face-front white-pillar"></div>
+              <div class="face face-back white-pillar"></div>
+              <div class="face face-left white-pillar"></div>
+              <div class="face face-right white-pillar"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- Front Horizontal Structural Lintel / Header Beam -->
+            <div class="cuboid terrace-header-beam" style="--w: 168px; --h: 5px; --d: 6px; --x: -15px; --y: 29.5px; --z: -156px;">
+              <div class="face face-front white-pillar"></div>
+              <div class="face face-back white-pillar"></div>
+              <div class="face face-left white-pillar"></div>
+              <div class="face face-right white-pillar"></div>
+              <div class="face face-top white-pillar"></div>
+              <div class="face face-bottom white-pillar"></div>
+            </div>
+
+            <!-- Rear House Wall Anchored Ledger Beam -->
+            <div class="cuboid terrace-wall-beam" style="--w: 168px; --h: 5px; --d: 4px; --x: -15px; --y: 27px; --z: -74px;">
+              <div class="face face-front white-pillar"></div>
+              <div class="face face-back white-pillar"></div>
+              <div class="face face-left white-pillar"></div>
+              <div class="face face-right white-pillar"></div>
+              <div class="face face-top white-pillar"></div>
+              <div class="face face-bottom white-pillar"></div>
+            </div>
+
+            <!-- Extended Modern Laminated Architectural Glass Roof Canopy with Glazing Rafters -->
+            <div class="cuboid terrace-glass-roof" style="--w: 170px; --h: 3px; --d: 88px; --x: -15px; --y: 27px; --z: -116px;">
+              <div class="face face-top terrace-glass-pane">
+                <div class="glass-reflection-sheen"></div>
+                <div class="terrace-rafter" style="left: 0%;"></div>
+                <div class="terrace-rafter" style="left: 12.5%;"></div>
+                <div class="terrace-rafter" style="left: 25%;"></div>
+                <div class="terrace-rafter" style="left: 37.5%;"></div>
+                <div class="terrace-rafter" style="left: 50%;"></div>
+                <div class="terrace-rafter" style="left: 62.5%;"></div>
+                <div class="terrace-rafter" style="left: 75%;"></div>
+                <div class="terrace-rafter" style="left: 87.5%;"></div>
+                <div class="terrace-rafter" style="left: 100%;"></div>
+              </div>
+              <div class="face face-bottom terrace-glass-underside"></div>
+              <div class="face face-front terrace-glass-edge"></div>
+              <div class="face face-back terrace-glass-edge"></div>
+              <div class="face face-left terrace-glass-edge"></div>
+              <div class="face face-right terrace-glass-edge"></div>
+            </div>
+          </div>
+
+          <!-- Outdoor Terrace Patio Dining Set (Table, 4 Contemporary Chairs & Planter Centerpiece) -->
+          <div class="patio-furniture-set">
+            <!-- Modern Slatted Dining Table -->
+            <div class="cuboid patio-table" style="--w: 38px; --h: 3px; --d: 26px; --x: -35px; --y: 77.5px; --z: -116.5px;">
+              <div class="face face-front patio-table-edge"></div>
+              <div class="face face-back patio-table-edge"></div>
+              <div class="face face-left patio-table-edge"></div>
+              <div class="face face-right patio-table-edge"></div>
+              <div class="face face-top patio-table-top"></div>
+              <div class="face face-bottom patio-table-edge"></div>
+            </div>
+            <!-- Table Legs -->
+            <div class="cuboid table-leg" style="--w: 2.5px; --h: 16px; --d: 2.5px; --x: -51px; --y: 87px; --z: -127px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid table-leg" style="--w: 2.5px; --h: 16px; --d: 2.5px; --x: -19px; --y: 87px; --z: -127px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid table-leg" style="--w: 2.5px; --h: 16px; --d: 2.5px; --x: -51px; --y: 87px; --z: -106px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid table-leg" style="--w: 2.5px; --h: 16px; --d: 2.5px; --x: -19px; --y: 87px; --z: -106px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Tabletop Centerpiece Planter -->
+            <div class="cuboid table-planter" style="--w: 6px; --h: 3.5px; --d: 6px; --x: -35px; --y: 74.5px; --z: -116.5px;">
+              <div class="face face-front table-planter"></div><div class="face face-back table-planter"></div>
+              <div class="face face-left table-planter"></div><div class="face face-right table-planter"></div>
+              <div class="face face-top"><div class="planter-succulent"></div></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- Chair 1: West / Left Chair -->
+            <div class="cuboid patio-chair chair-w-seat" style="--w: 11px; --h: 2.5px; --d: 11px; --x: -59px; --y: 85px; --z: -116.5px;">
+              <div class="face face-top chair-cushion"></div><div class="face face-bottom chair-frame"></div>
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back chair-w-back" style="--w: 2px; --h: 12px; --d: 11px; --x: -64px; --y: 79px; --z: -116.5px;">
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-backrest"></div><div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -63px; --y: 90.5px; --z: -121px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -55px; --y: 90.5px; --z: -121px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -63px; --y: 90.5px; --z: -112px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -55px; --y: 90.5px; --z: -112px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Chair 2: East / Right Chair -->
+            <div class="cuboid patio-chair chair-e-seat" style="--w: 11px; --h: 2.5px; --d: 11px; --x: -11px; --y: 85px; --z: -116.5px;">
+              <div class="face face-top chair-cushion"></div><div class="face face-bottom chair-frame"></div>
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back chair-e-back" style="--w: 2px; --h: 12px; --d: 11px; --x: -6px; --y: 79px; --z: -116.5px;">
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-backrest"></div><div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -15px; --y: 90.5px; --z: -121px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -7px; --y: 90.5px; --z: -121px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -15px; --y: 90.5px; --z: -112px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -7px; --y: 90.5px; --z: -112px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Chair 3: North / Yard Facing Chair -->
+            <div class="cuboid patio-chair chair-n-seat" style="--w: 11px; --h: 2.5px; --d: 11px; --x: -35px; --y: 85px; --z: -135px;">
+              <div class="face face-top chair-cushion"></div><div class="face face-bottom chair-frame"></div>
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back chair-n-back" style="--w: 11px; --h: 12px; --d: 2px; --x: -35px; --y: 79px; --z: -140px;">
+              <div class="face face-front chair-backrest"></div><div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -139.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -30.5px; --y: 90.5px; --z: -139.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -130.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -30.5px; --y: 90.5px; --z: -130.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+
+            <!-- Chair 4: South / House Facing Chair -->
+            <div class="cuboid patio-chair chair-s-seat" style="--w: 11px; --h: 2.5px; --d: 11px; --x: -35px; --y: 85px; --z: -98px;">
+              <div class="face face-top chair-cushion"></div><div class="face face-bottom chair-frame"></div>
+              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back chair-s-back" style="--w: 11px; --h: 12px; --d: 2px; --x: -35px; --y: 79px; --z: -93.5px;">
+              <div class="face face-front chair-backrest"></div><div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -102.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -30.5px; --y: 90.5px; --z: -102.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -93.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -30.5px; --y: 90.5px; --z: -93.5px;">
+              <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
+              <div class="face face-left patio-leg"></div><div class="face face-right patio-leg"></div>
+              <div class="face face-top"></div><div class="face face-bottom"></div>
+            </div>
+          </div>
+
+          <!-- House Foundation (Main House Raised Enclosed Concrete Crawlspace & Floor Slab) -->
+          <div class="cuboid house-foundation" style="--w: 200px; --h: 12px; --d: 150px; --x: -25px; --y: 97px; --z: 0px;">
+            <div class="face face-front foundation-stone"></div>
+            <div class="face face-back foundation-stone"></div>
+            <div class="face face-left foundation-stone"></div>
+            <div class="face face-right foundation-stone"></div>
+            <div class="face face-top foundation-cap"></div>
+            <div class="face face-bottom foundation-slab"></div>
+          </div>
+
+          <!-- Main House Body (Two-Storey Craftsman: Storey 1 Living/Kitchen, Storey 2 Bedrooms) -->
+          <!-- Width: 200px, Height: 130px, Depth: 150px. Center: X: -25px, Y: 26px, Z: 0px -->
+          <div class="cuboid main-house" style="--w: 200px; --h: 130px; --d: 150px; --x: -25px; --y: 26px; --z: 0px;">
+            
+            <!-- Front Facade (South) - Two Storeys with Horizontal Belly-Band Divider -->
+            <div class="face face-front siding-wall front-wall">
+              <div class="siding-texture"></div>
+              
+              <!-- Architectural Floor Divider (Belly Band) -->
+              <div class="belly-band"></div>
+
+              <!-- Storey 1: Modern Designer Front Door (Matching User Reference Image) -->
+              <div class="front-door-unit">
+                <div class="door-frame">
+                  <div class="modern-designer-door">
+                    <div class="door-wood-main"></div>
+                    <div class="door-accent-stile">
+                      <div class="door-vertical-slit"><div class="slit-glass"></div></div>
+                      <div class="door-hardware-set">
+                        <div class="modern-knob"></div>
+                        <div class="modern-escutcheon"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="coach-lantern"><div class="lantern-glass"></div></div>
+              </div>
+
+              <!-- Storey 1: Ground Floor Living Room Window -->
+              <div class="house-window win-front-living">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+
+              <!-- Storey 2: Upper Floor Bedroom Window (Front Left, centered over entry bay) -->
+              <div class="house-window win-upper-front-l">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+
+              <!-- Storey 2: Upper Floor Bedroom Window (Front Right, aligned over living room window) -->
+              <div class="house-window win-upper-front-r">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+            </div>
+
+            <!-- Back Facade (North) - Two Storeys: Kitchen Door, Deck Sliders & Upper Bedroom Windows -->
+            <div class="face face-back siding-wall back-wall">
+              <div class="siding-texture"></div>
+
+              <!-- Architectural Floor Divider (Belly Band) -->
+              <div class="belly-band"></div>
+
+              <!-- Storey 1: Modern Architectural Sliding Glass Patio Door (Moved to previous door position) -->
+              <div class="patio-door-unit">
+                <div class="patio-door-casing">
+                  <div class="slider-track-top"></div>
+                  <div class="patio-door-slider">
+                    <!-- Left Active Sliding Glass Panel -->
+                    <div class="slider-panel panel-left">
+                      <div class="panel-frame">
+                        <div class="panel-glass">
+                          <div class="glass-reflection"></div>
+                          <div class="mullion-v"></div>
+                          <div class="mullion-h"></div>
+                        </div>
+                        <div class="patio-handle handle-left">
+                          <div class="handle-escutcheon"></div>
+                          <div class="handle-bar"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Right Stationary / Secondary Glass Panel -->
+                    <div class="slider-panel panel-right">
+                      <div class="panel-frame">
+                        <div class="panel-glass">
+                          <div class="glass-reflection"></div>
+                          <div class="mullion-v"></div>
+                          <div class="mullion-h"></div>
+                        </div>
+                        <div class="patio-handle handle-right">
+                          <div class="handle-escutcheon"></div>
+                          <div class="handle-bar"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slider-threshold"></div>
+                </div>
+              </div>
+
+              <!-- Storey 1: Lower Living Room Window (Ground Floor Right: overlooking deck) -->
+              <div class="house-window win-lower-back-r">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+
+              <!-- Storey 2: Upper Bedroom Window (Back Left: directly above kitchen back door) -->
+              <div class="house-window win-upper-back-l">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+
+              <!-- Storey 2: Upper Bedroom Window (Back Right: above lower living window) -->
+              <div class="house-window win-upper-back-r">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+            </div>
+
+            <!-- Left Facade (West) - Two Storeys: Symmetrical Windows Centered under Gable Apex -->
+            <div class="face face-left siding-wall left-wall">
+              <div class="siding-texture"></div>
+
+              <!-- Architectural Floor Divider (Belly Band) -->
+              <div class="belly-band"></div>
+
+              <!-- Storey 1: Ground Floor Living Room Window -->
+              <div class="house-window win-side-left">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+
+              <!-- Storey 2: Upper Bedroom Window (Centered directly above ground window) -->
+              <div class="house-window win-upper-left">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+            </div>
+
+            <!-- Right Facade (East) - Storey 1 Interior Garage Door & Storey 2 Upper Window -->
+            <div class="face face-right siding-wall right-wall">
+              <div class="siding-texture"></div>
+
+              <!-- Architectural Floor Divider (Belly Band) -->
+              <div class="belly-band"></div>
+
+              <!-- Storey 1: Modern Designer Interior Access Door to Garage -->
+              <div class="house-to-garage-door">
+                <div class="door-frame">
+                  <div class="modern-designer-door">
+                    <div class="door-wood-main"></div>
+                    <div class="door-accent-stile">
+                      <div class="door-vertical-slit"><div class="slit-glass"></div></div>
+                      <div class="door-hardware-set">
+                        <div class="modern-knob"></div>
+                        <div class="modern-escutcheon"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="garage-entry-step"></div>
+              </div>
+            </div>
+
+            <div class="face face-top"></div>
+            <div class="face face-bottom house-interior-floor"></div>
+          </div>
+
+          <!-- Front Porch Structure -->
+          <div class="cuboid porch-deck" style="--w: 64px; --h: 8px; --d: 38px; --x: -70px; --y: 99px; --z: 88px;">
+            <div class="face face-front wood-deck-edge"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left wood-deck-edge"></div>
+            <div class="face face-right wood-deck-edge"></div>
+            <div class="face face-top wood-deck-top">
+              <div class="welcome-mat"></div>
+            </div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <div class="cuboid porch-post post-l" style="--w: 6px; --h: 65px; --d: 6px; --x: -95px; --y: 62.5px; --z: 100px;">
+            <div class="face face-front white-pillar"></div>
+            <div class="face face-back white-pillar"></div>
+            <div class="face face-left white-pillar"></div>
+            <div class="face face-right white-pillar"></div>
+            <div class="face face-top"></div>
+            <div class="face face-bottom"></div>
+          </div>
+          <div class="cuboid porch-post post-r" style="--w: 6px; --h: 65px; --d: 6px; --x: -45px; --y: 62.5px; --z: 100px;">
+            <div class="face face-front white-pillar"></div>
+            <div class="face face-back white-pillar"></div>
+            <div class="face face-left white-pillar"></div>
+            <div class="face face-right white-pillar"></div>
+            <div class="face face-top"></div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <!-- Elevated Front Porch Roof Canopy (Soffit elevated to Y: 32px to clear front door at Y: 39px) -->
+          <div class="cuboid porch-roof" style="--w: 70px; --h: 8px; --d: 42px; --x: -70px; --y: 28px; --z: 94px;">
+            <div class="face face-front shingle-trim"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left shingle-trim"></div>
+            <div class="face face-right shingle-trim"></div>
+            <div class="face face-top roof-shingles"></div>
+            <div class="face face-bottom porch-soffit">
+              <div class="porch-recessed-light"></div>
+            </div>
+          </div>
+
+          <!-- Extended Attached 1-Car Garage (Slab-on-Grade at Driveway Level, No Elevation Lip) -->
+          <div class="cuboid garage-wing" style="--w: 110px; --h: 85px; --d: 130px; --x: 125px; --y: 60.5px; --z: 2.5px;">
+            <!-- Front Facade with Open Overhead Sectional Roll-Up Door & Centered Opening (Reaches Grade!) -->
+            <div class="face face-front garage-front">
+              <!-- Upper Wall Header above Door Opening -->
+              <div class="garage-wall-header siding-wall">
+                <div class="siding-texture"></div>
+                <!-- Architectural Carriage Lantern centered above door -->
+                <div class="garage-coach-lantern">
+                  <div class="lantern-bracket"></div>
+                  <div class="lantern-housing"><div class="lantern-glass"></div></div>
+                </div>
+              </div>
+
+              <!-- Left Wall Siding Jamb -->
+              <div class="garage-wall-jamb jamb-left siding-wall">
+                <div class="siding-texture"></div>
+              </div>
+
+              <!-- Right Wall Siding Jamb (Equal 13.5px margin on both sides!) -->
+              <div class="garage-wall-jamb jamb-right siding-wall">
+                <div class="siding-texture"></div>
+              </div>
+
+              <!-- Open Garage Doorway Frame with Retracted Roll-Up Door Slats at Top -->
+              <div class="garage-opening-portal">
+                <div class="garage-portal-casing"></div>
+                <!-- Overhead Sectional Roll-Up Door (Retracted at ceiling) -->
+                <div class="overhead-rollup-door">
+                  <div class="rollup-slat"></div>
+                  <div class="rollup-slat"></div>
+                  <div class="rollup-slat"></div>
+                  <div class="rollup-bottom-rail">
+                    <div class="rollup-handle"></div>
+                  </div>
+                </div>
+                <!-- Vertical Steel Guide Tracks -->
+                <div class="door-track door-track-l"></div>
+                <div class="door-track door-track-r"></div>
+              </div>
+            </div>
+
+            <div class="face face-back siding-wall garage-back">
+              <div class="siding-texture"></div>
+              <!-- Garage Back Elevation Window (Centered) -->
+              <div class="house-window win-garage-back">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+            </div>
+
+            <!-- Garage Right Facade: Clean Siding with Centered 4-Pane Window -->
+            <div class="face face-right siding-wall garage-right">
+              <div class="siding-texture"></div>
+              <div class="house-window win-garage-side">
+                <div class="window-casing">
+                  <div class="glazing-frame">
+                    <span class="pane"></span><span class="pane"></span>
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+                <div class="window-sill"></div>
+              </div>
+            </div>
+
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-bottom garage-interior-floor"></div>
+          </div>
+
+          <!-- Upgraded 3D Luxury Sports Coupe Parked Inside Open Garage -->
+          <div class="car-assembly" style="transform-style: preserve-3d;">
+            <!-- Lower Front Bumper, Chin Splitter & Honeycomb Mesh -->
+            <div class="cuboid car-bumper" style="--w: 42px; --h: 8px; --d: 14px; --x: 127.5px; --y: 95px; --z: 51px;">
+              <div class="face face-front car-bumper-front">
+                <div class="car-intake-mesh"></div>
+                <div class="car-chin-splitter"></div>
+                <div class="car-license-plate"><span>CAR 3D</span></div>
+              </div>
+              <div class="face face-back"></div>
+              <div class="face face-left car-paint-metal"></div>
+              <div class="face face-right car-paint-metal"></div>
+              <div class="face face-top car-paint-metal"></div>
+              <div class="face face-bottom car-chassis-dark"></div>
+            </div>
+
+            <!-- Sculpted Sloping Hood & Aerodynamic Front Fenders -->
+            <div class="cuboid car-hood-block" style="--w: 44px; --h: 10px; --d: 26px; --x: 127.5px; --y: 88px; --z: 37px;">
+              <div class="face face-front car-nose-front">
+                <div class="car-brand-badge"></div>
+                <div class="car-headlight car-hl-l"><span class="drl-brow"></span><span class="led-projector"></span></div>
+                <div class="car-headlight car-hl-r"><span class="drl-brow"></span><span class="led-projector"></span></div>
+              </div>
+              <div class="face face-back"></div>
+              <div class="face face-left car-fender car-fender-l"></div>
+              <div class="face face-right car-fender car-fender-r"></div>
+              <div class="face face-top car-hood-surface">
+                <div class="hood-crease-l"></div>
+                <div class="hood-crease-r"></div>
+                <div class="hood-specular-sheen"></div>
+              </div>
+              <div class="face face-bottom car-chassis-dark"></div>
+            </div>
+
+            <!-- Main Cabin Body / Flanks / Rear Diffuser -->
+            <div class="cuboid car-main-body" style="--w: 44px; --h: 12px; --d: 36px; --x: 127.5px; --y: 88px; --z: 10px;">
+              <div class="face face-front"></div>
+              <div class="face face-back car-rear-fascia">
+                <div class="car-lightbar-tail"></div>
+                <div class="car-diffuser">
+                  <span class="exhaust exhaust-l"></span>
+                  <span class="exhaust exhaust-r"></span>
+                </div>
+              </div>
+              <div class="face face-left car-door-flank">
+                <div class="car-door-handle"></div>
+                <div class="car-skirt-line"></div>
+              </div>
+              <div class="face face-right car-door-flank">
+                <div class="car-door-handle"></div>
+                <div class="car-skirt-line"></div>
+              </div>
+              <div class="face face-top car-paint-metal"></div>
+              <div class="face face-bottom car-chassis-dark"></div>
+            </div>
+
+            <!-- Fastback Panoramic Greenhouse (Raked Windshield & Glass Roof) -->
+            <div class="cuboid car-canopy" style="--w: 36px; --h: 12px; --d: 34px; --x: 127.5px; --y: 76px; --z: 14px;">
+              <div class="face face-front car-windshield">
+                <div class="windshield-glass"></div>
+                <div class="windshield-reflection"></div>
+              </div>
+              <div class="face face-back car-rear-glass">
+                <div class="rear-defrost-lines"></div>
+              </div>
+              <div class="face face-left car-canopy-side">
+                <div class="window-tint"></div>
+                <div class="pillar-gloss-b"></div>
+                <div class="chrome-trim-arc"></div>
+                <div class="aero-side-mirror"></div>
+              </div>
+              <div class="face face-right car-canopy-side">
+                <div class="window-tint"></div>
+                <div class="pillar-gloss-b"></div>
+                <div class="chrome-trim-arc"></div>
+                <div class="aero-side-mirror"></div>
+              </div>
+              <div class="face face-top car-panoramic-roof">
+                <div class="glass-roof-reflection"></div>
+              </div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- 4 High-Performance Wheels with Visible Sport Red Brake Calipers (Resting on Ground Grade) -->
+            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 104px; --y: 96px; --z: 39px;">
+              <div class="face face-front tire-tread"></div>
+              <div class="face face-back tire-tread"></div>
+              <div class="face face-left rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
+              <div class="face face-right rim-face"></div>
+              <div class="face face-top tire-tread"></div>
+              <div class="face face-bottom tire-tread"></div>
+            </div>
+            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 151px; --y: 96px; --z: 39px;">
+              <div class="face face-front tire-tread"></div>
+              <div class="face face-back tire-tread"></div>
+              <div class="face face-left rim-face"></div>
+              <div class="face face-right rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
+              <div class="face face-top tire-tread"></div>
+              <div class="face face-bottom tire-tread"></div>
+            </div>
+            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 104px; --y: 96px; --z: 1px;">
+              <div class="face face-front tire-tread"></div>
+              <div class="face face-back tire-tread"></div>
+              <div class="face face-left rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
+              <div class="face face-right rim-face"></div>
+              <div class="face face-top tire-tread"></div>
+              <div class="face face-bottom tire-tread"></div>
+            </div>
+            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 151px; --y: 96px; --z: 1px;">
+              <div class="face face-front tire-tread"></div>
+              <div class="face face-back tire-tread"></div>
+              <div class="face face-left rim-face"></div>
+              <div class="face face-right rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
+              <div class="face face-top tire-tread"></div>
+              <div class="face face-bottom tire-tread"></div>
+            </div>
+          </div>
+
+          <!-- Extended Garage Pitched Roof -->
+          <div class="garage-roof-assembly">
+            <div class="garage-roof-plane garage-roof-front">
+              <div class="roof-shingles"></div>
+            </div>
+            <div class="garage-roof-plane garage-roof-back">
+              <div class="roof-shingles"></div>
+            </div>
+            <div class="cuboid garage-ridge" style="--w: 120px; --h: 5px; --d: 10px; --x: 126px; --y: 3px; --z: 2.5px;">
+              <div class="face face-front ridge-cap"></div>
+              <div class="face face-back ridge-cap"></div>
+              <div class="face face-left ridge-cap"></div>
+              <div class="face face-right ridge-cap"></div>
+              <div class="face face-top ridge-cap"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="garage-gable-triangle">
+              <div class="attic-louver-vent"></div>
+            </div>
+          </div>
+
+          <!-- Main House Pitched Roof System -->
+          <div class="main-roof-assembly">
+            <div class="roof-plane roof-slope-front">
+              <div class="roof-shingles">
+                <div class="roof-dormer">
+                  <div class="dormer-window">
+                    <span class="pane"></span><span class="pane"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="roof-plane roof-slope-back">
+              <div class="roof-shingles">
+                <div class="skylight-window"><div class="skylight-glazing"></div></div>
+              </div>
+            </div>
+
+            <div class="cuboid roof-ridge" style="--w: 228px; --h: 6px; --d: 14px; --x: -25px; --y: -81.5px; --z: 0px;">
+              <div class="face face-front ridge-cap"></div>
+              <div class="face face-back ridge-cap"></div>
+              <div class="face face-left ridge-cap"></div>
+              <div class="face face-right ridge-cap"></div>
+              <div class="face face-top ridge-cap"></div>
+              <div class="face face-bottom"></div>
+            </div>
+
+            <!-- Left Gable Peak Triangle (Attic Round Window 100% Unobstructed) -->
+            <div class="gable-triangle gable-left">
+              <div class="attic-round-window"><div class="round-cross"></div></div>
+            </div>
+
+            <!-- Right Gable Peak Triangle -->
+            <div class="gable-triangle gable-right">
+              <div class="attic-louver-vent"></div>
+            </div>
+          </div>
+
+          <!-- Rooftop Living Room Hearth Chimney Stack (Option A: West/Left side above ground-floor living room; rooftop only, zero wall exposure) -->
+          <div class="cuboid brick-chimney" style="--w: 20px; --h: 36px; --d: 20px; --x: -85px; --y: -85px; --z: -14px;">
+            <div class="face face-front brick-texture"></div>
+            <div class="face face-back brick-texture"></div>
+            <div class="face face-left brick-texture"></div>
+            <div class="face face-right brick-texture"></div>
+            <div class="face face-top chimney-top">
+              <div class="chimney-flue"><div class="chimney-smoke"></div></div>
+            </div>
+            <div class="face face-bottom"></div>
+          </div>
+
+          <div class="cuboid chimney-cap" style="--w: 26px; --h: 5px; --d: 26px; --x: -85px; --y: -105px; --z: -14px;">
+            <div class="face face-front stone-cap"></div>
+            <div class="face face-back stone-cap"></div>
+            <div class="face face-left stone-cap"></div>
+            <div class="face face-right stone-cap"></div>
+            <div class="face face-top stone-cap"></div>
+            <div class="face face-bottom"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Presets Bar -->
+    <nav class="view-presets-bar">
+      <span class="bar-tag">HOUSE ELEVATIONS:</span>
+      <div class="btn-group">
+        <button class="view-btn active" data-view="iso" title="Perspective 3D Isometric View">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>3D ISO</span>
+        </button>
+
+        <button class="view-btn" data-view="front" title="Front Elevation (Porch & Entrance)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>FRONT</span>
+        </button>
+
+        <button class="view-btn" data-view="left" title="Left Elevation (Living Room Gable & Rooftop Chimney)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>LEFT</span>
+        </button>
+
+        <button class="view-btn" data-view="right" title="Right Elevation (Garage & Driveway)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          <span>RIGHT</span>
+        </button>
+
+        <button class="view-btn" data-view="back" title="Back Elevation (Deck & Backyard Patio)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6M4 4v16"/>
+          </svg>
+          <span>BACK</span>
+        </button>
+
+        <button class="view-btn" data-view="top" title="Top Roof Plan (Shingles, Yard & Skylight)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+          <span>TOP</span>
+        </button>
+      </div>
+
+      <div class="utility-group">
+        <button class="util-btn" id="btnTheme" title="Toggle Day / Cozy Night Lighting">
+          <span class="icon">☀️</span>
+          <span class="btn-text">DAY</span>
+        </button>
+
+        <button class="util-btn" id="btnBlueprint" title="Toggle Blueprint Mode">
+          <span class="icon">📐</span>
+          <span class="btn-text">BLUEPRINT</span>
+        </button>
+
+        <button class="util-btn" id="btnAutoRotate" title="Toggle 360° Turntable Rotation">
+          <span class="icon">🔄</span>
+          <span class="btn-text">ORBIT</span>
+        </button>
+
+        <button class="util-btn" id="btnReset" title="Reset Viewport">
+          <span class="icon">⟲</span>
+          <span class="btn-text">RESET</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Floating Intel Drawer -->
+    <aside class="view-intel-card" id="viewIntel">
+      <div class="intel-header">
+        <div class="intel-dot"></div>
+        <h3 id="intelTitle">PERSPECTIVE OVERVIEW</h3>
+      </div>
+      <p id="intelDesc">
+        Full 3-axis isometric perspective of the craftsman home with restored warm wood front door, unobstructed side windows, non-overlapping back elevation, and unified 4-pane cross-sill windows.
+      </p>
+      <div class="intel-specs">
+        <div class="spec-row">
+          <span class="k">Front Door:</span>
+          <span class="v">Craftsman Wood + Brass Knob</span>
+        </div>
+        <div class="spec-row">
+          <span class="k">Windows:</span>
+          <span class="v">Clean 4-Pane + Casing & Sill</span>
+        </div>
+        <div class="spec-row">
+          <span class="k">Alignment:</span>
+          <span class="v">100% Unobstructed Spacing</span>
+        </div>
+      </div>
+      <div class="control-hints">
+        <span>🖱️ Drag: Orbit</span>
+        <span>📜 Scroll: Zoom</span>
+        <span>⌨️ Keys: 1-6</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
