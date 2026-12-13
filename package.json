@@ -1,0 +1,13 @@
+{
+  "name": "my-city",
+  "private": true,
+  "scripts": {
+    "build:three": "esbuild vendor/three-entry.js --bundle --minify --format=iife --global-name=HouseThree --legal-comments=inline --outfile=vendor/three-r180.min.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}

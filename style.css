@@ -39,7 +39,8 @@
   --brick-base: #b91c1c;
   --brick-dark: #991b1b;
   --brick-mortar: #e2e8f0;
-  --lawn-color: #4ade80;
+  --grass-green: #789b53;
+  --lawn-color: var(--grass-green);
   --driveway-color: #64748b;
   --stone-path-color: #cbd5e1;
   --shadow-color: rgba(15, 23, 42, 0.22);
@@ -74,7 +75,7 @@ body.theme-night {
   --deck-wood-dark: #451a03;
   --brick-base: #7f1d1d;
   --brick-dark: #450a0a;
-  --lawn-color: #14532d;
+  --lawn-color: color-mix(in srgb, #101d40 62.75%, var(--grass-green));
   --driveway-color: #1e293b;
   --stone-path-color: #334155;
   --shadow-color: rgba(0, 0, 0, 0.7);
@@ -312,7 +313,7 @@ html, body {
   left: -260px;
   top: -230px;
   border-radius: 50%;
-  transform: rotateX(90deg) translateZ(-121px);
+  transform: rotateX(90deg) translateZ(-138px);
   background: radial-gradient(ellipse, var(--shadow-color) 0%, rgba(0,0,0,0) 70%);
   pointer-events: none;
 }
@@ -378,10 +379,22 @@ html, body {
 }
 
 /* Yard & Driveway */
-.yard-base > .face { background: #334155; border: 1px solid #475569; }
+.yard-base > .face { background: var(--foundation-stone); border: 1px solid var(--maple-trim-edge); }
 .yard-top { background: transparent !important; position: relative; overflow: hidden; }
-.yard-curb { width: 100%; height: 100%; background: #64748b; }
+.yard-curb { width: 100%; height: 100%; background: color-mix(in srgb, var(--foundation-stone) 78%, #34372d); }
 .lawn-grass { position: relative; width: 100%; height: 100%; }
+
+/* Footprint on the lawn plane: 200 × 150 px, centered at X -25 / Z 0. */
+body:not(.mode-blueprint) #world .lawn-grass::after {
+  content: '';
+  position: absolute;
+  left: 115px;
+  top: 135px;
+  width: 200px;
+  height: 150px;
+  box-shadow: 0 0 4px 1px #29332658;
+  pointer-events: none;
+}
 
 /* Excavated Lawn Cutout Surrounding Sunken Swimming Pool Basin */
 .lawn-patch {
@@ -420,9 +433,9 @@ html, body {
 
 .driveway-paving {
   position: absolute;
-  width: 94px;
+  width: 68px;
   height: 144px;
-  right: 65.5px;
+  right: 81px;
   bottom: 0;
   background: var(--driveway-color);
   border-left: 2px solid rgba(255, 255, 255, 0.25);
@@ -454,6 +467,20 @@ html, body {
   background: var(--foundation-stone) !important;
   border: 1px solid rgba(0, 0, 0, 0.25) !important;
   background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 20px, rgba(0, 0, 0, 0.12) 20px, rgba(0, 0, 0, 0.12) 22px);
+}
+
+body:not(.mode-blueprint) #world :is(.house-foundation, .maple-corner-base) .foundation-stone {
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--foundation-stone), #eee6d4 12%),
+    var(--foundation-stone) 55%,
+    color-mix(in srgb, var(--foundation-stone), #2e342a 28%) 75%,
+    var(--foundation-stone) 100%) !important;
+  border: none !important;
+}
+body:not(.mode-blueprint) #world :is(.house-foundation, .maple-corner-base) .face-left.foundation-stone {
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--foundation-stone), #39413b 10%),
+    color-mix(in srgb, var(--foundation-stone), #2e342a 37%) 75%) !important;
 }
 
 .foundation-cap {
@@ -575,9 +602,9 @@ body.theme-night .siding-texture { opacity: 0.35; }
 }
 
 body.theme-night .pane {
-  background-color: #fef08a !important;
-  background-image: radial-gradient(circle at 50% 50%, #fef08a 20%, #f59e0b 90%) !important;
-  box-shadow: 0 0 14px rgba(254, 240, 138, 0.85);
+  background-color: var(--glass-day) !important;
+  background-image: var(--glass-shine) !important;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -585,30 +612,31 @@ body.theme-night .pane {
    ========================================================================== */
 
 /* Architectural Floor Divider Trim (Belly Band / Beltline Molding) */
-.belly-band {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 62px;
-  height: 4.5px;
-  background: #ffffff;
-  border-top: 1px solid #f8fafc;
-  border-bottom: 1px solid #94a3b8;
-  box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.22);
-  z-index: 4;
-  pointer-events: none;
+.maple-story-divider {
+  transform-style: preserve-3d;
 }
 
-body.theme-night .belly-band {
-  background: #cbd5e1;
-  border-top: 1px solid #94a3b8;
-  border-bottom: 1px solid #475569;
+.story-course > .face {
+  background: var(--wall-trim);
+}
+.story-cap > .face {
+  background: var(--casing-white);
+}
+.story-course > :is(.face-back, .face-left, .face-right) {
+  background: color-mix(in srgb, var(--wall-trim), var(--maple-trim-edge) 30%);
+}
+.story-course > .face-top {
+  background: var(--casing-white);
+}
+.story-course > .face-bottom,
+.story-sill > :not(.face-top) {
+  background: var(--maple-trim-edge);
 }
 
-body.mode-blueprint .belly-band {
-  background: transparent !important;
-  border-color: var(--cad-cyan) !important;
-  box-shadow: none !important;
+body.mode-blueprint .story-course > .face {
+  background: transparent;
+  outline: 0.5px solid var(--cad-cyan);
+  outline-offset: -0.5px;
 }
 
 /* Front Facade (South) - Storey 1 & Storey 2 */
@@ -659,34 +687,6 @@ body.mode-blueprint .belly-band {
 }
 
 /* Right Facade (East): Storey 1 Interior Garage Door & Storey 2 Hallway Window */
-.house-to-garage-door {
-  position: absolute;
-  left: 32px;
-  bottom: 0;
-  width: 30px;
-  height: 50px;
-  z-index: 5;
-}
-
-.garage-entry-step {
-  position: absolute;
-  bottom: -4px;
-  left: -2px;
-  right: -2px;
-  height: 4px;
-  background: #64748b;
-  border: 0.5px solid #475569;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-/* Garage Back Window (Centered on Rear Garage Wall) */
-.win-garage-back {
-  left: calc(50% - 14px);
-  bottom: 18px;
-  width: 28px;
-  height: 34px;
-}
-
 /* ==========================================================================
    MODERN DESIGNER DOOR SYSTEM (UNIFIED ACROSS ALL DOORS - USER SPEC)
    Features: Warm horizontal wood header, 5-slat wood bay, deep espresso stile,
@@ -696,9 +696,9 @@ body.mode-blueprint .belly-band {
 .door-frame {
   width: 100%;
   height: 100%;
-  border: 2px solid #92400e;
+  border: 2px solid var(--deck-wood-dark);
   border-bottom: none;
-  background: #b45309;
+  background: var(--deck-wood);
   position: relative;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   box-sizing: border-box;
@@ -720,8 +720,7 @@ body.mode-blueprint .belly-band {
 .door-wood-main {
   flex: 1.5;
   height: 100%;
-  background-color: #b45309;
-  background: linear-gradient(180deg, #c96b27 0%, #b45309 45%, #92400e 100%);
+  background: linear-gradient(180deg, var(--deck-wood), var(--deck-wood-dark));
   border-right: 1.5px solid #1c1917;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   box-sizing: border-box;
@@ -751,8 +750,8 @@ body.mode-blueprint .belly-band {
 }
 
 body.theme-night .door-vertical-slit {
-  background: #fef08a !important;
-  box-shadow: 0 0 8px rgba(254, 240, 138, 0.8) !important;
+  background: var(--glass-shine) !important;
+  box-shadow: none !important;
 }
 
 /* Modern Hardware: Round Silver Knob + Deadbolt Keyhole Escutcheon */
@@ -768,26 +767,130 @@ body.theme-night .door-vertical-slit {
 }
 
 .modern-knob {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #cbd5e1 55%, #64748b 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  position: relative;
+  width: 1.9px;
+  height: 1.9px;
+  transform-style: preserve-3d;
 }
 
-.modern-escutcheon {
-  width: 3px;
-  height: 3px;
+.knob-rose,
+.knob-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   border-radius: 50%;
-  border: 0.5px solid #94a3b8;
+  background: linear-gradient(135deg, #b9c2c1, #788785);
+}
+
+.knob-rose {
+  width: 1.9px;
+  height: 1.9px;
+  transform: translate(-50%, -50%) translateZ(0.12px);
+}
+
+.knob-cap {
+  width: 0.76px;
+  height: 0.76px;
+  background: #b7c3c1;
+  transform: translate(-50%, -50%) translateZ(1.46px);
+}
+
+.knob-band {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+
+.knob-band:nth-child(2) {
+  --band-w: 0.2908px;
+  --band-h: 0.4000px;
+  --band-y: -0.3511px;
+  --band-z: 0.3200px;
+  --band-tilt: 1.57080rad;
+  --back-inset: 0.000%;
+  --front-inset: 0.000%;
+}
+.knob-band:nth-child(3) {
+  --band-w: 0.4592px;
+  --band-h: 0.2650px;
+  --band-y: -0.4527px;
+  --band-z: 0.6050px;
+  --band-tilt: 2.44505rad;
+  --back-inset: 18.333%;
+  --front-inset: 0.000%;
+}
+.knob-band:nth-child(4) {
+  --band-w: 0.5511px;
+  --band-h: 0.2464px;
+  --band-y: -0.6098px;
+  --band-z: 0.8000px;
+  --band-tilt: 2.03759rad;
+  --back-inset: 8.333%;
+  --front-inset: 0.000%;
+}
+.knob-band:nth-child(5) {
+  --band-w: 0.5511px;
+  --band-h: 0.2500px;
+  --band-y: -0.6652px;
+  --band-z: 1.0350px;
+  --band-tilt: 1.57080rad;
+  --back-inset: 0.000%;
+  --front-inset: 0.000%;
+}
+.knob-band:nth-child(6) {
+  --band-w: 0.5511px;
+  --band-h: 0.2382px;
+  --band-y: -0.6005px;
+  --band-z: 1.2600px;
+  --band-tilt: 0.99673rad;
+  --back-inset: 0.000%;
+  --front-inset: 9.722%;
+}
+.knob-band:nth-child(7) {
+  --band-w: 0.4439px;
+  --band-h: 0.2101px;
+  --band-y: -0.4435px;
+  --band-z: 1.4100px;
+  --band-tilt: 0.49606rad;
+  --back-inset: 0.000%;
+  --front-inset: 17.241%;
+}
+
+/* Eight straight facets join each pair of rings along the knob's profile. */
+.knob-band > i {
+  position: absolute;
+  width: var(--band-w);
+  height: var(--band-h);
+  transform-origin: 0 0;
+  transform: rotateZ(calc(var(--sector, 0) * 45deg))
+    translate3d(0, var(--band-y), var(--band-z))
+    rotateX(var(--band-tilt)) translate(-50%, -50%);
+  clip-path: polygon(var(--back-inset) 0, calc(100% - var(--back-inset)) 0,
+    calc(100% - var(--front-inset)) 100%, var(--front-inset) 100%);
+  background: var(--knob-metal, #a6b2b0);
+}
+.knob-band > i:nth-child(2) { --sector: 1; --knob-metal: #bac5c2; }
+.knob-band > i:nth-child(3) { --sector: 2; --knob-metal: #aab6b4; }
+.knob-band > i:nth-child(4) { --sector: 3; --knob-metal: #8b9997; }
+.knob-band > i:nth-child(5) { --sector: 4; --knob-metal: #758481; }
+.knob-band > i:nth-child(6) { --sector: 5; --knob-metal: #73827f; }
+.knob-band > i:nth-child(7) { --sector: 6; --knob-metal: #818f8d; }
+.knob-band > i:nth-child(8) { --sector: 7; --knob-metal: #97a4a2; }
+
+.modern-escutcheon {
+  width: 1.65px;
+  height: 1.65px;
+  border-radius: 50%;
+  border: 0.3px solid #94a3b8;
   background: #334155;
   position: relative;
 }
 
 .modern-escutcheon::after {
   content: '';
-  width: 0.75px;
-  height: 1.5px;
+  width: 0.35px;
+  height: 0.7px;
   background: #090d16;
   position: absolute;
   left: 50%;
@@ -798,10 +901,10 @@ body.theme-night .door-vertical-slit {
 /* Door Unit Positions */
 .front-door-unit {
   position: absolute;
-  left: 38px;
+  left: 44px;
   bottom: 0;
-  width: 34px;
-  height: 52px;
+  width: 22px;
+  height: 46px;
   z-index: 5;
 }
 
@@ -830,9 +933,8 @@ body.mode-blueprint .door-vertical-slit {
   border-color: var(--cad-cyan) !important;
 }
 
-body.mode-blueprint .modern-knob {
-  background: var(--cad-cyan) !important;
-  box-shadow: 0 0 4px var(--cad-cyan) !important;
+body.mode-blueprint :is(.knob-rose, .knob-cap, .knob-band > i) {
+  background: var(--cad-cyan);
 }
 
 body.mode-blueprint .modern-escutcheon {
@@ -855,14 +957,14 @@ body.mode-blueprint .modern-escutcheon {
   height: 7px;
   margin: 2px auto;
   background: var(--lantern-glow);
-  box-shadow: 0 0 10px var(--lantern-glow);
+  box-shadow: 0 0 3px color-mix(in srgb, var(--lantern-glow) 32%, transparent);
 }
 
 /* Front Porch Hardwood Decking */
 .wood-deck-edge {
   background-color: var(--deck-wood-dark) !important;
-  background-image: linear-gradient(180deg, #713814 0%, #54270b 60%, #3e1b06 100%) !important;
-  border: 0.5px solid #2b1304 !important;
+  background-image: linear-gradient(180deg, var(--deck-wood-dark), color-mix(in srgb, var(--deck-wood-dark) 72%, #282822)) !important;
+  border: 0.5px solid var(--deck-wood-dark) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
@@ -878,14 +980,14 @@ body.mode-blueprint .modern-escutcheon {
       rgba(255, 255, 255, 0.12) 8px
     ),
     repeating-linear-gradient(90deg,
-      #9a5728 0px,
-      #9a5728 8px,
-      #84481f 8px,
-      #84481f 16px,
-      #935225 16px,
-      #935225 24px,
-      #7b4119 24px,
-      #7b4119 32px
+      var(--deck-wood) 0px,
+      var(--deck-wood) 8px,
+      color-mix(in srgb, var(--deck-wood) 88%, var(--deck-wood-dark)) 8px,
+      color-mix(in srgb, var(--deck-wood) 88%, var(--deck-wood-dark)) 16px,
+      color-mix(in srgb, var(--deck-wood) 95%, var(--deck-wood-dark)) 16px,
+      color-mix(in srgb, var(--deck-wood) 95%, var(--deck-wood-dark)) 24px,
+      color-mix(in srgb, var(--deck-wood) 75%, var(--deck-wood-dark)) 24px,
+      color-mix(in srgb, var(--deck-wood) 75%, var(--deck-wood-dark)) 32px
     ),
     linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%, rgba(0, 0, 0, 0.15) 100%) !important;
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
@@ -897,13 +999,13 @@ body.mode-blueprint .modern-escutcheon {
 .welcome-mat {
   width: 24px;
   height: 14px;
-  background: #78350f;
-  border: 1px solid #92400e;
+  background: var(--deck-wood-dark);
+  border: 1px solid var(--deck-wood);
   border-radius: 2px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.white-pillar { background: #ffffff !important; border: 1px solid #cbd5e1 !important; }
+.white-pillar { background: var(--wall-trim) !important; border: 1px solid var(--maple-trim-edge) !important; }
 .shingle-trim { background: var(--roof-shingle-dark) !important; }
 
 .porch-soffit {
@@ -918,583 +1020,76 @@ body.mode-blueprint .modern-escutcheon {
   height: 8px;
   border-radius: 50%;
   background: var(--lantern-glow);
-  box-shadow: 0 0 10px var(--lantern-glow);
-}
-
-/* ==========================================================================
-   EXTENDED ATTACHED 1-CAR GARAGE & 3D CAR
-   ========================================================================== */
-
-.garage-front {
-  position: relative;
-  overflow: visible;
-  background: transparent !important;
-  border: none !important;
-}
-
-.garage-wall-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 25px;
-  background-color: var(--wall-siding);
-  border: 1px solid var(--wall-trim);
-  border-bottom: none;
-  z-index: 5;
-  overflow: hidden;
-}
-
-.garage-wall-jamb {
-  position: absolute;
-  top: 25px;
-  bottom: 0;
-  background-color: var(--wall-siding);
-  border: 1px solid var(--wall-trim);
-  z-index: 5;
-  overflow: hidden;
-}
-
-.jamb-left {
-  left: 0;
-  width: 19px;
-  border-top: none;
-  border-right: none;
-}
-
-.jamb-right {
-  right: 0;
-  width: 13.5px;
-  border-top: none;
-  border-left: none;
-}
-
-/* Open Garage Doorway Frame & Portal (Reaches Grade Flush with Driveway! Full Wheel Visibility) */
-.garage-opening-portal {
-  position: absolute;
-  left: 19px;
-  bottom: 0;
-  width: 77.5px;
-  height: 60px;
-  border: 3.5px solid var(--casing-white);
-  border-bottom: none;
-  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-  z-index: 6;
-  background: transparent;
-}
-
-/* Retracted Sectional Roll-Up Door Slats at Ceiling */
-.overhead-rollup-door {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  background: #e2e8f0;
-  border-bottom: 2.5px solid #0f172a;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-}
-
-.rollup-slat {
-  height: 3px;
-  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-  border-bottom: 1px solid #94a3b8;
-}
-
-.rollup-bottom-rail {
-  height: 3.5px;
-  background: #334155;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.rollup-handle {
-  width: 12px;
-  height: 2px;
-  background: #0f172a;
-  border-radius: 1px;
-}
-
-.door-track {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2.5px;
-  background: #64748b;
-  border: 0.5px solid #475569;
-}
-.door-track-l { left: 0px; }
-.door-track-r { right: 0px; }
-
-/* Wall-Mounted Architectural Coach Lantern (Centered above door at X = 57.5px) */
-.garage-coach-lantern {
-  position: absolute;
-  top: 3.5px;
-  left: 54px;
-  width: 8px;
-  height: 13px;
-  z-index: 6;
-}
-
-.garage-coach-lantern .lantern-bracket {
-  position: absolute;
-  top: 0;
-  left: 3px;
-  width: 2px;
-  height: 3px;
-  background: #1e293b;
-}
-
-.garage-coach-lantern .lantern-housing {
-  position: absolute;
-  top: 2px;
-  left: 0.5px;
-  width: 7px;
-  height: 10px;
-  background: #1e293b;
-  border: 1px solid #475569;
-  border-radius: 1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.garage-coach-lantern .lantern-glass {
-  width: 5px;
-  height: 6px;
-  background: var(--lantern-glow);
-  box-shadow: 0 0 10px var(--lantern-glow);
-}
-
-.garage-interior-floor {
-  background: #475569 !important;
-  border: 1px solid #334155;
-}
-
-.garage-back, .garage-right { padding: 10px; }
-
-/* Side Garage Window (Centered on 130px depth wall) */
-.win-garage-side {
-  position: absolute;
-  width: 28px;
-  height: 34px;
-  left: calc(50% - 14px);
-  bottom: 18px;
-  z-index: 5;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--lantern-glow) 32%, transparent);
 }
 
 /* ==========================================================================
    UPGRADED 3D LUXURY SPORTS COUPE (Sapphire Metallic Pearl & Panoramic Canopy)
    ========================================================================== */
 
-/* Universal Car Paint & Materials */
 .car-assembly {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translate3d(125px, 103px, 0);
   transform-style: preserve-3d;
 }
 
-.car-paint-metal {
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 50%, #0f172a 100%) !important;
-}
-
-.car-chassis-dark {
-  background: #090d16 !important;
-}
-
-/* 1. Lower Front Bumper & Carbon Splitter */
-.car-bumper > .face {
-  background: #1e3a8a;
-  border: 0.5px solid #0f172a;
-}
-
-.car-bumper-front {
-  background: linear-gradient(180deg, #1e40af 0%, #0f172a 100%) !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1px 2px;
-  position: relative;
-  overflow: hidden;
-}
-
-.car-intake-mesh {
-  width: 28px;
-  height: 4px;
-  background: #020617;
-  border: 0.5px solid #334155;
-  border-radius: 1px;
-  margin-top: 2px;
-  background-image: repeating-linear-gradient(90deg, #1e293b 0px, #1e293b 1.5px, transparent 1.5px, transparent 3px);
-}
-
-.car-chin-splitter {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: #020617;
-  border-top: 0.5px solid #475569;
-}
-
-.car-license-plate {
-  position: absolute;
-  bottom: 1.5px;
-  background: #ffffff;
-  border: 0.5px solid #000;
-  border-radius: 1px;
-  padding: 0 2px;
-  z-index: 2;
-}
-
-.car-license-plate span {
-  font-size: 3px;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 0.5px;
-}
-
-/* 2. Sculpted Sloping Hood & Aerodynamic Fenders */
-.car-hood-block > .face {
-  background: #1e40af;
-  border: 0.5px solid #1e3a8a;
-}
-
-.car-nose-front {
-  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 70%, #1e3a8a 100%) !important;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.car-brand-badge {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #f8fafc 30%, #94a3b8 70%, #0f172a 100%);
-  border: 0.5px solid #cbd5e1;
-  box-shadow: 0 0 2px rgba(255, 255, 255, 0.6);
-  margin-top: -1px;
-}
-
-/* Sleek Angular LED Headlights with DRL Brow */
-.car-headlight {
-  position: absolute;
-  top: 1.5px;
-  width: 9px;
-  height: 4px;
-  background: #0f172a;
-  border-radius: 1px;
-  overflow: hidden;
-  box-shadow: 0 0 4px rgba(56, 189, 248, 0.7);
-}
-
-.car-hl-l { left: 2px; transform: rotate(-3deg); }
-.car-hl-r { right: 2px; transform: rotate(3deg); }
-
-.drl-brow {
+.coupe-surface,
+.coupe-wheel {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 1px;
-  background: #e0f2fe;
-  box-shadow: 0 0 4px #38bdf8;
+  transform-origin: 0 0;
 }
 
-.led-projector {
-  position: absolute;
-  bottom: 0.5px;
-  left: 2px;
-  width: 3px;
-  height: 2px;
+.coupe-surface {
+  background: var(--coupe-color);
+  backface-visibility: hidden;
+}
+.coupe-glass {
+  background: linear-gradient(140deg, #9cb5b63d, transparent 48%), var(--coupe-color);
+}
+.coupe-side-window {
+  box-shadow: inset 0 0 0 0.8px #26363d;
+}
+.coupe-license {
+  background: repeating-linear-gradient(90deg, transparent 0 1px, #45524c 1px 1.4px) center / 80% 45% no-repeat, var(--coupe-color);
+}
+.coupe-wheel {
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(50% 0%, 69% 4%, 85.36% 14.64%, 96% 31%, 100% 50%, 96% 69%, 85.36% 85.36%, 69% 96%, 50% 100%, 31% 96%, 14.64% 85.36%, 4% 69%, 0% 50%, 4% 31%, 14.64% 14.64%, 31% 4%);
+  background: radial-gradient(circle, #606b69 0 17%, #282e2e 18% 55%, #414745 56% 61%, #282e2e 62%);
+  display: grid;
+  place-items: center;
+}
+.coupe-wheel > span {
+  width: 10.15px;
+  height: 10.15px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 5px #ffffff;
+  background:
+    radial-gradient(circle, #acb6b2 0 13%, transparent 14% 60%, #889592 61% 71%, transparent 72%),
+    repeating-conic-gradient(from 7deg, #9baaa5 0 15deg, #465350 16deg 70deg, #9baaa5 71deg 72deg);
 }
 
-body.theme-night .car-headlight {
-  box-shadow: 0 0 16px rgba(56, 189, 248, 1), 0 0 28px rgba(255, 255, 255, 0.9) !important;
-}
-
-body.theme-night .led-projector {
-  background: #ffffff !important;
-  box-shadow: 0 0 8px #ffffff, 0 0 14px #38bdf8 !important;
-}
-
-/* Sloping Hood with Twin Power Bulge Creases & Clearcoat Specular Sheen */
-.car-hood-surface {
-  background: linear-gradient(170deg, #60a5fa 0%, #2563eb 40%, #1e40af 100%) !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.hood-crease-l {
-  position: absolute;
-  top: 10%;
-  bottom: 10%;
-  left: 24%;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.hood-crease-r {
-  position: absolute;
-  top: 10%;
-  bottom: 10%;
-  right: 24%;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.hood-specular-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.car-fender {
-  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 50%, #0f172a 100%) !important;
-}
-
-/* 3. Main Cabin Body / Flanks / Rear Diffuser */
-.car-main-body > .face {
-  background: #1e3a8a;
-  border: 0.5px solid #0f172a;
-}
-
-.car-door-flank {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 60%, #0f172a 100%) !important;
-  position: relative;
-}
-
-.car-door-handle {
-  position: absolute;
-  top: 3px;
-  right: 8px;
-  width: 5px;
-  height: 1px;
-  background: #94a3b8;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
-}
-
-.car-skirt-line {
-  position: absolute;
-  bottom: 1.5px;
-  left: 2px;
-  right: 2px;
-  height: 1.5px;
-  background: #020617;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Rear Fascia: Continuous LED Lightbar & Diffuser Exhausts */
-.car-rear-fascia {
-  background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%) !important;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5px 2px;
-}
-
-.car-lightbar-tail {
-  height: 2px;
-  width: 100%;
-  background: #ef4444;
-  box-shadow: 0 0 6px #dc2626;
-  border-radius: 1px;
-}
-
-.car-diffuser {
-  height: 3px;
-  background: #020617;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px;
-}
-
-.exhaust {
-  width: 3.5px;
-  height: 2px;
-  border-radius: 1px;
-  background: #cbd5e1;
-  border: 0.5px solid #475569;
-  box-shadow: inset 0 0 1px #000;
-}
-
-/* 4. Fastback Panoramic Greenhouse (Smoked Glass Canopy) */
-.car-canopy > .face {
-  background: #090d16;
-  border: 0.5px solid #020617;
-}
-
-.car-windshield {
-  background: linear-gradient(150deg, rgba(147, 197, 253, 0.75) 0%, rgba(15, 23, 42, 0.9) 65%) !important;
-  transform: rotateX(-30deg);
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #0f172a !important;
-}
-
-.windshield-reflection {
-  position: absolute;
-  top: -10px;
-  left: 6px;
-  width: 6px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.45);
-  transform: rotate(26deg);
-}
-
-.car-rear-glass {
-  background: linear-gradient(180deg, rgba(147, 197, 253, 0.55) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
-  transform: rotateX(24deg);
-  border: 1px solid #0f172a !important;
-  position: relative;
-}
-
-.rear-defrost-lines {
-  position: absolute;
-  inset: 2px;
-  background-image: repeating-linear-gradient(180deg, transparent 0px, transparent 2px, rgba(239, 68, 68, 0.3) 2px, rgba(239, 68, 68, 0.3) 2.5px);
-}
-
-.car-canopy-side {
-  background: #0f172a !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.window-tint {
-  position: absolute;
-  inset: 1px;
-  background: linear-gradient(135deg, rgba(147, 197, 253, 0.6) 0%, rgba(15, 23, 42, 0.9) 70%);
-}
-
-.pillar-gloss-b {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 48%;
-  width: 2px;
-  background: #020617;
-  z-index: 2;
-}
-
-.chrome-trim-arc {
-  position: absolute;
-  top: 0.5px;
-  left: 2px;
-  right: 2px;
-  height: 1px;
-  background: #cbd5e1;
-  box-shadow: 0 0.5px 1px rgba(255, 255, 255, 0.4);
-}
-
-.aero-side-mirror {
-  position: absolute;
-  bottom: 1px;
-  left: 2px;
-  width: 4px;
-  height: 2.5px;
-  background: #1d4ed8;
-  border-radius: 1px;
-  border: 0.5px solid #0f172a;
-}
-
-.car-panoramic-roof {
-  background: linear-gradient(90deg, #090d16 0%, #1e293b 50%, #090d16 100%) !important;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #1e3a8a !important;
-}
-
-.glass-roof-reflection {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
-}
-
-/* 5. Realistic Wheels with High-Performance Red Brake Calipers */
-.car-wheel > .face {
-  background: #020617;
-}
-
-.tire-tread {
-  background: #090d16 !important;
-  background-image: repeating-linear-gradient(90deg, #1e293b 0px, #1e293b 1px, transparent 1px, transparent 2px);
-}
-
-.rim-face {
-  background: radial-gradient(circle, #334155 30%, #1e293b 70%, #020617 100%) !important;
-  border: 1.5px solid #94a3b8 !important;
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Red Brembo Brake Caliper peeking behind the alloy spokes */
-.brake-caliper {
-  position: absolute;
-  top: 1.5px;
-  right: 1.5px;
-  width: 3.5px;
-  height: 3px;
-  background: #ef4444;
-  border-radius: 1px;
-  box-shadow: 0 0 2px #dc2626;
-  z-index: 1;
-}
-
-.alloy-spokes {
-  position: absolute;
-  inset: 0;
-  background: 
-    linear-gradient(#cbd5e1, #cbd5e1),
-    linear-gradient(60deg, transparent 40%, #cbd5e1 45%, #cbd5e1 55%, transparent 60%),
-    linear-gradient(-60deg, transparent 40%, #cbd5e1 45%, #cbd5e1 55%, transparent 60%);
-  background-size: 1.5px 100%, 100% 100%, 100% 100%;
-  background-position: center, center, center;
-  background-repeat: no-repeat;
-  z-index: 2;
-}
-
-.rim-face::after {
-  content: '';
-  width: 2.5px;
-  height: 2.5px;
-  background: #f8fafc;
-  border-radius: 50%;
-  border: 0.5px solid #020617;
-  z-index: 3;
-}
+.mode-blueprint .coupe-surface { background: #2f6c84; }
+.mode-blueprint .coupe-wheel { background: #285266; }
 
 /* ==========================================================================
    MODERN ARCHITECTURAL SLIDING GLASS PATIO DOOR (RELOCATED & UPGRADED)
    Features: Crisp white outer casing, top track, dual overlapping panels,
-   dark architectural sash framing, reflective glass with divided lites,
+   dark architectural sash framing, clear full-height glazing,
    brushed satin chrome pull handles, and aluminum threshold sill.
    ========================================================================== */
 
 .patio-door-unit {
   position: absolute;
   left: 20px;
-  bottom: 0;
-  width: 58px;
-  height: 52px;
+  /* The terrace is 4 model pixels below the interior floor. */
+  bottom: -4px;
+  width: 53px;
+  height: 50px;
   z-index: 5;
   box-sizing: border-box;
 }
@@ -1580,30 +1175,6 @@ body.theme-night .led-projector {
   pointer-events: none;
 }
 
-.patio-door-slider .mullion-v {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  transform: translateX(-50%);
-  background: var(--mullion-dark);
-  z-index: 2;
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.4);
-}
-
-.patio-door-slider .mullion-h {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  transform: translateY(-50%);
-  background: var(--mullion-dark);
-  z-index: 2;
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.4);
-}
-
 /* Brushed Chrome Architectural D-Pull Handles */
 .patio-handle {
   position: absolute;
@@ -1627,37 +1198,63 @@ body.theme-night .led-projector {
 
 .handle-escutcheon {
   position: absolute;
-  width: 3.5px;
-  height: 15px;
-  border-radius: 1px;
-  background: #1e293b;
-  border: 0.5px solid #475569;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  width: 2.7px;
+  height: 14px;
+  border: 0.45px solid #58696a;
+  border-radius: 0.8px;
+  background: #39494c;
+  transform: translateZ(0.25px);
 }
 
+.handle-solid {
+  position: absolute;
+  left: 50%;
+  background: linear-gradient(90deg, #788987, #c7d0cc 45%, #8d9c99);
+  transform-style: preserve-3d;
+  --fixture-edge: #889a98;
+}
+
+.handle-post-top,
+.handle-post-bottom {
+  --fixture-depth: 2px;
+  width: 1.45px;
+  height: 1.4px;
+  transform: translateX(-50%) translateZ(2.25px);
+}
+.handle-post-top { top: 3px; }
+.handle-post-bottom { bottom: 3px; }
+
 .handle-bar {
-  position: relative;
-  width: 2px;
-  height: 11px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 45%, #94a3b8 75%, #475569 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  z-index: 2;
+  --fixture-depth: 0.75px;
+  top: 1.85px;
+  width: 1.55px;
+  height: 12.3px;
+  transform: translateX(-50%) translateZ(3px);
 }
 
 .slider-threshold {
-  height: 2.5px;
+  position: relative;
+  flex: 0 0 1.2px;
   width: 100%;
-  background: linear-gradient(180deg, #94a3b8 0%, #64748b 50%, #475569 100%);
-  border-top: 0.5px solid #cbd5e1;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  box-sizing: border-box;
+  background: #637474;
+  transform-style: preserve-3d;
 }
+
+.slider-threshold::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.6px;
+  background: linear-gradient(to bottom, #9caaa7 0 0.55px, #607474 0.55px 0.85px, #a7b2ae 0.85px);
+  transform-origin: top;
+  transform: rotateX(90deg);
+}
+.mode-blueprint .slider-threshold::before { background: var(--cad-cyan); }
 
 /* Night Cozy Illumination */
 body.theme-night .patio-door-unit .panel-glass {
-  background: radial-gradient(circle at 50% 60%, #fef08a 25%, #f59e0b 75%, #b45309 100%);
-  box-shadow: inset 0 0 6px rgba(254, 240, 138, 0.8), 0 0 14px rgba(254, 240, 138, 0.55);
+  background: var(--glass-shine);
+  box-shadow: inset 0 0 3px #382c2340;
 }
 
 body.theme-night .patio-door-unit .glass-reflection {
@@ -1677,14 +1274,8 @@ body.mode-blueprint .slider-threshold {
   border-color: var(--cad-cyan) !important;
 }
 
-body.mode-blueprint .patio-door-slider .mullion-v,
-body.mode-blueprint .patio-door-slider .mullion-h {
-  background: var(--cad-cyan) !important;
-}
-
-body.mode-blueprint .handle-bar {
-  background: var(--cad-cyan) !important;
-  box-shadow: 0 0 3px var(--cad-cyan) !important;
+body.mode-blueprint .handle-solid {
+  background: var(--cad-cyan);
 }
 
 body.mode-blueprint .handle-escutcheon {
@@ -1695,8 +1286,8 @@ body.mode-blueprint .handle-escutcheon {
 /* Backyard Raised Terrace Hardwood Decking */
 .deck-wood-edge {
   background-color: var(--deck-wood-dark) !important;
-  background-image: linear-gradient(180deg, #713814 0%, #54270b 60%, #3e1b06 100%) !important;
-  border: 0.5px solid #2b1304 !important;
+  background-image: linear-gradient(180deg, var(--deck-wood-dark), color-mix(in srgb, var(--deck-wood-dark) 72%, #282822)) !important;
+  border: 0.5px solid var(--deck-wood-dark) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
@@ -1712,23 +1303,18 @@ body.mode-blueprint .handle-escutcheon {
       rgba(255, 255, 255, 0.12) 8px
     ),
     repeating-linear-gradient(90deg,
-      #9a5728 0px,
-      #9a5728 8px,
-      #84481f 8px,
-      #84481f 16px,
-      #935225 16px,
-      #935225 24px,
-      #7b4119 24px,
-      #7b4119 32px
+      var(--deck-wood) 0px,
+      var(--deck-wood) 8px,
+      color-mix(in srgb, var(--deck-wood) 88%, var(--deck-wood-dark)) 8px,
+      color-mix(in srgb, var(--deck-wood) 88%, var(--deck-wood-dark)) 16px,
+      color-mix(in srgb, var(--deck-wood) 95%, var(--deck-wood-dark)) 16px,
+      color-mix(in srgb, var(--deck-wood) 95%, var(--deck-wood-dark)) 24px,
+      color-mix(in srgb, var(--deck-wood) 75%, var(--deck-wood-dark)) 24px,
+      color-mix(in srgb, var(--deck-wood) 75%, var(--deck-wood-dark)) 32px
     ),
     linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%, rgba(0, 0, 0, 0.15) 100%) !important;
   position: relative;
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
-}
-
-.white-railing {
-  background: repeating-linear-gradient(90deg, #ffffff 0px, #ffffff 4px, transparent 4px, transparent 12px) !important;
-  border-top: 3px solid #ffffff !important;
 }
 
 /* ==========================================================================
@@ -1741,73 +1327,55 @@ body.mode-blueprint .handle-escutcheon {
   transform-style: preserve-3d;
 }
 
+.terrace-guardrail {
+  transform-style: preserve-3d;
+}
+
+.guardrail-painted {
+  background: var(--wall-trim);
+}
+.guardrail-painted:is(.face-left, .face-right, .face-bottom) {
+  background: var(--maple-trim-edge);
+}
+.guardrail-painted.face-top {
+  background: var(--casing-white);
+}
+
+.terrace-glass-roof,
+.upper-canopy-roof {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.terrace-glass-roof { transform: translate3d(-15px, 25.8px, -116px) rotateX(3deg); }
+.upper-canopy-roof { transform: translate3d(128px, -24px, 2px) rotateZ(3.5deg); }
+
+.terrace-glazing-frame {
+  background: #768589;
+}
+.terrace-glazing-frame.face-top {
+  background: #aebcbd;
+}
+.terrace-glazing-frame:is(.face-left, .face-bottom) {
+  background: #657477;
+}
+
 .terrace-glass-pane {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(186, 230, 253, 0.22) 25%, rgba(148, 163, 184, 0.12) 60%, rgba(15, 23, 42, 0.22) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.15);
-  position: relative;
-  overflow: hidden;
-  transition: background 0.4s ease, box-shadow 0.4s ease;
+  background: linear-gradient(122deg, #b9d9e042, #e4f2f251 23%, #8db6c025 24%, #9abfc52c 73%, #e2edef44) !important;
 }
 
-.glass-reflection-sheen {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 35%, transparent 60%);
-  pointer-events: none;
+.theme-night .terrace-glazing-frame { background: #48565d; }
+.theme-night .terrace-glazing-frame.face-top { background: #65777d; }
+.theme-night .terrace-glass-pane {
+  background: linear-gradient(122deg, #8eb7c328, #becfd23f 23%, #738e9930 24%, #87a7af21 73%, #acc2c534) !important;
 }
 
-.terrace-rafter {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(90deg, #94a3b8 0%, #ffffff 50%, #64748b 100%);
-  transform: translateX(-50%);
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
-  z-index: 2;
-}
-
-.terrace-glass-underside {
-  background: rgba(226, 232, 240, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
-}
-
-.terrace-glass-edge {
-  background: #ffffff !important;
-  border: 0.5px solid #cbd5e1 !important;
-}
-
-/* Night Cozy Illumination */
-body.theme-night .terrace-glass-pane {
-  background: linear-gradient(135deg, rgba(254, 240, 138, 0.32) 0%, rgba(245, 158, 11, 0.16) 45%, rgba(15, 23, 42, 0.4) 100%) !important;
-  box-shadow: inset 0 0 10px rgba(254, 240, 138, 0.45), 0 0 20px rgba(254, 240, 138, 0.25);
-  border-color: rgba(254, 240, 138, 0.6) !important;
-}
-
-body.theme-night .terrace-glass-underside {
-  background: rgba(254, 240, 138, 0.18) !important;
-}
-
-body.theme-night .glass-reflection-sheen {
-  opacity: 0;
-}
-
-/* Blueprint CAD Wireframe Mode */
-body.mode-blueprint .terrace-glass-roof > .face,
-body.mode-blueprint .terrace-header-beam > .face,
-body.mode-blueprint .terrace-wall-beam > .face,
-body.mode-blueprint .terrace-post > .face {
+.mode-blueprint :is(.guardrail-painted, .terrace-glass-roof .face, .terrace-header-beam > .face, .terrace-wall-beam > .face, .terrace-post > .face) {
   background: transparent !important;
-  border-color: var(--cad-cyan) !important;
-}
-
-body.mode-blueprint .terrace-rafter {
-  background: var(--cad-cyan) !important;
-  box-shadow: 0 0 3px var(--cad-cyan) !important;
+  outline: 0.5px solid var(--cad-cyan);
+  outline-offset: -0.5px;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -1820,63 +1388,73 @@ body.mode-blueprint .terrace-rafter {
   transform-style: preserve-3d;
 }
 
-/* Dining Table */
-.patio-table-top {
-  background-color: #1e293b !important;
-  background-image: repeating-linear-gradient(90deg, #334155 0px, #334155 4px, #0f172a 4px, #0f172a 5px) !important;
-  border: 1px solid #475569 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+/* The terrace set uses warm timber, oat fabric, and a matte frame. */
+.patio-furniture-set {
+  --terrace-table-finish: #708995;
+  --terrace-table-edge: #586d77;
+  --terrace-timber: #9b896e;
+  --terrace-timber-edge: #826447;
+  --terrace-metal: #535c58;
+  --terrace-metal-edge: #434b48;
+  --terrace-cushion: #dfd7c2;
+  --terrace-cushion-edge: #b9af98;
+  --terrace-pot: #a08069;
+  --terrace-plant: #657c54;
 }
 
-.patio-table-edge {
-  background: #1e293b !important;
-  border: 0.5px solid #0f172a !important;
-}
-
-.patio-leg {
-  background: #0f172a !important;
-  border: 0.5px solid #334155 !important;
-}
-
-/* Chairs */
-.chair-cushion {
-  background: #f1f5f9 !important;
-  background-image: linear-gradient(135deg, #ffffff 0%, #e2e8f0 70%, #cbd5e1 100%) !important;
-  border: 0.5px solid #94a3b8 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.chair-frame {
-  background: #1e293b !important;
-  border: 0.5px solid #0f172a !important;
+.theme-night .patio-furniture-set {
+  --terrace-table-finish: #4f6977;
+  --terrace-table-edge: #3b505b;
+  --terrace-timber: #68604f;
+  --terrace-timber-edge: #514434;
+  --terrace-metal: #3c4947;
+  --terrace-metal-edge: #323d3a;
+  --terrace-cushion: #a79c87;
+  --terrace-cushion-edge: #847b6a;
+  --terrace-pot: #795b4b;
+  --terrace-plant: #53684a;
 }
 
 .chair-backrest {
-  background-color: #1e293b !important;
-  background-image: repeating-linear-gradient(180deg, #334155 0px, #334155 2.5px, #0f172a 2.5px, #0f172a 3.5px) !important;
-  border: 0.5px solid #475569 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  background: var(--terrace-timber) !important;
+  border: 0.35px solid var(--terrace-timber-edge) !important;
 }
-
-/* Centerpiece Planter */
-.table-planter {
-  background: #e2e8f0 !important;
-  border: 0.5px solid #cbd5e1 !important;
-  border-radius: 1px;
+.terrace-table-wood {
+  background: var(--terrace-table-edge) !important;
+  border: 0.35px solid var(--terrace-table-edge) !important;
 }
-
+.terrace-table-wood.face-top,
+.chair-backrest.face-top {
+  background: var(--terrace-table-finish) !important;
+}
+.chair-backrest:is(.face-front, .face-back, .face-left, .face-right) {
+  background: var(--terrace-table-finish) !important;
+  border-color: var(--terrace-table-edge) !important;
+}
+.patio-leg,
+.chair-frame {
+  background: var(--terrace-metal) !important;
+  border: 0.35px solid var(--terrace-metal-edge) !important;
+}
+.chair-cushion {
+  background: var(--terrace-cushion) !important;
+  border: 0.35px solid var(--terrace-cushion-edge) !important;
+}
+.patio-furniture-set .face.table-planter {
+  background: var(--terrace-pot) !important;
+  border: 0.5px solid var(--terrace-timber-edge) !important;
+}
 .planter-succulent {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #86efac 0%, #22c55e 60%, #15803d 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  background: radial-gradient(circle at 40% 40%, var(--terrace-plant), color-mix(in srgb, var(--terrace-plant) 66%, #243926));
 }
 
-/* Night Mode for Furniture */
-body.theme-night .chair-cushion {
-  background: #94a3b8 !important;
-  background-image: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 70%, #64748b 100%) !important;
+/* Pool drink table keeps its own scoped finish. */
+.patio-table-top,
+.patio-table-edge {
+  background: #a58e72;
 }
 
 /* Blueprint Mode for Furniture */
@@ -1887,15 +1465,14 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
 
 /* ==========================================================================
    LUXURY ARCHITECTURAL INGROUND SWIMMING POOL (WEST YARD)
-   True 3D structural basin excavated 16px beneath the lawn surface.
+   Excavated basin with a 1.4 m water depth.
    Features:
    - 4-sided raised travertine coping stone perimeter rim framing the hole
-   - 4 vertical ceramic mosaic interior basin walls with waterline border tiles
-   - Deep sunken pool bottom floor slab with racing lane and dual main drains
+   - Smooth interior basin walls with a recessed waterline band
+   - Sunken pool floor slab with dual main drains
    - True 3D solid submerged Baja tanning shelf & graduated entry step cuboids
    - 3D stainless steel deep-end ladder with horizontal rungs and grab arches
-   - Recessed underwater LED niche fixtures inside the interior walls
-   - Recessed semi-transparent crystalline water plane with caustic shimmer
+   - Recessed translucent water surface
    - Matching travertine sun lounger terrace with twin reclining loungers
    ========================================================================== */
 
@@ -1909,61 +1486,38 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
 }
 
 .pool-coping-top {
-  background-color: #f8fafc !important;
-  background-image: 
-    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.28) 0px, rgba(148, 163, 184, 0.28) 1px, transparent 1px, transparent 16px),
-    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.28) 0px, rgba(148, 163, 184, 0.28) 1px, transparent 1px, transparent 16px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, transparent 50%, rgba(203, 213, 225, 0.3) 100%) !important;
-  border: 0.5px solid #cbd5e1 !important;
-  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.08);
+  background: #dcd4c1 !important;
+  border: 0.5px solid #bcb39f !important;
 }
 
 .pool-coping-edge {
-  background-color: #cbd5e1 !important;
-  background-image: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%) !important;
-  border: 0.5px solid #94a3b8 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: #bdb39f !important;
+  border: 0.5px solid #aea58f !important;
 }
 
 .pool-coping-inner {
-  background-color: #cbd5e1 !important;
-  background-image: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%) !important;
-  border: 0.5px solid #64748b !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  background: #aaa38f !important;
 }
 
 .pool-coping-bottom {
   background: #64748b !important;
 }
 
-/* 2. Interior Vertical Ceramic Mosaic Pool Walls */
+/* 2. Interior Plaster Pool Walls */
 .pool-basin-wall > .face {
   box-sizing: border-box;
 }
 
-.pool-mosaic-wall {
-  background-color: #0284c7 !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1px, transparent 1px, transparent 4px),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.38) 100%) !important;
-  border: 0.5px solid #0369a1 !important;
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.45);
+.pool-plaster-wall {
+  background: linear-gradient(#63989c, #477983) !important;
   position: relative;
-  overflow: hidden;
 }
 
-.waterline-tile-strip {
+.pool-waterline-band {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background-color: #0f172a;
-  background-image: repeating-linear-gradient(90deg, #1e3a8a 0px, #1e3a8a 2px, #0f172a 2px, #0f172a 3px);
-  border-bottom: 0.5px solid #38bdf8;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-  z-index: 2;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #45656d;
 }
 
 .pool-outer-shell {
@@ -1971,69 +1525,11 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
   border: 0.5px solid #1e293b !important;
 }
 
-/* Submerged Recessed Wall LED Niche Lights */
-.pool-wall-led {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  box-shadow: 
-    0 0 10px 3px rgba(224, 242, 254, 0.8),
-    0 0 20px 6px rgba(56, 189, 248, 0.6);
-  z-index: 3;
-}
-
-.led-w1, .led-e1 {
-  top: 7px;
-  left: 36px;
-}
-
-.led-w2, .led-e2 {
-  top: 7px;
-  left: calc(50% - 3px);
-}
-
-.led-w3, .led-e3 {
-  top: 7px;
-  right: 36px;
-}
-
 /* 3. True 3D Sunken Pool Floor Slab */
-.pool-mosaic-floor {
-  background-color: #0369a1 !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 4px),
-    radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.28) 0%, rgba(12, 74, 110, 0.75) 100%) !important;
-  border: 0.5px solid #0284c7 !important;
+.pool-plaster-floor {
   position: relative;
-  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(#7cacad, #68999e) !important;
 }
-
-.floor-swim-lane {
-  position: absolute;
-  top: 62px;
-  bottom: 14px;
-  left: calc(50% - 1.5px);
-  width: 3px;
-  background: #0f172a;
-  border-radius: 1px;
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
-}
-
-.lane-t-bar {
-  position: absolute;
-  left: -4.5px;
-  width: 12px;
-  height: 3px;
-  background: #0f172a;
-  border-radius: 1px;
-}
-
-.lane-t-north { top: 0; }
-.lane-t-south { bottom: 0; }
 
 .pool-main-drain {
   position: absolute;
@@ -2056,96 +1552,88 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
 }
 
 .pool-step-tread {
-  border: 0.5px solid #0284c7 !important;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), inset 0 0 4px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(to top, #577d82 0 0.8px, #b6cdcb 0.8px);
 }
 
-.tread-baja {
-  background-color: #7dd3fc !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0px, rgba(255, 255, 255, 0.25) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0px, rgba(255, 255, 255, 0.25) 1px, transparent 1px, transparent 4px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 100%) !important;
-}
-
-.tread-mid {
-  background-color: #38bdf8 !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent 4px) !important;
-}
-
-.tread-deep {
-  background-color: #0284c7 !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1px, transparent 1px, transparent 4px) !important;
+.pool-entry-rail {
+  transform: translate3d(var(--x), var(--y), var(--z)) rotateX(var(--rail-pitch));
 }
 
 .pool-step-riser {
-  background-color: #0284c7 !important;
-  background-image: 
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 1px, transparent 1px, transparent 3px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 1px, transparent 1px, transparent 3px),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.35) 100%) !important;
-  border: 0.5px solid #0369a1 !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  background: #739b9f !important;
 }
 
 .pool-step-side {
-  background: #0284c7 !important;
-  border: 0.5px solid #0369a1 !important;
+  background: #668d94 !important;
 }
 
 /* 5. 3D Polished Stainless Steel Deep-End Ladder */
 .pool-chrome-rail {
-  background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 40%, #cbd5e1 70%, #64748b 100%) !important;
+  background: linear-gradient(90deg, #788794, #a1aeb7 44%, #71818e) !important;
   border: 0.5px solid #475569 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .pool-chrome-rung {
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%) !important;
+  background: linear-gradient(180deg, #a5b1ba, #73838f) !important;
   border: 0.5px solid #475569 !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-/* 6. Recessed Translucent Crystalline Water Surface (2.5px Below Coping Overhang) */
+/* 6. Translucent Water Surface Below the Coping */
 .pool-water-plane {
   pointer-events: none;
 }
 
-.pool-water-side {
-  background: rgba(14, 165, 233, 0.5) !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.3) !important;
+.pool-water-surface {
+  --ripple-light: #d5f0ed35;
+  --ripple-shade: #1e65712d;
+  --water-reflection: #c2e7e438;
+  --water-tint: linear-gradient(145deg, #8bd4cf2c, #3f9caa38 55%, #24798953);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 24% at 57% 67%, var(--water-reflection), transparent),
+    var(--water-tint) !important;
 }
 
-.pool-water-surface {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.40) 50%, rgba(2, 132, 199, 0.52) 100%) !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 
-    inset 0 0 14px rgba(7, 89, 133, 0.5),
-    inset 0 1px 3px rgba(255, 255, 255, 0.6);
-  position: relative;
-  overflow: hidden;
+/* Move the wavelets independently of the tint and reflection. */
+.pool-water-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 8% at 34% 40%, var(--ripple-light), transparent 85%),
+    radial-gradient(ellipse 52% 6% at 67% 48%, var(--ripple-shade), transparent 90%),
+    radial-gradient(ellipse 46% 6% at 43% 55%, var(--ripple-light), transparent 92%),
+    radial-gradient(ellipse 49% 7% at 74% 65%, var(--ripple-shade), transparent 95%),
+    radial-gradient(ellipse 51% 5% at 55% 74%, var(--ripple-light), transparent 88%),
+    radial-gradient(ellipse 45% 7% at 29% 85%, var(--ripple-light), transparent 89%);
+  animation: pool-ripple-drift 12s ease-in-out infinite alternate;
+}
+
+@keyframes pool-ripple-drift {
+  0% { transform: translate(-1.5px, -3px); opacity: 0.84; }
+  55% { transform: translate(1px, 0) scaleY(1.025); opacity: 1; }
+  100% { transform: translate(2px, 3px); opacity: 0.87; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pool-water-surface::before { animation: none; }
+}
+
+.mode-blueprint .pool-water-surface::before {
+  display: none;
 }
 
 /* 7. Travertine Sun Deck Pad & Loungers */
 .pool-paving-edge {
-  background-color: #cbd5e1 !important;
-  background-image: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 50%, #94a3b8 100%) !important;
-  border: 1px solid #94a3b8 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: #bcb39f !important;
+  border: 0.5px solid #aea58f !important;
 }
 
 .pool-paving-top {
-  background-color: #f8fafc !important;
-  background-image: 
-    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.25) 0px, rgba(148, 163, 184, 0.25) 1px, transparent 1px, transparent 12px),
-    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.25) 0px, rgba(148, 163, 184, 0.25) 1px, transparent 1px, transparent 12px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 60%, rgba(203, 213, 225, 0.3) 100%) !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.05);
+  background-color: #dcd4c1 !important;
+  background-image: repeating-linear-gradient(90deg, #8e806233 0 0.6px, transparent 0.6px 18px),
+    repeating-linear-gradient(0deg, #8e806233 0 0.6px, transparent 0.6px 18px) !important;
+  border: 0.5px solid #bcb39f !important;
 }
 
 .lounger-cushion {
@@ -2154,7 +1642,7 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
     repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(148, 163, 184, 0.18) 3px, rgba(148, 163, 184, 0.18) 4px),
     linear-gradient(180deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%) !important;
   border: 0.5px solid #cbd5e1 !important;
-  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 .lounger-frame {
@@ -2170,8 +1658,9 @@ body.mode-blueprint .patio-furniture-set .cuboid > .face {
   background: rgba(56, 189, 248, 0.7);
   border: 0.5px solid #ffffff;
   border-radius: 0.5px;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
 }
+
+.pool-drink-table .patio-table-top { box-shadow: none; }
 
 .tumbler-1 { left: 1px; }
 .tumbler-2 { right: 1px; background: rgba(251, 146, 60, 0.7); }
@@ -2186,11 +1675,8 @@ body.theme-night .pool-coping-edge {
 
 body.theme-night .pool-paving-top,
 body.theme-night .pool-coping-top {
-  background-color: #0f172a !important;
-  background-image: 
-    repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0px, rgba(56, 189, 248, 0.15) 1px, transparent 1px, transparent 12px),
-    repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.15) 0px, rgba(56, 189, 248, 0.15) 1px, transparent 1px, transparent 12px) !important;
-  border-color: #1e293b !important;
+  background: #4a5051 !important;
+  border-color: #333d43 !important;
 }
 
 body.theme-night .pool-coping-inner {
@@ -2198,39 +1684,27 @@ body.theme-night .pool-coping-inner {
   border-color: #1e293b !important;
 }
 
-body.theme-night .pool-mosaic-wall {
-  background-color: #0c4a6e !important;
-  border-color: #075985 !important;
+body.theme-night .pool-plaster-wall {
+  background: linear-gradient(#3d6068, #294b59) !important;
 }
 
-body.theme-night .pool-mosaic-floor {
-  background-color: #082f49 !important;
-  border-color: #0c4a6e !important;
+body.theme-night .pool-plaster-floor {
+  background: linear-gradient(#466a73, #375864) !important;
 }
 
 body.theme-night .pool-step-tread {
-  background-color: #0369a1 !important;
-  border-color: #0284c7 !important;
+  background: linear-gradient(to top, #3c5962 0 0.8px, #79979b 0.8px) !important;
 }
 
 body.theme-night .pool-step-riser {
-  background-color: #075985 !important;
-  border-color: #0c4a6e !important;
+  background: #4e727a !important;
 }
 
 body.theme-night .pool-water-surface {
-  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.65) 0%, rgba(14, 165, 233, 0.75) 60%, rgba(2, 132, 199, 0.9) 100%) !important;
-  box-shadow: 
-    0 0 25px rgba(56, 189, 248, 0.75),
-    inset 0 0 20px rgba(56, 189, 248, 0.85) !important;
-  border-color: rgba(56, 189, 248, 0.9) !important;
-}
-
-body.theme-night .pool-wall-led {
-  background: #ffffff !important;
-  box-shadow: 
-    0 0 16px 6px rgba(56, 189, 248, 1),
-    0 0 36px 16px rgba(14, 165, 233, 0.85) !important;
+  --ripple-light: #a8cfd028;
+  --ripple-shade: #102f3e36;
+  --water-reflection: #9dc5d02e;
+  --water-tint: linear-gradient(145deg, #579b9d22, #1b536a48);
 }
 
 body.theme-night .lounger-cushion {
@@ -2246,7 +1720,7 @@ body.theme-night .lounger-frame {
 
 body.theme-night .pool-chrome-rail,
 body.theme-night .pool-chrome-rung {
-  background: linear-gradient(90deg, #475569 0%, #94a3b8 50%, #334155 100%) !important;
+  background: linear-gradient(90deg, #495869, #657586 50%, #3a4758) !important;
   border-color: #1e293b !important;
 }
 
@@ -2270,20 +1744,9 @@ body.mode-blueprint .pool-step-side {
   border-color: var(--cad-cyan) !important;
 }
 
-body.mode-blueprint .floor-swim-lane,
-body.mode-blueprint .lane-t-bar {
-  background: var(--cad-cyan) !important;
-  box-shadow: 0 0 4px var(--cad-cyan) !important;
-}
-
 body.mode-blueprint .pool-main-drain {
   border-color: var(--cad-cyan) !important;
   background: transparent !important;
-}
-
-body.mode-blueprint .pool-wall-led {
-  background: var(--cad-cyan) !important;
-  box-shadow: 0 0 8px var(--cad-cyan) !important;
 }
 
 body.mode-blueprint .pool-chrome-rail,
@@ -2348,6 +1811,7 @@ body.mode-blueprint .lawn-patch {
   border: 1px solid #0f172a !important;
 }
 
+/* Clipping the backing alone leaves the mounted vent in the 3D scene. */
 .gable-triangle {
   position: absolute;
   left: 50%;
@@ -2356,17 +1820,15 @@ body.mode-blueprint .lawn-patch {
   height: 42px;
   margin-left: -75px;
   margin-top: -21px;
-  background-color: var(--wall-siding);
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 11px,
-    var(--siding-shadow) 11px,
-    var(--siding-shadow) 12px
-  );
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
   transform-style: preserve-3d;
-  border-top: 1px solid var(--wall-trim);
+}
+
+.gable-triangle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 3.4px, #28384726 3.4px 4.2px), var(--wall-siding);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
 }
 
 /* Left Gable Peak: Attic Round Window is at Z: 0, cleanly aligned under peak */
@@ -2390,7 +1852,7 @@ body.mode-blueprint .lawn-patch {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--casing-white);
   background: var(--glass-day);
   position: relative;
 }
@@ -2421,7 +1883,7 @@ body.mode-blueprint .lawn-patch {
   left: 45px;
   top: 24px;
   background: var(--wall-siding);
-  border: 2px solid #ffffff;
+  border: 2px solid var(--casing-white);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
@@ -2445,8 +1907,8 @@ body.mode-blueprint .lawn-patch {
   height: 24px;
   left: 50px;
   top: 26px;
-  border: 2px solid #ffffff;
-  background: rgba(71, 85, 105, 0.85);
+  border: 2px solid var(--casing-white);
+  background: var(--glass-day);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -2454,53 +1916,6 @@ body.mode-blueprint .lawn-patch {
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
-}
-
-.garage-roof-assembly {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-}
-
-.garage-roof-plane {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 120px;
-  height: 72px;
-  margin-left: -60px;
-  margin-top: -36px;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  border: 1px solid var(--roof-shingle-dark);
-}
-
-.garage-roof-front {
-  transform: translate3d(126px, 10.5px, 38px) rotateX(76deg);
-}
-
-.garage-roof-back {
-  transform: translate3d(126px, 10.5px, -33px) rotateY(180deg) rotateX(76deg);
-}
-
-.garage-gable-triangle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 130px;
-  height: 17px;
-  margin-left: -65px;
-  margin-top: -8.5px;
-  background-color: var(--wall-siding);
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-  transform: translate3d(180px, 10px, 2.5px) rotateY(90deg);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 2px;
 }
 
 /* ==========================================================================
@@ -2547,7 +1962,7 @@ body.mode-blueprint .lawn-patch {
   100% { transform: translateY(-24px) scale(1.8); opacity: 0; }
 }
 
-.stone-cap { background: #64748b !important; border: 1px solid #475569 !important; }
+.stone-cap { background: var(--foundation-stone) !important; border: 1px solid var(--maple-trim-edge) !important; }
 
 /* Navigation Presets Bar */
 .view-presets-bar {
@@ -2721,4 +2136,532 @@ body.mode-blueprint .lawn-patch {
 @media (max-width: 900px) {
   .stats-hud, .view-intel-card { display: none; }
   .view-presets-bar { width: 94%; flex-wrap: wrap; justify-content: center; bottom: 8px; }
+}
+
+/* Maplewood exterior relief. Model dimensions use 22 px per meter. */
+#world {
+  --maple-siding-light: #f1f0eb;
+  --maple-siding-shade: #dedfd9;
+  --maple-trim-edge: #bcbfb8;
+  --maple-roof-fascia: #435b75;
+  --maple-roof-soffit: #c4c6c3;
+}
+
+body:not(.mode-blueprint) #world {
+  --wall-siding: #e9e9e3;
+  --siding-shadow: #9da8a7;
+  --wall-trim: #f1eee5;
+  --casing-white: #f6f3eb;
+  --sill-white: #deded5;
+  --mullion-dark: #3e4442;
+  --glass-day: #59696d;
+  --glass-shine: linear-gradient(145deg, #b1c3bd39, transparent 75%);
+  --foundation-stone: #9b978b;
+  --roof-shingle-base: #4a6482;
+  --roof-shingle-dark: #334960;
+  --brick-base: #a57964;
+  --brick-dark: #805d4d;
+  --brick-mortar: #c2a999;
+  --deck-wood: #a37a55;
+  --deck-wood-dark: #785a42;
+  --lantern-glow: #d1ba91;
+  --driveway-color: #777973;
+  --stone-path-color: #c4c6c3;
+}
+
+.theme-night #world {
+  --maple-siding-light: #676c6c;
+  --maple-siding-shade: #4c5557;
+  --maple-trim-edge: #7e8583;
+  --maple-roof-fascia: #2e4056;
+  --maple-roof-soffit: #545c63;
+}
+
+body.theme-night:not(.mode-blueprint) #world {
+  --wall-siding: #596260;
+  --siding-shadow: #3b4548;
+  --wall-trim: #8e8c80;
+  --casing-white: #a4a297;
+  --sill-white: #929389;
+  --mullion-dark: #383832;
+  --glass-day: #b89969;
+  --glass-shine: linear-gradient(155deg, #ddc69b, #b89c72 62%, #8e7657);
+  --foundation-stone: #4d4b43;
+  --roof-shingle-base: #34465e;
+  --roof-shingle-dark: #233449;
+  --brick-base: #705a50;
+  --brick-dark: #54453d;
+  --brick-mortar: #847267;
+  --deck-wood: #6a503b;
+  --deck-wood-dark: #4b3c2e;
+  --lantern-glow: #c0a779;
+  --driveway-color: #424742;
+  --stone-path-color: #635e52;
+}
+
+.mode-blueprint #world {
+  --maple-siding-light: transparent;
+  --maple-siding-shade: transparent;
+  --maple-trim-edge: #33809c;
+  --maple-roof-fascia: #124263;
+  --maple-roof-soffit: #0f2943;
+}
+
+/* Let frame edges project out from each wall plane. */
+#world .main-house > .face {
+  transform-style: preserve-3d;
+}
+#world .main-house > .siding-wall {
+  overflow: visible;
+  background-image: linear-gradient(110deg, var(--maple-siding-light), transparent 85%);
+}
+#world .left-wall  {
+  background-color: var(--maple-siding-shade);
+}
+#world .siding-texture {
+  opacity: 1;
+  background-image: repeating-linear-gradient(
+    to bottom, #fff2 0, transparent 1px 3.4px, #1c314528 3.4px 4.2px
+  );
+}
+.mode-blueprint #world .siding-texture {
+  opacity: 0.25;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 4.2px, var(--cad-cyan) 4.2px 4.6px);
+}
+.maple-corner-board > .face {
+  background: var(--wall-trim);
+  border-right: 1px solid var(--maple-trim-edge);
+}
+.maple-corner-board > :is(.face-left, .face-right) {
+  background: var(--maple-trim-edge);
+}
+
+#world .house-window,
+#world .window-casing,
+#world .window-sill { transform-style: preserve-3d; }
+
+#world .window-casing {
+  background: transparent;
+  border: 2.5px solid var(--casing-white);
+  box-shadow: 0 1px 2px #17263842;
+  transform: translateZ(3px);
+}
+#world .glazing-frame {
+  transform: translateZ(-1.4px);
+  box-shadow: inset 0 1px 4px #030a14b3;
+}
+
+#world .house-window::before,
+#world .house-window::after,
+#world .window-casing::before,
+#world .window-casing::after {
+  content: '';
+  position: absolute;
+  background: var(--maple-trim-edge);
+  pointer-events: none;
+}
+
+#world .house-window::before,
+#world .house-window::after {
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+}
+#world .house-window::before { left: 0; }
+#world .house-window::after { left: 100%; }
+
+#world .window-casing::before,
+#world .window-casing::after {
+  left: -2.5px;
+  width: calc(100% + 5px);
+  height: 3px;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+#world .window-casing::before {
+  top: -2.5px;
+  background: var(--casing-white);
+}
+#world .window-casing::after { top: calc(100% + 2.5px); }
+
+#world .window-sill {
+  transform: translateZ(4px);
+  background: var(--maple-trim-edge);
+  border-radius: 0;
+}
+#world .window-sill::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--sill-white);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+#world .roof-plane {
+  --roof-thickness: 4px;
+  border: 0;
+}
+#world .roof-plane > .roof-shingles {
+  background-image:
+    repeating-linear-gradient(to bottom, #ffffff0e 0 0.6px, transparent 0.6px 5px, #191d1b55 5px 6px),
+    repeating-conic-gradient(from 90deg at 50% 50%, #ffffff07 0 25%, #1c211d13 0 50%);
+  background-size: auto, 18px 12px;
+}
+.mode-blueprint #world .roof-plane > .roof-shingles {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 5px, #33809c 5px 6px);
+}
+
+.maple-roof-shell {
+  position: absolute;
+  background: var(--maple-roof-fascia);
+  pointer-events: none;
+}
+.roof-shell-soffit {
+  inset: 0;
+  background: var(--maple-roof-soffit);
+  transform: translateZ(calc(-1 * var(--roof-thickness)));
+}
+.roof-shell-eave,
+.roof-shell-ridge {
+  left: 0;
+  width: 100%;
+  height: var(--roof-thickness);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.roof-shell-eave {
+  top: 100%;
+  box-shadow: inset 0 -1px #0c172a7d;
+}
+.roof-shell-ridge { top: 0; }
+.roof-shell-left,
+.roof-shell-right {
+  top: 0;
+  width: var(--roof-thickness);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+.roof-shell-left { left: 0; }
+.roof-shell-right { left: 100%; }
+
+/* Fixture fronts and their returns are separate faces at the same model scale. */
+.maple-reveal {
+  position: absolute;
+  background: var(--fixture-edge, var(--maple-trim-edge));
+  pointer-events: none;
+}
+.reveal-top,
+.reveal-bottom {
+  left: 0;
+  width: 100%;
+  height: var(--fixture-depth);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.reveal-top { top: 0; }
+.reveal-bottom { top: 100%; }
+.reveal-left,
+.reveal-right {
+  top: 0;
+  width: var(--fixture-depth);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+.reveal-left { left: 0; }
+.reveal-right { left: 100%; }
+
+#world :is(.front-door-unit, .patio-door-unit, .upper-terrace-door) {
+  transform-style: preserve-3d;
+}
+
+#world :is(.door-frame, .patio-door-casing, .coach-lantern, .attic-louver-vent, .roof-dormer, .skylight-window) {
+  --fixture-depth: 2px;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--fixture-depth));
+}
+#world :is(.modern-designer-door, .door-accent-stile, .door-hardware-set) {
+  transform-style: preserve-3d;
+}
+
+#world .modern-designer-door {
+  overflow: visible;
+  transform: translateZ(-0.65px);
+  box-shadow: inset 0 0 2px #33271e66;
+}
+#world .door-frame {
+  --fixture-edge: var(--deck-wood-dark);
+  background: transparent;
+}
+
+#world .coach-lantern {
+  --fixture-depth: 1.6px;
+  --fixture-edge: #4b514e;
+  display: grid;
+  place-items: center;
+  background: #565e5c;
+  border: 0;
+  border-radius: 0;
+}
+#world .coach-lantern { right: -11px; width: 6px; height: 10px; }
+#world .coach-lantern > .lantern-glass {
+  width: 66%;
+  height: 66%;
+  margin: 0;
+  transform: translateZ(0.25px);
+  background: color-mix(in srgb, var(--lantern-glow) 60%, #eee9d9);
+  box-shadow: none;
+}
+.theme-night #world .coach-lantern > .lantern-glass {
+  background: var(--lantern-glow);
+}
+
+
+#world .patio-door-casing {
+  --fixture-depth: 2.8px;
+  background: transparent;
+  box-shadow: none;
+}
+#world :is(.patio-door-slider, .slider-panel, .panel-frame, .patio-handle) {
+  transform-style: preserve-3d;
+}
+
+#world .patio-door-slider {
+  overflow: visible;
+  transform: translateZ(-1px);
+}
+#world .panel-frame {
+  background: linear-gradient(#56656a, #3c484d);
+  padding: 1.5px;
+}
+#world .slider-track-top { background: #647075; }
+#world .slider-panel.panel-left {
+  border-color: #3c484d;
+  box-shadow: none;
+}
+
+#world .attic-louver-vent {
+  --fixture-depth: 1.4px;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.65px;
+  padding: 0.8px 1.2px;
+  background: #56656a;
+  border: 1px solid var(--wall-trim);
+}
+#world .attic-louver {
+  display: block;
+  background: linear-gradient(var(--wall-trim), var(--maple-trim-edge));
+  transform: rotateX(-24deg);
+  transform-origin: bottom;
+}
+
+#world :is(.roof-dormer, .skylight-window) {
+  --fixture-depth: 5px;
+  --fixture-edge: var(--maple-roof-fascia);
+  --skylight-rim: 2.8px;
+  --skylight-recess: 2.4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#world :is(.roof-dormer, .skylight-window)::before {
+  content: '';
+  position: absolute;
+  inset: -1.8px;
+  background: var(--roof-shingle-dark);
+  transform: translateZ(calc(0.35px - var(--fixture-depth)));
+}
+
+#world :is(.roof-dormer, .skylight-window)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--skylight-rim) solid var(--wall-trim);
+  pointer-events: none;
+}
+
+#world .skylight-well {
+  position: absolute;
+  inset: var(--skylight-rim);
+  transform-style: preserve-3d;
+}
+
+#world .skylight-well .maple-reveal {
+  --fixture-depth: var(--skylight-recess);
+  --fixture-edge: var(--mullion-dark);
+}
+
+#world .skylight-well .reveal-top { background: var(--maple-roof-fascia); }
+#world .skylight-well .reveal-bottom { background: var(--maple-trim-edge); }
+
+#world :is(.dormer-window, .skylight-glazing) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(-1 * var(--skylight-recess)));
+}
+
+#world .skylight-glazing {
+  background: var(--glass-shine), var(--glass-day);
+}
+
+#world .skylight-glazing::before {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 auto;
+  width: 0.8px;
+  background: var(--mullion-dark);
+}
+
+#world .porch-soffit {
+  background: var(--wall-trim) !important;
+  transform-style: preserve-3d;
+}
+#world .porch-recessed-light {
+  display: grid;
+  width: 5.2px;
+  height: 5.2px;
+  place-items: center;
+  background: var(--maple-trim-edge);
+  box-shadow: none;
+  transform: translateZ(0.7px);
+}
+#world .porch-light-lens {
+  width: 70%;
+  height: 70%;
+  border-radius: inherit;
+  background: #e5ddc9;
+}
+.theme-night #world .porch-light-lens { background: var(--lantern-glow); }
+
+#world .lounger-headrest {
+  transform: translate3d(var(--x), var(--y), var(--z)) rotateX(-26deg);
+}
+#world .lounger-cushion {
+  background: linear-gradient(155deg, #e0dbc9, #c2beab) !important;
+  border-color: #aba794 !important;
+  box-shadow: none;
+}
+#world .lounger-frame {
+  background: #69716d !important;
+  border-color: #505a57 !important;
+}
+#world .pool-drink-table .face {
+  background: #a58e72 !important;
+  border-color: #7d6e58 !important;
+}
+.theme-night #world .lounger-cushion {
+  background: linear-gradient(155deg, #77796f, #656a62) !important;
+  border-color: #545b55 !important;
+}
+.theme-night #world .lounger-frame { background: #3e4947 !important; }
+.theme-night #world .pool-drink-table .face { background: #5d5548 !important; }
+
+body.mode-blueprint #world :is(.maple-reveal, .attic-louver, .porch-light-lens) {
+  background: #33809c !important;
+}
+
+/* Maplewood open carport and walk-out terrace. */
+.maple-carport { transform-style: preserve-3d; }
+
+.carport-paving {
+  background: var(--driveway-color);
+}
+
+.carport-column-face {
+  background: var(--wall-trim);
+}
+.carport-column-face:is(.face-right, .face-back, .face-bottom) {
+  background: var(--maple-trim-edge);
+}
+
+.upper-terrace-fascia {
+  background: linear-gradient(to bottom,
+    var(--maple-roof-fascia) 0 1.05px,
+    color-mix(in srgb, var(--foundation-stone) 60%, var(--maple-roof-soffit)) 1.05px 100%);
+}
+.upper-terrace-fascia.face-bottom {
+  background: var(--maple-roof-soffit);
+}
+
+.upper-terrace-pavers {
+  background:
+    repeating-linear-gradient(to right, #655e512f 0 0.5px, transparent 0.5px 27px),
+    repeating-linear-gradient(to bottom, #655e512f 0 0.5px, transparent 0.5px 33.5px),
+    var(--stone-path-color);
+}
+
+.upper-terrace-door {
+  position: absolute;
+  left: 90px;
+  bottom: 65px;
+  width: 28px;
+  height: 46px;
+}
+
+#world .upper-terrace-door > .door-frame {
+  --fixture-edge: var(--maple-trim-edge);
+  border-color: var(--casing-white);
+}
+
+.upper-terrace-door-sash {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--mullion-dark);
+  background: var(--glass-day);
+  transform-style: preserve-3d;
+  transform: translateZ(-0.7px);
+}
+.upper-terrace-door-sash > .pane {
+  position: absolute;
+  inset: 0 2.2px 0 0;
+}
+
+.upper-terrace-door-pull {
+  position: absolute;
+  right: 0.8px;
+  top: 43%;
+  width: 0.9px;
+  height: 6px;
+  background: #a4b0ae;
+  transform: translateZ(1.1px);
+}
+
+body.mode-blueprint .maple-carport .face {
+  background: transparent !important;
+  outline: 0.5px solid var(--cad-cyan);
+  outline-offset: -0.5px;
+}
+
+
+.house-renderer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.house-renderer-canvas[hidden] { display: none !important; }
+
+
+/* Legacy CSS panes remain usable without WebGL. */
+.webgl-maplewood :is(.terrace-glass-roof, .upper-canopy-roof, .terrace-guardrail),
+.webgl-maplewood :is(.maple-story-divider, .maple-corner-board, .maple-corner-base, .house-foundation),
+.webgl-maplewood .maple-carport > [class*="upper-terrace-"]:not(.upper-terrace-deck),
+.webgl-maplewood .patio-furniture-set > .cuboid:not(.table-planter) {
+  display: none;
+}
+
+/* Closed Maplewood solids only need their outward-facing surfaces. */
+#world .cuboid > .face {
+  backface-visibility: hidden;
 }

@@ -39,6 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let startRy = ry;
   let autoRotateActive = false;
   let autoRotateAnimId = null;
+  let dragFrame = 0;
+  let lastAngleReadout = '';
+  let alderFit = 1;
 
   // View Presets Configuration for the House
   const VIEW_PRESETS = {
@@ -48,9 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ry: 42,
       scale: 1.15,
       title: 'PERSPECTIVE ISOMETRIC',
-      desc: '3-axis axonometric perspective of the two-storey craftsman home, showcasing the luxury inground swimming pool with sun loungers on the west lawn, gabled roofline, horizontal belly-band floor divider, rooftop chimney, slab-on-grade garage with sports coupe, and covered glass terrace.',
-      elevation: '2-Storey Residence',
-      feature: 'Two-Storey Craftsman & Pool',
+      desc: '3-axis axonometric perspective of the two-storey craftsman home, showcasing the luxury inground swimming pool with sun loungers on the west lawn, gabled roofline, horizontal belly-band floor divider, rooftop chimney, open carport with a rooftop terrace, and covered glass terrace.',
+      elevation: '1 m = 22 CSS px',
+      feature: '8.5 m ridge height',
       heading: 'Pitch: -24° / Yaw: 42°'
     },
     front: {
@@ -59,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ry: 0,
       scale: 1.25,
       title: 'FRONT ELEVATION (SOUTH)',
-      desc: 'South facade showcasing two distinct storeys separated by a white belly-band molding: covered porch with wood door and living room window on Storey 1; aligned bedroom windows on Storey 2; and un-elevated garage on the right.',
+      desc: 'Two 2.95 m storeys frame a covered porch with a 1.00 × 2.09 m entry. An open carport connects directly to the driveway, with a terrace above.',
       elevation: 'Front Facade',
       feature: 'Two-Storey Entry & Porch',
       heading: '0° (Direct South)'
@@ -70,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ry: 90,
       scale: 1.25,
       title: 'LEFT ELEVATION (WEST & POOL)',
-      desc: 'West facade presenting the luxury inground swimming pool with crystal-clear water and sun lounger terrace, two-storey windows centered under the gable apex, horizontal belly-band divider, attic round window, and rooftop chimney stack.',
+      desc: 'The west gable overlooks the 3.6 × 6.7 m pool. A 1.1 m-wide corner stair descends from the sun deck to the 1.4 m deep floor.',
       elevation: 'West Facade & Pool',
       feature: 'Swimming Pool, Sun Deck & Chimney',
       heading: '90° (West Elevation)'
@@ -81,9 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ry: -90,
       scale: 1.25,
       title: 'RIGHT ELEVATION (EAST)',
-      desc: 'East facade presenting the un-elevated slab-on-grade attached garage with flush driveway entrance, luxury sports coupe parked inside, coach lantern, and exposed 2nd-floor stairwell window above the garage roofline.',
+      desc: 'A 4.9 × 6.1 m upper terrace has a glazed canopy and two outer carport columns. Access is from the second floor. The coupe parks underneath in the open carport.',
       elevation: 'East Facade',
-      feature: 'Attached Garage & 2nd-Floor Wall',
+      feature: 'Open Carport & Upper Terrace',
       heading: '-90° (East Elevation)'
     },
     back: {
@@ -110,6 +113,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const houseSelect = document.getElementById('houseSelect');
+  const alderWorld = document.getElementById('alderWorld');
+  const maplewoodWorld = document.getElementById('world');
+  const houseRenderer = createHouseRenderer(document.getElementById('stage'), cameraRig);
+  const coupe = buildMapleCoupe(document.getElementById('mapleCoupe'), Boolean(houseRenderer));
+  const alderFoliage = createAlderFoliage(buildAlderRow(alderWorld), alderWorld, Boolean(houseRenderer));
+  if (houseRenderer) {
+    houseRenderer.register('alder', alderFoliage);
+    houseRenderer.register('maplewood', createMaplewoodScene(maplewoodWorld, coupe));
+  }
+  const alderViews = {
+    iso: 'A two-story house with warm white siding and buff stone on a 324 m² lot. The ridge is 7.4 m above grade.',
+    front: 'A 0.94 × 2.08 m entry door opens onto a covered porch reached by two 160 mm steps.',
+    left: 'Stacked living room and bedroom windows sit beneath the west gable.',
+    right: 'A 3 m driveway runs alongside the house beneath the east gable.',
+    back: 'A 2.35 m sliding door opens onto the paved backyard patio.',
+    top: 'The 9.2 × 7.6 m house footprint sits on an 18 × 18 m lot bordered by a sidewalk and street.'
+  };
+  const presetButtons = Array.from(viewButtons);
+  const originalTooltips = presetButtons.map(button => button.title);
+  const compass = document.querySelectorAll('.compass-pt');
+  const originalCompass = Array.from(compass, point => point.textContent);
+  const alderCompass = ['N (BACKYARD)', 'S (STREET)', 'W (SIDE YARD)', 'E (DRIVEWAY)'];
+
+  function isAlder() {
+    return houseSelect.value === 'alder';
+  }
+
+  function selectHouse() {
+    const alder = isAlder();
+    alderWorld.hidden = !alder;
+    maplewoodWorld.hidden = alder;
+    houseRenderer?.select(houseSelect.value);
+    document.getElementById('projectSubtitle').textContent = alder
+      ? '9.2 × 7.6 m house · 18 × 18 m lot'
+      : '9.1 × 6.8 m main house · 21.8 × 19.1 m lot';
+    document.getElementById('houseStyle').textContent = alder ? 'STONE & LAP SIDING' : 'CRAFTSMAN HOME';
+    document.getElementById('houseDetailLabel').textContent = 'MODEL SCALE';
+    document.getElementById('houseDetail').textContent = '1 m = 22 CSS px';
+    presetButtons.forEach((button, index) => {
+      button.title = alder ? VIEW_PRESETS[button.dataset.view].name : originalTooltips[index];
+    });
+    compass.forEach((point, index) => {
+      point.textContent = (alder ? alderCompass : originalCompass)[index];
+    });
+    setView('iso');
+  }
+
   /**
    * Applies current camera transforms to the 3D rig
    */
@@ -117,8 +168,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let displayRy = Math.round(ry % 360);
     if (displayRy < 0) displayRy += 360;
 
-    cameraRig.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
-    angleReadout.textContent = `RX: ${Math.round(rx)}° RY: ${displayRy}°`;
+    const fit = isAlder() ? alderFit : 1;
+    const displayScale = scale * fit;
+    cameraRig.style.transform = `scale3d(${displayScale}, ${displayScale}, ${displayScale}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+    houseRenderer?.update({ rx, ry, rz, scale: displayScale });
+    const readout = `RX: ${Math.round(rx)}° RY: ${displayRy}°`;
+    if (readout !== lastAngleReadout) {
+      lastAngleReadout = readout;
+      angleReadout.textContent = readout;
+    }
   }
 
   /**
@@ -130,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (autoRotateActive) toggleAutoRotate(false);
 
-    rx = preset.rx;
+    rx = isAlder() && viewKey === 'iso' ? -33 : preset.rx;
     ry = preset.ry;
     rz = 0;
     scale = preset.scale;
@@ -143,11 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     activeViewText.textContent = preset.name;
-    intelTitle.textContent = preset.title;
-    intelDesc.textContent = preset.desc;
-    specElevation.textContent = preset.elevation;
-    specFeature.textContent = preset.feature;
-    specHeading.textContent = preset.heading;
+    const alder = isAlder();
+    intelTitle.textContent = alder ? preset.name : preset.title;
+    intelDesc.textContent = alder ? alderViews[viewKey] : preset.desc;
+    specElevation.textContent = alder ? '1 m = 22 CSS px' : preset.elevation;
+    specFeature.textContent = alder ? 'Alder Row' : preset.feature;
+    specHeading.textContent = alder ? `Pitch: ${rx}° / Yaw: ${ry}°` : preset.heading;
   }
 
   // Bind Preset Buttons
@@ -167,8 +226,8 @@ document.addEventListener('DOMContentLoaded', () => {
     startRx = rx;
     startRy = ry;
 
-    cameraRig.classList.add('is-dragging');
     if (autoRotateActive) toggleAutoRotate(false);
+    cameraRig.classList.add('is-dragging');
   });
 
   window.addEventListener('pointermove', (e) => {
@@ -184,22 +243,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Clamp pitch between -90° (top view) and 30° (ground upward angle)
     rx = Math.max(-90, Math.min(30, rx));
 
-    applyCameraTransform();
+    if (dragFrame) return;
+    dragFrame = requestAnimationFrame(() => {
+      dragFrame = 0;
+      applyCameraTransform();
 
-    activeViewText.textContent = 'FREE ORBIT 3D';
-    viewButtons.forEach(btn => btn.classList.remove('active'));
-    intelTitle.textContent = 'INTERACTIVE FREE ORBIT';
-    intelDesc.textContent = 'Freely inspecting the home in 3D. Click any preset view button below to return to standard architectural elevations.';
-    specHeading.textContent = `Pitch: ${Math.round(rx)}° / Yaw: ${Math.round(ry)}°`;
-    specFeature.textContent = 'Free Camera Inspection';
+      if (activeViewText.textContent !== 'FREE ORBIT 3D') {
+        activeViewText.textContent = 'FREE ORBIT 3D';
+        viewButtons.forEach(btn => btn.classList.remove('active'));
+        intelTitle.textContent = 'INTERACTIVE FREE ORBIT';
+        intelDesc.textContent = 'Freely inspecting the home in 3D. Click any preset view button below to return to standard architectural elevations.';
+        specFeature.textContent = 'Free Camera Inspection';
+      }
+      specHeading.textContent = `Pitch: ${Math.round(rx)}° / Yaw: ${Math.round(ry)}°`;
+    });
   });
 
-  window.addEventListener('pointerup', () => {
-    if (isDragging) {
-      isDragging = false;
-      cameraRig.classList.remove('is-dragging');
+  function stopDragging() {
+    if (!isDragging) return;
+    isDragging = false;
+    if (dragFrame) {
+      cancelAnimationFrame(dragFrame);
+      dragFrame = 0;
+      applyCameraTransform();
     }
-  });
+    cameraRig.classList.remove('is-dragging');
+  }
+
+  window.addEventListener('pointerup', stopDragging);
+  window.addEventListener('pointercancel', stopDragging);
 
   // Mouse Wheel Zoom
   viewport.addEventListener('wheel', (e) => {
@@ -249,12 +321,14 @@ document.addEventListener('DOMContentLoaded', () => {
       icon.textContent = '☀️';
       text.textContent = 'DAY';
     }
+    houseRenderer?.update();
   });
 
   // Architectural Blueprint Wireframe Mode Toggle
   btnBlueprint.addEventListener('click', () => {
     const isBp = document.body.classList.toggle('mode-blueprint');
     btnBlueprint.classList.toggle('active-toggle', isBp);
+    houseRenderer?.update();
   });
 
   // Reset Camera View
@@ -264,7 +338,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard Shortcuts (1-6 for views, Space for turntable, N for Night mode, B for Blueprint)
   window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    if (e.key === ' ' && e.target.closest?.('button')) return;
 
     switch (e.key) {
       case '1': setView('front'); break;
@@ -293,6 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Initial render
-  applyCameraTransform();
+  houseSelect.addEventListener('change', selectHouse);
+  const resizeViewer = () => {
+    alderFit = Math.min(1, viewport.clientWidth / 620, viewport.clientHeight / 520);
+    applyCameraTransform();
+  };
+  new ResizeObserver(resizeViewer).observe(viewport);
+  alderFit = Math.min(1, viewport.clientWidth / 620, viewport.clientHeight / 520);
+  selectHouse();
 });

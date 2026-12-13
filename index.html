@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Cozy Home - HTML & CSS</title>
+  <title>My City | 3D House Viewer</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alder-row.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,8 +22,13 @@
         </svg>
       </div>
       <div>
-        <h1 class="project-title">MAPLEWOOD COTTAGE // 3D HOME MODEL</h1>
-        <p class="project-subtitle">Pure HTML & CSS 3D • Balanced Architectural Fenestration</p>
+        <h1 class="project-title"><label for="houseSelect">House</label>
+          <select id="houseSelect">
+            <option value="maplewood">Maplewood Cottage</option>
+            <option value="alder" selected>Alder Row</option>
+          </select>
+        </h1>
+        <p class="project-subtitle" id="projectSubtitle">Pure HTML & CSS 3D • Balanced Architectural Fenestration</p>
       </div>
     </div>
 
@@ -30,11 +36,11 @@
     <div class="stats-hud">
       <div class="stat-badge">
         <span class="stat-label">STYLE</span>
-        <span class="stat-val">CRAFTSMAN HOME</span>
+        <span class="stat-val" id="houseStyle">CRAFTSMAN HOME</span>
       </div>
       <div class="stat-badge">
-        <span class="stat-label">WINDOWS</span>
-        <span class="stat-val">UNIFIED 4-PANE SILL</span>
+        <span class="stat-label" id="houseDetailLabel">WINDOWS</span>
+        <span class="stat-val" id="houseDetail">UNIFIED 4-PANE SILL</span>
       </div>
       <div class="stat-badge">
         <span class="stat-label">ACTIVE VIEW</span>
@@ -58,7 +64,7 @@
         <span class="compass-pt north">N (BACKYARD)</span>
         <span class="compass-pt south">S (FRONT PORCH)</span>
         <span class="compass-pt west">W (LIVING ROOM & CHIMNEY / LEFT)</span>
-        <span class="compass-pt east">E (GARAGE & KITCHEN / RIGHT)</span>
+        <span class="compass-pt east">E (CARPORT & UPPER TERRACE / RIGHT)</span>
       </div>
     </div>
 
@@ -71,7 +77,7 @@
           <div class="ground-shadow"></div>
 
           <!-- Yard & Property Lot (Ground Level) -->
-          <div class="cuboid yard-base" style="--w: 480px; --h: 18px; --d: 420px; --x: 0px; --y: 112px; --z: 0px;">
+          <div class="cuboid yard-base" style="--w: 480px; --h: 34px; --d: 420px; --x: 0px; --y: 120px; --z: 0px;">
             <div class="face face-front"><div class="yard-curb"></div></div>
             <div class="face face-back"><div class="yard-curb"></div></div>
             <div class="face face-left"><div class="yard-curb"></div></div>
@@ -103,32 +109,82 @@
               <div class="face face-bottom"></div>
             </div>
 
-            <!-- Poolside Sun Lounger 1 (West Lounger) -->
-            <div class="cuboid pool-lounger" style="--w: 15px; --h: 3px; --d: 26px; --x: -202px; --y: 98.5px; --z: -138px;">
-              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
-              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
-              <div class="face face-top lounger-cushion"></div><div class="face face-bottom lounger-frame"></div>
+            <!-- Raised loungers with inclined backs -->
+            <div class="cuboid lounger-support" style="--w: 12px; --h: 4px; --d: 2px; --x: -214px; --y: 98px; --z: -128px;">
+              <div class="face face-front lounger-frame"></div>
+              <div class="face face-back lounger-frame"></div>
+              <div class="face face-left lounger-frame"></div>
+              <div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-frame"></div>
+              <div class="face face-bottom lounger-frame"></div>
             </div>
-            <div class="cuboid lounger-headrest" style="--w: 15px; --h: 6px; --d: 8px; --x: -202px; --y: 95.5px; --z: -148px;">
-              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
-              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
-              <div class="face face-top lounger-cushion"></div><div class="face face-bottom"></div>
+            <div class="cuboid lounger-support" style="--w: 12px; --h: 4px; --d: 2px; --x: -214px; --y: 98px; --z: -147px;">
+              <div class="face face-front lounger-frame"></div>
+              <div class="face face-back lounger-frame"></div>
+              <div class="face face-left lounger-frame"></div>
+              <div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-frame"></div>
+              <div class="face face-bottom lounger-frame"></div>
             </div>
-
-            <!-- Poolside Sun Lounger 2 (East Lounger) -->
-            <div class="cuboid pool-lounger" style="--w: 15px; --h: 3px; --d: 26px; --x: -166px; --y: 98.5px; --z: -138px;">
-              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
-              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
-              <div class="face face-top lounger-cushion"></div><div class="face face-bottom lounger-frame"></div>
+            <div class="cuboid pool-lounger" style="--w: 14px; --h: 2.5px; --d: 26px; --x: -214px; --y: 95px; --z: -138px;">
+              <div class="face face-front lounger-cushion"></div>
+              <div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-cushion"></div>
+              <div class="face face-right lounger-cushion"></div>
+              <div class="face face-top lounger-cushion"></div>
+              <div class="face face-bottom lounger-cushion"></div>
             </div>
-            <div class="cuboid lounger-headrest" style="--w: 15px; --h: 6px; --d: 8px; --x: -166px; --y: 95.5px; --z: -148px;">
-              <div class="face face-front lounger-cushion"></div><div class="face face-back lounger-cushion"></div>
-              <div class="face face-left lounger-frame"></div><div class="face face-right lounger-frame"></div>
-              <div class="face face-top lounger-cushion"></div><div class="face face-bottom"></div>
+            <div class="cuboid lounger-headrest" style="--w: 14px; --h: 2.5px; --d: 11px; --x: -214px; --y: 91.8px; --z: -146px;">
+              <div class="face face-front lounger-cushion"></div>
+              <div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-cushion"></div>
+              <div class="face face-right lounger-cushion"></div>
+              <div class="face face-top lounger-cushion"></div>
+              <div class="face face-bottom lounger-cushion"></div>
+            </div>
+            <div class="cuboid lounger-support" style="--w: 12px; --h: 4px; --d: 2px; --x: -188px; --y: 98px; --z: -128px;">
+              <div class="face face-front lounger-frame"></div>
+              <div class="face face-back lounger-frame"></div>
+              <div class="face face-left lounger-frame"></div>
+              <div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-frame"></div>
+              <div class="face face-bottom lounger-frame"></div>
+            </div>
+            <div class="cuboid lounger-support" style="--w: 12px; --h: 4px; --d: 2px; --x: -188px; --y: 98px; --z: -147px;">
+              <div class="face face-front lounger-frame"></div>
+              <div class="face face-back lounger-frame"></div>
+              <div class="face face-left lounger-frame"></div>
+              <div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-frame"></div>
+              <div class="face face-bottom lounger-frame"></div>
+            </div>
+            <div class="cuboid pool-lounger" style="--w: 14px; --h: 2.5px; --d: 26px; --x: -188px; --y: 95px; --z: -138px;">
+              <div class="face face-front lounger-cushion"></div>
+              <div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-cushion"></div>
+              <div class="face face-right lounger-cushion"></div>
+              <div class="face face-top lounger-cushion"></div>
+              <div class="face face-bottom lounger-cushion"></div>
+            </div>
+            <div class="cuboid lounger-headrest" style="--w: 14px; --h: 2.5px; --d: 11px; --x: -188px; --y: 91.8px; --z: -146px;">
+              <div class="face face-front lounger-cushion"></div>
+              <div class="face face-back lounger-cushion"></div>
+              <div class="face face-left lounger-cushion"></div>
+              <div class="face face-right lounger-cushion"></div>
+              <div class="face face-top lounger-cushion"></div>
+              <div class="face face-bottom lounger-cushion"></div>
             </div>
 
             <!-- Pool Drinks Side Table -->
-            <div class="cuboid pool-drink-table" style="--w: 8px; --h: 5px; --d: 8px; --x: -184px; --y: 97.5px; --z: -138px;">
+            <div class="cuboid pool-table-foot" style="--w: 5px; --h: 4px; --d: 5px; --x: -201px; --y: 98px; --z: -138px;">
+              <div class="face face-front lounger-frame"></div>
+              <div class="face face-back lounger-frame"></div>
+              <div class="face face-left lounger-frame"></div>
+              <div class="face face-right lounger-frame"></div>
+              <div class="face face-top lounger-frame"></div>
+              <div class="face face-bottom lounger-frame"></div>
+            </div>
+            <div class="cuboid pool-drink-table" style="--w: 8px; --h: 1.5px; --d: 8px; --x: -201px; --y: 95.25px; --z: -138px;">
               <div class="face face-front patio-table-edge"></div><div class="face face-back patio-table-edge"></div>
               <div class="face face-left patio-table-edge"></div><div class="face face-right patio-table-edge"></div>
               <div class="face face-top patio-table-top">
@@ -172,11 +228,11 @@
               <div class="face face-bottom pool-coping-bottom"></div>
             </div>
 
-            <!-- 2. True 3D Interior Vertical Pool Basin Walls (Ceramic Mosaic Tiled Cavity) -->
+            <!-- 2. Interior Plaster Pool Walls -->
             <!-- North Wall (Shallow End / Steps Side - Terrace Aligned) -->
-            <div class="cuboid pool-basin-wall wall-north" style="--w: 80px; --h: 16px; --d: 2px; --x: -184px; --y: 107px; --z: -113px;">
-              <div class="face face-front pool-mosaic-wall">
-                <div class="waterline-tile-strip"></div>
+            <div class="cuboid pool-basin-wall wall-north" style="--w: 80px; --h: 34px; --d: 2px; --x: -184px; --y: 116px; --z: -113px;">
+              <div class="face face-front pool-plaster-wall">
+                <div class="pool-waterline-band"></div>
               </div>
               <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-outer-shell"></div>
@@ -185,10 +241,10 @@
               <div class="face face-bottom"></div>
             </div>
             <!-- South Wall (Deep End / Ladder Side) -->
-            <div class="cuboid pool-basin-wall wall-south" style="--w: 80px; --h: 16px; --d: 2px; --x: -184px; --y: 107px; --z: 33px;">
+            <div class="cuboid pool-basin-wall wall-south" style="--w: 80px; --h: 34px; --d: 2px; --x: -184px; --y: 116px; --z: 33px;">
               <div class="face face-front pool-outer-shell"></div>
-              <div class="face face-back pool-mosaic-wall">
-                <div class="waterline-tile-strip"></div>
+              <div class="face face-back pool-plaster-wall">
+                <div class="pool-waterline-band"></div>
               </div>
               <div class="face face-left pool-outer-shell"></div>
               <div class="face face-right pool-outer-shell"></div>
@@ -196,48 +252,35 @@
               <div class="face face-bottom"></div>
             </div>
             <!-- West Wall -->
-            <div class="cuboid pool-basin-wall wall-west" style="--w: 2px; --h: 16px; --d: 148px; --x: -223px; --y: 107px; --z: -40px;">
+            <div class="cuboid pool-basin-wall wall-west" style="--w: 2px; --h: 34px; --d: 148px; --x: -223px; --y: 116px; --z: -40px;">
               <div class="face face-front pool-outer-shell"></div>
               <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-outer-shell"></div>
-              <div class="face face-right pool-mosaic-wall">
-                <div class="waterline-tile-strip"></div>
-                <!-- Recessed Submerged LED Lights on West Wall -->
-                <div class="pool-wall-led led-w1"></div>
-                <div class="pool-wall-led led-w2"></div>
-                <div class="pool-wall-led led-w3"></div>
+              <div class="face face-right pool-plaster-wall">
+                <div class="pool-waterline-band"></div>
               </div>
               <div class="face face-top"></div>
               <div class="face face-bottom"></div>
             </div>
             <!-- East Wall (House Side) -->
-            <div class="cuboid pool-basin-wall wall-east" style="--w: 2px; --h: 16px; --d: 148px; --x: -145px; --y: 107px; --z: -40px;">
+            <div class="cuboid pool-basin-wall wall-east" style="--w: 2px; --h: 34px; --d: 148px; --x: -145px; --y: 116px; --z: -40px;">
               <div class="face face-front pool-outer-shell"></div>
               <div class="face face-back pool-outer-shell"></div>
-              <div class="face face-left pool-mosaic-wall">
-                <div class="waterline-tile-strip"></div>
-                <!-- Recessed Submerged LED Lights on East Wall -->
-                <div class="pool-wall-led led-e1"></div>
-                <div class="pool-wall-led led-e2"></div>
-                <div class="pool-wall-led led-e3"></div>
+              <div class="face face-left pool-plaster-wall">
+                <div class="pool-waterline-band"></div>
               </div>
               <div class="face face-right pool-outer-shell"></div>
               <div class="face face-top"></div>
               <div class="face face-bottom"></div>
             </div>
 
-            <!-- 3. True 3D Sunken Pool Floor Slab (12px Below Lawn Level) -->
-            <div class="cuboid pool-floor-slab" style="--w: 80px; --h: 2px; --d: 148px; --x: -184px; --y: 115px; --z: -40px;">
+            <!-- 3. Pool floor, 31 model pixels below the waterline -->
+            <div class="cuboid pool-floor-slab" style="--w: 80px; --h: 2px; --d: 148px; --x: -184px; --y: 133px; --z: -40px;">
               <div class="face face-front pool-outer-shell"></div>
               <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-outer-shell"></div>
               <div class="face face-right pool-outer-shell"></div>
-              <div class="face face-top pool-mosaic-floor">
-                <!-- Submerged Racing Swimming Lane Centerline with Cross T-Bars -->
-                <div class="floor-swim-lane">
-                  <div class="lane-t-bar lane-t-north"></div>
-                  <div class="lane-t-bar lane-t-south"></div>
-                </div>
+              <div class="face face-top pool-plaster-floor">
                 <!-- Deep-End Dual Suction Main Drain Grates (South End) -->
                 <div class="pool-main-drain drain-1"></div>
                 <div class="pool-main-drain drain-2"></div>
@@ -245,42 +288,71 @@
               <div class="face face-bottom pool-outer-shell"></div>
             </div>
 
-            <!-- 4. True 3D Solid Submerged Baja Shelf & Graduated Entry Steps (North End - Aligned with Terrace) -->
-            <!-- Step 1: Submerged Baja Tanning Shelf Platform -->
-            <div class="cuboid pool-step-3d step-baja-3d" style="--w: 76px; --h: 11px; --d: 32px; --x: -184px; --y: 109.5px; --z: -98px;">
+            <!-- North-east entry. Keep the middle of the pool open for swimming. -->
+            <div class="cuboid pool-step-3d step-1" style="--w: 24px; --h: 28px; --d: 24px; --x: -158px; --y: 118px; --z: -100px;">
               <div class="face face-front pool-step-riser"></div>
-              <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-step-side"></div>
-              <div class="face face-right pool-step-side"></div>
-              <div class="face face-top pool-step-tread tread-baja"></div>
-              <div class="face face-bottom"></div>
+              <div class="face face-top pool-step-tread"></div>
             </div>
-            <!-- Step 2: Intermediate Submerged Step -->
-            <div class="cuboid pool-step-3d step-mid-3d" style="--w: 76px; --h: 7px; --d: 14px; --x: -184px; --y: 111.5px; --z: -75px;">
+            <div class="cuboid pool-step-3d step-2" style="--w: 24px; --h: 23px; --d: 7px; --x: -158px; --y: 120.5px; --z: -84.5px;">
               <div class="face face-front pool-step-riser"></div>
-              <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-step-side"></div>
-              <div class="face face-right pool-step-side"></div>
-              <div class="face face-top pool-step-tread tread-mid"></div>
-              <div class="face face-bottom"></div>
+              <div class="face face-top pool-step-tread"></div>
             </div>
-            <!-- Step 3: Transition Step into Deep Pool Floor -->
-            <div class="cuboid pool-step-3d step-deep-3d" style="--w: 76px; --h: 3px; --d: 12px; --x: -184px; --y: 113.5px; --z: -62px;">
+            <div class="cuboid pool-step-3d step-3" style="--w: 24px; --h: 18px; --d: 7px; --x: -158px; --y: 123px; --z: -77.5px;">
               <div class="face face-front pool-step-riser"></div>
-              <div class="face face-back pool-outer-shell"></div>
               <div class="face face-left pool-step-side"></div>
-              <div class="face face-right pool-step-side"></div>
-              <div class="face face-top pool-step-tread tread-deep"></div>
-              <div class="face face-bottom"></div>
+              <div class="face face-top pool-step-tread"></div>
+            </div>
+            <div class="cuboid pool-step-3d step-4" style="--w: 24px; --h: 13px; --d: 7px; --x: -158px; --y: 125.5px; --z: -70.5px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-top pool-step-tread"></div>
+            </div>
+            <div class="cuboid pool-step-3d step-5" style="--w: 24px; --h: 8.5px; --d: 7px; --x: -158px; --y: 127.75px; --z: -63.5px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-top pool-step-tread"></div>
+            </div>
+            <div class="cuboid pool-step-3d step-6" style="--w: 24px; --h: 4px; --d: 7px; --x: -158px; --y: 130px; --z: -56.5px;">
+              <div class="face face-front pool-step-riser"></div>
+              <div class="face face-left pool-step-side"></div>
+              <div class="face face-top pool-step-tread"></div>
+            </div>
+
+            <!-- Grab rail at the shallow entry. -->
+            <div class="cuboid pool-entry-rail-post" style="--w: 1.2px; --h: 17px; --d: 1.2px; --x: -169px; --y: 90.5px; --z: -117px;">
+              <div class="face face-front pool-chrome-rail"></div>
+              <div class="face face-back pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div>
+              <div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-top pool-chrome-rail"></div>
+              <div class="face face-bottom pool-chrome-rail"></div>
+            </div>
+            <div class="cuboid pool-entry-rail-post" style="--w: 1.2px; --h: 16px; --d: 1.2px; --x: -169px; --y: 101px; --z: -86px;">
+              <div class="face face-front pool-chrome-rail"></div>
+              <div class="face face-back pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div>
+              <div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-top pool-chrome-rail"></div>
+              <div class="face face-bottom pool-chrome-rail"></div>
+            </div>
+            <div class="cuboid pool-entry-rail" style="--w: 1.2px; --h: 1.2px; --d: 33px; --x: -169px; --y: 87.5px; --z: -101.5px; --rail-pitch: -19.5deg;">
+              <div class="face face-front pool-chrome-rail"></div>
+              <div class="face face-back pool-chrome-rail"></div>
+              <div class="face face-left pool-chrome-rail"></div>
+              <div class="face face-right pool-chrome-rail"></div>
+              <div class="face face-top pool-chrome-rail"></div>
+              <div class="face face-bottom pool-chrome-rail"></div>
             </div>
 
             <!-- 5. 3D Polished Stainless Steel Deep-End Ladder with Steps & Curved Grab Handles (South End) -->
-            <div class="cuboid pool-ladder-rail rail-l" style="--w: 2px; --h: 20px; --d: 2px; --x: -190px; --y: 104px; --z: 31px;">
+            <div class="cuboid pool-ladder-rail rail-l" style="--w: 2px; --h: 35px; --d: 2px; --x: -190px; --y: 111.5px; --z: 31px;">
               <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
               <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
               <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom"></div>
             </div>
-            <div class="cuboid pool-ladder-rail rail-r" style="--w: 2px; --h: 20px; --d: 2px; --x: -178px; --y: 104px; --z: 31px;">
+            <div class="cuboid pool-ladder-rail rail-r" style="--w: 2px; --h: 35px; --d: 2px; --x: -178px; --y: 111.5px; --z: 31px;">
               <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
               <div class="face face-left pool-chrome-rail"></div><div class="face face-right pool-chrome-rail"></div>
               <div class="face face-top pool-chrome-rail"></div><div class="face face-bottom"></div>
@@ -297,25 +369,30 @@
               <div class="face face-front pool-chrome-rail"></div><div class="face face-back pool-chrome-rail"></div>
             </div>
             <!-- Horizontal Submerged Chrome Ladder Rungs -->
-            <div class="cuboid pool-ladder-rung rung-1" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 103px; --z: 31px;">
+            <div class="cuboid pool-ladder-rung rung-1" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 105px; --z: 31px;">
               <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
               <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
             </div>
-            <div class="cuboid pool-ladder-rung rung-2" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 107px; --z: 31px;">
+            <div class="cuboid pool-ladder-rung rung-2" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 111px; --z: 31px;">
               <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
               <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
             </div>
-            <div class="cuboid pool-ladder-rung rung-3" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 111px; --z: 31px;">
+            <div class="cuboid pool-ladder-rung rung-3" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 117px; --z: 31px;">
               <div class="face face-front pool-chrome-rung"></div><div class="face face-back pool-chrome-rung"></div>
               <div class="face face-top pool-chrome-rung"></div><div class="face face-bottom pool-chrome-rung"></div>
             </div>
 
-            <!-- 6. Recessed Translucent Crystalline Water Surface (2.5px Below Coping) -->
+            <div class="cuboid pool-ladder-rung rung-4" style="--w: 10px; --h: 1.5px; --d: 1.5px; --x: -184px; --y: 123px; --z: 31px;">
+              <div class="face face-front pool-chrome-rung"></div>
+              <div class="face face-back pool-chrome-rung"></div>
+              <div class="face face-left pool-chrome-rung"></div>
+              <div class="face face-right pool-chrome-rung"></div>
+              <div class="face face-top pool-chrome-rung"></div>
+              <div class="face face-bottom pool-chrome-rung"></div>
+            </div>
+
+            <!-- 6. Translucent Water Surface Below the Coping -->
             <div class="cuboid pool-water-plane" style="--w: 79px; --h: 1px; --d: 147px; --x: -184px; --y: 101.5px; --z: -40px;">
-              <div class="face face-front pool-water-side"></div>
-              <div class="face face-back pool-water-side"></div>
-              <div class="face face-left pool-water-side"></div>
-              <div class="face face-right pool-water-side"></div>
               <div class="face face-top pool-water-surface"></div>
               <div class="face face-bottom"></div>
             </div>
@@ -331,13 +408,464 @@
             <div class="face face-bottom"></div>
           </div>
 
-          <div class="cuboid deck-railing" style="--w: 164px; --h: 18px; --d: 85px; --x: -15px; --y: 86px; --z: -116.5px;">
-            <div class="face face-front"></div>
-            <div class="face face-back white-railing"></div>
-            <div class="face face-left white-railing"></div>
-            <div class="face face-right white-railing"></div>
-            <div class="face face-top"></div>
-            <div class="face face-bottom"></div>
+          <div class="terrace-guardrail">
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: 14.5px; --y: 85px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: 41.5px; --y: 85px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: -94px; --y: 85px; --z: -116px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: -94px; --y: 85px; --z: -78px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: 64px; --y: 85px; --z: -116px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-post" style="--w: 3px; --h: 20px; --d: 3px; --x: 64px; --y: 85px; --z: -78px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 73px; --h: 2.5px; --d: 2.8px; --x: -54.5px; --y: 76.25px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 73px; --h: 1.6px; --d: 1.9px; --x: -54.5px; --y: 92px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -84.9167px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -78.8333px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -72.75px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -66.6667px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -60.5833px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -54.5px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -48.4167px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -42.3333px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -36.25px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -30.1667px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -24.0833px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 25px; --h: 2.5px; --d: 2.8px; --x: 0.5px; --y: 76.25px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 25px; --h: 1.6px; --d: 1.9px; --x: 0.5px; --y: 92px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -5.75px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 0.5px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 6.75px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 18px; --h: 2.5px; --d: 2.8px; --x: 52px; --y: 76.25px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 18px; --h: 1.6px; --d: 1.9px; --x: 52px; --y: 92px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 49px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 55px; --y: 84.35px; --z: -156px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 2.8px; --h: 2.5px; --d: 35.5px; --x: -94px; --y: 76.25px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 1.9px; --h: 1.6px; --d: 35.5px; --x: -94px; --y: 92px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -147.083px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -141.167px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -129.333px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -123.417px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 2.8px; --h: 2.5px; --d: 35px; --x: -94px; --y: 76.25px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 1.9px; --h: 1.6px; --d: 35px; --x: -94px; --y: 92px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -108.667px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -102.833px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -91.1667px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: -94px; --y: 84.35px; --z: -85.3333px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 2.8px; --h: 2.5px; --d: 35.5px; --x: 64px; --y: 76.25px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 1.9px; --h: 1.6px; --d: 35.5px; --x: 64px; --y: 92px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -147.083px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -141.167px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -135.25px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -129.333px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -123.417px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-top" style="--w: 2.8px; --h: 2.5px; --d: 35px; --x: 64px; --y: 76.25px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-bottom" style="--w: 1.9px; --h: 1.6px; --d: 35px; --x: 64px; --y: 92px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -108.667px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -102.833px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -97px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -91.1667px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid guardrail-baluster" style="--w: 1.1px; --h: 13.7px; --d: 1.1px; --x: 64px; --y: 84.35px; --z: -85.3333px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+          </div>
+
+          <div class="cuboid maple-terrace-step" style="--w: 24px; --h: 4px; --d: 8px; --x: 28px; --y: 101px; --z: -163px;">
+            <div class="face face-front foundation-cap"></div>
+            <div class="face face-back foundation-cap"></div>
+            <div class="face face-left foundation-cap"></div>
+            <div class="face face-right foundation-cap"></div>
+            <div class="face face-top foundation-cap"></div>
+            <div class="face face-bottom foundation-cap"></div>
           </div>
 
           <!-- Extended Covered Glass Terrace Canopy System (Posts, Beams & Full-Coverage Glass Roof) -->
@@ -388,38 +916,153 @@
               <div class="face face-bottom white-pillar"></div>
             </div>
 
-            <!-- Extended Modern Laminated Architectural Glass Roof Canopy with Glazing Rafters -->
-            <div class="cuboid terrace-glass-roof" style="--w: 170px; --h: 3px; --d: 88px; --x: -15px; --y: 27px; --z: -116px;">
-              <div class="face face-top terrace-glass-pane">
-                <div class="glass-reflection-sheen"></div>
-                <div class="terrace-rafter" style="left: 0%;"></div>
-                <div class="terrace-rafter" style="left: 12.5%;"></div>
-                <div class="terrace-rafter" style="left: 25%;"></div>
-                <div class="terrace-rafter" style="left: 37.5%;"></div>
-                <div class="terrace-rafter" style="left: 50%;"></div>
-                <div class="terrace-rafter" style="left: 62.5%;"></div>
-                <div class="terrace-rafter" style="left: 75%;"></div>
-                <div class="terrace-rafter" style="left: 87.5%;"></div>
-                <div class="terrace-rafter" style="left: 100%;"></div>
+            <!-- Sloped laminated panes supported by solid aluminum rafters. -->
+            <div class="terrace-glass-roof">
+              <div class="cuboid terrace-rafter" style="--w: 1.2px; --h: 1.65px; --d: 88px; --x: -84px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
               </div>
-              <div class="face face-bottom terrace-glass-underside"></div>
-              <div class="face face-front terrace-glass-edge"></div>
-              <div class="face face-back terrace-glass-edge"></div>
-              <div class="face face-left terrace-glass-edge"></div>
-              <div class="face face-right terrace-glass-edge"></div>
+              <div class="cuboid terrace-glass-panel" style="--w: 40.6px; --h: 0.6px; --d: 84.7px; --x: -63px; --y: 0px; --z: 0px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 1.2px; --h: 1.65px; --d: 88px; --x: -42px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glass-panel" style="--w: 40.6px; --h: 0.6px; --d: 84.7px; --x: -21px; --y: 0px; --z: 0px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 1.2px; --h: 1.65px; --d: 88px; --x: 0px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glass-panel" style="--w: 40.6px; --h: 0.6px; --d: 84.7px; --x: 21px; --y: 0px; --z: 0px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 1.2px; --h: 1.65px; --d: 88px; --x: 42px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glass-panel" style="--w: 40.6px; --h: 0.6px; --d: 84.7px; --x: 63px; --y: 0px; --z: 0px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 1.2px; --h: 1.65px; --d: 88px; --x: 84px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glazing-channel" style="--w: 169.2px; --h: 1.65px; --d: 1.15px; --x: 0px; --y: 0px; --z: -43px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glazing-channel" style="--w: 169.2px; --h: 1.65px; --d: 1.15px; --x: 0px; --y: 0px; --z: 43px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
             </div>
           </div>
 
           <!-- Outdoor Terrace Patio Dining Set (Table, 4 Contemporary Chairs & Planter Centerpiece) -->
           <div class="patio-furniture-set">
-            <!-- Modern Slatted Dining Table -->
-            <div class="cuboid patio-table" style="--w: 38px; --h: 3px; --d: 26px; --x: -35px; --y: 77.5px; --z: -116.5px;">
-              <div class="face face-front patio-table-edge"></div>
-              <div class="face face-back patio-table-edge"></div>
-              <div class="face face-left patio-table-edge"></div>
-              <div class="face face-right patio-table-edge"></div>
-              <div class="face face-top patio-table-top"></div>
-              <div class="face face-bottom patio-table-edge"></div>
+            <!-- Slatted timber dining table -->
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -51.5px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -46px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -40.5px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -35px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -29.5px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -24px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-slat" style="--w: 5px; --h: 1.8px; --d: 26px; --x: -18.5px; --y: 76.9px; --z: -116.5px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-apron" style="--w: 38px; --h: 1.2px; --d: 1.5px; --x: -35px; --y: 78.4px; --z: -127px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
+            </div>
+            <div class="cuboid patio-table-apron" style="--w: 38px; --h: 1.2px; --d: 1.5px; --x: -35px; --y: 78.4px; --z: -106px;">
+              <div class="face face-front terrace-table-wood"></div>
+              <div class="face face-back terrace-table-wood"></div>
+              <div class="face face-left terrace-table-wood"></div>
+              <div class="face face-right terrace-table-wood"></div>
+              <div class="face face-top terrace-table-wood"></div>
+              <div class="face face-bottom terrace-table-wood"></div>
             </div>
             <!-- Table Legs -->
             <div class="cuboid table-leg" style="--w: 2.5px; --h: 16px; --d: 2.5px; --x: -51px; --y: 87px; --z: -127px;">
@@ -457,10 +1100,45 @@
               <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
               <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
             </div>
-            <div class="cuboid chair-back chair-w-back" style="--w: 2px; --h: 12px; --d: 11px; --x: -64px; --y: 79px; --z: -116.5px;">
-              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
-              <div class="face face-left chair-backrest"></div><div class="face face-right chair-backrest"></div>
-              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -64px; --y: 79px; --z: -121.3px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -64px; --y: 79px; --z: -111.7px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -64px; --y: 74px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -64px; --y: 77.2px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -64px; --y: 80.4px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
             </div>
             <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -63px; --y: 90.5px; --z: -121px;">
               <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
@@ -489,10 +1167,45 @@
               <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
               <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
             </div>
-            <div class="cuboid chair-back chair-e-back" style="--w: 2px; --h: 12px; --d: 11px; --x: -6px; --y: 79px; --z: -116.5px;">
-              <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
-              <div class="face face-left chair-backrest"></div><div class="face face-right chair-backrest"></div>
-              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -6px; --y: 79px; --z: -121.3px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -6px; --y: 79px; --z: -111.7px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -6px; --y: 74px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -6px; --y: 77.2px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 1.3px; --h: 2px; --d: 11px; --x: -6px; --y: 80.4px; --z: -116.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
             </div>
             <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -15px; --y: 90.5px; --z: -121px;">
               <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
@@ -521,10 +1234,45 @@
               <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
               <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
             </div>
-            <div class="cuboid chair-back chair-n-back" style="--w: 11px; --h: 12px; --d: 2px; --x: -35px; --y: 79px; --z: -140px;">
-              <div class="face face-front chair-backrest"></div><div class="face face-back chair-backrest"></div>
-              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
-              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -39.8px; --y: 79px; --z: -140px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -30.2px; --y: 79px; --z: -140px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 74px; --z: -140px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 77.2px; --z: -140px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 80.4px; --z: -140px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
             </div>
             <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -139.5px;">
               <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
@@ -553,10 +1301,45 @@
               <div class="face face-front chair-frame"></div><div class="face face-back chair-frame"></div>
               <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
             </div>
-            <div class="cuboid chair-back chair-s-back" style="--w: 11px; --h: 12px; --d: 2px; --x: -35px; --y: 79px; --z: -93.5px;">
-              <div class="face face-front chair-backrest"></div><div class="face face-back chair-backrest"></div>
-              <div class="face face-left chair-frame"></div><div class="face face-right chair-frame"></div>
-              <div class="face face-top chair-frame"></div><div class="face face-bottom"></div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -39.8px; --y: 79px; --z: -93.5px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-post" style="--w: 1.4px; --h: 12px; --d: 1.4px; --x: -30.2px; --y: 79px; --z: -93.5px;">
+              <div class="face face-front chair-frame"></div>
+              <div class="face face-back chair-frame"></div>
+              <div class="face face-left chair-frame"></div>
+              <div class="face face-right chair-frame"></div>
+              <div class="face face-top chair-frame"></div>
+              <div class="face face-bottom chair-frame"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 74px; --z: -93.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 77.2px; --z: -93.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
+            </div>
+            <div class="cuboid chair-back-slat" style="--w: 11px; --h: 2px; --d: 1.3px; --x: -35px; --y: 80.4px; --z: -93.5px;">
+              <div class="face face-front chair-backrest"></div>
+              <div class="face face-back chair-backrest"></div>
+              <div class="face face-left chair-backrest"></div>
+              <div class="face face-right chair-backrest"></div>
+              <div class="face face-top chair-backrest"></div>
+              <div class="face face-bottom chair-backrest"></div>
             </div>
             <div class="cuboid chair-leg" style="--w: 2px; --h: 9px; --d: 2px; --x: -39.5px; --y: 90.5px; --z: -102.5px;">
               <div class="face face-front patio-leg"></div><div class="face face-back patio-leg"></div>
@@ -581,7 +1364,7 @@
           </div>
 
           <!-- House Foundation (Main House Raised Enclosed Concrete Crawlspace & Floor Slab) -->
-          <div class="cuboid house-foundation" style="--w: 200px; --h: 12px; --d: 150px; --x: -25px; --y: 97px; --z: 0px;">
+          <div class="cuboid house-foundation" style="--w: 200px; --h: 16px; --d: 150px; --x: -25px; --y: 99px; --z: 0px;">
             <div class="face face-front foundation-stone"></div>
             <div class="face face-back foundation-stone"></div>
             <div class="face face-left foundation-stone"></div>
@@ -598,24 +1381,52 @@
             <div class="face face-front siding-wall front-wall">
               <div class="siding-texture"></div>
               
-              <!-- Architectural Floor Divider (Belly Band) -->
-              <div class="belly-band"></div>
-
               <!-- Storey 1: Modern Designer Front Door (Matching User Reference Image) -->
               <div class="front-door-unit">
                 <div class="door-frame">
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
                   <div class="modern-designer-door">
                     <div class="door-wood-main"></div>
                     <div class="door-accent-stile">
                       <div class="door-vertical-slit"><div class="slit-glass"></div></div>
                       <div class="door-hardware-set">
-                        <div class="modern-knob"></div>
+                        <div class="modern-knob">
+                          <span class="knob-rose"></span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-band">
+                            <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i>
+                          </span>
+                          <span class="knob-cap"></span>
+                        </div>
                         <div class="modern-escutcheon"></div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="coach-lantern"><div class="lantern-glass"></div></div>
+                <div class="coach-lantern">
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
+                  <div class="lantern-glass"></div>
+                </div>
               </div>
 
               <!-- Storey 1: Ground Floor Living Room Window -->
@@ -656,12 +1467,13 @@
             <div class="face face-back siding-wall back-wall">
               <div class="siding-texture"></div>
 
-              <!-- Architectural Floor Divider (Belly Band) -->
-              <div class="belly-band"></div>
-
               <!-- Storey 1: Modern Architectural Sliding Glass Patio Door (Moved to previous door position) -->
               <div class="patio-door-unit">
                 <div class="patio-door-casing">
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
                   <div class="slider-track-top"></div>
                   <div class="patio-door-slider">
                     <!-- Left Active Sliding Glass Panel -->
@@ -669,12 +1481,27 @@
                       <div class="panel-frame">
                         <div class="panel-glass">
                           <div class="glass-reflection"></div>
-                          <div class="mullion-v"></div>
-                          <div class="mullion-h"></div>
                         </div>
                         <div class="patio-handle handle-left">
                           <div class="handle-escutcheon"></div>
-                          <div class="handle-bar"></div>
+                          <div class="handle-post-top handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
+                          <div class="handle-post-bottom handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
+                          <div class="handle-bar handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -683,12 +1510,27 @@
                       <div class="panel-frame">
                         <div class="panel-glass">
                           <div class="glass-reflection"></div>
-                          <div class="mullion-v"></div>
-                          <div class="mullion-h"></div>
                         </div>
                         <div class="patio-handle handle-right">
                           <div class="handle-escutcheon"></div>
-                          <div class="handle-bar"></div>
+                          <div class="handle-post-top handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
+                          <div class="handle-post-bottom handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
+                          <div class="handle-bar handle-solid">
+                            <span class="maple-reveal reveal-top"></span>
+                            <span class="maple-reveal reveal-bottom"></span>
+                            <span class="maple-reveal reveal-left"></span>
+                            <span class="maple-reveal reveal-right"></span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -735,9 +1577,6 @@
             <div class="face face-left siding-wall left-wall">
               <div class="siding-texture"></div>
 
-              <!-- Architectural Floor Divider (Belly Band) -->
-              <div class="belly-band"></div>
-
               <!-- Storey 1: Ground Floor Living Room Window -->
               <div class="house-window win-side-left">
                 <div class="window-casing">
@@ -761,33 +1600,193 @@
               </div>
             </div>
 
-            <!-- Right Facade (East) - Storey 1 Interior Garage Door & Storey 2 Upper Window -->
+            <!-- Right Facade (East) - Upper Terrace Door -->
             <div class="face face-right siding-wall right-wall">
               <div class="siding-texture"></div>
 
-              <!-- Architectural Floor Divider (Belly Band) -->
-              <div class="belly-band"></div>
-
-              <!-- Storey 1: Modern Designer Interior Access Door to Garage -->
-              <div class="house-to-garage-door">
+              <!-- Second-floor access to the roof terrace. -->
+              <div class="upper-terrace-door">
                 <div class="door-frame">
-                  <div class="modern-designer-door">
-                    <div class="door-wood-main"></div>
-                    <div class="door-accent-stile">
-                      <div class="door-vertical-slit"><div class="slit-glass"></div></div>
-                      <div class="door-hardware-set">
-                        <div class="modern-knob"></div>
-                        <div class="modern-escutcheon"></div>
-                      </div>
-                    </div>
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
+                  <div class="upper-terrace-door-sash">
+                    <div class="pane"></div>
+                    <span class="upper-terrace-door-pull"></span>
                   </div>
                 </div>
-                <div class="garage-entry-step"></div>
               </div>
+
             </div>
 
             <div class="face face-top"></div>
             <div class="face face-bottom house-interior-floor"></div>
+          </div>
+
+          <!-- Three solid courses wrap the floor line and stop at the terrace doorway. -->
+          <div class="maple-story-divider">
+            <div class="cuboid story-course story-cap" style="--w: 209px; --h: 1.8px; --d: 4.5px; --x: -25px; --y: 22.4px; --z: 77.25px;">
+              <div class="face face-front"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-cap" style="--w: 209px; --h: 1.8px; --d: 4.5px; --x: -25px; --y: 22.4px; --z: -77.25px;">
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-cap" style="--w: 4.5px; --h: 1.8px; --d: 150px; --x: -127.25px; --y: 22.4px; --z: 0px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-cap" style="--w: 4.5px; --h: 1.8px; --d: 32px; --x: 77.25px; --y: 22.4px; --z: -59px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-cap" style="--w: 4.5px; --h: 1.8px; --d: 90px; --x: 77.25px; --y: 22.4px; --z: 30px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-fascia" style="--w: 206.2px; --h: 4.8px; --d: 3.1px; --x: -25px; --y: 25.7px; --z: 76.55px;">
+              <div class="face face-front"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-fascia" style="--w: 206.2px; --h: 4.8px; --d: 3.1px; --x: -25px; --y: 25.7px; --z: -76.55px;">
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-fascia" style="--w: 3.1px; --h: 4.8px; --d: 150px; --x: -126.55px; --y: 25.7px; --z: 0px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-fascia" style="--w: 3.1px; --h: 4.8px; --d: 32px; --x: 76.55px; --y: 25.7px; --z: -59px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-fascia" style="--w: 3.1px; --h: 4.8px; --d: 90px; --x: 76.55px; --y: 25.7px; --z: 30px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-sill" style="--w: 207.4px; --h: 1.4px; --d: 3.7px; --x: -25px; --y: 28.8px; --z: 76.85px;">
+              <div class="face face-front"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-sill" style="--w: 207.4px; --h: 1.4px; --d: 3.7px; --x: -25px; --y: 28.8px; --z: -76.85px;">
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-sill" style="--w: 3.7px; --h: 1.4px; --d: 150px; --x: -126.85px; --y: 28.8px; --z: 0px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-sill" style="--w: 3.7px; --h: 1.4px; --d: 32px; --x: 76.85px; --y: 28.8px; --z: -59px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <div class="cuboid story-course story-sill" style="--w: 3.7px; --h: 1.4px; --d: 90px; --x: 76.85px; --y: 28.8px; --z: 30px;">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+          </div>
+
+          <!-- Projecting corner boards cover the lap siding joints. -->
+          <div class="cuboid maple-corner-board" style="--w: 4.5px; --h: 130px; --d: 4.5px; --x: -125px; --y: 26px; --z: -75px;">
+            <div class="face face-front"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+          </div>
+          <div class="cuboid maple-corner-board" style="--w: 4.5px; --h: 130px; --d: 4.5px; --x: -125px; --y: 26px; --z: 75px;">
+            <div class="face face-front"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+          </div>
+          <div class="cuboid maple-corner-board" style="--w: 4.5px; --h: 130px; --d: 4.5px; --x: 75px; --y: 26px; --z: -75px;">
+            <div class="face face-front"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+          </div>
+          <div class="cuboid maple-corner-board" style="--w: 4.5px; --h: 130px; --d: 4.5px; --x: 75px; --y: 26px; --z: 75px;">
+            <div class="face face-front"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+          </div>
+
+          <!-- Concrete corner bases carry the trim down through the raised foundation. -->
+          <div class="cuboid maple-corner-base" style="--w: 5px; --h: 16px; --d: 5px; --x: -125px; --y: 99px; --z: -75px;">
+            <div class="face face-front foundation-stone"></div>
+            <div class="face face-back foundation-stone"></div>
+            <div class="face face-left foundation-stone"></div>
+            <div class="face face-right foundation-stone"></div>
+            <div class="face face-top foundation-stone"></div>
+          </div>
+          <div class="cuboid maple-corner-base" style="--w: 5px; --h: 16px; --d: 5px; --x: -125px; --y: 99px; --z: 75px;">
+            <div class="face face-front foundation-stone"></div>
+            <div class="face face-back foundation-stone"></div>
+            <div class="face face-left foundation-stone"></div>
+            <div class="face face-right foundation-stone"></div>
+            <div class="face face-top foundation-stone"></div>
+          </div>
+          <div class="cuboid maple-corner-base" style="--w: 5px; --h: 16px; --d: 5px; --x: 75px; --y: 99px; --z: -75px;">
+            <div class="face face-front foundation-stone"></div>
+            <div class="face face-back foundation-stone"></div>
+            <div class="face face-left foundation-stone"></div>
+            <div class="face face-right foundation-stone"></div>
+            <div class="face face-top foundation-stone"></div>
+          </div>
+          <div class="cuboid maple-corner-base" style="--w: 5px; --h: 16px; --d: 5px; --x: 75px; --y: 99px; --z: 75px;">
+            <div class="face face-front foundation-stone"></div>
+            <div class="face face-back foundation-stone"></div>
+            <div class="face face-left foundation-stone"></div>
+            <div class="face face-right foundation-stone"></div>
+            <div class="face face-top foundation-stone"></div>
           </div>
 
           <!-- Front Porch Structure -->
@@ -800,6 +1799,15 @@
               <div class="welcome-mat"></div>
             </div>
             <div class="face face-bottom"></div>
+          </div>
+
+          <div class="cuboid maple-porch-step" style="--w: 28px; --h: 4px; --d: 8px; --x: -70px; --y: 101px; --z: 111px;">
+            <div class="face face-front foundation-cap"></div>
+            <div class="face face-back foundation-cap"></div>
+            <div class="face face-left foundation-cap"></div>
+            <div class="face face-right foundation-cap"></div>
+            <div class="face face-top foundation-cap"></div>
+            <div class="face face-bottom foundation-cap"></div>
           </div>
 
           <div class="cuboid porch-post post-l" style="--w: 6px; --h: 65px; --d: 6px; --x: -95px; --y: 62.5px; --z: 100px;">
@@ -827,229 +1835,585 @@
             <div class="face face-right shingle-trim"></div>
             <div class="face face-top roof-shingles"></div>
             <div class="face face-bottom porch-soffit">
-              <div class="porch-recessed-light"></div>
+              <div class="porch-recessed-light"><span class="porch-light-lens"></span></div>
             </div>
           </div>
 
-          <!-- Extended Attached 1-Car Garage (Slab-on-Grade at Driveway Level, No Elevation Lip) -->
-          <div class="cuboid garage-wing" style="--w: 110px; --h: 85px; --d: 130px; --x: 125px; --y: 60.5px; --z: 2.5px;">
-            <!-- Front Facade with Open Overhead Sectional Roll-Up Door & Centered Opening (Reaches Grade!) -->
-            <div class="face face-front garage-front">
-              <!-- Upper Wall Header above Door Opening -->
-              <div class="garage-wall-header siding-wall">
-                <div class="siding-texture"></div>
-                <!-- Architectural Carriage Lantern centered above door -->
-                <div class="garage-coach-lantern">
-                  <div class="lantern-bracket"></div>
-                  <div class="lantern-housing"><div class="lantern-glass"></div></div>
-                </div>
+          <!-- Open carport and upper terrace. The coupe stays at driveway grade. -->
+          <div class="maple-carport">
+            <div class="cuboid carport-slab" style="--w: 109px; --h: 3.3px; --d: 134px; --x: 129.5px; --y: 104.45px; --z: 2px;">
+              <div class="face face-front carport-paving"></div>
+              <div class="face face-back carport-paving"></div>
+              <div class="face face-left carport-paving"></div>
+              <div class="face face-right carport-paving"></div>
+              <div class="face face-top carport-paving"></div>
+              <div class="face face-bottom carport-paving"></div>
+            </div>
+            <div class="cuboid carport-column" style="--w: 6.5px; --h: 72px; --d: 6.5px; --x: 174px; --y: 67px; --z: -58px;">
+              <div class="face face-front carport-column-face"></div>
+              <div class="face face-back carport-column-face"></div>
+              <div class="face face-left carport-column-face"></div>
+              <div class="face face-right carport-column-face"></div>
+              <div class="face face-top carport-column-face"></div>
+              <div class="face face-bottom carport-column-face"></div>
+            </div>
+            <div class="cuboid carport-column" style="--w: 6.5px; --h: 72px; --d: 6.5px; --x: 174px; --y: 67px; --z: 62px;">
+              <div class="face face-front carport-column-face"></div>
+              <div class="face face-back carport-column-face"></div>
+              <div class="face face-left carport-column-face"></div>
+              <div class="face face-right carport-column-face"></div>
+              <div class="face face-top carport-column-face"></div>
+              <div class="face face-bottom carport-column-face"></div>
+            </div>
+            <div class="cuboid carport-beam" style="--w: 7.5px; --h: 5px; --d: 128px; --x: 174px; --y: 33.5px; --z: 2px;">
+              <div class="face face-front carport-column-face"></div>
+              <div class="face face-back carport-column-face"></div>
+              <div class="face face-left carport-column-face"></div>
+              <div class="face face-right carport-column-face"></div>
+              <div class="face face-top carport-column-face"></div>
+              <div class="face face-bottom carport-column-face"></div>
+            </div>
+            <div class="cuboid upper-terrace-deck" style="--w: 108px; --h: 5px; --d: 134px; --x: 129px; --y: 28.5px; --z: 2px;">
+              <div class="face face-front upper-terrace-fascia"></div>
+              <div class="face face-back upper-terrace-fascia"></div>
+              <div class="face face-left upper-terrace-fascia"></div>
+              <div class="face face-right upper-terrace-fascia"></div>
+              <div class="face face-top upper-terrace-pavers"></div>
+              <div class="face face-bottom upper-terrace-fascia"></div>
+            </div>
+            <div class="cuboid upper-terrace-post" style="--w: 2.8px; --h: 22px; --d: 2.8px; --x: 79px; --y: 15px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-post" style="--w: 2.8px; --h: 22px; --d: 2.8px; --x: 176px; --y: 15px; --z: 2px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-post" style="--w: 2.8px; --h: 22px; --d: 2.8px; --x: 79px; --y: 15px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-top-rail" style="--w: 93.95px; --h: 2.2px; --d: 2.8px; --x: 127.375px; --y: 5.1px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-bottom-rail" style="--w: 93.95px; --h: 1.5px; --d: 1.8px; --x: 127.375px; --y: 23px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 87.1286px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 93.8571px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 100.586px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 107.314px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 114.043px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 120.771px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 127.5px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 134.229px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 140.957px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 147.686px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 154.414px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 161.143px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 167.871px; --y: 14.225px; --z: -62px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-top-rail" style="--w: 93.95px; --h: 2.2px; --d: 2.8px; --x: 127.375px; --y: 5.1px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-bottom-rail" style="--w: 93.95px; --h: 1.5px; --d: 1.8px; --x: 127.375px; --y: 23px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 87.1286px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 93.8571px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 100.586px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 107.314px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 114.043px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 120.771px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 127.5px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 134.229px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 140.957px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 147.686px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 154.414px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 161.143px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 167.871px; --y: 14.225px; --z: 66px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-top-rail" style="--w: 2.8px; --h: 2.2px; --d: 60.95px; --x: 176px; --y: 5.1px; --z: -29.875px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-bottom-rail" style="--w: 1.8px; --h: 1.5px; --d: 60.95px; --x: 176px; --y: 23px; --z: -29.875px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -53.8px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -47px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -40.2px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -33.4px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -26.6px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -19.8px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -13px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: -6.2px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-top-rail" style="--w: 2.8px; --h: 2.2px; --d: 60.95px; --x: 176px; --y: 5.1px; --z: 33.875px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-bottom-rail" style="--w: 1.8px; --h: 1.5px; --d: 60.95px; --x: 176px; --y: 23px; --z: 33.875px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 10.2px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 17px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 23.8px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 30.6px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 37.4px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 44.2px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 51px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <div class="cuboid upper-terrace-baluster" style="--w: 1px; --h: 16.05px; --d: 1px; --x: 176px; --y: 14.225px; --z: 57.8px;">
+              <div class="face face-front guardrail-painted"></div>
+              <div class="face face-back guardrail-painted"></div>
+              <div class="face face-left guardrail-painted"></div>
+              <div class="face face-right guardrail-painted"></div>
+              <div class="face face-top guardrail-painted"></div>
+              <div class="face face-bottom guardrail-painted"></div>
+            </div>
+            <!-- Outer canopy posts also terminate the terrace guardrail. -->
+            <div class="cuboid upper-canopy-column" style="--w: 3.3px; --h: 46.1px; --d: 3.3px; --x: 176px; --y: 2.95px; --z: -62px;">
+              <div class="face face-front carport-column-face"></div>
+              <div class="face face-back carport-column-face"></div>
+              <div class="face face-left carport-column-face"></div>
+              <div class="face face-right carport-column-face"></div>
+              <div class="face face-top carport-column-face"></div>
+              <div class="face face-bottom carport-column-face"></div>
+            </div>
+            <div class="cuboid upper-canopy-column" style="--w: 3.3px; --h: 46.1px; --d: 3.3px; --x: 176px; --y: 2.95px; --z: 66px;">
+              <div class="face face-front carport-column-face"></div>
+              <div class="face face-back carport-column-face"></div>
+              <div class="face face-left carport-column-face"></div>
+              <div class="face face-right carport-column-face"></div>
+              <div class="face face-top carport-column-face"></div>
+              <div class="face face-bottom carport-column-face"></div>
+            </div>
+            <div class="cuboid upper-canopy-header" style="--w: 3.4px; --h: 2.4px; --d: 133px; --x: 176px; --y: -20px; --z: 2px;">
+              <div class="face face-front terrace-glazing-frame"></div>
+              <div class="face face-back terrace-glazing-frame"></div>
+              <div class="face face-left terrace-glazing-frame"></div>
+              <div class="face face-right terrace-glazing-frame"></div>
+              <div class="face face-top terrace-glazing-frame"></div>
+              <div class="face face-bottom terrace-glazing-frame"></div>
+            </div>
+            <div class="upper-canopy-roof">
+              <div class="cuboid terrace-rafter" style="--w: 106px; --h: 2px; --d: 1.35px; --x: 0px; --y: 0px; --z: -66px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
               </div>
-
-              <!-- Left Wall Siding Jamb -->
-              <div class="garage-wall-jamb jamb-left siding-wall">
-                <div class="siding-texture"></div>
+              <div class="cuboid terrace-glass-panel" style="--w: 102.45px; --h: 0.6px; --d: 42.45px; --x: 0px; --y: 0px; --z: -44px;">
+                <div class="face face-top terrace-glass-pane"></div>
               </div>
-
-              <!-- Right Wall Siding Jamb (Equal 13.5px margin on both sides!) -->
-              <div class="garage-wall-jamb jamb-right siding-wall">
-                <div class="siding-texture"></div>
+              <div class="cuboid terrace-rafter" style="--w: 106px; --h: 2px; --d: 1.35px; --x: 0px; --y: 0px; --z: -22px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
               </div>
-
-              <!-- Open Garage Doorway Frame with Retracted Roll-Up Door Slats at Top -->
-              <div class="garage-opening-portal">
-                <div class="garage-portal-casing"></div>
-                <!-- Overhead Sectional Roll-Up Door (Retracted at ceiling) -->
-                <div class="overhead-rollup-door">
-                  <div class="rollup-slat"></div>
-                  <div class="rollup-slat"></div>
-                  <div class="rollup-slat"></div>
-                  <div class="rollup-bottom-rail">
-                    <div class="rollup-handle"></div>
-                  </div>
-                </div>
-                <!-- Vertical Steel Guide Tracks -->
-                <div class="door-track door-track-l"></div>
-                <div class="door-track door-track-r"></div>
+              <div class="cuboid terrace-glass-panel" style="--w: 102.45px; --h: 0.6px; --d: 42.45px; --x: 0px; --y: 0px; --z: 0px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 106px; --h: 2px; --d: 1.35px; --x: 0px; --y: 0px; --z: 22px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glass-panel" style="--w: 102.45px; --h: 0.6px; --d: 42.45px; --x: 0px; --y: 0px; --z: 44px;">
+                <div class="face face-top terrace-glass-pane"></div>
+              </div>
+              <div class="cuboid terrace-rafter" style="--w: 106px; --h: 2px; --d: 1.35px; --x: 0px; --y: 0px; --z: 66px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glazing-channel" style="--w: 1.35px; --h: 2px; --d: 133.35px; --x: -52px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
+              </div>
+              <div class="cuboid terrace-glazing-channel" style="--w: 1.35px; --h: 2px; --d: 133.35px; --x: 52px; --y: 0px; --z: 0px;">
+                <div class="face face-front terrace-glazing-frame"></div>
+                <div class="face face-back terrace-glazing-frame"></div>
+                <div class="face face-left terrace-glazing-frame"></div>
+                <div class="face face-right terrace-glazing-frame"></div>
+                <div class="face face-top terrace-glazing-frame"></div>
+                <div class="face face-bottom terrace-glazing-frame"></div>
               </div>
             </div>
-
-            <div class="face face-back siding-wall garage-back">
-              <div class="siding-texture"></div>
-              <!-- Garage Back Elevation Window (Centered) -->
-              <div class="house-window win-garage-back">
-                <div class="window-casing">
-                  <div class="glazing-frame">
-                    <span class="pane"></span><span class="pane"></span>
-                    <span class="pane"></span><span class="pane"></span>
-                  </div>
-                </div>
-                <div class="window-sill"></div>
-              </div>
-            </div>
-
-            <!-- Garage Right Facade: Clean Siding with Centered 4-Pane Window -->
-            <div class="face face-right siding-wall garage-right">
-              <div class="siding-texture"></div>
-              <div class="house-window win-garage-side">
-                <div class="window-casing">
-                  <div class="glazing-frame">
-                    <span class="pane"></span><span class="pane"></span>
-                    <span class="pane"></span><span class="pane"></span>
-                  </div>
-                </div>
-                <div class="window-sill"></div>
-              </div>
-            </div>
-
-            <div class="face face-left"></div>
-            <div class="face face-top"></div>
-            <div class="face face-bottom garage-interior-floor"></div>
           </div>
 
-          <!-- Upgraded 3D Luxury Sports Coupe Parked Inside Open Garage -->
-          <div class="car-assembly" style="transform-style: preserve-3d;">
-            <!-- Lower Front Bumper, Chin Splitter & Honeycomb Mesh -->
-            <div class="cuboid car-bumper" style="--w: 42px; --h: 8px; --d: 14px; --x: 127.5px; --y: 95px; --z: 51px;">
-              <div class="face face-front car-bumper-front">
-                <div class="car-intake-mesh"></div>
-                <div class="car-chin-splitter"></div>
-                <div class="car-license-plate"><span>CAR 3D</span></div>
-              </div>
-              <div class="face face-back"></div>
-              <div class="face face-left car-paint-metal"></div>
-              <div class="face face-right car-paint-metal"></div>
-              <div class="face face-top car-paint-metal"></div>
-              <div class="face face-bottom car-chassis-dark"></div>
-            </div>
 
-            <!-- Sculpted Sloping Hood & Aerodynamic Front Fenders -->
-            <div class="cuboid car-hood-block" style="--w: 44px; --h: 10px; --d: 26px; --x: 127.5px; --y: 88px; --z: 37px;">
-              <div class="face face-front car-nose-front">
-                <div class="car-brand-badge"></div>
-                <div class="car-headlight car-hl-l"><span class="drl-brow"></span><span class="led-projector"></span></div>
-                <div class="car-headlight car-hl-r"><span class="drl-brow"></span><span class="led-projector"></span></div>
-              </div>
-              <div class="face face-back"></div>
-              <div class="face face-left car-fender car-fender-l"></div>
-              <div class="face face-right car-fender car-fender-r"></div>
-              <div class="face face-top car-hood-surface">
-                <div class="hood-crease-l"></div>
-                <div class="hood-crease-r"></div>
-                <div class="hood-specular-sheen"></div>
-              </div>
-              <div class="face face-bottom car-chassis-dark"></div>
-            </div>
-
-            <!-- Main Cabin Body / Flanks / Rear Diffuser -->
-            <div class="cuboid car-main-body" style="--w: 44px; --h: 12px; --d: 36px; --x: 127.5px; --y: 88px; --z: 10px;">
-              <div class="face face-front"></div>
-              <div class="face face-back car-rear-fascia">
-                <div class="car-lightbar-tail"></div>
-                <div class="car-diffuser">
-                  <span class="exhaust exhaust-l"></span>
-                  <span class="exhaust exhaust-r"></span>
-                </div>
-              </div>
-              <div class="face face-left car-door-flank">
-                <div class="car-door-handle"></div>
-                <div class="car-skirt-line"></div>
-              </div>
-              <div class="face face-right car-door-flank">
-                <div class="car-door-handle"></div>
-                <div class="car-skirt-line"></div>
-              </div>
-              <div class="face face-top car-paint-metal"></div>
-              <div class="face face-bottom car-chassis-dark"></div>
-            </div>
-
-            <!-- Fastback Panoramic Greenhouse (Raked Windshield & Glass Roof) -->
-            <div class="cuboid car-canopy" style="--w: 36px; --h: 12px; --d: 34px; --x: 127.5px; --y: 76px; --z: 14px;">
-              <div class="face face-front car-windshield">
-                <div class="windshield-glass"></div>
-                <div class="windshield-reflection"></div>
-              </div>
-              <div class="face face-back car-rear-glass">
-                <div class="rear-defrost-lines"></div>
-              </div>
-              <div class="face face-left car-canopy-side">
-                <div class="window-tint"></div>
-                <div class="pillar-gloss-b"></div>
-                <div class="chrome-trim-arc"></div>
-                <div class="aero-side-mirror"></div>
-              </div>
-              <div class="face face-right car-canopy-side">
-                <div class="window-tint"></div>
-                <div class="pillar-gloss-b"></div>
-                <div class="chrome-trim-arc"></div>
-                <div class="aero-side-mirror"></div>
-              </div>
-              <div class="face face-top car-panoramic-roof">
-                <div class="glass-roof-reflection"></div>
-              </div>
-              <div class="face face-bottom"></div>
-            </div>
-
-            <!-- 4 High-Performance Wheels with Visible Sport Red Brake Calipers (Resting on Ground Grade) -->
-            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 104px; --y: 96px; --z: 39px;">
-              <div class="face face-front tire-tread"></div>
-              <div class="face face-back tire-tread"></div>
-              <div class="face face-left rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
-              <div class="face face-right rim-face"></div>
-              <div class="face face-top tire-tread"></div>
-              <div class="face face-bottom tire-tread"></div>
-            </div>
-            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 151px; --y: 96px; --z: 39px;">
-              <div class="face face-front tire-tread"></div>
-              <div class="face face-back tire-tread"></div>
-              <div class="face face-left rim-face"></div>
-              <div class="face face-right rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
-              <div class="face face-top tire-tread"></div>
-              <div class="face face-bottom tire-tread"></div>
-            </div>
-            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 104px; --y: 96px; --z: 1px;">
-              <div class="face face-front tire-tread"></div>
-              <div class="face face-back tire-tread"></div>
-              <div class="face face-left rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
-              <div class="face face-right rim-face"></div>
-              <div class="face face-top tire-tread"></div>
-              <div class="face face-bottom tire-tread"></div>
-            </div>
-            <div class="cuboid car-wheel" style="--w: 4px; --h: 14px; --d: 14px; --x: 151px; --y: 96px; --z: 1px;">
-              <div class="face face-front tire-tread"></div>
-              <div class="face face-back tire-tread"></div>
-              <div class="face face-left rim-face"></div>
-              <div class="face face-right rim-face"><div class="brake-caliper"></div><div class="alloy-spokes"></div></div>
-              <div class="face face-top tire-tread"></div>
-              <div class="face face-bottom tire-tread"></div>
-            </div>
-          </div>
-
-          <!-- Extended Garage Pitched Roof -->
-          <div class="garage-roof-assembly">
-            <div class="garage-roof-plane garage-roof-front">
-              <div class="roof-shingles"></div>
-            </div>
-            <div class="garage-roof-plane garage-roof-back">
-              <div class="roof-shingles"></div>
-            </div>
-            <div class="cuboid garage-ridge" style="--w: 120px; --h: 5px; --d: 10px; --x: 126px; --y: 3px; --z: 2.5px;">
-              <div class="face face-front ridge-cap"></div>
-              <div class="face face-back ridge-cap"></div>
-              <div class="face face-left ridge-cap"></div>
-              <div class="face face-right ridge-cap"></div>
-              <div class="face face-top ridge-cap"></div>
-              <div class="face face-bottom"></div>
-            </div>
-            <div class="garage-gable-triangle">
-              <div class="attic-louver-vent"></div>
-            </div>
-          </div>
+          <!-- Sports coupe beneath the upper terrace -->
+          <div class="car-assembly" id="mapleCoupe" aria-hidden="true"></div>
 
           <!-- Main House Pitched Roof System -->
           <div class="main-roof-assembly">
             <div class="roof-plane roof-slope-front">
-              <div class="roof-shingles">
-                <div class="roof-dormer">
+              <div class="maple-roof-shell roof-shell-soffit"></div>
+              <div class="maple-roof-shell roof-shell-eave"></div>
+              <div class="maple-roof-shell roof-shell-ridge"></div>
+              <div class="maple-roof-shell roof-shell-left"></div>
+              <div class="maple-roof-shell roof-shell-right"></div>
+              <div class="roof-shingles"></div>
+              <div class="roof-dormer">
+                <span class="maple-reveal reveal-top"></span>
+                <span class="maple-reveal reveal-bottom"></span>
+                <span class="maple-reveal reveal-left"></span>
+                <span class="maple-reveal reveal-right"></span>
+                <div class="skylight-well">
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
                   <div class="dormer-window">
                     <span class="pane"></span><span class="pane"></span>
                   </div>
@@ -1058,8 +2422,24 @@
             </div>
 
             <div class="roof-plane roof-slope-back">
-              <div class="roof-shingles">
-                <div class="skylight-window"><div class="skylight-glazing"></div></div>
+              <div class="maple-roof-shell roof-shell-soffit"></div>
+              <div class="maple-roof-shell roof-shell-eave"></div>
+              <div class="maple-roof-shell roof-shell-ridge"></div>
+              <div class="maple-roof-shell roof-shell-left"></div>
+              <div class="maple-roof-shell roof-shell-right"></div>
+              <div class="roof-shingles"></div>
+              <div class="skylight-window">
+                <span class="maple-reveal reveal-top"></span>
+                <span class="maple-reveal reveal-bottom"></span>
+                <span class="maple-reveal reveal-left"></span>
+                <span class="maple-reveal reveal-right"></span>
+                <div class="skylight-well">
+                  <span class="maple-reveal reveal-top"></span>
+                  <span class="maple-reveal reveal-bottom"></span>
+                  <span class="maple-reveal reveal-left"></span>
+                  <span class="maple-reveal reveal-right"></span>
+                  <div class="skylight-glazing"></div>
+                </div>
               </div>
             </div>
 
@@ -1079,7 +2459,16 @@
 
             <!-- Right Gable Peak Triangle -->
             <div class="gable-triangle gable-right">
-              <div class="attic-louver-vent"></div>
+              <div class="attic-louver-vent">
+                <span class="maple-reveal reveal-top"></span>
+                <span class="maple-reveal reveal-bottom"></span>
+                <span class="maple-reveal reveal-left"></span>
+                <span class="maple-reveal reveal-right"></span>
+                <span class="attic-louver"></span>
+                <span class="attic-louver"></span>
+                <span class="attic-louver"></span>
+                <span class="attic-louver"></span>
+              </div>
             </div>
           </div>
 
@@ -1105,6 +2494,7 @@
           </div>
 
         </div>
+        <div class="world-space alder-world" id="alderWorld" hidden></div>
       </div>
     </div>
 
@@ -1134,7 +2524,7 @@
           <span>LEFT</span>
         </button>
 
-        <button class="view-btn" data-view="right" title="Right Elevation (Garage & Driveway)">
+        <button class="view-btn" data-view="right" title="Right Elevation (Carport & Upper Terrace)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
@@ -1191,16 +2581,16 @@
       </p>
       <div class="intel-specs">
         <div class="spec-row">
-          <span class="k">Front Door:</span>
-          <span class="v">Craftsman Wood + Brass Knob</span>
+          <span class="k">Scale / elevation</span>
+          <span class="v" id="specElevation"></span>
         </div>
         <div class="spec-row">
-          <span class="k">Windows:</span>
-          <span class="v">Clean 4-Pane + Casing & Sill</span>
+          <span class="k">Feature</span>
+          <span class="v" id="specFeature"></span>
         </div>
         <div class="spec-row">
-          <span class="k">Alignment:</span>
-          <span class="v">100% Unobstructed Spacing</span>
+          <span class="k">Camera</span>
+          <span class="v" id="specHeading"></span>
         </div>
       </div>
       <div class="control-hints">
@@ -1211,6 +2601,12 @@
     </aside>
   </main>
 
+  <script src="vendor/three-r180.min.js"></script>
+  <script src="house-renderer.js"></script>
+  <script src="alder-foliage.js"></script>
+  <script src="maple-canopies.js"></script>
+  <script src="alder-row.js"></script>
+  <script src="maple-coupe.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
