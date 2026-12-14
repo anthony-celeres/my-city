@@ -1,7 +1,7 @@
 import clipping from 'polygon-clipping';
 import type { MultiPolygon, Polygon, Ring } from 'polygon-clipping';
 import { Block } from './architecture';
-import { airport, harbor, landmarks, mall, nodes, roads, roadWidths, sampleRoad, walks, type Point, type Site } from './master-plan';
+import { airport, backgroundRoads, harbor, landmarks, mall, nodes, roads, roadWidths, sampleRoad, walks, type Point, type Site } from './master-plan';
 import { distance, PlanSurface, strip } from './plan-surface';
 import { StaticGeometry } from './static-geometry';
 
@@ -9,8 +9,9 @@ const sampled=roads.map(road=>({road,points:sampleRoad(road)}));
 const incident=Object.fromEntries(Object.keys(nodes).map(id=>[id,roads.filter(r=>r.from===id||r.to===id)]));
 const ring=(points:Point[]):Ring=>points.map(([x,z])=>[x,z]);
 function mergeStreets(walk:boolean):MultiPolygon {
-  const polygons:Polygon[]=sampled.map(({road,points})=>{
-    const settings=roadWidths[road.kind],w=settings.surface+(walk?2*settings.walk:0);
+  const surfaces=[...sampled.map(({road,points})=>({kind:road.kind,points})),...backgroundRoads];
+  const polygons:Polygon[]=surfaces.map(({kind,points})=>{
+    const settings=roadWidths[kind],w=settings.surface+(walk?2*settings.walk:0);
     return [ring(strip(points,w))];
   });
   for(const [id,p] of Object.entries(nodes)){
@@ -52,6 +53,17 @@ export function Streets() {
     <PlanSurface polygons={sidewalks} color="#ccc3ad" y={0.029} depth={0.118}/>
     <PlanSurface polygons={asphalt} color="#505b60" y={0.024} depth={0.053}/>
     <StaticGeometry>
+      {backgroundRoads.flatMap(({kind,points},roadIndex)=>{
+        if(kind==='local')return [];
+        const length=distance(...points);
+        return Array.from({length:Math.max(0,Math.floor((length-6)/2.2))},(_,i)=>{
+          const p=positionAt(points,3.3+i*2.2);
+          const atJunction=backgroundRoads.some(({points:[a,b]},index)=>index!==roadIndex&&
+            (a[0]===b[0]?Math.abs(p.x-a[0])<2.4&&p.z>=Math.min(a[1],b[1])-0.15&&p.z<=Math.max(a[1],b[1])+0.15:
+              Math.abs(p.z-a[1])<2.4&&p.x>=Math.min(a[0],b[0])-0.15&&p.x<=Math.max(a[0],b[0])+0.15));
+          return atJunction?null:<Block key={roadIndex+':'+i} x={p.x} z={p.z} y={0.091} w={0.82} h={0.012} d={0.067} ry={p.angle} c="#c8b687" shadow={false}/>;
+        });
+      })}
       {sampled.map(({road,points})=>{
         const length=points.slice(1).reduce((sum,p,i)=>sum+distance(p,points[i]),0);
         const ends=[{id:road.from,t:4},{id:road.to,t:length-4}];

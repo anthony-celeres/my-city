@@ -1,5 +1,5 @@
 import { Block, Gable, Round } from './architecture';
-import { coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
+import { backgroundBuildings, coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
 import { PlanSurface, strip } from './plan-surface';
 
 const paving = '#c4bdab';
@@ -218,7 +218,7 @@ export function NeighborhoodSurfaces() {
 
 export function SurroundingBlocks() {
   return <>
-    {support.map(({at,kind,angle=0,variant=0})=>{
+    {[...support,...backgroundBuildings].map(({at,kind,angle=0,variant=0})=>{
       const [w,d]=supportSizes[kind];
       return <group key={at.join(',')} position={[at[0],0.06,at[1]]} rotation={[0,angle,0]}>
         {kind==='cottage'?<Cottage variant={variant}/>:kind==='townhouse'?<RowHome variant={variant}/>:kind==='cafe'?<Cafe variant={variant}/>:

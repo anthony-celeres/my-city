@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
-import { airport, coast, harbor, lake, lakeOutline, landmarks, limits, mall, nodes, parcels, roads, roadWidths, sampleRoad, support, supportSizes, trafficLoops, walks } from '../app/city/master-plan.ts';
+import { airport, backgroundBuildings, backgroundRoads, coast, harbor, lake, lakeOutline, landmarks, limits, mall, nodes, parcels, roads, roadWidths, sampleRoad, support, shorelineZ, supportSizes, trafficLoops, walks } from '../app/city/master-plan.ts';
 
 const subtract=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 const length=p=>Math.hypot(...p);
@@ -137,6 +137,21 @@ const mallParking=footprint(mall.parking);
 if(!mallParking.every(p=>inBounds(p,mall.grounds))||overlaps(mallParking,footprint(mall.building)))failures.push('Invalid mall parking');
 if(harbor.basin[5][0]-harbor.basin[8][0]<harbor.yachtBeam*3)failures.push('Harbor entrance clearance is inadequate');
 if(!harbor.basin.every(p=>inBounds(p,harbor.bounds)&&inBounds(p,limits.city)))failures.push('Harbor outside its shoreline reserve');
+const backdropStreets=backgroundRoads.map(({points:[a,b],kind})=>{
+  const [dx,dz]=subtract(b,a),{surface,walk}=roadWidths[kind];
+  return footprint({at:[(a[0]+b[0])/2,(a[1]+b[1])/2],
+    size:[Math.hypot(dx,dz),surface+2*walk],angle:-Math.atan2(dz,dx)});
+});
+for(const street of backdropStreets){
+  if(street.some(p=>!inBounds(p,limits.padding)||p[1]>=shorelineZ(p[0])))failures.push('Background road leaves padded land');
+}
+for(const site of backgroundBuildings){
+  const polygon=footprint({...site,size:supportSizes[site.kind]});
+  if(overlaps(polygon,polyRect(limits.city))||polygon.some(p=>!inBounds(p,limits.padding)||p[1]>=shorelineZ(p[0]))){
+    failures.push('Background footprint leaves the scenery area: '+site.at);
+  }
+  if(backdropStreets.some(road=>overlaps(polygon,road)))failures.push('Background footprint overlaps a street: '+site.at);
+}
 assert.equal([...new Set(failures)].join('\n'),'','Master plan validation failed');
 
 const drawPoly=(p,fill,extra='')=>`<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
@@ -187,4 +202,4 @@ ${names.map((name,i)=>`<text x="127" y="${-59+i*4.5}" font-size="3" fill="#334d4
 <text x="-115" y="103.8" font-size="3" fill="#405e51">Solid outline · explorable city   /   Dashed line · permitted ground view   /   Pale dashes · cloud perimeter   /   Outer land · padding / Dotted outline · geometry limit</text>
 </svg>`;
 if(process.argv.includes('--write'))writeFileSync(new URL('../public/celeres-city-master-plan.svg',import.meta.url),svg);
-console.log(`Validated ${roads.length} road sections, ${sites.length} building footprints, ${parcels.length} parcels, ${trafficLoops.length} traffic circuits, and ${navigation.length} harbor routes.`);
+console.log(`Validated ${roads.length} road sections, ${sites.length} building footprints, ${parcels.length} parcels, ${trafficLoops.length} traffic circuits, ${navigation.length} harbor routes, and ${backgroundBuildings.length} background buildings.`);

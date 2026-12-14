@@ -301,3 +301,52 @@ export const trafficLoops = [
   ['elm','market','downtownWest','square','forum','library'],
   ['research','eastEdge','techEnd','techTop'],
 ];
+
+/** Render-only streets in the terrain padding. They never enter the interactive road graph. */
+const westBackdrop=-84,eastBackdrop=84;
+const sideStreets=[westBackdrop,eastBackdrop,-101,101];
+export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
+  ...sideStreets.map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-84],[x,31.5]],kind:'collector'})),
+  {points:[[-109,-66],[109,-66]],kind:'avenue'},
+  {points:[[-109,-84],[109,-84]],kind:'collector'},
+  {points:[nodes.airportWest,[-25,-84]],kind:'collector'},
+  ...(['westEdge','westClose','westSouth','shoreWest'] as const).map((id,i):{points:[Point,Point];kind:RoadClass}=>({
+    points:[nodes[id],[-109,nodes[id][1]]],kind:i%2===0?'avenue':i===1?'local':'collector',
+  })),
+  ...(['airportEnd','eastEdge','techEnd','worksEnd','shoreEast'] as const).map((id,i):{points:[Point,Point];kind:RoadClass}=>({
+    points:[nodes[id],[109,nodes[id][1]]],kind:i<2?'avenue':i<4?'local':'collector',
+  })),
+  ...[-56,12,48].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-84],[x,-66]],kind:'local'})),
+];
+
+const residentialBackdrop:SupportKind[]=['cottage','mews','cottage','apartments','townhouse','storefront'];
+const commercialBackdrop:SupportKind[]=['urban','retail','mixed','cafe','office','apartments'];
+export const backgroundBuildings:Support[] = [
+  ...[-94,-78.2,78.2,93].flatMap((x,column)=>
+    [-49,-36,-19,-3,11,24].map((z,row):Support=>({
+      at:[column===2?77.3:x+(row%2===0?0.5:-0.75),x<0&&row===4?9.95:x>0&&row===2?-18.75:z+(column%2===0?0.9:-0.8)],
+      kind:x<0&&row===4?'mews':(x<0?residentialBackdrop:commercialBackdrop)[(column+row)%6],
+      variant:(column*2+row)%5,
+      angle:column%2===0?0:Math.PI,
+    })),
+  ),
+  ...[-94,-76,-64,-47,-37,-15,-4,22,34,58,69,94].flatMap((x,column)=>
+    [-58.9,-74,-91].map((z,row):Support=>({
+      at:[x,row===0?z:z+(column%2===0?0.25:-0.65)],
+      kind:(x<-24?residentialBackdrop:commercialBackdrop)[(column+2*row)%6],
+      variant:(2*column+row)%5,
+      angle:row%2===0?0:Math.PI,
+    })),
+  ),
+];
+
+export const backgroundGroves:typeof groves = [
+  ...[-97,-86,-77,-62,-43,-33,-18,0,20,34,55,68,90,99].map((x,i):typeof groves[number]=>({
+    at:[x,-80+i%2*17.8],span:[4.2,0.9],count:3,
+  })),
+  ...[-96,-80,79,99].flatMap((x,i)=>
+    [-44,-29,-13,2.4,15.3,27.6].map((z,j):typeof groves[number]=>({
+      at:[x+(j%2===0?0.6:-0.8),z+(i%2)*1.25],span:[2.9,1.3],count:2+j%2,
+    })),
+  ),
+];

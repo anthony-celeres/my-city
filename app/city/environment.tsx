@@ -4,13 +4,13 @@ import { CanvasTexture, Group, Object3D, Color, SRGBColorSpace } from 'three';
 import { Block, Round, material } from './architecture';
 import { StaticGeometry } from './static-geometry';
 import { Car, Traffic } from './traffic';
-import { airport, groves, landmarks, nodes, roads, roadWidths, shorelineZ, streetFurniture } from './master-plan';
+import { airport, backgroundGroves, groves, landmarks, nodes, roads, roadWidths, shorelineZ, streetFurniture } from './master-plan';
 import { Streets } from './streets';
 import { Coast, NeighborhoodSurfaces, SurroundingBlocks } from './urban-district';
 import { FlatTerrain, InlandLake, RegionalAirport } from './infrastructure';
 import { DockPort, ShoppingMall } from './commercial-port';
 
-const trees=groves.flatMap(({at,span,count},group)=>Array.from({length:count},(_,i)=>({
+const trees=[...groves,...backgroundGroves].flatMap(({at,span,count},group)=>Array.from({length:count},(_,i)=>({
   x:at[0]+((i/(count-1||1))-0.5)*span[0],
   z:at[1]+(Math.sin(i*2.4+group)*0.42)*span[1],
   s:0.75+(i*11+group*7)%9*0.071,type:(i+group)%3,
