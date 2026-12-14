@@ -9,7 +9,6 @@ import { Building, material } from './architecture';
 import { districts, places, type Place } from './content';
 import { Construction, Environment, Kiosk, Park } from './environment';
 import { placeIcons } from './icons';
-import { BoundaryClouds } from './clouds';
 import { CameraBoundary } from './camera-bounds';
 import type { Point } from './master-plan';
 import { StaticGeometry } from './static-geometry';
@@ -233,7 +232,6 @@ export default function Scene(props:SceneProps) {
         <AdaptiveDpr/>
         <Lighting night={props.night} motion={props.motion}/>
         <Environment night={props.night} motion={props.motion}/>
-        <BoundaryClouds night={props.night} motion={props.motion}/>
         {places.map(place=><Model key={place.id} place={place} selected={props.selected} hovered={hovered} motion={props.motion} onSelect={props.onSelect} onHover={onHover}/>)}
         <ProjectPins pins={pins}/>
         <CanvasStatus onUnavailable={props.onUnavailable}/>

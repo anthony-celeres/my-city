@@ -93,7 +93,7 @@ for(const [i,[a,b]] of segments([...lake.shore,lake.shore[0]]).entries()){
   for(const s of sites)if(segments([...s.poly,s.poly[0]]).some(([c,d])=>crossing(a,b,c,d)))failures.push('Lake shoreline crosses '+s.name);
   for(const {a:c,b:d} of roadSegments.flat())if(crossing(a,b,c,d))failures.push('Road crosses lake shoreline at edge '+i);
 }
-for(const [inner,outer] of [['city','view'],['target','city'],['city','clouds'],['view','padding'],['padding','geometry']]){
+for(const [inner,outer] of [['city','view'],['target','city'],['view','padding'],['padding','geometry']]){
   if(!polyRect(limits[inner]).every(p=>inBounds(p,limits[outer])))failures.push('Invalid boundary nesting: '+inner+' / '+outer);
 }
 const pointIn=(p,polygon)=>polygon.reduce((inside,a,i)=>{
@@ -170,7 +170,6 @@ ${rect(limits.geometry,'#e8e5d5','stroke="#b5937b" stroke-width=".36" stroke-das
 ${rect(limits.padding,'#dddcc5','stroke="#b09e81" stroke-width=".34"')}
 ${rect(limits.view,'#cfdbbe','stroke="#4c6762" stroke-width=".45" stroke-dasharray="2 2"')}
 ${drawPoly([...coast.shoreline,[limits.view.east,coast.z],[limits.view.east,limits.view.south],[limits.view.west,limits.view.south],[limits.view.west,coast.z]],'#8ab5bc')}
-${rect(limits.clouds,'none','stroke="#f6f3e4" stroke-width="2" stroke-dasharray="2.6 2.2"')}
 ${rect(limits.city,'none','stroke="#42665e" stroke-width=".48"')}
 ${rect(limits.target,'none','stroke="#6a7e70" stroke-width=".35" stroke-dasharray="1 1"')}
 ${parcels.map(p=>drawPoly(p.outline,districtColors[p.type])).join('')}
@@ -199,7 +198,7 @@ ${line(coast.promenade,'#e4d2ac',1.85)}
 <text x="127" y="-66" font-size="4.4" fill="#253a35" font-weight="700">Landmarks</text>
 ${names.map((name,i)=>`<text x="127" y="${-59+i*4.5}" font-size="3" fill="#334d43">${Object.values(labels)[i]} · ${name}</text>`).join('')}
 <path d="M130 25V14L127 19M130 14L133 19" fill="none" stroke="#405e51" stroke-width=".7"/><text x="129" y="12" font-size="3.2" fill="#405e51">N</text>
-<text x="-115" y="103.8" font-size="3" fill="#405e51">Solid outline · explorable city   /   Dashed line · permitted ground view   /   Pale dashes · cloud perimeter   /   Outer land · padding / Dotted outline · geometry limit</text>
+<text x="-115" y="103.8" font-size="3" fill="#405e51">Solid outline · explorable city   /   Dashed line · permitted ground view   /   Outer land · padding / Dotted outline · geometry limit</text>
 </svg>`;
 if(process.argv.includes('--write'))writeFileSync(new URL('../public/celeres-city-master-plan.svg',import.meta.url),svg);
 console.log(`Validated ${roads.length} road sections, ${sites.length} building footprints, ${parcels.length} parcels, ${trafficLoops.length} traffic circuits, ${navigation.length} harbor routes, and ${backgroundBuildings.length} background buildings.`);

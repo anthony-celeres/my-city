@@ -10,7 +10,6 @@ export const limits = {
   city:{west:-73,east:73,north:-55,south:60},
   target:{west:-68,east:68,north:-51,south:55},
   view:{west:-105,east:105,north:-90,south:95},
-  clouds:{west:-77,east:77,north:-59,south:68},
   padding:{west:-112,east:112,north:-96,south:100},
   geometry:{west:-121,east:121,north:-105,south:109},
 } satisfies Record<string,Bounds>;

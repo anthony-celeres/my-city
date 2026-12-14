@@ -1,6 +1,6 @@
 # Celeres City
 
-An interactive personal portfolio built with Next.js, TypeScript, Three.js, React Three Fiber, and Drei. The city models are built from geometry and render live in WebGL. The portfolio landmarks sit among residential blocks, shops, public spaces, an inland lake, a regional airport, a shopping mall, and a working coastal harbor. Cloud banks mark the exploration boundary. The orthographic viewing footprint also has a world-space limit. The City Directory offers keyboard-accessible access to the same portfolio sections.
+An interactive personal portfolio built with Next.js, TypeScript, Three.js, React Three Fiber, and Drei. The city models are built from geometry and render live in WebGL. The portfolio landmarks sit among residential blocks, shops, public spaces, an inland lake, a regional airport, a shopping mall, and a working coastal harbor. The orthographic viewing footprint has a world-space limit. The City Directory offers keyboard-accessible access to the same portfolio sections.
 
 ## Run locally
 
