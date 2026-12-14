@@ -1,0 +1,303 @@
+/** North-up plan in world units. The lake is northwest, the airport occupies the north,
+ * the business district sits east of Central Park, and the harbor opens to the south. */
+export type Point = readonly [x:number,z:number];
+export type Bounds = { west:number; east:number; north:number; south:number };
+export type RoadClass = 'avenue'|'collector'|'local';
+export type Road = { from:string; to:string; kind:RoadClass; via?:Point };
+export type Site = { at:Point; size:Point; angle:number; access?:Point };
+
+export const limits = {
+  city:{west:-73,east:73,north:-55,south:60},
+  target:{west:-68,east:68,north:-51,south:55},
+  view:{west:-105,east:105,north:-90,south:95},
+  clouds:{west:-77,east:77,north:-59,south:68},
+  padding:{west:-112,east:112,north:-96,south:100},
+  geometry:{west:-121,east:121,north:-105,south:109},
+} satisfies Record<string,Bounds>;
+
+export const roadWidths:Record<RoadClass,{surface:number;walk:number}> = {
+  avenue:{surface:4.2,walk:1.01},collector:{surface:3.46,walk:0.79},local:{surface:2.74,walk:0.66},
+};
+
+export const nodes:Record<string,Point> = {
+  airportWest:[-25,-51], campusGate:[-25,-26], airportMid:[-2,-26], airportEast:[38,-26], airportEnd:[70,-26],
+  westEdge:[-66,-11.5], maple:[-44,-11.5], campus:[-25,-11.5], elm:[-17,-11.5], market:[-2,-11.5],
+  central:[20,-11.5], research:[38,-11.5], eastEdge:[66,-11.5],
+  westNorth:[-66,-18], westTurn:[-59,-24], lakeGate:[-32,-24],
+  westClose:[-66,6], housing:[-44,6], library:[-17,6],
+  downtownWest:[-2,2.8], downtownMid:[20,2.8],
+  techTop:[38,4.4], techEnd:[66,4.4], worksTop:[38,18.1], worksEnd:[66,18.1],
+  westSouth:[-66,15], museum:[-44,15], forum:[-17,15], square:[-2,15], mall:[20,15], exchange:[38,15],
+  shoreWest:[-66,31.5], shoreMuseum:[-44,31.5], shoreHall:[-17,31.5], shoreMarket:[-2,31.5],
+  shoreMall:[20,31.5], shorePort:[38,31.5], shoreEast:[66,31.5], portApron:[66,36.4],
+};
+
+const chain=(kind:RoadClass,...keys:string[]):Road[]=>keys.slice(1).map((to,i)=>({from:keys[i],to,kind}));
+export const roads:Road[] = [
+  ...chain('avenue','campusGate','airportMid','airportEast','airportEnd'),
+  ...chain('avenue','westEdge','maple','campus','elm','market','central','research','eastEdge'),
+  ...chain('avenue','westSouth','museum','forum','square','mall','exchange'),
+  ...chain('collector','shoreWest','shoreMuseum','shoreHall','shoreMarket','shoreMall','shorePort','shoreEast'),
+  ...chain('collector','airportWest','campusGate','campus'),
+  ...chain('collector','airportMid','market','downtownWest','square','shoreMarket'),
+  ...chain('collector','airportEast','research','techTop'),
+  ...chain('collector','techTop','exchange','worksTop','shorePort'),
+  ...chain('collector','eastEdge','techEnd','worksEnd','shoreEast'),
+  ...chain('collector','westNorth','westEdge','westClose','westSouth','shoreWest'),
+  ...chain('collector','maple','housing','museum','shoreMuseum'),
+  ...chain('collector','elm','library','forum','shoreHall'),
+  ...chain('collector','central','downtownMid','mall','shoreMall'),
+  ...chain('local','westClose','housing','library'),
+  ...chain('local','downtownWest','downtownMid','techTop'),
+  ...chain('local','techTop','techEnd'),...chain('local','worksTop','worksEnd'),
+  ...chain('local','shoreEast','portApron'),...chain('local','westTurn','lakeGate','campusGate'),
+  {from:'westNorth',to:'westTurn',kind:'local',via:[-66,-24]},
+];
+export function sampleRoad(road:Road,count=road.via?25:1):Point[] {
+  const a=nodes[road.from],b=nodes[road.to],c=road.via;
+  return Array.from({length:count+1},(_,i)=>{
+    const t=i/count,u=1-t;
+    return c?[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]:[u*a[0]+t*b[0],u*a[1]+t*b[1]];
+  });
+}
+
+export const landmarks = {
+  house:{at:[-54.4,-1.4],size:[8,7.25],angle:0,access:[-54.4,5.34]},
+  university:{at:[-16.6,-18.8],size:[10.4,7.9],angle:0,access:[-16.6,-12.55]},
+  lab:{at:[53.1,-3.91],size:[10.4,8.7],angle:0,access:[53.1,3.74]},
+  office:{at:[7.15,-4.35],size:[7.1,8.05],angle:0,access:[7.15,2.14]},
+  workshop:{at:[53.4,24.65],size:[8.8,7.5],angle:0,access:[53.4,30.69]},
+  library:{at:[-29.8,-0.44],size:[8.15,7.7],angle:0,access:[-29.8,5.34]},
+  hall:{at:[-9.25,24.05],size:[9.4,7.6],angle:0,access:[-9.25,30.7]},
+  innovation:{at:[52.4,11.05],size:[10.4,8.65],angle:0,access:[52.4,17.43]},
+  museum:{at:[-32.5,24.0],size:[10,8.12],angle:0,access:[-32.5,30.71]},
+  post:{at:[29.05,25.05],size:[8.2,7.3],angle:0,access:[29.05,30.71]},
+  park:{at:[-9.5,2.38],size:[10,19],angle:0},
+  kiosk:{at:[-5.9,36.91],size:[7.8,5.8],angle:0},
+  construction:{at:[56.5,36.55],size:[7,4.75],angle:0},
+} satisfies Record<string,Site>;
+
+export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban';
+type Support = { at:Point; kind:SupportKind; angle?:number; variant?:number };
+export const supportSizes:Record<SupportKind,Point> = {
+  cottage:[4.05,4.35],townhouse:[2.75,4.9],apartments:[7.45,6.5],retail:[7.05,5.75],
+  office:[7.5,6.7],civic:[7.6,6.8],utility:[6.9,6.55],hotel:[7.65,6.75],cafe:[5.7,4.1],
+  tower:[5.85,6.25],mixed:[6.45,5.95],mews:[2.6,3.38],storefront:[3.75,3.45],urban:[4.72,4.65],
+};
+
+export const support:Support[] = [
+  {at:[-61.1,-3],kind:'cottage'},
+  {at:[-59.5,22],kind:'apartments',variant:2},
+  {at:[-50.55,21.8],kind:'apartments',variant:4},
+  {at:[-39.25,-5.7],kind:'townhouse',variant:3},
+  {at:[-36.1,-5.8],kind:'townhouse',variant:2},
+  {at:[-38.3,1.8],kind:'cafe',variant:3},
+  {at:[-24.3,23.1],kind:'cafe',variant:1},
+  {at:[-39.1,20.7],kind:'townhouse',variant:4},
+  {at:[-8,-19],kind:'mixed',variant:2},
+  {at:[4.4,-18.7],kind:'apartments',variant:1},
+  {at:[13.3,-18.65],kind:'apartments',variant:3},
+  {at:[22.5,-18.5],kind:'apartments',variant:4},
+  {at:[32,-19],kind:'mixed',variant:1},
+  {at:[44.75,-18.65],kind:'apartments'},
+  {at:[54.2,-18.55],kind:'apartments',variant:3},
+  {at:[63.65,-18.3],kind:'mixed',variant:2},
+  {at:[14.32,-4.75],kind:'tower',variant:1},
+  {at:[25.99,-4.75],kind:'tower',variant:2},
+  {at:[32.12,-4.75],kind:'tower',variant:4},
+  {at:[4,8.72],kind:'mixed',variant:4},
+  {at:[12.2,8.55],kind:'hotel',variant:3},
+  {at:[44.05,-4.75],kind:'mixed',variant:2},
+  {at:[61.18,11.9],kind:'cottage',variant:1},
+  {at:[44.37,25.05],kind:'retail',variant:3},
+  {at:[61.35,24.5],kind:'cottage',variant:4},
+  {at:[-36,36.2],kind:'cafe',variant:2},
+  {at:[-50.9,36.4],kind:'cafe',variant:4},
+  {at:[-59.2,36.25],kind:'cafe',variant:1},
+  {at:[11.25,36.3],kind:'cafe',variant:2},
+  {at:[-24,36.35],kind:'cafe',variant:3},
+  {at:[-53.6,-18.2],kind:'cottage',variant:3},
+  {at:[-48.1,-18.98],kind:'cottage',variant:4},
+  {at:[-60.3,-18.1],kind:'cafe',variant:2},
+  {at:[-38.75,-17.9],kind:'cafe',variant:1},
+  {at:[-32.3,-17.1],kind:'cafe',variant:4},
+  {at:[-48.9,-6.6],kind:'mews',variant:2},
+  {at:[-61,1.97],kind:'mews',variant:3},
+  {at:[-48.75,2.14],kind:'mews',variant:4},
+  {at:[-61.1,10.05],kind:'mews',variant:1},
+  {at:[-58.08,10.05],kind:'mews',variant:2},
+  {at:[-55.07,10.05],kind:'mews',variant:3},
+  {at:[-51.9,10],kind:'mews',variant:4},
+  {at:[-48.9,10],kind:'mews',variant:1},
+  {at:[-54.25,27.03],kind:'mews',variant:2},
+  {at:[-51.4,27.03],kind:'mews',variant:3},
+  {at:[-48.5,27.03],kind:'mews',variant:4},
+  {at:[-22,0],kind:'urban',variant:3},
+  {at:[-22,-5.87],kind:'urban',variant:2},
+  {at:[-39.35,10],kind:'storefront',variant:1},
+  {at:[-34.8,10.04],kind:'storefront',variant:4},
+  {at:[-30,10.04],kind:'storefront',variant:2},
+  {at:[-24.52,10.03],kind:'storefront',variant:3},
+  {at:[-20.96,10.03],kind:'mews',variant:2},
+  {at:[25.2,8.71],kind:'urban',variant:1},
+  {at:[30.45,9.03],kind:'urban',variant:2},
+  {at:[43.2,10.8],kind:'urban',variant:4},
+  {at:[60.8,-3.8],kind:'urban',variant:1},
+];
+
+type Parcel = { name:string; type:'residential'|'academic'|'commercial'|'technology'|'civic'|'park'; outline:Point[] };
+const block=(name:string,type:Parcel['type'],west:number,north:number,east:number,south:number):Parcel=>({
+  name,type,outline:[[west,north],[east,north],[east,south],[west,south]],
+});
+export const parcels:Parcel[] = [
+  block('Maple homes','residential',-63.5,-8.3,-46.7,3.8),
+  block('Maple terrace','residential',-63.65,8.2,-46.6,12.4),
+  block('West apartments','residential',-63,17.1,-46.5,29.1),
+  block('Library neighborhood','residential',-41.65,-8.2,-19.5,3.8),
+  block('Museum-facing shops','commercial',-41.7,8.04,-19.5,11.9),
+  {name:'University lawns',type:'academic',outline:[[-22.4,-23],[-5.3,-23],[-4.7,-15],[-21.9,-14.6],[-23,-17]]},
+  block('Airport Avenue homes','residential',0.8,-22.8,35.4,-14.6),
+  block('East airport avenue','residential',40.6,-22.8,67.8,-14.6),
+  {name:'Central Park',type:'park',outline:[[-14.9,-8.5],[-4.65,-8.5],[-4.65,12],[-12.55,12.55],[-14.9,10.4]]},
+  block('Finance quarter','commercial',0.55,-8.25,17.4,0.1),
+  block('Downtown east offices','commercial',22.5,-8.25,35.3,0.1),
+  block('Downtown shopping streets','commercial',0.6,5.2,35,12),
+  block('Civic and cultural quarter','civic',-41.8,18.15,-19.5,29.1),
+  {name:'City Hall Square',type:'civic',outline:[[-14.9,18.15],[-4.4,18.15],[-4.7,29],[-14.8,29]]},
+  block('Coastal shopping centre','commercial',0.7,17.75,17.45,29.1),
+  block('Post Office neighborhood','civic',22.7,18.15,35.4,29.1),
+  block('Research campus','technology',40.7,-8.4,63.5,2.4),
+  block('Innovation campus','technology',40.75,6.8,63.4,15.2),
+  block('Workshop quarter','technology',40.6,20.05,63.5,29.1),
+  {name:'Lakeside Commons',type:'park',outline:[[-64,-48],[-58,-52],[-39,-52],[-31,-48],[-29,-39],[-30,-30],[-34,-27],[-63,-27],[-65,-31]]},
+  {name:'Harbor Promenade',type:'park',outline:[[-67,34],[-47,34],[-37,36],[-24,35],[-13,35],[1,37],[15,36],[24,37],[25,39],[-66,39]]},
+];
+
+export const lake = {
+  shore:[[-60,-39],[-58,-45],[-52,-48],[-46,-48.4],[-40,-46],[-36,-42],[-35,-37],[-37,-33],[-42,-32.2],[-47,-30.4],[-52,-32],[-57,-33]] as Point[],
+  path:[[-62,-39],[-60,-46],[-54,-50],[-46,-50.5],[-39,-48],[-33,-43],[-32,-37],[-34,-32],[-41,-30],[-46.8,-28.35],[-52,-29.6],[-59,-32]] as Point[],
+  dock:[-39.2,-32.55] as Point, dockAngle:0.58,
+  boats:[[-54,-39.4],[-45.4,-41.1]] as Point[],
+};
+export const lakeOutline:Point[]=lake.shore.flatMap((p,i,shoreline)=>{
+  const previous=shoreline[(i+shoreline.length-1)%shoreline.length],next=shoreline[(i+1)%shoreline.length];
+  const a=[(previous[0]+p[0])/2,(previous[1]+p[1])/2], b=[(next[0]+p[0])/2,(next[1]+p[1])/2];
+  return Array.from({length:6},(_,j):Point=>{
+    const t=j/6,u=1-t;
+    return [u*u*a[0]+2*u*t*p[0]+t*t*b[0],u*u*a[1]+2*u*t*p[1]+t*t*b[1]];
+  });
+});
+
+export const airport = {
+  grounds:{west:-21.2,east:66.5,north:-52.3,south:-29.1},
+  runway:{at:[23,-47] as Point,size:[81,5.55] as Point},
+  taxiway:[[[-13.3,-47],[-13.3,-40]],[[-13.3,-40],[60,-40]],[[60,-40],[60,-47]],[[43,-40],[43,-37]]] as [Point,Point][],
+  taxiLoop:[[-13.3,-40],[60,-40],[60,-47],[-13.3,-47]] as Point[],
+  apron:{at:[43,-37.4] as Point,size:[37,5.1] as Point},
+  terminal:{at:[5.5,-35.35],size:[26,6.8],angle:0,access:[5.5,-26.81]} satisfies Site,
+  tower:{at:[22.2,-35.85],size:[3.45,3.6],angle:0} satisfies Site,
+  hangars:[{at:[58.05,-34.7],size:[8.1,5.6],angle:0}] satisfies Site[],
+  parking:{at:[-13.5,-31.2] as Point,size:[10.7,3.35] as Point},
+  parkedPlane:[46,-37.65] as Point,
+};
+export const mall = {
+  building:{at:[8.95,22.25],size:[16.2,8.1],angle:0,access:[8.95,30.71]} satisfies Site,
+  grounds:{west:0.48,east:17.42,north:17.75,south:28.99},
+  parking:{at:[8.95,27.69] as Point,size:[16.4,2.5] as Point},
+  drives:[[[1.3,27.73],[1.3,31.5]],[[16.6,27.73],[16.6,31.5]]] as [Point,Point][],
+};
+
+export const coast = {
+  z:39.6,
+  shoreline:[[-73,41.35],[-59,40.7],[-52,39.2],[-43,39.25],[-37,40.3],[-23,39.6],[-14,39.85],[-2,41.1],[15,40.7],[23,39.6],[69,39.6],[73,40.2]] as Point[],
+  promenade:[[-70,39.6],[-58,39.1],[-52,37.75],[-43,37.75],[-37,38.8],[-23,38.45],[-14,38.55],[-2,39.75],[15,39.3],[23,38.3],[64,38.3]] as Point[],
+};
+
+export function shorelineZ(x:number) {
+  const line=coast.shoreline;
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1],b=line[i];
+    if(x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
+  }
+  return coast.z;
+}
+
+export const harbor = {
+  bounds:{west:25.4,east:68.3,north:33.7,south:57.55},
+  basin:[[28.5,39.6],[64.7,39.6],[65,51.1],[61.95,53.95],[52.65,53.95],[52.65,57],[40.5,57],[40.5,53.95],[31,53.95],[28.5,51]] as Point[],
+  // Fixed platforms sit outside the basin. The two arms leave a 12.15-unit mouth.
+  westArm:[[25.4,39.6],[28.5,39.6],[28.5,51],[31,53.95],[40.5,53.95],[40.5,56.5],[30,56.5],[25.4,52.4]] as Point[],
+  eastArm:[[64.7,39.6],[68.3,39.6],[68.3,52.5],[63.2,56.5],[52.65,56.5],[52.65,53.95],[61.95,53.95],[65,51.1]] as Point[],
+  pontoons:[
+    {at:[34.15,43.05] as Point,size:[1.0,6.9] as Point},
+    {at:[59.4,43.05] as Point,size:[1.0,6.9] as Point},
+    {at:[36.1,45.9] as Point,size:[4.0,0.78] as Point},
+    {at:[57.25,45.9] as Point,size:[4.4,0.78] as Point},
+  ],
+  yachtBeam:2.55,
+  fairway:[46.575,49] as Point,
+  entrance:[46.575,56.7] as Point,
+  sea:[46.575,61.45] as Point,
+  berths:[
+    {at:[38.0,42.55] as Point,heading:-Math.PI/2,length:4.7,beam:1.7,kind:'yacht',turn:[44.1,42.55] as Point},
+    {at:[55.1,42.55] as Point,heading:Math.PI/2,length:3.65,beam:1.27,kind:'motor',turn:[49.1,42.55] as Point},
+    {at:[38.25,48.1] as Point,heading:-Math.PI/2,length:2.9,beam:0.95,kind:'sail',turn:[44.3,48.1] as Point},
+    {at:[55.0,48.15] as Point,heading:Math.PI/2,length:2.85,beam:0.92,kind:'sail',turn:[49.4,48.15] as Point},
+  ],
+  office:{at:[59.1,54.92],size:[6.2,2.16],angle:Math.PI} satisfies Site,
+  warehouse:{at:[45.15,36.16],size:[9.15,4.25],angle:Math.PI,access:[45.15,33.98]} satisfies Site,
+  service:{at:[32.1,36.05],size:[5.5,4.05],angle:Math.PI,access:[32.1,33.98]} satisfies Site,
+  apron:{west:26.5,east:66.7,north:34.06,south:39.5},
+  cargoAt:[61.8,36.6] as Point,
+  buoys:[[40.85,57.5],[52.28,57.5]] as Point[],
+};
+
+export const groves:{at:Point;span:Point;count:number}[] = [
+  {at:[-61,-47],span:[4,3.1],count:5},{at:[-49,-51.9],span:[12,0.8],count:7},
+  {at:[-34.1,-48.1],span:[5.1,2.2],count:5},{at:[-31.8,-36.2],span:[0.67,8.2],count:6},
+  {at:[-52.7,-27.2],span:[15.3,0.6],count:6},{at:[-61.5,-31.35],span:[3.1,1.4],count:4},
+  {at:[-56.5,-7.8],span:[7,0.3],count:5},{at:[-57.5,25.75],span:[5.6,0.7],count:4},
+  {at:[-27,-21.3],span:[3.5,0.65],count:3},{at:[-12.45,-22.75],span:[3.2,0.75],count:3},
+  {at:[-13.4,-2.5],span:[0.75,10.2],count:6},{at:[-5.4,-1.9],span:[0.75,10.1],count:6},
+  {at:[-9.4,10.35],span:[8,0.85],count:5},{at:[-9.4,-6.35],span:[7.8,0.85],count:5},
+  {at:[10.15,-13.7],span:[17.2,0.45],count:8},{at:[51.7,-13.7],span:[17.9,0.45],count:8},
+  {at:[43,0.85],span:[3.15,0.35],count:4},{at:[59.95,15.55],span:[5.1,0.55],count:4},
+  {at:[-31.8,19],span:[8.2,0.5],count:5},{at:[-14.1,28.35],span:[2.15,0.5],count:3},
+  {at:[-43,36.6],span:[5.35,0.5],count:4},{at:[-19.3,37.85],span:[6.1,0.55],count:4},
+  {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[9,-51.0],span:[43,0.85],count:12},
+  {at:[35.05,-31.18],span:[13.4,0.55],count:6},
+];
+
+
+export const publicSpaces = {
+  westPlayground:{at:[-60.55,27.68] as Point,type:'playground'},
+  campusCourt:{at:[-28.4,-17.95] as Point,type:'court'},
+  civicGarden:{at:[-18.2,35.6] as Point,type:'garden'},
+  lakeShelters:[[-59.3,-46.25],[-34.2,-44.15]] as Point[],
+};
+export const streetFurniture = {
+  busStops:[[-29.2,13.2],[5.55,13.05],[29.9,-13.75],[-50.5,13.05]] as Point[],
+  signals:['market','central','research','forum','square','mall','exchange','shorePort'],
+  seasideBenches:[-67,-54.7,-45.8,-30,-12.3,0.8,17.3],
+  lakesideTables:[[-61.0,-34.75],[-48.25,-50.25],[-33.2,-34.6]] as Point[],
+  parkedCars:[[-58.8,8.02],[-26.95,8.01],[-25.1,28.78],[25.4,28.78],[44.8,28.78],[59.45,33.75],[30.05,34.5]] as Point[],
+};
+
+export const walks:Point[][] = [
+  [[-54.4,5.34],[-49,5.34],[-46.4,5.34]],
+  [[-9.42,-8.5],[-9.42,11.7],[-6.3,12.19]],
+  [[-14,2.38],[-5,2.38]],
+  [[-22.3,-23.5],[-20.15,-23.5],[-12.4,-23.5],[-10,-22.8]],
+  [[9,26.01],[9,30.71]],
+  [[33.1,38.47],[46,38.47],[61.45,38.47]],
+];
+export const trafficLoops = [
+  ['westEdge','maple','housing','museum','shoreMuseum','shoreWest','westSouth','westClose'],
+  ['westEdge','westNorth','westTurn','lakeGate','campusGate','campus','maple'],
+  ['campusGate','airportMid','airportEast','research','central','market','elm','campus'],
+  ['market','central','downtownMid','mall','square','downtownWest'],
+  ['downtownMid','techTop','techEnd','worksEnd','worksTop','exchange','mall'],
+  ['square','mall','exchange','worksTop','shorePort','shoreMall','shoreMarket'],
+  ['elm','market','downtownWest','square','forum','library'],
+  ['research','eastEdge','techEnd','techTop'],
+];
