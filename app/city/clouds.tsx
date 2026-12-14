@@ -1,87 +1,109 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CanvasTexture, Color, Group, SRGBColorSpace } from 'three';
-
-import { limits } from './master-plan';
+import { Color, Vector2 } from 'three';
+import { coast, limits, type Point } from './master-plan';
 
 const perimeter=limits.clouds;
-const across=Array.from({length:12},(_,i)=>perimeter.west+i*(perimeter.east-perimeter.west)/11);
-const north=across.map((x,i)=>({x,z:perimeter.north+Math.sin(i*2.9)*1.55,w:26+i%3*2.5,d:14+i%2*2.6,turn:i*0.19}));
-const sides=Array.from({length:9},(_,i)=>perimeter.north+8+i*13.8).flatMap((z,i)=>[-1,1].map(side=>({x:side*(perimeter.east+Math.cos(i*1.65)*1.65),z,w:19+i%2*4,d:23+i%3*3,turn:Math.PI/2+i*.16+side*.21})));
-const shore=across.map((x,i)=>({x,z:perimeter.south+Math.sin(i*1.43)*1.35,w:27+i%3*3,d:11+i%2*4,turn:i*0.19}));
-const banks=[...north,...sides,...shore];
-const veilVertex=`
-  varying vec2 mapPoint;
+const coastProfile:Point[]=[[limits.geometry.west,coast.z],...coast.shoreline,[limits.geometry.east,coast.z]];
+const glsl=(value:number)=>value.toFixed(3);
+const coastSegments=coastProfile.slice(1).map(([x,z],i)=>{
+  const [startX,startZ]=coastProfile[i];
+  return `if (x <= ${glsl(x)}) return mix(${glsl(startZ)}, ${glsl(z)}, clamp((x - (${glsl(startX)})) / ${glsl(x-startX)}, 0.0, 1.0));`;
+}).join(' ');
+
+const vertexShader=`
+  varying vec3 worldPoint;
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
-    mapPoint = world.xz;
+    worldPoint = world.xyz;
     gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
-const veilFragment=`
-  varying vec2 mapPoint;
-  uniform vec3 tone;
-  uniform float strength;
+
+const fragmentShader=`
+  varying vec3 worldPoint;
+  uniform vec3 cloudLight;
+  uniform vec3 cloudShade;
+  uniform vec2 drift;
+
+  // Coherent variation across the whole bank keeps adjacent lobes connected.
+  float hash(vec2 cell) {
+    return fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+  }
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 blend = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), blend.x),
+      mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), blend.x), blend.y);
+  }
+  float shoreAt(float x) {
+    ${coastSegments}
+    return ${glsl(coast.z)};
+  }
+  float roundedUnion(float a, float b) {
+    float h = max(9.0 - abs(a - b), 0.0) / 9.0;
+    return max(a, b) + h * h * 2.25;
+  }
+  float boundary(vec2 p) {
+    float north = ${glsl(perimeter.north)} - p.y;
+    float side = abs(p.x) - ${glsl(perimeter.east)};
+    return roundedUnion(north, side);
+  }
+  float billows(vec2 p) {
+    vec2 bend = vec2(noise(p * 0.071), noise(p * 0.064 + 19.0)) - 0.5;
+    vec2 warped = p + bend * 8.0;
+    return noise(warped * 0.115) * 0.56
+      + noise(warped * 0.23 + 12.0) * 0.30
+      + noise(warped * 0.49 - 11.0) * 0.14;
+  }
+
   void main() {
-    vec2 p = mapPoint;
-    float edge = max(max(abs(p.x)-${perimeter.east.toFixed(1)}, -p.y-${(-perimeter.north).toFixed(1)}), p.y-${perimeter.south.toFixed(1)});
-    edge += 1.3 * sin(p.x * 0.19 + p.y * 0.15);
-    float alpha = smoothstep(-4.3, 14.5, edge) * strength;
-    gl_FragColor = vec4(tone, alpha);
+    // Assess coverage at the ground point behind the cloud, independent of camera angle.
+    vec3 forward = vec3(-viewMatrix[0][2], -viewMatrix[1][2], -viewMatrix[2][2]);
+    vec2 ground = worldPoint.xz - forward.xz * worldPoint.y / forward.y;
+    float edge = boundary(ground);
+    if (edge < -10.0) discard;
+
+    vec2 p = ground + drift;
+    float waterDistance = ground.y - shoreAt(ground.x);
+    float seaWisps = 1.0 - smoothstep(1.0, 23.0 + 10.0 * noise(p * 0.044), waterDistance);
+    float sideOnly = smoothstep(66.0, 82.0, abs(ground.x));
+    float oceanWeight = smoothstep(-2.0, 10.0, waterDistance);
+    float coastalFade = mix(1.0, seaWisps * sideOnly, oceanWeight);
+
+    float texture = billows(p);
+    float broad = noise(p * 0.044 + 7.0);
+    float scallop = (texture - 0.5) * 18.0 + (broad - 0.5) * 13.0;
+    float puffs = smoothstep(-5.5, 10.0, edge + scallop);
+    float body = smoothstep(6.0, 24.0, edge + (broad - 0.5) * 8.0);
+    float opacity = mix(puffs * 0.94, 1.0, body) * coastalFade;
+    opacity *= smoothstep(-10.0, -5.5, edge);
+    if (opacity < 0.002) discard;
+
+    float lit = billows(p + vec2(-2.6, -3.1));
+    float relief = clamp(0.46 + (texture - lit) * 1.85 + texture * 0.25, 0.0, 1.0);
+    vec3 color = mix(cloudShade, cloudLight, smoothstep(0.1, 0.85, relief));
+    gl_FragColor = vec4(color, opacity);
     #include <colorspace_fragment>
   }
 `;
 
-function cloudTexture(seed:number) {
-  const canvas=document.createElement('canvas');
-  canvas.width=400;canvas.height=280;
-  const ctx=canvas.getContext('2d')!;
-  const puff=(x:number,y:number,r:number,opacity:number)=>{
-    const gradient=ctx.createRadialGradient(x-r*0.12,y-r*0.17,r*0.1,x,y,r);
-    gradient.addColorStop(0,`rgba(255,255,248,${opacity})`);
-    gradient.addColorStop(0.42,`rgba(246,252,246,${opacity*0.95})`);
-    gradient.addColorStop(0.72,`rgba(210,231,228,${opacity*0.46})`);
-    gradient.addColorStop(1,'rgba(205,230,228,0)');
-    ctx.fillStyle=gradient;
-    ctx.fillRect(x-r,y-r,r*2,r*2);
-  };
-  puff(198,140,132,0.61);
-  for(let i=0;i<23;i++){
-    const t=i*2.39996+seed*2.7;
-    const spread=0.22+(i%7)/9;
-    const x=200+Math.cos(t)*124*spread;
-    const y=140+Math.sin(t)*79*spread;
-    puff(x,y,28+(i*13+seed*9)%47,0.21+(i%5)*0.09);
-  }
-  const texture=new CanvasTexture(canvas);
-  texture.colorSpace=SRGBColorSpace;
-  return texture;
-}
-
 export function BoundaryClouds({night,motion}:{night:boolean;motion:boolean}) {
-  const layer=useRef<Group>(null);
-  const veil=useMemo(()=>({tone:{value:new Color(night?'#2b465c':'#d7e3d3')},strength:{value:night?0.8:0.83}}),[night]);
-  const maps=useMemo(()=>[cloudTexture(1),cloudTexture(4),cloudTexture(7)],[]);
-  useEffect(()=>()=>maps.forEach(map=>map.dispose()),[maps]);
+  const uniforms=useMemo(()=>({
+    cloudLight:{value:new Color(night?'#9bb7cc':'#fffdf5')},
+    cloudShade:{value:new Color(night?'#3e596f':'#adbfcb')},
+    drift:{value:new Vector2()},
+  }),[night]);
+
   useFrame(({clock})=>{
-    if(layer.current&&motion){
-      layer.current.position.x=Math.sin(clock.elapsedTime*0.15)*0.58;
-      layer.current.position.z=Math.cos(clock.elapsedTime*0.12)*0.47;
-    }
+    uniforms.drift.value.set(motion?Math.sin(clock.elapsedTime*0.12)*1.65:0,
+      motion?Math.sin(clock.elapsedTime*0.085)*1.18:0);
   });
-  return <>
-    <mesh position={[0,7.9,0]} rotation={[-Math.PI/2,0,0]} renderOrder={1} raycast={()=>null}>
-      <planeGeometry args={[260,250]}/><shaderMaterial uniforms={veil} vertexShader={veilVertex} fragmentShader={veilFragment} transparent depthWrite={false}/>
-    </mesh>
-    <group ref={layer}>
-    {banks.map(({x,z,w,d,turn},i)=><group key={x+':'+z} position={[x,3+i%3*0.43,z]} rotation={[0,turn,0]}>
-      <mesh rotation={[-Math.PI/2,0,0]} renderOrder={2} raycast={()=>null}>
-        <planeGeometry args={[w,d]}/><meshBasicMaterial map={maps[i%maps.length]} color={night?'#7b9db2':'#f0f6e9'} opacity={night?0.64:0.84} transparent depthWrite={false} toneMapped={false}/>
-      </mesh>
-      <mesh position={[1.4,0.65,-1.65]} rotation={[-Math.PI/2,0,0.28]} renderOrder={3} raycast={()=>null}>
-        <planeGeometry args={[w*0.8,d*0.79]}/><meshBasicMaterial map={maps[(i+1)%maps.length]} color={night?'#8ca8b9':'#fffcf0'} opacity={night?0.55:0.69} transparent depthWrite={false} toneMapped={false}/>
-      </mesh>
-    </group>)}
-    </group>
-  </>;
+
+  return <mesh position={[0,15,0]} rotation={[-Math.PI/2,0,0]} renderOrder={3} raycast={()=>null}>
+    <planeGeometry args={[300,300]}/>
+    <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader}
+      transparent depthWrite={false} toneMapped={false}/>
+  </mesh>;
 }
