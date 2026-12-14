@@ -1,3 +1,4 @@
+import clipping, { type Polygon } from 'polygon-clipping';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, Group, MathUtils, SRGBColorSpace } from 'three';
@@ -16,8 +17,17 @@ const lakeBank=[[shoreRing,lakeOutline]];
 const lakeLoop=[...lake.path,lake.path[0],lake.path[1]];
 const lakePath=lakeLoop.slice(0,-1).map((a,i)=>[strip([a,lakeLoop[i+1]],0.58)]);
 const airportGround=[[rectangle(airport.grounds)]];
-const taxiSurfaces=airport.taxiway.map(([a,b])=>[strip([a,b],1.69)]);
-const taxiMarkings=airport.taxiway.map(([a,b])=>[strip([a,b],0.055)]);
+function airportRectangle({at:[x,z],size:[w,d]}:{at:Point;size:Point}):Polygon {
+  return [rectangle({west:x-w/2,east:x+w/2,north:z-d/2,south:z+d/2}).map(([px,pz])=>[px,pz])];
+}
+function taxiStrips(width:number) {
+  const [first,...rest]:Polygon[]=airport.taxiway.map(points=>[strip(points,width).map(([x,z])=>[x,z])]);
+  return clipping.union(first,...rest);
+}
+const runwayOutline=airportRectangle(airport.runway);
+const taxiSurfaces=clipping.difference(taxiStrips(1.69),runwayOutline);
+const apronSurface=clipping.difference(airportRectangle(airport.apron),taxiSurfaces);
+const taxiMarkings=clipping.difference(taxiStrips(0.055),runwayOutline);
 const turf='#81986c',water='#589ba6';
 
 export function FlatTerrain() {
@@ -138,18 +148,18 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
   const park=airport.parking;
   return <>
     <PlanSurface polygons={airportGround} color={turf} y={0.037}/>
+    <PlanSurface polygons={apronSurface} color="#a4a89b" y={0.075}/>
     <PlanSurface polygons={taxiSurfaces} color="#656e6d" y={0.075}/>
     <PlanSurface polygons={taxiMarkings} color="#dac183" y={0.109}/>
     <InfrastructureSign text="09" x={runwayWest+4.12} y={0.133} z={runway.at[1]} width={1.45} height={0.99} ground angle={Math.PI/2}/>
     <InfrastructureSign text="27" x={runwayEast-4.12} y={0.133} z={runway.at[1]} width={1.45} height={0.99} ground angle={-Math.PI/2}/>
     <StaticGeometry>
       <Block x={runway.at[0]} z={runway.at[1]} y={0.094} w={runway.size[0]} d={runway.size[1]} h={0.02} c="#485354" shadow={false}/>
-      <Block x={airport.apron.at[0]} z={airport.apron.at[1]} y={0.049} w={airport.apron.size[0]} d={airport.apron.size[1]} h={0.052} c="#a4a89b" shadow={false}/>
       <Block x={airport.parking.at[0]} z={airport.parking.at[1]} y={0.057} w={airport.parking.size[0]} d={airport.parking.size[1]} h={0.042} c="#717a76" shadow={false}/>
       {Array.from({length:Math.floor((runway.size[0]-12)/2.31)},(_,i)=><Block key={i} x={runwayWest+6.7+i*2.31} z={runway.at[1]} y={0.112} w={0.9} h={0.014} d={0.093} c="#ece5cc" shadow={false}/>)}
       {[-1,1].flatMap(s=>Array.from({length:8},(_,i)=><Block key={s+':'+i} x={runway.at[0]+s*(runway.size[0]/2-1.15)} z={runway.at[1]+(i-3.5)*0.45} y={0.117} w={1.34} h={0.018} d={0.13} c="#efe8ce" shadow={false}/>))}
       {[-1,1].map(s=><Block key={s} x={runway.at[0]} z={runway.at[1]+s*(edge-0.15)} y={0.112} w={runway.size[0]-0.32} h={0.013} d={0.079} c="#c7c5ad" shadow={false}/>)}
-      {[-1,1].flatMap(s=>Array.from({length:24},(_,i)=><Block key={s+':'+i} x={28+i*1.47} z={runway.at[1]+s*2.62} y={0.142} w={0.077} h={0.083} d={0.085} c="#e8d29c" shadow={false}/>))}
+      {[-1,1].flatMap(s=>Array.from({length:Math.floor(runway.size[0]/1.61)},(_,i)=><Block key={s+':'+i} x={runwayWest+0.82+i*1.61} z={runway.at[1]+s*(edge+0.11)} y={0.142} w={0.077} h={0.083} d={0.085} c="#e8d29c" shadow={false}/>))}
       {airport.taxiway.flatMap(([a,b],i)=>Array.from({length:Math.max(1,Math.floor(distance(a,b)/1.5))},(_,j)=>{
         const t=(j+0.25)/Math.max(1,Math.floor(distance(a,b)/1.5));
         return <Block key={i+':'+j} x={MathUtils.lerp(a[0],b[0],t)+(a[0]===b[0]?0.9:0)} z={MathUtils.lerp(a[1],b[1],t)+(a[1]===b[1]?0.9:0)}

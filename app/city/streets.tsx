@@ -27,6 +27,26 @@ const curbs=mergeStreets(true);
 const streetAsphalt=mergeStreets(false);
 const driveways:Polygon[]=mall.drives.map(points=>[ring(strip(points,1.53))]);
 const asphalt=clipping.union(streetAsphalt,...driveways);
+// Test the final paved surface, including junctions, curves and mall driveways.
+export function clearsRoadway(x:number,z:number,radius:number) {
+  for(const polygon of asphalt){
+    let paved=false;
+    for(const ring of polygon){
+      let inside=false;
+      for(let i=1;i<ring.length;i++){
+        const [ax,az]=ring[i-1],[bx,bz]=ring[i];
+        if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside;
+        const dx=bx-ax,dz=bz-az;
+        const along=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));
+        if((x-ax-along*dx)**2+(z-az-along*dz)**2<radius**2)return false;
+      }
+      if(inside)paved=!paved;
+    }
+    if(paved)return false;
+  }
+  return true;
+}
+
 const sidewalks=clipping.difference(curbs,asphalt);
 const connections=[...walks];
 const accessSites:Site[]=[...Object.values(landmarks),airport.terminal,harbor.warehouse,harbor.service];
