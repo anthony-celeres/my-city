@@ -142,6 +142,28 @@ export const support:Support[] = [
   {at:[30.45,9.03],kind:'urban',variant:2},
   {at:[43.2,10.8],kind:'urban',variant:4},
   {at:[60.8,-3.8],kind:'urban',variant:1},
+  // West edge (inside city boundary, west of west road)
+  {at:[-70.75,-46],kind:'cottage',variant:1,angle:Math.PI/2},
+  {at:[-70.75,-39],kind:'mews',variant:2,angle:Math.PI/2},
+  {at:[-70.75,-32],kind:'cottage',variant:3,angle:Math.PI/2},
+  {at:[-70.75,-25],kind:'storefront',variant:0,angle:Math.PI/2},
+  {at:[-70.75,-18],kind:'cottage',variant:4,angle:Math.PI/2},
+  {at:[-70.75,-5.5],kind:'cottage',variant:0,angle:Math.PI/2},
+  {at:[-70.75,0.5],kind:'mews',variant:1,angle:Math.PI/2},
+  {at:[-70.75,10.2],kind:'storefront',variant:2,angle:Math.PI/2},
+  {at:[-70.75,20.5],kind:'cottage',variant:2,angle:Math.PI/2},
+  {at:[-70.75,26.5],kind:'mews',variant:3,angle:Math.PI/2},
+  // East edge (inside city boundary, east of airport and east road)
+  {at:[69.8,-49],kind:'storefront',variant:0,angle:-Math.PI/2},
+  {at:[69.8,-42.5],kind:'cottage',variant:2,angle:-Math.PI/2},
+  {at:[69.8,-36],kind:'mews',variant:4,angle:-Math.PI/2},
+  {at:[70.75,-18.7],kind:'storefront',variant:1,angle:-Math.PI/2},
+  {at:[70.75,-5.4],kind:'storefront',variant:3,angle:-Math.PI/2},
+  {at:[70.75,-0.4],kind:'mews',variant:0,angle:-Math.PI/2},
+  {at:[70.75,9.0],kind:'cottage',variant:2,angle:-Math.PI/2},
+  {at:[70.75,13.6],kind:'storefront',variant:4,angle:-Math.PI/2},
+  {at:[70.75,22.6],kind:'mews',variant:2,angle:-Math.PI/2},
+  {at:[70.75,26.6],kind:'cottage',variant:1,angle:-Math.PI/2},
 ];
 
 type Parcel = { name:string; type:'residential'|'academic'|'commercial'|'technology'|'civic'|'park'; outline:Point[] };
@@ -319,22 +341,64 @@ export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
 ];
 
 const residentialBackdrop:SupportKind[]=['cottage','mews','cottage','apartments','townhouse','storefront'];
+const residentialCompact:SupportKind[]=['cottage','mews','townhouse','storefront','urban','cafe'];
 const commercialBackdrop:SupportKind[]=['urban','retail','mixed','cafe','office','apartments'];
+const commercialCompact:SupportKind[]=['cottage','storefront','cafe','mews','cottage','storefront'];
+const westRows=[-51.2,-41.5,-34.2,-26.5,-19.0,-5.2,0.8,9.96,21.2,26.4,36.5];
+const eastRows=[-51.2,-42.5,-34.5,-18.75,-5.4,-0.4,8.85,13.75,22.35,26.75,36.5];
 export const backgroundBuildings:Support[] = [
-  ...[-94,-78.2,78.2,93].flatMap((x,column)=>
-    [-49,-36,-19,-3,11,24].map((z,row):Support=>({
-      at:[column===2?77.3:x+(row%2===0?0.5:-0.75),x<0&&row===4?9.95:x>0&&row===2?-18.75:z+(column%2===0?0.9:-0.8)],
-      kind:x<0&&row===4?'mews':(x<0?residentialBackdrop:commercialBackdrop)[(column+row)%6],
+  // West side columns (-77.3, -89.5, -95.5, -107.75)
+  ...[-77.3,-107.75].flatMap((x,column)=>
+    westRows.map((z,row):Support=>({
+      at:[column===0?x+(row%2===0?0.35:-0.45):x,z],
+      kind:z>33?'cafe':Math.abs(z-9.96)<0.5?'mews':(row<5?residentialBackdrop:residentialCompact)[(column*3+row)%6],
       variant:(column*2+row)%5,
       angle:column%2===0?0:Math.PI,
     })),
   ),
-  ...[-94,-76,-64,-47,-37,-15,-4,22,34,58,69,94].flatMap((x,column)=>
-    [-58.9,-74,-91].map((z,row):Support=>({
-      at:[x,row===0?z:z+(column%2===0?0.25:-0.65)],
-      kind:(x<-24?residentialBackdrop:commercialBackdrop)[(column+2*row)%6],
+  ...[-89.5,-95.5].flatMap((x,column)=>
+    westRows.map((z,row):Support=>({
+      at:[x,z],
+      kind:z>33?'mews':Math.abs(z-9.96)<0.5?'mews':residentialCompact[(column*2+row+1)%6],
+      variant:(column*3+row)%5,
+      angle:Math.abs(z-9.96)<0.5?0:column%2===0?Math.PI/2:-Math.PI/2,
+    })),
+  ),
+  // East side columns (77.3, 89.5, 95.5, 107.75)
+  ...[77.3,107.75].flatMap((x,column)=>
+    eastRows.map((z,row):Support=>({
+      at:[column===0?x+(row%2===0?-0.35:0.45):x,z],
+      kind:z>33?'cafe':row<4?commercialBackdrop[(column*2+row)%6]:commercialCompact[(column*3+row)%6],
+      variant:(column*2+row+1)%5,
+      angle:column%2===0?Math.PI:0,
+    })),
+  ),
+  ...[89.5,95.5].flatMap((x,column)=>
+    eastRows.map((z,row):Support=>{
+      const kind=z>33?'storefront':commercialCompact[(column*2+row+2)%6];
+      return {
+        at:[x,z],
+        kind,
+        variant:(column*3+row+1)%5,
+        angle:kind==='cafe'?0:column%2===0?-Math.PI/2:Math.PI/2,
+      };
+    }),
+  ),
+  // North edge rows (dense fill across all northern blocks)
+  ...[-107.75,-77.5,-70,-62.5,-49.5,-40.8,-32.2,-18.5,-10.5,-2.5,5.5,18,26,34,42,54,62,70,77.6,107.75].flatMap((x,column)=>
+    [-58.9,-72.2,-78.2,-91].map((z,row):Support=>({
+      at:[x,z+(row===0||row===3?(column%2===0?0.3:-0.3):0)],
+      kind:(x<-24?residentialCompact:commercialCompact)[(column+2*row)%6],
       variant:(2*column+row)%5,
       angle:row%2===0?0:Math.PI,
+    })),
+  ),
+  ...[-95.5,-89.5,89.5,95.5].flatMap((x,column)=>
+    [-58.9,-72.2,-78.2,-91].map((z,row):Support=>({
+      at:[x,z],
+      kind:(x<0?residentialCompact:commercialCompact)[(column+row+1)%6],
+      variant:(column*3+row)%5,
+      angle:0,
     })),
   ),
 ];
