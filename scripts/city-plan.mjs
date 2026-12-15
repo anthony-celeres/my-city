@@ -67,7 +67,7 @@ const roadClearance=roadSegments.flat().map(({a,b,road})=>{
   return {name:road.from+'–'+road.to,poly:[[a[0]+p[0],a[1]+p[1]],[b[0]+p[0],b[1]+p[1]],[b[0]-p[0],b[1]-p[1]],[a[0]-p[0],a[1]-p[1]]]};
 });
 for(const [i,s] of sites.entries()){
-  if(!s.poly.every(p=>inBounds(p,limits.city)))failures.push('Outside city: '+s.name);
+  if(!s.poly.every(p=>inBounds(p,s.name.startsWith('airport')?limits.view:limits.city)))failures.push('Outside city: '+s.name);
   for(const r of roadClearance)if(overlaps(s.poly,r.poly))failures.push('Street setback: '+s.name+' / '+r.name);
   for(const t of sites.slice(i+1))if(overlaps(s.poly,t.poly))failures.push('Building overlap: '+s.name+' / '+t.name);
 }
@@ -84,7 +84,7 @@ for(const [id,s] of Object.entries({...landmarks,terminal:airport.terminal,mall:
 }
 const security=polyRect(airport.grounds);
 for(const p of [...footprint(airport.runway),...footprint(airport.apron),...footprint(airport.parking),...airport.taxiway.flat()]){
-  if(!inBounds(p,airport.grounds)||!inBounds(p,limits.city))failures.push('Airport infrastructure outside its grounds');
+  if(!inBounds(p,airport.grounds)||!inBounds(p,limits.view))failures.push('Airport infrastructure outside its grounds');
 }
 for(const r of roadClearance)if(overlaps(r.poly,security))failures.push('Street crosses airport grounds: '+r.name);
 for(const s of sites.filter(s=>!s.name.startsWith('airport')))if(overlaps(s.poly,security))failures.push('Airport encroachment: '+s.name);

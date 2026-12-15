@@ -261,7 +261,7 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
 type MapLabel = { id:string; name:string; x:number; y:number; z:number; kind:'poi'|'street'; tone?:string };
 const mapLabels:readonly MapLabel[] = [
   // Non-functional city POIs (Google Maps style)
-  {id:'airport',name:'Celeres Int’l Airport',x:28,y:3.6,z:-84.0,kind:'poi',tone:'#8fc6d6'},
+  {id:'airport',name:'Celeres Int’l Airport',x:62,y:3.6,z:-84.0,kind:'poi',tone:'#8fc6d6'},
   {id:'stadium',name:'Celeres Stadium',x:-52.0,y:6.5,z:-80.0,kind:'poi',tone:'#9ad489'},
   {id:'monument',name:'Celeres Sky Tower',x:18,y:2.8,z:-15.2,kind:'poi',tone:'#e0b960'},
   {id:'mall',name:'Bayfront Mall',x:1.4,y:4.0,z:22.25,kind:'poi',tone:'#e6bd76'},
