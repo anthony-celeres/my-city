@@ -72,15 +72,15 @@ function House() {
   // Mounted at angle=Math.PI: local +X = world West (Left), local -X = world East (Right),
   // local +Z = world North (Top), local -Z = world South (Bottom).
   // Inverted-L (┌) plan: Top horizontal wing along +Z (spanning West→East) + Left vertical wing along +X (spanning North→South).
-  const concrete='#dce0df', obsidian='#252c31', slateSteel='#38444a', walnut='#4d3a2c', gunmetal='#6e7d85', smokedGlass='#477883', pool='#2d99a8';
+  const concrete='#dfd8c8', obsidian='#3b4b52', slateSteel='#4f636b', walnut='#735844', gunmetal='#8c9899', smokedGlass='#477783', pool='#5eaab4';
   return <group scale={[0.78,0.85,0.78]}>
-    {/* Inverted-L Basalt & Concrete Estate Platform (scaled to 12.8 x 9.4) */}
+    {/* Inverted-L Limestone & Slate Estate Platform (scaled to 12.8 x 9.4) */}
     {/* Top horizontal terrace (+Z) */}
-    <Block x={0} y={0.2} z={2.6} w={16.2} h={0.36} d={6.4} c="#8e9491"/>
+    <Block x={0} y={0.2} z={2.6} w={16.2} h={0.36} d={6.4} c="#b5ae9d"/>
     {/* Left vertical terrace (+X, extending south toward lake) */}
-    <Block x={4.3} y={0.2} z={-1.8} w={7.6} h={0.36} d={8.0} c="#8e9491"/>
+    <Block x={4.3} y={0.2} z={-1.8} w={7.6} h={0.36} d={8.0} c="#b5ae9d"/>
     {/* Inner courtyard stone deck overlooking the lake (world South-East) */}
-    <Block x={-2.8} y={0.16} z={-2.4} w={9.2} h={0.28} d={5.6} c="#a5aba8"/>
+    <Block x={-2.8} y={0.16} z={-2.4} w={9.2} h={0.28} d={5.6} c="#c8c0ad"/>
 
     {/* === TOP HORIZONTAL WING (spanning Left → Right along North Pkwy, local +Z) === */}
     {/* Ground floor pavilion */}
@@ -105,7 +105,7 @@ function House() {
     {/* Floating Top-Wing Roof & Rooftop Lounge */}
     <Block x={-0.4} y={5.18} z={2.45} w={14.6} h={0.26} d={4.8} c={obsidian}/>
     <Block x={-0.4} y={5.34} z={2.45} w={14.72} h={0.08} d={4.92} c={gunmetal}/>
-    <Block x={-4.0} y={5.38} z={2.45} w={4.4} h={0.12} d={3.1} c="#56784c"/>
+    <Block x={-4.0} y={5.38} z={2.45} w={4.4} h={0.12} d={3.1} c="#78965f"/>
     <Block x={2.0} y={5.4} z={2.45} w={5.2} h={0.1} d={3.2} c={walnut}/>
     {/* Dark Steel Rooftop Pergola */}
     {[-0.8,0,0.8].map(dz=><Block key={dz} x={2.0} y={6.0} z={2.45+dz*1.25} w={4.8} h={0.09} d={0.12} c={obsidian}/>)}
@@ -124,7 +124,7 @@ function House() {
     <Block x={2.68} y={3.92} z={-2.0} w={0.14} h={1.58} d={5.2} c={smokedGlass} shadow={false}/>
     <Block x={4.8} y={5.04} z={-2.0} w={4.9} h={0.24} d={6.6} c={obsidian}/>
     <Block x={4.8} y={5.2} z={-2.0} w={5.02} h={0.08} d={6.72} c={gunmetal}/>
-    <Block x={4.8} y={5.25} z={-2.2} w={3.2} h={0.1} d={4.6} c="#56784c"/>
+    <Block x={4.8} y={5.25} z={-2.2} w={3.2} h={0.1} d={4.6} c="#78965f"/>
 
     {/* === INNER COURTYARD: L-Shaped Dark-Basalt Infinity Pool & Walnut Deck Overlooking Lake === */}
     <Block x={-2.6} y={0.38} z={-1.6} w={8.2} h={0.16} d={2.6} c={obsidian}/>
@@ -138,11 +138,11 @@ function House() {
     <Round x={-1.8} z={-4.1} y={0.42} r={0.52} h={0.22} c={obsidian} s={12}/>
     <Round x={-1.8} z={-4.1} y={0.54} r={0.32} h={0.06} c="#d97a45" s={10}/>
 
-    {/* Motor Court along North Pkwy (+Z) with Matte-Black Sports Coupe */}
-    <Block x={-4.8} y={0.39} z={5.25} w={4.4} h={0.06} d={1.25} c="#636b6e" shadow={false}/>
+    {/* Motor Court along North Pkwy (+Z) with Slate Sports Coupe */}
+    <Block x={-4.8} y={0.39} z={5.25} w={4.4} h={0.06} d={1.25} c="#9e988a" shadow={false}/>
     <group position={[-4.8,0.43,5.25]} rotation={[0,Math.PI/2,0]}>
-      <Block y={0.18} w={0.82} h={0.24} d={1.68} c="#1c2226"/>
-      <Block y={0.34} z={-0.1} w={0.66} h={0.2} d={0.78} c="#477883"/>
+      <Block y={0.18} w={0.82} h={0.24} d={1.68} c="#3b4b52"/>
+      <Block y={0.34} z={-0.1} w={0.66} h={0.2} d={0.78} c="#477783"/>
     </group>
   </group>;
 }
@@ -253,27 +253,29 @@ function Tech({kind}:{kind:'innovation'|'lab'|'office'}) {
     <Block y={0.17} w={kind==='office'?13.6:9.3} h={0.3} d={kind==='office'?9.6:6.7} c="#a3a39a"/>
     {kind==='office'?<>
       {/* Grand Corporate Headquarters Supertall (13.6 x 9.6 footprint, soaring to y = 19.6!) */}
-      {/* Wide 2-story marble & glass podium */}
-      <Curtain w={12.4} d={8.2} h={2.3} tint="#3b6e82" frame="#ebe4d1" floors={2}/>
+      {/* Wide 2-story limestone & sea-glass podium */}
+      <Curtain w={12.4} d={8.2} h={2.3} tint="#477783" frame="#e8e0cc" floors={2}/>
       {/* Flanking executive mid-rise wings */}
-      <Curtain x={-3.95} z={-0.3} w={3.8} d={6.2} h={7.4} base={2.65} tint="#2c5b73" frame="#e0d6be" floors={6}/>
-      <Curtain x={3.95} z={-0.3} w={3.8} d={6.2} h={7.4} base={2.65} tint="#2c5b73" frame="#e0d6be" floors={6}/>
-      <Block x={-3.95} z={-0.3} y={10.18} w={3.2} h={0.14} d={5.4} c="#6d9358"/>
-      <Block x={3.95} z={-0.3} y={10.18} w={3.2} h={0.14} d={5.4} c="#6d9358"/>
+      <Curtain x={-3.95} z={-0.3} w={3.8} d={6.2} h={7.4} base={2.65} tint="#4d7782" frame="#dfd6be" floors={6}/>
+      <Curtain x={3.95} z={-0.3} w={3.8} d={6.2} h={7.4} base={2.65} tint="#4d7782" frame="#dfd6be" floors={6}/>
+      <Block x={-3.95} z={-0.3} y={10.18} w={3.2} h={0.14} d={5.4} c="#7a9862"/>
+      <Block x={3.95} z={-0.3} y={10.18} w={3.2} h={0.14} d={5.4} c="#7a9862"/>
       {/* Central monumental supertall core tower */}
-      <Curtain x={0} z={-0.35} w={5.8} d={5.8} h={10.4} base={2.65} tint="#234d64" frame="#e6dac0" floors={8}/>
-      <Curtain x={0} z={-0.35} w={4.3} d={4.3} h={3.6} base={13.05} tint="#1f4459" frame="#e6dac0" floors={3}/>
-      {/* Sculpted champagne-gold illuminated penthouse crown & towering spire */}
-      <Block y={17.05} z={-0.35} w={3.25} h={0.78} d={3.25} c="#f7cf88"/>
-      <Block y={17.55} z={-0.35} w={3.55} h={0.22} d={3.55} c="#d9b057"/>
-      <Block y={18.0} z={-0.35} w={1.95} h={0.68} d={1.95} c="#d9b057"/>
-      <Round y={19.65} z={-0.35} r={0.08} r2={0.2} h={2.9} c="#f0cc75" s={8}/>
-      {/* Full-height golden architectural vertical ribs */}
-      {[-2.92,2.92].flatMap(x=>[-3.25,2.55].map(z=><Block key={x+':'+z} x={x} z={z} y={7.9} w={0.24} h={10.6} d={0.24} c="#d9b057"/>))}
+      <Curtain x={0} z={-0.35} w={5.8} d={5.8} h={10.4} base={2.65} tint="#3e6773" frame="#e6dec9" floors={8}/>
+      <Curtain x={0} z={-0.35} w={4.3} d={4.3} h={3.6} base={13.05} tint="#385f6b" frame="#e6dec9" floors={3}/>
+      {/* Refined limestone & slate-teal penthouse crown with subtle illuminated skylight & spire */}
+      <Block y={17.02} z={-0.35} w={3.35} h={0.72} d={3.35} c="#4b6873"/>
+      <Block y={17.02} z={-0.35} w={3.42} h={0.22} d={3.42} c="#f7cf88" shadow={false}/>
+      <Block y={17.48} z={-0.35} w={3.65} h={0.2} d={3.65} c="#e6dec9"/>
+      <Block y={17.92} z={-0.35} w={2.05} h={0.65} d={2.05} c="#dfd6be"/>
+      <Block y={18.3} z={-0.35} w={2.2} h={0.12} d={2.2} c="#4b6873"/>
+      <Round y={19.65} z={-0.35} r={0.08} r2={0.2} h={2.7} c="#7b8f94" s={8}/>
+      {/* Full-height limestone architectural corner fins */}
+      {[-2.92,2.92].flatMap(x=>[-3.25,2.55].map(z=><Block key={x+':'+z} x={x} z={z} y={7.9} w={0.26} h={10.6} d={0.26} c="#e6dec9"/>))}
       {/* Grand corporate entry canopy */}
-      <Door z={4.12} w={2.4} c="#f7cf88"/>
-      <Block y={2.45} z={4.65} w={5.6} h={0.24} d={1.45} c="#ebe4d1"/>
-      <Block y={2.6} z={4.65} w={5.75} h={0.09} d={1.55} c="#d9b057"/>
+      <Door z={4.12} w={2.4} c="#477783"/>
+      <Block y={2.45} z={4.65} w={5.6} h={0.24} d={1.45} c="#e8e0cc"/>
+      <Block y={2.6} z={4.65} w={5.75} h={0.09} d={1.55} c="#4b6873"/>
     </>:kind==='innovation'?<>
       {/* Iconic Cantilevered Tech Hub with Glowing Cyan Halo & Sky-Garden */}
       <Curtain x={-1.5} z={-0.65} w={5.35} d={4.9} h={6.8} tint="#23667a" frame="#e2ede6" floors={5}/>

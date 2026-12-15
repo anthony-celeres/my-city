@@ -691,17 +691,17 @@ function Billboard({variant}:{variant:number}) {
 
 function Stadium() {
   // Open-Air Hollow Oval Bowl Stadium (modeled after Michigan Stadium, 25.4 x 16.8 footprint)
-  const navy='#1c3550', maize='#e5bd4b', brick='#a15548', turf='#448248', stripe='#4f9053',
-    apron='#a85241', line='#f4f1e6', rim='#233c56';
+  const navy='#435e6b', maize='#d6b468', brick='#b5755e', turf='#659150', stripe='#729e5c',
+    apron='#b8745c', line='#f4f1e6', rim='#dcd3be';
   const segments=28;
   const bowlRings:[number,number,number,number,number,string][]=[
     // [rx, rz, y, h, thickness, color]
     [11.85,7.85,1.45,2.75,0.65,rim],
-    [11.2,7.3,2.38,0.52,0.95,'#4b6880'],
-    [10.45,6.72,1.94,0.52,0.95,'#5e7b93'],
-    [9.7,6.14,1.5,0.52,0.95,'#49657d'],
-    [8.95,5.56,1.06,0.52,0.95,'#5b7890'],
-    [8.2,4.98,0.62,0.52,0.95,'#466178'],
+    [11.2,7.3,2.38,0.52,0.95,'#587580'],
+    [10.45,6.72,1.94,0.52,0.95,'#6b8891'],
+    [9.7,6.14,1.5,0.52,0.95,'#526e7a'],
+    [8.95,5.56,1.06,0.52,0.95,'#66838c'],
+    [8.2,4.98,0.62,0.52,0.95,'#4d6975'],
   ];
   return <group scale={[1.38,1.05,1.08]}>
     {/* Flat oval concourse base & terracotta field apron (completely open center!) */}
@@ -745,15 +745,16 @@ function Stadium() {
       <Block y={0.94} w={0.08} h={0.08} d={1.38} c={maize}/>
       {[-0.66,0.66].map(gz=><Round key={gz} z={gz} y={1.45} r={0.04} h={1.05} c={maize} s={6}/>)}
     </group>)}
-    {/* North & South Sideline Luxury Suite Pavilions with Red-Brick Corner Towers (Big House signature!) */}
+    {/* North & South Sideline Luxury Suite Pavilions with Warm Terracotta Corner Towers */}
     {[-1,1].map(side=><group key={'box'+side} position={[0,0,side*7.75]}>
-      <Block y={2.45} w={15.2} h={4.65} d={2.15} c={navy}/>
-      <Block y={2.85} z={-side*1.09} w={14.6} h={2.4} d={0.08} c="#5a8ca0" shadow={false}/>
-      <Block y={4.86} w={15.5} h={0.18} d={2.35} c="#e6e2d5"/>
-      <Block y={4.22} z={side*1.09} w={14.6} h={0.22} d={0.08} c={maize} shadow={false}/>
+      <Block y={2.45} w={15.2} h={4.65} d={2.15} c="#e2d9c4"/>
+      <Block y={2.85} z={-side*1.09} w={14.6} h={2.4} d={0.08} c="#477783" shadow={false}/>
+      <Block y={2.85} z={side*1.09} w={14.2} h={1.85} d={0.08} c="#477783" shadow={false}/>
+      <Block y={4.86} w={15.5} h={0.22} d={2.35} c={navy}/>
+      <Block y={4.22} z={side*1.09} w={14.6} h={0.18} d={0.08} c={maize} shadow={false}/>
       {[-8.25,8.25].map(tx=><group key={tx} position={[tx,0,0]}>
         <Block y={2.75} w={2.15} h={5.25} d={2.45} c={brick}/>
-        <Block y={5.45} w={2.32} h={0.2} d={2.62} c="#e6e2d5"/>
+        <Block y={5.45} w={2.32} h={0.2} d={2.62} c="#e6dec9"/>
         <Block y={3.4} z={side*1.24} w={0.95} h={1.85} d={0.08} c="#f7cf88" shadow={false}/>
       </group>)}
     </group>)}
