@@ -267,7 +267,7 @@ const mapLabels:readonly MapLabel[] = [
   {id:'mall',name:'Bayfront Mall',x:1.4,y:4.0,z:22.25,kind:'poi',tone:'#e6bd76'},
   {id:'harbor',name:'Harbor & Marina',x:46.5,y:1.5,z:45.5,kind:'poi',tone:'#7bc4d4'},
   {id:'lake',name:'Lakeside Commons',x:-47,y:0.8,z:-39.5,kind:'poi',tone:'#8ed4c4'},
-  {id:'hospital',name:'City Hospital',x:-13.5,y:5.5,z:-18.8,kind:'poi',tone:'#f08882'},
+  {id:'hospital',name:'City Hospital',x:-13.5,y:1.5,z:-14.8,kind:'poi',tone:'#f08882'},
   {id:'fire',name:'Fire Station',x:60.2,y:5.2,z:-35.5,kind:'poi',tone:'#ef9576'},
   {id:'police',name:'Police Station',x:73.8,y:4.8,z:-35.5,kind:'poi',tone:'#8cb5eb'},
   {id:'researchlab',name:'Research Lab',x:52.4,y:6.5,z:11.15,kind:'poi',tone:'#64d2ba'},
