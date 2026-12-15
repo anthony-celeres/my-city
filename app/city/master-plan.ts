@@ -331,8 +331,8 @@ export const publicSpaces = {
   lakeShelters:[[-59.3,-46.25],[-34.2,-44.15]] as Point[],
 };
 export const streetFurniture = {
-  busStops:[[-29.2,13.2],[5.55,13.05],[29.9,-13.75],[-50.5,13.05]] as Point[],
-  signals:['market','central','research','forum','square','mall','exchange','shorePort'],
+  busStops:[[-29.2,13.2],[29.9,-13.75],[-50.5,13.05]] as Point[],
+  signals:['market','research','forum','square','exchange','shorePort'],
   seasideBenches:[-67,-54.7,-45.8,-30,-12.3,0.8,17.3],
   lakesideTables:[[-61.0,-34.75],[-48.25,-50.25],[-33.2,-34.6]] as Point[],
   parkedCars:[[-26.95,8.01],[-25.1,28.78],[25.4,28.78],[44.8,28.78],[59.45,33.75],[30.05,34.5]] as Point[],
