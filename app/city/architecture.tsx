@@ -486,11 +486,194 @@ function University() {
   </>;
 }
 
+function MalacanangHall() {
+  // Inspired by Malacañang Palace (Manila, Philippines): grand wide Spanish Colonial Revival / Neoclassical palace
+  // Footprint: ~29.2w x 10.6d, facing South (+Z)
+  const palaceWall='#f2ece0', palaceStone='#dfd5c3', palaceTrim='#faf6ee';
+  const mahogany='#4d3528', roofBronze='#5a4337', roofTrim='#3d2c24', gold='#d9b057';
+  const lawn='#6d9452', driveway='#d5ccb8', hedge='#4c763e';
+  return <>
+    {/* Grand Palace Stone Grounds Plinth */}
+    <Block y={0.14} w={29.2} h={0.28} d={10.6} c="#cfc6b4"/>
+    {/* Manicured Emerald Palace Front Lawns */}
+    {[-1,1].map(side=><group key={'lawn'+side}>
+      <Block x={side*9.8} y={0.3} z={3.25} w={8.8} h={0.08} d={3.7} c={lawn} shadow={false}/>
+      {/* Formal hedge border & tropical ornamental trees */}
+      <Block x={side*9.8} y={0.54} z={4.75} w={8.2} h={0.42} d={0.34} c={hedge}/>
+      {[-2.8,0,2.8].map(dx=><group key={dx} position={[side*9.8+dx,0,3.4]}>
+        <Round y={0.75} r={0.11} r2={0.15} h={0.85} c={mahogany} s={8}/>
+        <mesh position={[0,1.42,0]} material={material(hedge)} castShadow>
+          <sphereGeometry args={[0.56,10,8]}/>
+        </mesh>
+      </group>)}
+    </group>)}
+
+    {/* Sweeping Ceremonial Driveway & Arrival Forecourt */}
+    <Block y={0.3} z={2.85} w={11.0} h={0.08} d={4.6} c={driveway} shadow={false}/>
+    <Block y={0.31} z={4.85} w={5.6} h={0.08} d={0.9} c="#e4dccb" shadow={false}/>
+    {/* Central Circular Lawn Medallion in Forecourt */}
+    <Round y={0.36} z={4.35} r={0.95} h={0.12} c={palaceTrim} s={16}/>
+    <Round y={0.43} z={4.35} r={0.75} h={0.08} c={lawn} s={16}/>
+    <Round y={0.62} z={4.35} r={0.28} h={0.35} c={palaceStone} s={12}/>
+    <Round y={0.88} z={4.35} r={0.14} h={0.22} c={gold} s={10}/>
+
+    {/* Front Perimeter Classical Balustrade Fence & Ceremonial Gate Piers */}
+    {[-1,1].map(side=><group key={'gate'+side}>
+      <Block x={side*3.2} y={0.95} z={5.05} w={0.62} h={1.45} d={0.62} c={palaceTrim}/>
+      <Block x={side*3.2} y={1.74} z={5.05} w={0.74} h={0.14} d={0.74} c={palaceStone}/>
+      <Round x={side*3.2} y={1.98} z={5.05} r={0.2} h={0.28} c="#f7cf88" s={10}/>
+      {/* Perimeter low wall & lamp piers */}
+      <Block x={side*8.9} y={0.56} z={5.08} w={10.8} h={0.62} d={0.26} c={palaceTrim}/>
+      {[6.6,10.8,14.2].map(px=><group key={px} position={[side*px,0,5.08]}>
+        <Block y={0.72} w={0.44} h={0.95} d={0.44} c={palaceTrim}/>
+        <Round y={1.32} r={0.15} h={0.2} c="#f7cf88" s={8}/>
+      </group>)}
+      {/* Ceremonial Flagpoles framing the Forecourt (Philippine blue/red/gold inspired) */}
+      <group position={[side*4.6,0,4.55]}>
+        <Round y={2.35} r={0.055} h={4.3} c={palaceTrim} s={8}/>
+        <Round y={4.55} r={0.11} h={0.12} c={gold} s={8}/>
+        <Block x={0.48} y={4.05} w={0.92} h={0.26} d={0.06} c="#2f5fa8"/>
+        <Block x={0.48} y={3.79} w={0.92} h={0.26} d={0.06} c="#c4453c"/>
+        <Block x={0.12} y={3.92} w={0.22} h={0.52} d={0.07} c={palaceTrim}/>
+        <Block x={0.12} y={3.92} w={0.1} h={0.12} d={0.09} c="#f0cc75"/>
+      </group>
+    </group>)}
+
+    {/* === LONG SYMMETRICAL MAIN PALACE WINGS (West & East) === */}
+    {/* Ground floor rusticated travertine base */}
+    <Block y={1.35} z={-1.65} w={26.6} h={2.2} d={4.9} c={palaceStone}/>
+    {/* Second floor luminous alabaster stucco piano nobile */}
+    <Block y={3.8} z={-1.65} w={26.4} h={2.5} d={4.75} c={palaceWall}/>
+    {/* Classical horizontal cornices & roofline balustrade */}
+    <Block y={2.48} z={-1.65} w={27.0} h={0.18} d={5.25} c={palaceTrim}/>
+    <Block y={5.12} z={-1.65} w={27.2} h={0.24} d={5.35} c={palaceTrim}/>
+    <Block y={5.36} z={-1.65} w={26.8} h={0.26} d={5.0} c={palaceWall}/>
+    {/* Long Main Wing Hipped Roof (dark weathered Spanish bronze-brown) */}
+    <Block y={5.62} z={-1.65} w={27.4} h={0.28} d={5.5} c={roofTrim}/>
+    <Block y={6.02} z={-1.65} w={25.8} h={0.55} d={4.2} c={roofBronze}/>
+    <Block y={6.42} z={-1.65} w={23.6} h={0.34} d={2.6} c={roofBronze}/>
+    <Block y={6.65} z={-1.65} w={22.0} h={0.14} d={0.4} c={roofTrim}/>
+
+    {/* Connecting Wing Colonnades, Verandas & Capiz Windows (West & East) */}
+    {[-1,1].map(side=>[5.4,6.8,8.2].map((wx,idx)=><group key={side+':w'+idx}>
+      {/* Ground-floor shaded colonnade pillar & gallery window */}
+      <Round x={side*wx} y={1.35} z={0.96} r={0.13} r2={0.16} h={2.15} c={palaceTrim} s={10}/>
+      <Window x={side*wx} y={1.38} z={0.8} w={0.62} h={1.12} c={warm}/>
+      {/* Second-floor tall Spanish-colonial capiz window with mahogany shutters & Juliet balcony */}
+      <Window x={side*wx} y={3.82} z={0.75} w={0.72} h={1.45} c="#f7cf88"/>
+      <Block x={side*wx-0.5} y={3.82} z={0.82} w={0.18} h={1.45} d={0.07} c={mahogany} shadow={false}/>
+      <Block x={side*wx+0.5} y={3.82} z={0.82} w={0.18} h={1.45} d={0.07} c={mahogany} shadow={false}/>
+      <Block x={side*wx} y={2.92} z={0.98} w={0.96} h={0.34} d={0.26} c={palaceTrim}/>
+      {/* Rear (North) facade matching windows for 360-degree fidelity */}
+      <Window x={side*wx} y={1.38} z={-4.1} w={0.62} h={1.08} c={warm}/>
+      <Window x={side*wx} y={3.82} z={-4.05} w={0.72} h={1.42} c="#f7cf88"/>
+    </group>))}
+
+    {/* === PROJECTING EAST & WEST END PAVILIONS === */}
+    {[-1,1].map(side=><group key={'pav'+side} position={[side*11.5,0,-1.15]}>
+      <Block y={1.35} w={5.2} h={2.2} d={6.1} c={palaceStone}/>
+      <Block y={3.9} w={5.05} h={2.65} d={5.95} c={palaceWall}/>
+      {/* Belt & roof cornices */}
+      <Block y={2.5} w={5.55} h={0.2} d={6.45} c={palaceTrim}/>
+      <Block y={5.3} w={5.65} h={0.24} d={6.55} c={palaceTrim}/>
+      {/* Corner Classical Pilasters */}
+      {[-2.35,2.35].flatMap(px=>[-2.85,2.85].map(pz=><Block key={px+':'+pz} x={px} y={3.9} z={pz} w={0.34} h={2.6} d={0.34} c={palaceTrim}/>))}
+      {/* End Pavilion Stepped Hipped Roof */}
+      <Block y={5.58} w={5.85} h={0.28} d={6.75} c={roofTrim}/>
+      <Block y={6.05} w={4.8} h={0.68} d={5.5} c={roofBronze}/>
+      <Block y={6.56} w={3.2} h={0.42} d={3.7} c={roofBronze}/>
+      <Block y={6.86} w={1.6} h={0.22} d={1.8} c={roofTrim}/>
+      <Round y={7.15} r={0.14} h={0.38} c={gold} s={8}/>
+      {/* Front & Rear Pavilion Windows + Veranda Columns */}
+      {[-1.25,0,1.25].map((px,i)=><group key={i}>
+        <Window x={px} y={1.42} z={3.06} w={0.68} h={1.15} c={warm}/>
+        <Window x={px} y={3.92} z={3.0} w={0.78} h={1.48} c="#f7cf88"/>
+        <Window x={px} y={3.92} z={-3.0} w={0.78} h={1.42} c="#f7cf88"/>
+      </group>)}
+      {/* Front Balcony Balustrade on End Pavilion */}
+      <Block y={2.88} z={3.25} w={4.4} h={0.44} d={0.36} c={palaceTrim}/>
+      {/* Side Facade Windows (Outer West/East faces) */}
+      <group position={[side*2.55,0,0]} rotation={[0,side*Math.PI/2,0]}>
+        {[-1.6,0,1.6].map((sz,i)=><group key={i}>
+          <Window x={sz} y={1.42} z={0} w={0.68} h={1.12} c={warm}/>
+          <Window x={sz} y={3.92} z={0} w={0.76} h={1.45} c="#f7cf88"/>
+        </group>)}
+      </group>
+    </group>)}
+
+    {/* === SIGNATURE CENTRAL CEREMONIAL PAVILION & MALACAÑANG PORTE-COCHÈRE === */}
+    {/* Central Raised Palace Core */}
+    <Block y={1.4} z={-1.35} w={8.8} h={2.3} d={5.8} c={palaceStone}/>
+    <Block y={4.05} z={-1.35} w={8.6} h={2.9} d={5.6} c={palaceWall}/>
+    <Block y={2.58} z={-1.35} w={9.2} h={0.22} d={6.1} c={palaceTrim}/>
+    <Block y={5.58} z={-1.35} w={9.3} h={0.28} d={6.2} c={palaceTrim}/>
+
+    {/* Grand Mahogany Palace Entrance Doors & Warm Lobby behind Porte-Cochère */}
+    <Door x={0} z={1.55} y={1.38} w={2.15} c={mahogany}/>
+    {[-2.35,2.35].map(dx=><Window key={'ed'+dx} x={dx} y={1.42} z={1.55} w={0.82} h={1.25} c="#f7cf88"/>)}
+
+    {/* Iconic Drive-Through Porte-Cochère Canopy (Ground Level) */}
+    <Block y={2.58} z={2.65} w={8.4} h={0.34} d={2.55} c={palaceTrim}/>
+    <Block y={2.34} z={3.85} w={8.2} h={0.22} d={0.24} c={palaceWall}/>
+    {/* Paired Classical Porte-Cochère Columns */}
+    {[-3.75,-1.85,1.85,3.75].map(cx=><group key={'pc'+cx}>
+      <Block x={cx} y={0.54} z={3.65} w={0.56} h={0.56} d={0.56} c={palaceStone}/>
+      <Round x={cx} y={1.56} z={3.65} r={0.18} r2={0.22} h={1.68} c={palaceTrim} s={12}/>
+      <Block x={cx} y={2.42} z={3.65} w={0.52} h={0.16} d={0.52} c={palaceTrim}/>
+    </group>)}
+    {/* Warm Porte-Cochère Ceiling Glow */}
+    <Block y={2.36} z={2.65} w={5.8} h={0.08} d={1.6} c="#f7cf88" shadow={false}/>
+
+    {/* Iconic Second-Floor Ceremonial Balcony above the Porte-Cochère */}
+    <Block y={3.02} z={3.82} w={8.3} h={0.58} d={0.22} c={palaceTrim}/>
+    {[-4.05,4.05].map(bx=><Block key={'bs'+bx} x={bx} y={3.02} z={2.68} w={0.22} h={0.58} d={2.35} c={palaceTrim}/>)}
+    {/* Grand Balcony Columns supporting the Classical Pediment */}
+    {[-3.65,-1.85,1.85,3.65].map(cx=><group key={'bc'+cx} position={[cx,0,3.55]}>
+      <Round y={4.12} r={0.17} r2={0.21} h={2.75} c={palaceTrim} s={12}/>
+      <Block y={5.5} w={0.48} h={0.18} d={0.48} c={palaceTrim}/>
+    </group>)}
+    {/* Three Tall Glowing French Balcony Doors */}
+    {[-2.25,0,2.25].map((fx,i)=><group key={'fb'+i}>
+      <Window x={fx} y={4.08} z={1.48} w={i===1?1.25:0.95} h={1.85} c="#f7cf88"/>
+      <Block x={fx-(i===1?0.78:0.62)} y={4.08} z={1.56} w={0.18} h={1.85} d={0.08} c={mahogany} shadow={false}/>
+      <Block x={fx+(i===1?0.78:0.62)} y={4.08} z={1.56} w={0.18} h={1.85} d={0.08} c={mahogany} shadow={false}/>
+    </group>)}
+
+    {/* Classical Pediment Entablature & Golden Civic Coat-of-Arms Seal */}
+    <Block y={5.64} z={2.65} w={8.55} h={0.32} d={2.6} c={palaceTrim}/>
+    <Gable y={5.8} z={2.65} w={8.6} d={2.65} h={1.25} c={roofBronze} ends={palaceWall}/>
+    {/* Golden Seal Crest inside the Tympanum */}
+    <Round y={6.32} z={3.96} r={0.44} h={0.1} c={gold} s={14} rx={Math.PI/2}/>
+    <Round y={6.32} z={4.02} r={0.26} h={0.08} c="#f0cc75" s={12} rx={Math.PI/2}/>
+
+    {/* Central Palace Grand Hipped Roof & Illuminated Octagonal Belvedere Cupola */}
+    <Block y={5.85} z={-1.35} w={9.5} h={0.32} d={6.3} c={roofTrim}/>
+    <Block y={6.42} z={-1.35} w={8.2} h={0.85} d={5.1} c={roofBronze}/>
+    <Block y={7.02} z={-1.35} w={6.4} h={0.42} d={3.6} c={roofBronze}/>
+    {/* Octagonal White Cupola / Belvedere */}
+    <Round y={7.55} z={-1.35} r={1.38} h={0.78} c={palaceTrim} s={8}/>
+    <Round y={7.55} z={-1.35} r={1.18} h={0.56} c="#f7cf88" s={8}/>
+    <Round y={8.02} z={-1.35} r={1.52} h={0.18} c={palaceTrim} s={8}/>
+    <mesh position={[0,8.12,-1.35]} scale={[1,0.72,1]} material={material(roofBronze)} castShadow>
+      <sphereGeometry args={[1.32,12,9,0,Math.PI*2,0,Math.PI/2]}/>
+    </mesh>
+    <Round y={9.18} z={-1.35} r={0.08} h={0.58} c={gold} s={8}/>
+    <Round y={9.5} z={-1.35} r={0.18} h={0.18} c="#f0cc75" s={10}/>
+
+    {/* Rear Central Pavilion Windows (North Facade) */}
+    {[-2.4,0,2.4].map((rx,i)=><group key={'rc'+i}>
+      <Window x={rx} y={1.42} z={-4.26} w={0.85} h={1.2} c={warm}/>
+      <Window x={rx} y={4.05} z={-4.18} w={0.92} h={1.65} c="#f7cf88"/>
+    </group>)}
+  </>;
+}
+
 export function Building({id}:{id:PlaceId}) {
   switch(id) {
     case 'house': return <House/>;
     case 'university': return <University/>;
-    case 'hall': case 'museum': return <Civic kind={id}/>;
+    case 'hall': return <MalacanangHall/>;
+    case 'museum': return <Civic kind={id}/>;
     case 'innovation': case 'lab': case 'office': return <Tech kind={id}/>;
     case 'library': return <Library/>;
     case 'workshop': return <Workshop/>;
