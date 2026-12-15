@@ -51,33 +51,46 @@ export function ShoppingMall() {
     <PlanSurface polygons={mallGround} color="#b6ad92" y={0.035}/>
     <StaticGeometry>
       <group position={[center[0],0,center[1]]}>
-        <Block y={1.2} w={15.92} h={2.36} d={5.95} c="#cfc2a6"/>
-        <Block y={2.45} w={16.12} h={0.18} d={6.13} c={cream}/>
-        <Block y={2.74} w={10.91} h={0.53} d={4.13} c="#9daca2"/>
-        <Block y={3.04} w={11.06} h={0.15} d={4.35} c="#e6ddd0"/>
-        <Block y={3.13} z={-0.59} w={6.04} h={0.12} d={2.08} c="#79a0a4"/>
-        {[-2.46,-1.23,0,1.23,2.46].map(x=><Block key={x} x={x} y={3.21} z={-0.59} w={0.06} h={0.05} d={2.08} c={cream}/>)}
-        {[-1,1].flatMap(side=>[3.2,5.11,7.04].map((x,i)=><group key={side+':'+x} position={[side*x,0,2.98]}>
-          <Block y={1.01} w={1.45} h={1.41} d={0.12} c={i===1?'#759ba2':teal}/>
-          <Block y={1.89} w={1.62} h={0.3} d={0.17} c={['#a87962','#819a7e','#597f85'][i]}/>
-          <Block y={1.75} z={0.14} w={1.68} h={0.068} d={0.6} c={cream} rx={0.18}/>
-          <Block y={0.99} z={0.077} w={0.07} h={1.35} d={0.078} c="#b5beb0"/>
-        </group>))}
-        <MallAtrium/>
-        {[-1,1].map(s=><group key={s} position={[s*6.55,0,-1.85]}>
-          <Block y={2.62} w={1.68} h={0.31} d={1.55} c="#949e91"/>
-          <Round y={2.82} r={0.38} h={0.12} c="#637371" s={12}/>
+        {/* Main wide two-wing retail gallery */}
+        <Block y={1.32} w={30.4} h={2.6} d={6.0} c="#cfc2a6"/>
+        <Block y={2.68} w={30.7} h={0.2} d={6.2} c={cream}/>
+        {/* Upper clerestory galleria & wide central skylight vault */}
+        <Block y={3.04} w={21.6} h={0.62} d={4.18} c="#9daca2"/>
+        <Block y={3.4} w={21.9} h={0.16} d={4.4} c="#e6ddd0"/>
+        <Block y={3.5} z={-0.55} w={15.6} h={0.14} d={2.15} c="#79a0a4"/>
+        {[-6.5,-5.2,-3.9,-2.6,-1.3,0,1.3,2.6,3.9,5.2,6.5].map(x=><Block key={x} x={x} y={3.59} z={-0.55} w={0.07} h={0.055} d={2.15} c={cream}/>)}
+        {/* Flanking East & West Anchor Department Store Pavilions */}
+        {[-1,1].map(s=><group key={'anc'+s} position={[s*12.75,0,0.1]}>
+          <Block y={1.68} w={4.9} h={3.28} d={6.25} c="#d9cdb4"/>
+          <Block y={3.38} w={5.15} h={0.18} d={6.45} c={cream}/>
+          <Block y={1.75} z={3.15} w={3.4} h={2.2} d={0.12} c="#467b85"/>
+          {[-1.1,0,1.1].map(mx=><Block key={mx} x={mx} y={1.75} z={3.22} w={0.07} h={2.15} d={0.06} c="#b5beb0"/>)}
+          <Block y={2.92} z={3.24} w={3.8} h={0.24} d={0.28} c="#597f85"/>
+          {/* Anchor rooftop HVAC */}
+          <Block y={3.62} z={-1.5} w={1.85} h={0.34} d={1.65} c="#949e91"/>
+          <Round y={3.84} z={-1.5} r={0.42} h={0.14} c="#637371" s={12}/>
         </group>)}
+        {/* Rhythmic Boutique Storefronts & Awnings along both wings */}
+        {[-1,1].flatMap(side=>[3.35,5.3,7.25,9.2].map((x,i)=><group key={side+':'+x} position={[side*x,0,3.02]}>
+          <Block y={1.06} w={1.55} h={1.5} d={0.12} c={i%2===1?'#759ba2':teal}/>
+          <Block y={1.98} w={1.72} h={0.32} d={0.18} c={['#a87962','#819a7e','#597f85','#c29864'][i]}/>
+          <Block y={1.82} z={0.15} w={1.78} h={0.07} d={0.62} c={cream} rx={0.18}/>
+          <Block y={1.04} z={0.08} w={0.07} h={1.42} d={0.08} c="#b5beb0"/>
+        </group>))}
+        {/* Rear north service & glass gallery windows for 360-degree viewing */}
+        {[-9,-5.4,-1.8,1.8,5.4,9].map(rx=><Block key={'rn'+rx} x={rx} y={1.35} z={-3.04} w={2.4} h={1.35} d={0.1} c="#63868a" shadow={false}/>)}
+        <MallAtrium/>
       </group>
+      {/* Expanded Front Parking Lot */}
       <Block x={parking.at[0]} z={parking.at[1]} y={0.075} w={parking.size[0]} h={0.055} d={parking.size[1]} c="#777d76"/>
-      <Block x={parking.at[0]} z={parking.at[1]} y={0.127} w={0.89} h={0.064} d={parking.size[1]+0.13} c="#d4c4a4"/>
-      {[-1,1].flatMap(s=>Array.from({length:6},(_,i)=><group key={s+':'+i} position={[parking.at[0]+s*(1.1+i*1.17),0.113,parking.at[1]]}>
+      <Block x={parking.at[0]} z={parking.at[1]} y={0.127} w={1.15} h={0.064} d={parking.size[1]+0.13} c="#d4c4a4"/>
+      {[-1,1].flatMap(s=>Array.from({length:12},(_,i)=><group key={s+':'+i} position={[parking.at[0]+s*(1.25+i*1.16),0.113,parking.at[1]]}>
         <Block x={-0.57} w={0.054} h={0.019} d={2.28} c="#e2d9bc" shadow={false}/>
         {(i+s+5)%3!==0&&<group rotation={[0,s<0?Math.PI:0,0]}><Car color={parkingColors[(i+2)%5]}/></group>}
       </group>))}
-      {[-1,1].flatMap(s=>[2.25,6.56].map(x=><Hedge key={s+':'+x} x={center[0]+s*x} z={center[1]+4.02}/>))}
+      {[-1,1].flatMap(s=>[2.4,7.2,12.0].map(x=><Hedge key={s+':'+x} x={center[0]+s*x} z={center[1]+4.02}/>))}
     </StaticGeometry>
-    <InfrastructureSign text="CELERES MALL" x={center[0]} y={2.18} z={center[1]+3.66} width={3.86} height={0.54}/>
+    <InfrastructureSign text="BAYFRONT MALL" x={center[0]} y={2.18} z={center[1]+3.66} width={4.6} height={0.56}/>
   </>;
 }
 

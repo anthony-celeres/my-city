@@ -42,7 +42,7 @@ export const roads:Road[] = [
   ...chain('avenue','westSouth','museum','forum','square','mall','exchange'),
   ...chain('collector','shoreWest','shoreMuseum','shoreHall','shoreMarket','shoreMall','shorePort','shoreEast'),
   ...chain('collector','northLake','uptownWest','campusGate','campus'),
-  ...chain('collector','northMid','uptownMid','airportMid','market','downtownWest','square','shoreMarket'),
+  ...chain('collector','northMid','uptownMid','airportMid','market','downtownWest','square'),
   ...chain('collector','northEast','uptownEast','airportEast','research','techTop'),
   ...chain('collector','northEnd','uptownEnd'),
   ...chain('collector','techTop','exchange','worksTop','shorePort'),
@@ -202,8 +202,7 @@ export const parcels:Parcel[] = [
   block('Downtown west shops','commercial',-14.5,4.9,-4.5,11.9),
   block('Central Park','park',0.6,-8.4,35.4,12.0),
   block('Civic and cultural quarter','civic',-41.8,18.15,-19.5,29.1),
-  {name:'Civic South Square',type:'civic',outline:[[-14.9,18.15],[-4.4,18.15],[-4.7,29],[-14.8,29]]},
-  block('Coastal shopping centre','commercial',0.7,17.75,17.45,29.1),
+  block('Bayfront Mall','commercial',-14.7,17.75,17.45,29.1),
   block('Post Office neighborhood','civic',22.7,18.15,35.4,29.1),
   block('Research campus','technology',40.7,-8.4,63.5,2.4),
   block('Innovation campus','technology',40.75,6.8,63.4,15.2),
@@ -246,10 +245,10 @@ export const airport = {
   parkedPlane:[60.0,-74.6] as Point,
 };
 export const mall = {
-  building:{at:[8.95,22.25],size:[16.2,8.1],angle:0,access:[8.95,30.71]} satisfies Site,
-  grounds:{west:0.48,east:17.42,north:17.75,south:28.99},
-  parking:{at:[8.95,27.69] as Point,size:[16.4,2.5] as Point},
-  drives:[[[1.3,27.73],[1.3,31.5]],[[16.6,27.73],[16.6,31.5]]] as [Point,Point][],
+  building:{at:[1.4,22.25],size:[30.8,8.1],angle:0,access:[1.4,30.71]} satisfies Site,
+  grounds:{west:-14.6,east:17.4,north:17.75,south:28.99},
+  parking:{at:[1.4,27.69] as Point,size:[31.2,2.5] as Point},
+  drives:[[[-13.4,27.73],[-13.4,31.5]],[[16.2,27.73],[16.2,31.5]]] as [Point,Point][],
 };
 
 export const coast = {
@@ -306,7 +305,7 @@ export const groves:{at:Point;span:Point;count:number}[] = [
   {at:[-27,-21.3],span:[3.5,0.65],count:3},{at:[-12.45,-22.75],span:[3.2,0.75],count:3},
   {at:[10.15,-13.7],span:[17.2,0.45],count:8},{at:[51.7,-13.7],span:[17.9,0.45],count:8},
   {at:[43,0.85],span:[3.15,0.35],count:4},{at:[59.95,15.55],span:[5.1,0.55],count:4},
-  {at:[-31.8,19],span:[8.2,0.5],count:5},{at:[-14.1,28.35],span:[2.15,0.5],count:3},
+  {at:[-31.8,19],span:[8.2,0.5],count:5},
   {at:[-43,36.6],span:[5.35,0.5],count:4},{at:[-19.3,37.85],span:[6.1,0.55],count:4},
   {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[24,-94.0],span:[68,0.85],count:16},
   {at:[42.0,-68.95],span:[18.0,0.45],count:7},
@@ -329,7 +328,7 @@ export const streetFurniture = {
 
 export const walks:Point[][] = [
   [[-22.3,-23.5],[-20.15,-23.5],[-12.4,-23.5],[-10,-22.8]],
-  [[9,26.01],[9,30.71]],
+  [[1.4,26.01],[1.4,30.71]],
   [[33.1,38.47],[46,38.47],[61.45,38.47]],
 ];
 export const trafficLoops = [
@@ -338,7 +337,7 @@ export const trafficLoops = [
   ['campusGate','airportMid','airportEast','research','central','market','elm','campus'],
   ['market','central','research','techTop','exchange','mall','square','downtownWest'],
   ['research','eastEdge','techEnd','worksEnd','worksTop','exchange','techTop'],
-  ['square','mall','exchange','worksTop','shorePort','shoreMall','shoreMarket'],
+  ['square','mall','exchange','worksTop','shorePort','shoreMall','shoreMarket','shoreHall','forum'],
   ['elm','market','downtownWest','square','forum','library','elmMid'],
   ['research','eastEdge','techEnd','techTop'],
 ];

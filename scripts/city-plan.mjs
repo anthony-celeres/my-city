@@ -191,7 +191,7 @@ ${navigation.map(p=>line(p,'#eaf2dc',.35,'stroke-dasharray="1 0.85" opacity=".7"
 ${line(coast.promenade,'#e4d2ac',1.85)}
 <text x="-53" y="-39" font-size="2.65" fill="#24474e">Inland lake</text>
 <text x="31" y="-43.3" font-size="2.7" fill="#263c33">Regional airport</text>
-<text x="5.1" y="22.8" font-size="2.35" fill="#fff7e7">City Mall</text>
+<text x="-3.5" y="22.8" font-size="2.35" fill="#fff7e7">Bayfront Mall</text>
 <text x="31.3" y="38.7" font-size="2.2" fill="#294745">Dock port</text>
 <text x="40.9" y="60.2" font-size="1.8" fill="#224951">12.15-unit harbor entrance</text>
 <text x="-41" y="45" font-size="2.7" fill="#224951">Coastal waterfront</text>
