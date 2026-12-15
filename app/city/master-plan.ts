@@ -139,16 +139,9 @@ export const support:Support[] = [
   {at:[30.45,9.03],kind:'highrise',variant:2},
   {at:[43.2,10.8],kind:'highrise',variant:4},
   {at:[60.8,-3.8],kind:'highrise',variant:1},
-  // West edge (inside city boundary, west of west road & south of Celeres Villa)
-  {at:[-70.75,-32],kind:'cottage',variant:3,angle:Math.PI/2},
-  {at:[-70.75,-25],kind:'storefront',variant:0,angle:Math.PI/2},
-  {at:[-70.75,-18],kind:'cottage',variant:4,angle:Math.PI/2},
-  // West boulevard inner strip (-77.3, east of -84 collector; skips University & Dormitories mega-plots)
+  // West boulevard inner strip (-77.3, north of North Pkwy & south of Dormitories)
   {at:[-77.3,-89],kind:'apartments',variant:1},
   {at:[-77.3,-78],kind:'highrise',variant:2},
-  {at:[-77.3,-34.2],kind:'highrise',variant:0},
-  {at:[-77.3,-26.5],kind:'apartments',variant:3},
-  {at:[-77.3,-19.0],kind:'sports',variant:0},
   {at:[-77.3,36.5],kind:'cafe',variant:1},
   // East edge (inside city boundary, east of east road)
   {at:[70.75,-18.7],kind:'storefront',variant:1,angle:-Math.PI/2},
@@ -312,6 +305,7 @@ export const harbor = {
 
 export const groves:{at:Point;span:Point;count:number}[] = [
   {at:[-63,-43.5],span:[3.2,2.5],count:4},{at:[-42.5,-52.2],span:[9,0.8],count:5},
+  {at:[-75,-42],span:[7,4],count:6},{at:[-74,-26],span:[8,5],count:7},
   {at:[-34.1,-48.1],span:[5.1,2.2],count:5},{at:[-31.8,-36.2],span:[0.67,8.2],count:6},
   {at:[-52.7,-27.2],span:[15.3,0.6],count:6},{at:[-61.5,-31.35],span:[3.1,1.4],count:4},
   {at:[-56.5,-7.8],span:[7,0.3],count:5},{at:[-57.5,25.75],span:[5.6,0.7],count:4},

@@ -10,7 +10,7 @@ export const districts = {
 };
 
 const portfolio = [
-  { id:'house', name:'Celeres Villa', section:'About Me', district:'Residential', height:6.6, topics:['Background','Interests','Career aspirations'], description:'I’m Anthony L. Celeres, a computer science student, developer, and researcher.' },
+  { id:'house', name:'Villa', section:'About Me', district:'Residential', height:6.6, topics:['Background','Interests','Career aspirations'], description:'I’m Anthony L. Celeres, a computer science student, developer, and researcher.' },
   { id:'university', name:'University', section:'Education', district:'Academic', height:11.8, topics:['Academic background','Degree and coursework','Milestones'] },
   { id:'lab', name:'Research Lab', section:'Research', district:'Technology', height:8.2, topics:['Undergraduate thesis','Algorithms','Research interests and experiments'] },
   { id:'office', name:'Office Tower', section:'Experience', district:'Business', height:20.2, topics:['Internships and employment','Freelance and client projects','Professional responsibilities'] },
