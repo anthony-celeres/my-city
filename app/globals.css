@@ -195,24 +195,16 @@ button { color: inherit; cursor: pointer; }
 .scene-canvas.over-building canvas { cursor: pointer; }
 .map-pins { pointer-events: none; z-index: 10; }
 .map-pins .map-pin { position: absolute; top: 0; left: 0; visibility: hidden; z-index: 2; }
-.poi-label, .street-label {
+.map-pin.is-compact .pin-title { position: absolute; visibility: hidden; }
+.poi-label {
   position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; user-select: none;
   white-space: nowrap; z-index: 1;
-}
-.poi-label {
   display: inline-flex; align-items: center;
   padding: 2px 8px; border-radius: 999px;
   background: rgba(15, 30, 34, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
   color: #edf3e8; font-size: 9.5px; font-weight: 650; letter-spacing: .02em;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-}
-.street-label {
-  padding: 1.5px 6px; border-radius: 4px;
-  background: rgba(16, 26, 30, 0.56);
-  color: rgba(240, 236, 218, 0.9); font-size: 8.5px; font-weight: 700;
-  letter-spacing: .09em; text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 .map-caption > span { white-space: nowrap; }
 .contact-form fieldset { border: 0; display: grid; gap: 9px; margin: 0; padding: 0; min-width: 0; }

@@ -264,45 +264,19 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
   </group>;
 }
 
-type MapLabel = { id:string; name:string; x:number; y:number; z:number; kind:'poi'|'street'; tone?:string };
-const mapLabels:readonly MapLabel[] = [
-  // Non-functional city POIs (Google Maps style)
-  {id:'airport',name:'Celeres Int’l Airport',x:63.5,y:4.8,z:-93.5,kind:'poi',tone:'#8fc6d6'},
-  {id:'stadium',name:'Celeres Stadium',x:-8.0,y:6.5,z:-90.8,kind:'poi',tone:'#9ad489'},
-  {id:'monument',name:'Celeres Sky Tower',x:18,y:2.8,z:-15.2,kind:'poi',tone:'#e0b960'},
-  {id:'mall',name:'Bayfront Mall',x:1.4,y:7.4,z:22.25,kind:'poi',tone:'#e6bd76'},
-  {id:'solana',name:'Solana District',x:84,y:1.2,z:10.375,kind:'poi',tone:'#86dbb4'},
-  {id:'meridian',name:'Meridian Mall',x:60.8,y:4.05,z:-18.75,kind:'poi',tone:'#f1b873'},
-  {id:'uptownmall',name:'Uptown Galleria',x:60.8,y:7.6,z:-54.7,kind:'poi',tone:'#e6bd76'},
-  {id:'harbor',name:'Harbor & Marina',x:46.5,y:1.5,z:45.5,kind:'poi',tone:'#7bc4d4'},
-  {id:'lake',name:'Lakeside Commons',x:-47,y:0.8,z:-39.5,kind:'poi',tone:'#8ed4c4'},
-  {id:'hospital',name:'City Hospital',x:-13.5,y:1.5,z:-14.8,kind:'poi',tone:'#f08882'},
-  {id:'private-hospital',name:'St. Claire Medical Center',x:92.5,y:8.2,z:-54.7,kind:'poi',tone:'#f08882'},
-  {id:'freshstop',name:'FreshStop 24/7',x:92.5,y:4.5,z:-35.8,kind:'poi',tone:'#63c4a4'},
-  {id:'grand-hotel',name:'The Crestview Grand Hotel',x:109.5,y:12.0,z:-45.5,kind:'poi',tone:'#e6bd76'},
-  {id:'fire',name:'Fire Station',x:92.5,y:7.6,z:-18.75,kind:'poi',tone:'#ef9576'},
-  {id:'police',name:'Police Station',x:109.5,y:7.2,z:-18.75,kind:'poi',tone:'#8cb5eb'},
-  {id:'aurelia',name:'Aurelia',x:52.05,y:4.95,z:24.55,kind:'poi',tone:'#e6bd76'},
-  {id:'library-lab',name:'Research Lab',x:-25.35,y:9.4,z:-1.85,kind:'poi',tone:'#64d2ba'},
-  {id:'culturalcenter',name:'Cultural Center',x:52.2,y:8.4,z:11.0,kind:'poi',tone:'#e6bd76'},
-  {id:'universitynorth',name:'University Upper Campus',x:-44.6,y:11.6,z:-18.1,kind:'poi',tone:'#83a7f0'},
-  {id:'lowercampus',name:'University Lower Campus',x:-63.7,y:7.6,z:23.65,kind:'poi',tone:'#83a7f0'},
-  {id:'sports',name:'University Dormitories',x:-109.5,y:7.2,z:10.3,kind:'poi',tone:'#d6a77a'},
-  {id:'athletics',name:'Sports Complex',x:-92.5,y:5.5,z:10.3,kind:'poi',tone:'#7bc4d4'},
-  {id:'planetarium',name:'Horizon Planetarium',x:-30.65,y:6.9,z:23.65,kind:'poi',tone:'#83a7f0'},
-  {id:'pier',name:'Waterfront Pier',x:-34,y:1.4,z:46.8,kind:'poi',tone:'#e0cb9e'},
-  // Street names
-  {id:'st-north',name:'North Pkwy',x:14,y:0.25,z:-65,kind:'street'},
-  {id:'st-uptown',name:'Uptown Blvd',x:75,y:0.25,z:-45,kind:'street'},
-  {id:'st-airport',name:'Midtown Ave',x:56,y:0.25,z:-26,kind:'street'},
-  {id:'st-lakeside',name:'Lakeside Dr',x:-46,y:0.25,z:-24,kind:'street'},
-  {id:'st-main',name:'Main Blvd',x:9,y:0.25,z:-11.5,kind:'street'},
-  {id:'st-west-main',name:'Maple Ave',x:-44,y:0.25,z:-11.5,kind:'street'},
-  {id:'st-scholar',name:'Scholar Ave',x:-26,y:0.25,z:15,kind:'street'},
-  {id:'st-tech',name:'Tech Ave',x:52,y:0.25,z:2.65,kind:'street'},
-  {id:'st-harbor',name:'Harbor Blvd',x:11,y:0.25,z:31.5,kind:'street'},
-  {id:'st-west',name:'West Blvd',x:-84,y:0.25,z:2,kind:'street'},
-  {id:'st-east',name:'East Blvd',x:66,y:0.25,z:11,kind:'street'},
+const mapLabels = [
+  {id:'airport',name:'Celeres Int’l Airport',x:63.5,y:5.5,z:-88.6,minZoom:0},
+  {id:'stadium',name:'Celeres Stadium',x:-8.0,y:6.5,z:-90.8,minZoom:0},
+  {id:'harbor',name:'Harbor & Marina',x:0.0,y:1.8,z:48.5,minZoom:0},
+  {id:'lake',name:'Lakeside Commons',x:-47.0,y:0.8,z:-39.5,minZoom:0},
+  {id:'bay-bridge',name:'Celeres Bay Bridge',x:46.5,y:8.8,z:72.0,minZoom:0},
+  {id:'monument',name:'Celeres Sky Tower',x:18.0,y:8.5,z:-18.7,minZoom:1.4},
+  {id:'village',name:'Maple Grove Village',x:-73.75,y:4.6,z:-82.0,minZoom:1.4},
+  {id:'willowbrook-park',name:'Willowbrook Park',x:-92.5,y:3.8,z:-50.96,minZoom:1.4},
+  {id:'trainstation',name:'Central Rail & Subway',x:-40.75,y:7.6,z:-108.5,minZoom:1.4},
+  {id:'solana',name:'Solana District',x:92.5,y:8.5,z:10.375,minZoom:1.4},
+  {id:'west-boardwalk',name:'Sunset Boardwalk',x:-72.0,y:3.6,z:36.15,minZoom:1.4},
+  {id:'planetarium',name:'Horizon Planetarium',x:-30.65,y:6.9,z:23.65,minZoom:1.4},
 ];
 
 type PinRefs = RefObject<Map<Place['id'], HTMLButtonElement>>;
@@ -312,21 +286,44 @@ function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) 
   const point=useRef(new Vector3());
   useFrame(({camera,size})=>{
     if(!(camera as Ortho).isOrthographicCamera||size.width<1||size.height<1)return;
-    for(const place of places){
-      const element=pins.current.get(place.id);
+    // Measure before writing styles so moving the camera only needs one layout pass.
+    const candidates=[];
+    for(const item of [...places,...mapLabels]){
+      const pin='height' in item;
+      const element=pin?pins.current.get(item.id):mapLabelRefs.current.get(item.id);
       if(!element)continue;
-      point.current.set(place.x,place.height+0.45,place.z).project(camera);
-      const {x,y,z}=point.current;
-      element.style.visibility=Math.abs(x)>1.07||Math.abs(y)>1.07||Math.abs(z)>1?'hidden':'visible';
-      element.style.transform=`translate3d(${(x+1)*size.width/2}px,${(1-y)*size.height/2}px,0) translate(-50%,calc(-100% - 14px))`;
+      point.current.set(item.x,pin?item.height+0.45:item.y,item.z).project(camera);
+      const x=(point.current.x+1)*size.width/2;
+      const y=(1-point.current.y)*size.height/2;
+      const title=element.querySelector<HTMLElement>('.pin-title');
+      const compact=element.classList.contains('is-compact');
+      const width=element.offsetWidth;
+      const titleWidth=title?.offsetWidth||0;
+      const baseWidth=width-(!compact&&titleWidth?titleWidth+8:0);
+      const priority=element.classList.contains('is-selected')?3:
+        element.classList.contains('is-hovered')?2:pin?1:0;
+      candidates.push({element,x,y,pin,priority,baseWidth,height:element.offsetHeight,
+        fullWidth:baseWidth+(titleWidth?titleWidth+8:0),
+        eligible:Math.abs(point.current.z)<=1&&(pin||camera.zoom>=item.minZoom)});
     }
-    for(const label of mapLabels){
-      const element=mapLabelRefs.current.get(label.id);
-      if(!element)continue;
-      point.current.set(label.x,label.y,label.z).project(camera);
-      const {x,y,z}=point.current;
-      element.style.visibility=Math.abs(x)>1.05||Math.abs(y)>1.05||Math.abs(z)>1?'hidden':'visible';
-      element.style.transform=`translate3d(${(x+1)*size.width/2}px,${(1-y)*size.height/2}px,0) translate(-50%,-50%)`;
+
+    const occupied:{left:number;right:number;top:number;bottom:number}[]=[];
+    for(const entry of candidates.sort((a,b)=>b.priority-a.priority)){
+      const {element,x,y,pin,height,fullWidth,baseWidth,eligible}=entry;
+      const top=pin?y-height-14:y-height/2;
+      const bottom=pin?y+8:y+height/2;
+      function reserve(width:number){
+        const left=x-width/2,right=x+width/2;
+        if(left<4||right>size.width-4||top<4||bottom>size.height-4)return false;
+        if(occupied.some(box=>left<box.right+8&&right>box.left-8&&top<box.bottom+8&&bottom>box.top-8))return false;
+        occupied.push({left,right,top,bottom});
+        return true;
+      }
+      const full=eligible&&reserve(fullWidth);
+      const compact=eligible&&!full&&pin&&baseWidth<fullWidth&&reserve(baseWidth);
+      element.classList.toggle('is-compact',compact);
+      element.style.visibility=full||compact?'visible':'hidden';
+      element.style.transform=`translate3d(${x}px,${top}px,0) translateX(-50%)`;
     }
   });
   return null;
@@ -381,7 +378,7 @@ export default function Scene(props:SceneProps) {
     {ready&&<div className="map-pins">
       {props.labels&&mapLabels.map(label=><span key={label.id}
         ref={element=>{if(element)mapLabelRefs.current.set(label.id,element);else mapLabelRefs.current.delete(label.id);}}
-        className={label.kind==='poi'?'poi-label':'street-label'}>
+        className="poi-label">
         {label.name}
       </span>)}
       {places.map(place=>{
