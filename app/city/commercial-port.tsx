@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { ExtrudeGeometry, Group, Shape } from 'three';
 import { Block, Gable, material, Round } from './architecture';
+import { BayBridge } from './bay-bridge';
 import { InfrastructureSign } from './infrastructure';
 import { harbor, mall, type Point } from './master-plan';
 import { distance, PlanSurface, rectangle } from './plan-surface';
@@ -643,6 +644,8 @@ export function DockPort({motion,night=false}:{motion:boolean;night?:boolean}) {
     <InfrastructureSign text="CELERES INT'L MARINA" x={harbor.warehouse.at[0]} y={2.26} z={harbor.warehouse.at[1]+2.22} width={5.8} height={0.44}/>
     <InfrastructureSign text="HARBOR CONTROL" x={office.at[0]+0.45} y={1.72} z={office.at[1]+1.22} width={3.6} height={0.34}/>
     {berthRoutes.map((_,i)=><MovingHarborBoat key={i} index={i} motion={motion} night={night}/>)}
+    {/* Monumental Cable-Stayed Bay Bridge where the former Harbor stood */}
+    <BayBridge night={night}/>
     {/* Well-separated offshore sea lanes (south of expanded harbor mouth & buoys, sailing cleanly under Celeres Bay Bridge) */}
     <Superyacht startX={-48} z={68.5} speed={2.2} motion={motion} night={night} withHeli/>
     <LuxuryCruiseShip startX={8} z={75.0} speed={-1.5} motion={motion} night={night}/>
