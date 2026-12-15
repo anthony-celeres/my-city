@@ -158,8 +158,8 @@ const drawPoly=(p,fill,extra='')=>`<polygon points="${p.map(v=>v.join(',')).join
 const line=(p,color,w,extra='')=>`<polyline points="${p.map(v=>v.join(',')).join(' ')}" stroke="${color}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
 const rect=(b,fill,extra='')=>drawPoly(polyRect(b),fill,extra);
 const districtColors={residential:'#c2b386',academic:'#a2b7a5',commercial:'#c9a98d',technology:'#9eaeab',civic:'#c8b8a2',park:'#a8b78b'};
-const labels={house:'01',university:'02',lab:'03',office:'04',workshop:'05',library:'06',hall:'07',innovation:'08',museum:'09',post:'10',park:'P',kiosk:'i',construction:'C'};
-const names=['The House','University','Research Lab','Office Tower','Workshop','Library','City Hall','Innovation Center','Museum','Post Office','Central Park','Information Kiosk','Construction Site'];
+const labels={house:'01',university:'02',office:'03',workshop:'04',library:'05',hall:'06',innovation:'07',museum:'08',post:'09',park:'P',kiosk:'i',construction:'C'};
+const names=['Villa','University','Office Tower','Workshop','Library','City Hall','Innovation Center','Museum','Post Office','Central Park','Information Kiosk','Construction Site'];
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124 -119 299 230" width="1495" height="1150" font-family="system-ui, sans-serif">
 <title>Celeres City top-down master plan</title>
 <desc>Validated city plan showing public streets, building footprints, camera limits, lake, airport, waterfront and marina.</desc>

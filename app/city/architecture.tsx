@@ -728,13 +728,17 @@ function MalacanangHall() {
   </>;
 }
 
+export function ResearchLab() {
+  return <Tech kind="lab"/>;
+}
+
 export function Building({id}:{id:PlaceId}) {
   switch(id) {
     case 'house': return <House/>;
     case 'university': return <University/>;
     case 'hall': return <MalacanangHall/>;
     case 'museum': return <Civic kind={id}/>;
-    case 'innovation': case 'lab': case 'office': return <Tech kind={id}/>;
+    case 'innovation': case 'office': return <Tech kind={id}/>;
     case 'library': return <Library/>;
     case 'workshop': return <Workshop/>;
     case 'post': return <Post/>;

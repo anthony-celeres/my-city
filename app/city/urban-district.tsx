@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
-import { Block, Gable, Round } from './architecture';
+import { Block, Gable, ResearchLab, Round } from './architecture';
 import { backgroundBuildings, coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
 import { PlanSurface, strip } from './plan-surface';
 
@@ -725,7 +725,7 @@ export function SurroundingBlocks() {
           kind==='hospital'?<Hospital/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
           kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
           kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
-          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:
+          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:
           kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}

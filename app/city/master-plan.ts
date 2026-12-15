@@ -68,7 +68,6 @@ export function sampleRoad(road:Road,count=road.via?25:1):Point[] {
 export const landmarks = {
   house:{at:[-73.8,-56.4],size:[13.2,9.8],angle:Math.PI,access:[-73.8,-63.0]},
   university:{at:[-63.8,1.8],size:[30.0,17.5],angle:0,access:[-63.8,13.0]},
-  lab:{at:[53.1,-3.91],size:[10.4,8.7],angle:0,access:[53.1,3.74]},
   office:{at:[-13.5,-35.5],size:[14.5,10.5],angle:0,access:[-13.5,-28.0]},
   workshop:{at:[53.5,-18.7],size:[8.8,7.5],angle:0,access:[53.5,-12.55]},
   library:{at:[-29.8,-0.44],size:[8.15,7.7],angle:0,access:[-29.8,5.34]},
@@ -81,7 +80,7 @@ export const landmarks = {
   construction:{at:[56.5,36.55],size:[7,4.75],angle:0},
 } satisfies Record<string,Site>;
 
-export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban'|'hospital'|'firestation'|'police'|'watertower'|'solar'|'sports'|'skyscraper'|'factory'|'powerplant'|'windturbine'|'waterplant'|'highrise'|'monument'|'billboard'|'stadium';
+export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban'|'hospital'|'firestation'|'police'|'watertower'|'solar'|'sports'|'skyscraper'|'factory'|'powerplant'|'windturbine'|'waterplant'|'highrise'|'monument'|'billboard'|'stadium'|'researchlab';
 type Support = { at:Point; kind:SupportKind; angle?:number; variant?:number };
 export const supportSizes:Record<SupportKind,Point> = {
   cottage:[4.05,4.35],townhouse:[2.75,4.9],apartments:[7.45,6.5],retail:[7.05,5.75],
@@ -90,11 +89,12 @@ export const supportSizes:Record<SupportKind,Point> = {
   hospital:[7.45,6.5],firestation:[6.45,5.95],police:[7.45,6.5],watertower:[4.6,4.6],
   solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
   factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
-  highrise:[4.72,4.65],monument:[11.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],
+  highrise:[4.72,4.65],monument:[11.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],researchlab:[10.4,8.7],
 };
 
 export const support:Support[] = [
   {at:[-17.2,-18.8],kind:'apartments',variant:2},
+  {at:[53.1,-3.91],kind:'researchlab',variant:0},
   // University Dormitories mega-plot (south of University, x = -80..-47, z = 18..29)
   {at:[-75.5,23.5],kind:'apartments',variant:0},
   {at:[-67.2,23.5],kind:'apartments',variant:1},
