@@ -89,37 +89,39 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   const jets=useRef<Group>(null);
   useFrame(({clock})=>{if(jets.current&&motion){jets.current.rotation.y=clock.elapsedTime*0.65;jets.current.scale.y=1+Math.sin(clock.elapsedTime*2.6)*0.15;}});
   const flowerColors=['#e38ca0','#f2c15a','#a98bd4','#ea8c68'];
-  const [pw,pd]=landmarks.park.size;
   return <>
-    {/* Expansive Grand Central Park Turf (31.5 x 19.5) */}
-    <Block y={0.015} w={pw} h={0.05} d={pd} c="#88a466"/>
-    <Block y={0.03} w={pw-1.2} h={0.04} d={pd-1.0} c="#7c9c5a"/>
-    {/* Grand Sandstone Promenade Walkways (East-West Grand Mall + 3 North-South Paths) */}
-    <Block y={0.068} w={pw-0.6} h={0.08} d={1.75} c="#d9c6a3"/>
-    {[-9.8,0,9.8].map(px=><Block key={px} x={px} y={0.065} w={1.45} h={0.075} d={pd-0.4} c="#d4be9b"/>)}
-    {/* Central Circular Monumental Plaza */}
+    {/* Expansive Oval Central Park Turf & Perimeter Promenade (33.6 x 20.2 oval) */}
+    <group scale={[1.66,1,1]}>
+      <Round y={0.015} r={10.05} h={0.05} c="#88a466" s={48}/>
+      <Round y={0.032} r={9.45} h={0.04} c="#d9c6a3" s={48}/>
+      <Round y={0.048} r={8.65} h={0.04} c="#7c9c5a" s={48}/>
+    </group>
+    {/* Grand Sandstone Cross Promenade Walkways (East-West & North-South axes) */}
+    <Block y={0.068} w={31.0} h={0.08} d={1.65} c="#d9c6a3"/>
+    <Block y={0.068} w={1.65} h={0.08} d={18.4} c="#d4be9b"/>
+    {/* Central Circular Monumental Fountain Plaza */}
     <Round y={0.075} r={4.35} h={0.08} c="#e4d6ba" s={32}/>
     <Round y={0.088} r={3.45} h={0.07} c="#d0bd98" s={28}/>
 
-    {/* === WEST ZONE (x = -9.8): Botanical Flower Parterres & Bandstand Gazebo === */}
-    <group position={[-9.8,0,-5.4]}>
-      <Round y={0.18} r={2.25} h={0.28} c="#dcd0b6" s={12}/>
-      <Round y={0.34} r={1.95} h={0.08} c="#c9b896" s={12}/>
+    {/* === WEST OVAL QUADRANT: Bandstand Gazebo & Colorful Flower Parterres === */}
+    <group position={[-8.6,0,-3.4]}>
+      <Round y={0.18} r={2.15} h={0.28} c="#dcd0b6" s={12}/>
+      <Round y={0.34} r={1.85} h={0.08} c="#c9b896" s={12}/>
       {Array.from({length:8},(_,i)=>{
         const a=i*Math.PI/4;
-        return <Round key={i} x={Math.cos(a)*1.72} z={Math.sin(a)*1.72} y={1.32} r={0.08} h={1.95} c="#f2ead4" s={7}/>;
+        return <Round key={i} x={Math.cos(a)*1.62} z={Math.sin(a)*1.62} y={1.32} r={0.08} h={1.95} c="#f2ead4" s={7}/>;
       })}
-      <Round y={2.32} r={2.12} h={0.16} c="#f2ead4" s={12}/>
-      <Round y={2.92} r={0.24} r2={2.22} h={1.02} c="#53827c" s={12}/>
+      <Round y={2.32} r={2.02} h={0.16} c="#f2ead4" s={12}/>
+      <Round y={2.92} r={0.24} r2={2.12} h={1.02} c="#53827c" s={12}/>
       <Round y={3.58} r={0.07} h={0.42} c="#e0b960" s={6}/>
     </group>
-    {/* West & Center Colorful Flower Beds + Cherry Blossom Groves */}
-    {[[-12.8,5.4],[-6.8,5.4],[-5.2,-5.4],[5.2,-5.4],[-5.2,5.4],[5.2,5.4]].map(([bx,bz],bi)=><group key={bi} position={[bx,0,bz]}>
-      <Block y={0.065} w={3.2} h={0.1} d={5.2} c="#c4b592"/>
-      <Block y={0.125} w={2.8} h={0.1} d={4.8} c={bi%2===0?'#8ea868':'#829f61'}/>
-      {[-1.5,-0.5,0.5,1.5].map((fz,fi)=><group key={fi} position={[0,0.2,fz]}>
-        <Block w={2.1} h={0.14} d={0.56} c="#678650"/>
-        {[-0.65,0,0.65].map((fx,ci)=><Round key={ci} x={fx} y={0.11} r={0.19} h={0.14} c={flowerColors[(bi+fi+ci)%flowerColors.length]} s={7}/>)}
+    {/* Symmetrical Botanical Flower Beds tucked inside the Oval */}
+    {[[-9.2,3.4],[-4.6,-4.4],[4.6,-4.4],[-4.6,4.4],[4.6,4.4]].map(([bx,bz],bi)=><group key={bi} position={[bx,0,bz]}>
+      <Block y={0.065} w={2.8} h={0.1} d={3.6} c="#c4b592"/>
+      <Block y={0.125} w={2.45} h={0.1} d={3.25} c={bi%2===0?'#8ea868':'#829f61'}/>
+      {[-1.0,0,1.0].map((fz,fi)=><group key={fi} position={[0,0.2,fz]}>
+        <Block w={1.85} h={0.14} d={0.52} c="#678650"/>
+        {[-0.58,0,0.58].map((fx,ci)=><Round key={ci} x={fx} y={0.11} r={0.18} h={0.14} c={flowerColors[(bi+fi+ci)%flowerColors.length]} s={7}/>)}
       </group>)}
     </group>)}
 
@@ -145,37 +147,39 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
       {[-0.85,0,0.85].map(px=><Block key={'v'+px} x={px} y={2.32} w={0.5} h={0.15} d={0.38} c="#6d9258"/>)}
     </group>)}
 
-    {/* === EAST ZONE (x = +9.8): Glass Botanical Conservatory Dome + Duck Pond & Arched Bridge === */}
-    {/* Illuminated Glass Botanical Conservatory / Greenhouse */}
-    <group position={[10.2,0,-5.4]}>
-      <Block y={0.22} w={6.6} h={0.32} d={4.6} c="#dcd0b6"/>
-      <Block y={1.35} w={5.8} h={1.95} d={3.6} c="#76a0a3"/>
-      {[-2.2,-1.1,0,1.1,2.2].map(gx=><Block key={gx} x={gx} y={1.35} z={1.82} w={0.1} h={1.95} d={0.1} c="#f0e7d1"/>)}
-      <Block y={2.38} w={6.0} h={0.16} d={3.8} c="#f0e7d1"/>
-      <mesh position={[0,2.42,0]} scale={[1.35,0.95,0.95]} material={material('#8de9d8')} castShadow>
-        <sphereGeometry args={[1.65,20,12,0,Math.PI*2,0,Math.PI/2]}/>
+    {/* === EAST OVAL QUADRANT: Glass Botanical Conservatory Dome + Duck Pond & Bridge === */}
+    <group position={[8.8,0,-3.4]}>
+      <Block y={0.22} w={5.6} h={0.32} d={3.9} c="#dcd0b6"/>
+      <Block y={1.35} w={4.9} h={1.95} d={3.1} c="#76a0a3"/>
+      {[-1.8,-0.9,0,0.9,1.8].map(gx=><Block key={gx} x={gx} y={1.35} z={1.58} w={0.1} h={1.95} d={0.1} c="#f0e7d1"/>)}
+      <Block y={2.38} w={5.1} h={0.16} d={3.3} c="#f0e7d1"/>
+      <mesh position={[0,2.42,0]} scale={[1.25,0.9,0.88]} material={material('#8de9d8')} castShadow>
+        <sphereGeometry args={[1.55,20,12,0,Math.PI*2,0,Math.PI/2]}/>
       </mesh>
-      <Round y={4.02} r={0.12} r2={0.32} h={0.32} c="#e0b960" s={10}/>
+      <Round y={3.92} r={0.12} r2={0.3} h={0.3} c="#e0b960" s={10}/>
     </group>
     {/* Scenic Park Duck Pond with Arched Wooden Footbridge */}
-    <group position={[10.4,0,5.2]}>
-      <group scale={[1.35,1,0.9]}>
-        <Round y={0.07} r={3.65} h={0.12} c="#c7bb9a" s={24}/>
-        <Round y={0.11} r={3.25} h={0.08} c="#4ba8b8" s={24}/>
+    <group position={[8.8,0,3.5]}>
+      <group scale={[1.32,1,0.85]}>
+        <Round y={0.07} r={3.15} h={0.12} c="#c7bb9a" s={24}/>
+        <Round y={0.11} r={2.8} h={0.08} c="#4ba8b8" s={24}/>
       </group>
       {/* Arched wooden footbridge spanning the pond */}
-      <Block y={0.46} w={6.2} h={0.14} d={1.35} c="#a87c54"/>
-      {[-0.62,0.62].map(bz=><Block key={bz} y={0.82} z={bz} w={6.2} h={0.1} d={0.09} c="#8c6340"/>)}
-      {[-2.6,-1.3,0,1.3,2.6].flatMap(bx=>[-0.62,0.62].map(bz=><Block key={bx+':'+bz} x={bx} z={bz} y={0.62} w={0.09} h={0.42} d={0.09} c="#8c6340"/>))}
+      <Block y={0.46} w={5.2} h={0.14} d={1.2} c="#a87c54"/>
+      {[-0.55,0.55].map(bz=><Block key={bz} y={0.8} z={bz} w={5.2} h={0.1} d={0.09} c="#8c6340"/>)}
+      {[-2.1,-1.05,0,1.05,2.1].flatMap(bx=>[-0.55,0.55].map(bz=><Block key={bx+':'+bz} x={bx} z={bz} y={0.62} w={0.09} h={0.42} d={0.09} c="#8c6340"/>))}
     </group>
 
-    {/* Lush Cherry-Blossom & Shade Trees framing the entire Grand Central Park */}
-    {[[-14,-8.2],[-14,-2.2],[-14,2.2],[-14,8.2],[-6.8,-8.2],[0,-8.2],[6.8,-8.2],[14.2,-8.2],[14.2,-2.2],[14.2,2.2],[14.2,8.2],[-6.8,8.2],[6.8,8.2]].map(([tx,tz],ti)=><group key={ti} position={[tx,0,tz]}>
+    {/* Lush Cherry-Blossom & Shade Trees ringing the Oval Perimeter */}
+    {Array.from({length:16},(_,i)=>{
+      const a=(i+0.5)*Math.PI/8;
+      return [Math.cos(a)*14.2,Math.sin(a)*8.2];
+    }).map(([tx,tz],ti)=><group key={ti} position={[tx,0,tz]}>
       <Round y={0.72} r={0.11} h={1.28} c="#725842" s={7}/>
-      <mesh position={[0,1.62,0]} material={material(ti%3===0?'#de98aa':ti%3===1?'#5f8c50':'#7ca159')} castShadow><icosahedronGeometry args={[0.85,1]}/></mesh>
+      <mesh position={[0,1.62,0]} material={material(ti%3===0?'#de98aa':ti%3===1?'#5f8c50':'#7ca159')} castShadow><icosahedronGeometry args={[0.82,1]}/></mesh>
     </group>)}
-    {/* Ornamental Park Lamps illuminating the entire park at night */}
-    {[[-9.8,-2.2],[-9.8,2.2],[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4],[9.8,-2.2],[9.8,2.2]].map(([lx,lz],i)=><Lamp key={i} x={lx} z={lz} night={night}/>)}
+    {/* Ornamental Park Lamps ringing the Oval Promenade & Central Plaza */}
+    {[[-11.8,-3.5],[-11.8,3.5],[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4],[11.8,-3.5],[11.8,3.5]].map(([lx,lz],i)=><Lamp key={i} x={lx} z={lz} night={night}/>)}
     {[-1,1].flatMap(x=>[-1,1].map(z=><Bench key={x+':'+z} x={x*3.2} z={z*2.8} angle={z===1?Math.PI:0}/>))}
   </>;
 }
