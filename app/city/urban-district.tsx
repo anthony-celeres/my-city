@@ -222,99 +222,117 @@ function CityBuilding({variant,kind}:{variant:number;kind:'tower'|'mixed'|'urban
 }
 
 function Hospital() {
-  const red='#c6524b', white='#e9e3d3';
+  // Wide Metropolitan City Hospital Medical Center (~14.8w x 7.2d)
+  const white='#ede6d6', red='#c95448', trim='#d8d0be';
   return <>
-    <Block y={0.14} w={7.15} h={0.22} d={6.15} c={paving}/>
-    {/* Main clinical wing */}
-    <Block y={2.05} z={-0.45} w={6.55} h={3.7} d={4.15} c={white}/>
-    <Block y={3.96} z={-0.45} w={6.75} h={0.16} d={4.35} c="#d6cfbe"/>
-    <Block y={4.06} z={-0.45} w={6.25} h={0.08} d={3.85} c={slate}/>
-    {/* Stepped lower emergency wing + ambulance canopy */}
-    <Block x={-1.1} y={1.15} z={1.95} w={3.6} h={1.85} d={1.6} c={white}/>
-    <Block x={1.75} y={1.18} z={2.05} w={2.15} h={0.16} d={1.45} c={red}/>
-    {[-0.85,0.85].map(dx=><Round key={dx} x={1.75+dx} z={2.65} y={0.62} r={0.08} h={1.1} c={ivory} s={6}/>)}
-    {/* Parked ambulance */}
-    <group position={[1.75,0.28,2.15]}>
-      <Block y={0.22} w={0.72} h={0.42} d={1.15} c="#f2ede0"/>
-      <Block y={0.28} z={-0.05} w={0.75} h={0.09} d={0.72} c={red}/>
-      <Block y={0.46} z={0.25} w={0.24} h={0.08} d={0.16} c={red}/>
-    </group>
-    {/* Ribbon windows */}
-    {[0,1,2].map(row=><group key={row} position={[0,1.05+row*1.02,-0.45]}>
-      {[-2.2,-1.1,0,1.1,2.2].map((x,i)=><Block key={x} x={x} z={2.09} w={0.78} h={0.54} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>)}
-      {[-2.2,-1.1,0,1.1,2.2].map((x,i)=><Block key={'b'+x} x={x} z={-2.09} w={0.78} h={0.54} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>)}
+    <Block y={0.14} w={14.8} h={0.24} d={7.2} c={paving}/>
+    {/* Central 4-Story Hospital Tower */}
+    <Block y={2.48} z={-0.65} w={8.2} h={4.55} d={4.5} c={white}/>
+    <Block y={4.82} z={-0.65} w={8.48} h={0.18} d={4.75} c={trim}/>
+    <Block y={4.94} z={-0.65} w={7.95} h={0.09} d={4.25} c={slate}/>
+    {/* Flanking 3-Story East & West Inpatient Wings */}
+    {[-5.4,5.4].map(wx=><group key={'wing'+wx} position={[wx,0,-0.65]}>
+      <Block y={1.85} w={3.65} h={3.3} d={4.1} c="#e4dcc8"/>
+      <Block y={3.58} w={3.85} h={0.16} d={4.3} c={trim}/>
+      <Block y={3.68} w={3.4} h={0.08} d={3.85} c={slate}/>
+      {[0,1,2].map(row=>[-1.0,0,1.0].map((x,i)=><group key={row+':'+x}>
+        <Block x={x} y={0.92+row*0.95} z={2.07} w={0.72} h={0.5} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>
+        <Block x={x} y={0.92+row*0.95} z={-2.07} w={0.72} h={0.5} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>
+      </group>))}
+      <Block y={3.92} z={-0.4} w={1.35} h={0.34} d={1.15} c="#959b95"/>
     </group>)}
-    {/* Rooftop Helipad + Red Cross */}
-    <Round x={1.55} z={-0.45} y={4.13} r={1.22} h={0.08} c="#6d787a" s={18}/>
-    <Round x={1.55} z={-0.45} y={4.17} r={1.04} h={0.04} c="#dfd6be" s={18}/>
-    <Round x={1.55} z={-0.45} y={4.185} r={0.92} h={0.04} c="#6d787a" s={18}/>
-    {/* H marking on helipad */}
-    <Block x={1.25} z={-0.45} y={4.21} w={0.13} h={0.03} d={0.76} c="#f0e7cf" shadow={false}/>
-    <Block x={1.85} z={-0.45} y={4.21} w={0.13} h={0.03} d={0.76} c="#f0e7cf" shadow={false}/>
-    <Block x={1.55} z={-0.45} y={4.21} w={0.62} h={0.03} d={0.13} c="#f0e7cf" shadow={false}/>
-    {/* Rooftop medical cross */}
-    <Block x={-1.65} z={-0.45} y={4.18} w={1.35} h={0.12} d={0.42} c={red}/>
-    <Block x={-1.65} z={-0.45} y={4.18} w={0.42} h={0.12} d={1.35} c={red}/>
-    {/* Front facade cross */}
-    <Block x={-1.1} z={2.77} y={1.35} w={0.68} h={0.22} d={0.08} c={red} shadow={false}/>
-    <Block x={-1.1} z={2.77} y={1.35} w={0.22} h={0.68} d={0.08} c={red} shadow={false}/>
+    {/* Central Tower Ribbon Windows (Front & Rear) */}
+    {[0,1,2,3].map(row=><group key={row} position={[0,1.05+row*0.96,-0.65]}>
+      {[-3.0,-1.8,-0.6,0.6,1.8,3.0].map((x,i)=><Block key={x} x={x} z={2.27} w={0.82} h={0.52} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>)}
+      {[-3.0,-1.8,-0.6,0.6,1.8,3.0].map((x,i)=><Block key={'b'+x} x={x} z={-2.27} w={0.82} h={0.52} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>)}
+    </group>)}
+    {/* Emergency Department Entrance Wing & Dual Ambulance Canopy */}
+    <Block x={-1.8} y={1.18} z={2.05} w={5.2} h={1.9} d={1.75} c={white}/>
+    <Block x={2.65} y={1.25} z={2.15} w={3.65} h={0.18} d={1.65} c={red}/>
+    {[-1.55,0,1.55].map(dx=><Round key={dx} x={2.65+dx} z={2.85} y={0.68} r={0.08} h={1.15} c={ivory} s={6}/>)}
+    {/* Two Parked Ambulances */}
+    {[1.85,3.45].map(ax=><group key={ax} position={[ax,0.28,2.25]}>
+      <Block y={0.22} w={0.72} h={0.42} d={1.18} c="#f2ede0"/>
+      <Block y={0.28} z={-0.05} w={0.75} h={0.09} d={0.74} c={red}/>
+      <Block y={0.46} z={0.25} w={0.24} h={0.08} d={0.16} c={red}/>
+    </group>)}
+    {/* Rooftop Helipad + Medical Cross */}
+    <Round x={1.95} z={-0.65} y={5.02} r={1.38} h={0.08} c="#6d787a" s={18}/>
+    <Round x={1.95} z={-0.65} y={5.06} r={1.18} h={0.04} c="#dfd6be" s={18}/>
+    <Round x={1.95} z={-0.65} y={5.08} r={1.04} h={0.04} c="#6d787a" s={18}/>
+    <Block x={1.62} z={-0.65} y={5.1} w={0.14} h={0.03} d={0.85} c="#f0e7cf" shadow={false}/>
+    <Block x={2.28} z={-0.65} y={5.1} w={0.14} h={0.03} d={0.85} c="#f0e7cf" shadow={false}/>
+    <Block x={1.95} z={-0.65} y={5.1} w={0.68} h={0.03} d={0.14} c="#f0e7cf" shadow={false}/>
+    {/* Rooftop & Front Facade Medical Crosses */}
+    <Block x={-1.95} z={-0.65} y={5.08} w={1.55} h={0.14} d={0.48} c={red}/>
+    <Block x={-1.95} z={-0.65} y={5.08} w={0.48} h={0.14} d={1.55} c={red}/>
+    <Block x={-1.8} z={2.95} y={1.42} w={0.78} h={0.24} d={0.08} c={red} shadow={false}/>
+    <Block x={-1.8} z={2.95} y={1.42} w={0.24} h={0.78} d={0.08} c={red} shadow={false}/>
   </>;
 }
 
 function FireStation() {
+  // Wider 3-Bay City Fire Station Headquarters (~9.8w x 6.8d)
   const brick='#b3594a', trim='#e4dac3', door='#8f392e';
   return <>
-    <Block y={0.14} w={6.15} h={0.22} d={5.6} c={paving}/>
-    {/* Main firehouse hall */}
-    <Block x={-0.55} y={1.45} z={-0.35} w={4.45} h={2.5} d={3.95} c={brick}/>
-    <Block x={-0.55} y={2.77} z={-0.35} w={4.68} h={0.2} d={4.18} c={trim}/>
-    <Block x={-0.55} y={2.88} z={-0.35} w={4.15} h={0.09} d={3.65} c={slate}/>
-    {/* Hose-drying bell tower */}
-    <Block x={2.1} y={2.35} z={-0.95} w={1.35} h={4.3} d={1.35} c={brick}/>
-    <Block x={2.1} y={4.55} z={-0.95} w={1.52} h={0.18} d={1.52} c={trim}/>
-    <Gable x={2.1} y={4.65} z={-0.95} w={1.42} d={1.42} h={0.65} c={slate} ends={brick}/>
-    {/* Two garage bay doors */}
-    {[-1.55,0.45].map(x=><group key={x} position={[x,0,1.65]}>
-      <Block y={0.92} w={1.55} h={1.55} d={0.12} c={trim}/>
-      <Block y={0.86} z={0.04} w={1.34} h={1.38} d={0.09} c={door}/>
-      <Block y={1.76} z={0.04} w={1.58} h={0.12} d={0.18} c={trim}/>
+    <Block y={0.14} w={9.8} h={0.22} d={6.8} c={paving}/>
+    {/* Main wide firehouse hall */}
+    <Block x={-0.85} y={1.6} z={-0.55} w={7.45} h={2.8} d={4.4} c={brick}/>
+    <Block x={-0.85} y={3.08} z={-0.55} w={7.72} h={0.22} d={4.65} c={trim}/>
+    <Block x={-0.85} y={3.2} z={-0.55} w={7.15} h={0.1} d={4.1} c={slate}/>
+    {/* Classic Hose-Drying Bell & Watch Tower */}
+    <Block x={3.65} y={2.55} z={-1.05} w={1.75} h={4.8} d={1.75} c={brick}/>
+    <Block x={3.65} y={5.02} z={-1.05} w={1.96} h={0.2} d={1.96} c={trim}/>
+    <Gable x={3.65} y={5.14} z={-1.05} w={1.85} d={1.85} h={0.82} c={slate} ends={brick}/>
+    {/* Three Fire Engine Garage Bay Doors */}
+    {[-3.0,-0.85,1.3].map(x=><group key={x} position={[x,0,1.68]}>
+      <Block y={0.96} w={1.75} h={1.64} d={0.12} c={trim}/>
+      <Block y={0.9} z={0.04} w={1.52} h={1.46} d={0.09} c={door}/>
+      <Block y={1.84} z={0.04} w={1.8} h={0.12} d={0.18} c={trim}/>
     </group>)}
-    {/* Upper windows */}
-    {[-1.55,0.45].map(x=><Block key={'w'+x} x={x} y={2.25} z={1.65} w={0.95} h={0.48} d={0.08} c="#edba72" shadow={false}/>)}
-    {/* Parked fire engine out front */}
-    <group position={[-1.55,0.28,2.25]}>
-      <Block y={0.26} w={0.78} h={0.46} d={1.32} c="#cc463b"/>
-      <Block y={0.54} z={-0.12} w={0.42} h={0.12} d={1.08} c="#e4e0d2"/>
-      <Block y={0.54} z={0.45} w={0.34} h={0.09} d={0.14} c="#f0c05a"/>
-    </group>
+    {/* Upper crew quarters windows (Front & Rear) */}
+    {[-3.0,-0.85,1.3].map(x=><group key={'w'+x}>
+      <Block x={x} y={2.48} z={1.68} w={1.15} h={0.54} d={0.08} c="#edba72" shadow={false}/>
+      <Block x={x} y={2.48} z={-2.78} w={1.15} h={0.54} d={0.08} c="#edba72" shadow={false}/>
+    </group>)}
+    {/* Two Parked Fire Engines out front */}
+    {[-3.0,1.3].map(fx=><group key={fx} position={[fx,0.28,2.45]}>
+      <Block y={0.26} w={0.82} h={0.48} d={1.42} c="#cc463b"/>
+      <Block y={0.56} z={-0.12} w={0.44} h={0.12} d={1.15} c="#e4e0d2"/>
+      <Block y={0.56} z={0.48} w={0.36} h={0.09} d={0.14} c="#f0c05a"/>
+    </group>)}
   </>;
 }
 
 function PoliceStation() {
-  const stone='#cfc8b5', navy='#354f6b', accent='#4f79a6';
+  // Wider City Police Station Headquarters (~10.2w x 6.8d)
+  const stone='#d8d0be', navy='#3a546b', accent='#527ea6';
   return <>
-    <Block y={0.14} w={7.15} h={0.22} d={6.15} c={paving}/>
-    {/* Main precinct block */}
-    <Block y={1.75} z={-0.55} w={6.45} h={3.1} d={3.95} c={stone}/>
-    <Block y={3.38} z={-0.55} w={6.65} h={0.18} d={4.15} c={navy}/>
-    <Block y={3.49} z={-0.55} w={6.15} h={0.1} d={3.65} c={slate}/>
-    {/* Blue civic trim band */}
-    <Block y={2.98} z={1.45} w={6.48} h={0.26} d={0.09} c={accent} shadow={false}/>
-    {/* Entry portico */}
-    <Block y={1.35} z={1.65} w={2.45} h={0.22} d={0.95} c={navy}/>
-    {[-0.95,0.95].map(x=><Round key={x} x={x} z={2.0} y={0.74} r={0.11} h={1.15} c={ivory} s={7}/>)}
-    <Block y={0.78} z={1.46} w={1.25} h={1.12} d={0.12} c={navy}/>
-    {/* Windows */}
-    {[0,1].map(row=>[-2.25,-1.2,1.2,2.25].map((x,i)=><Block key={row+':'+x} x={x} y={1.05+row*1.12} z={1.45} w={0.72} h={0.58} d={0.08} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>))}
-    {/* Rooftop comms mast */}
-    <Block x={1.95} z={-0.95} y={3.8} w={1.2} h={0.58} d={1.1} c="#959b95"/>
-    <Round x={1.95} z={-0.95} y={4.85} r={0.045} h={1.6} c={slate} s={6}/>
-    <Round x={1.95} z={-0.95} y={5.2} r={0.34} h={0.06} c={accent} s={10}/>
-    {/* Two patrol cruisers */}
-    {[-1.95,2.05].map(x=><group key={x} position={[x,0.26,2.15]}>
-      <Block y={0.16} w={0.62} h={0.28} d={1.08} c="#f0ede3"/>
-      <Block y={0.32} z={-0.06} w={0.52} h={0.18} d={0.56} c={navy}/>
-      <Block y={0.44} z={-0.04} w={0.32} h={0.06} d={0.1} c={accent}/>
+    <Block y={0.14} w={10.2} h={0.22} d={6.8} c={paving}/>
+    {/* Main Wide Police Headquarters Block */}
+    <Block y={1.88} z={-0.65} w={9.4} h={3.35} d={4.35} c={stone}/>
+    <Block y={3.64} z={-0.65} w={9.68} h={0.2} d={4.6} c={navy}/>
+    <Block y={3.76} z={-0.65} w={9.05} h={0.1} d={4.05} c={slate}/>
+    {/* Civic Blue Trim Band */}
+    <Block y={3.18} z={1.55} w={9.44} h={0.28} d={0.09} c={accent} shadow={false}/>
+    {/* Grand 4-Column Entry Portico */}
+    <Block y={1.5} z={1.85} w={3.4} h={0.24} d={1.15} c={navy}/>
+    {[-1.35,-0.55,0.55,1.35].map(x=><Round key={x} x={x} z={2.25} y={0.82} r={0.11} h={1.25} c={ivory} s={7}/>)}
+    <Block y={0.84} z={1.56} w={1.55} h={1.22} d={0.12} c={navy}/>
+    {/* Front & Rear Windows */}
+    {[0,1].map(row=>[-3.65,-2.45,2.45,3.65].map((x,i)=><group key={row+':'+x}>
+      <Block x={x} y={1.12+row*1.18} z={1.55} w={0.82} h={0.62} d={0.08} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>
+      <Block x={x} y={1.12+row*1.18} z={-2.85} w={0.82} h={0.62} d={0.08} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>
+    </group>))}
+    {/* Rooftop Dispatch Comms Hub & Mast */}
+    <Block x={2.65} z={-0.95} y={4.08} w={1.65} h={0.62} d={1.45} c="#959b95"/>
+    <Round x={2.65} z={-0.95} y={5.18} r={0.05} h={1.75} c={slate} s={6}/>
+    <Round x={2.65} z={-0.95} y={5.55} r={0.38} h={0.07} c={accent} s={10}/>
+    {/* Three Patrol Cruisers */}
+    {[-3.2,0,3.2].map(x=><group key={x} position={[x,0.26,2.65]}>
+      <Block y={0.16} w={0.64} h={0.28} d={1.12} c="#f0ede3"/>
+      <Block y={0.32} z={-0.06} w={0.54} h={0.18} d={0.58} c={navy}/>
+      <Block y={0.44} z={-0.04} w={0.34} h={0.06} d={0.1} c={accent}/>
     </group>)}
   </>;
 }

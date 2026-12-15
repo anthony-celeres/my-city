@@ -86,14 +86,14 @@ export const supportSizes:Record<SupportKind,Point> = {
   cottage:[4.05,4.35],townhouse:[2.75,4.9],apartments:[7.45,6.5],retail:[7.05,5.75],
   office:[7.5,6.7],civic:[7.6,6.8],utility:[6.9,6.55],hotel:[7.65,6.75],cafe:[5.7,4.1],
   tower:[5.85,6.25],mixed:[6.45,5.95],mews:[2.6,3.38],storefront:[3.75,3.45],urban:[4.72,4.65],
-  hospital:[7.45,6.5],firestation:[6.45,5.95],police:[7.45,6.5],watertower:[4.6,4.6],
+  hospital:[15.2,7.6],firestation:[10.2,7.2],police:[10.6,7.2],watertower:[4.6,4.6],
   solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
   factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
   highrise:[4.72,4.65],monument:[31.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],researchlab:[10.4,8.7],
 };
 
 export const support:Support[] = [
-  {at:[-17.2,-18.8],kind:'apartments',variant:2},
+  {at:[-13.5,-18.8],kind:'hospital',variant:0},
   {at:[52.4,11.15],kind:'researchlab',variant:0},
   // University Dormitories mega-plot (south of University, x = -80..-47, z = 18..29)
   {at:[-75.5,23.5],kind:'apartments',variant:0},
@@ -105,10 +105,8 @@ export const support:Support[] = [
   {at:[-38.3,1.8],kind:'cafe',variant:3},
   {at:[-24.3,23.1],kind:'cafe',variant:1},
   {at:[-39.1,20.7],kind:'townhouse',variant:4},
-  {at:[-8,-19],kind:'mixed',variant:2},
-  {at:[58.0,-35.5],kind:'hospital',variant:0},
-  {at:[75.4,-35.5],kind:'police',variant:0},
-  {at:[66.5,-35.5],kind:'firestation',variant:0},
+  {at:[73.8,-35.5],kind:'police',variant:0},
+  {at:[60.2,-35.5],kind:'firestation',variant:0},
   {at:[44.75,-18.65],kind:'apartments'},
   {at:[53.4,24.65],kind:'solar',variant:0},
   {at:[63.65,-18.3],kind:'mixed',variant:2},
@@ -193,7 +191,7 @@ export const parcels:Parcel[] = [
   block('University Dormitories','residential',-80.8,18.2,-46.6,29.1),
   block('Library neighborhood','residential',-41.65,-8.2,-19.5,3.8),
   block('Museum-facing shops','commercial',-41.7,8.04,-19.5,11.9),
-  {name:'University lawns',type:'academic',outline:[[-22.4,-23],[-5.3,-23],[-4.7,-15],[-21.9,-14.6],[-23,-17]]},
+  {name:'City Medical Center',type:'civic',outline:[[-22.4,-23],[-5.3,-23],[-4.7,-15],[-21.9,-14.6],[-23,-17]]},
   block('Airport Avenue homes','residential',0.8,-22.8,35.4,-14.6),
   block('East airport avenue','residential',40.6,-22.8,67.8,-14.6),
   block('Downtown west offices','commercial',-14.5,-8.25,-4.5,0.7),
