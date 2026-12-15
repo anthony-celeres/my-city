@@ -67,7 +67,7 @@ export function sampleRoad(road:Road,count=road.via?25:1):Point[] {
 }
 
 export const landmarks = {
-  house:{at:[-72.0,-55.0],size:[17.0,12.6],angle:Math.PI,access:[-72.0,-63.0]},
+  house:{at:[-73.8,-56.4],size:[13.2,9.8],angle:Math.PI,access:[-73.8,-63.0]},
   university:{at:[-63.8,1.8],size:[30.0,17.5],angle:0,access:[-63.8,13.0]},
   lab:{at:[53.1,-3.91],size:[10.4,8.7],angle:0,access:[53.1,3.74]},
   office:{at:[-13.5,-35.5],size:[14.5,10.5],angle:0,access:[-13.5,-28.0]},
@@ -91,7 +91,7 @@ export const supportSizes:Record<SupportKind,Point> = {
   hospital:[7.45,6.5],firestation:[6.45,5.95],police:[7.45,6.5],watertower:[4.6,4.6],
   solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
   factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
-  highrise:[4.72,4.65],monument:[11.5,9.5],billboard:[4.6,2.2],stadium:[26.0,17.5],
+  highrise:[4.72,4.65],monument:[11.5,9.5],billboard:[4.6,2.2],stadium:[36.0,19.0],
 };
 
 export const support:Support[] = [
@@ -184,10 +184,8 @@ export const support:Support[] = [
   {at:[61.5,-54.5],kind:'office',variant:3},
   {at:[53.5,-60.2],kind:'billboard',variant:2},
   {at:[53.5,-30.2],kind:'billboard',variant:3},
-  // North-West Lakefront Heights: Grand Sports Stadium + Flanking Towers
-  {at:[-52.0,-80.0],kind:'stadium',variant:0},
-  {at:[-32.5,-74.5],kind:'tower',variant:3},
-  {at:[-32.5,-85.0],kind:'skyscraper',variant:4},
+  // North-West Lakefront Heights: Colossal Wide-Oval Sports Stadium
+  {at:[-50.5,-80.0],kind:'stadium',variant:0},
   // Far-North East edge (east of relocated Airport: x = 69.8, z = -88..-72)
   {at:[69.8,-86.0],kind:'watertower',variant:0},
   {at:[69.8,-78.5],kind:'highrise',variant:1},

@@ -73,8 +73,8 @@ function House() {
   // local +Z = world North (Top), local -Z = world South (Bottom).
   // Inverted-L (┌) plan: Top horizontal wing along +Z (spanning West→East) + Left vertical wing along +X (spanning North→South).
   const concrete='#dce0df', obsidian='#252c31', slateSteel='#38444a', walnut='#4d3a2c', gunmetal='#6e7d85', smokedGlass='#477883', pool='#2d99a8';
-  return <>
-    {/* Inverted-L Basalt & Concrete Estate Platform (16.4 x 12.0 footprint) */}
+  return <group scale={[0.78,0.85,0.78]}>
+    {/* Inverted-L Basalt & Concrete Estate Platform (scaled to 12.8 x 9.4) */}
     {/* Top horizontal terrace (+Z) */}
     <Block x={0} y={0.2} z={2.6} w={16.2} h={0.36} d={6.4} c="#8e9491"/>
     {/* Left vertical terrace (+X, extending south toward lake) */}
@@ -144,7 +144,7 @@ function House() {
       <Block y={0.18} w={0.82} h={0.24} d={1.68} c="#1c2226"/>
       <Block y={0.34} z={-0.1} w={0.66} h={0.2} d={0.78} c="#477883"/>
     </group>
-  </>;
+  </group>;
 }
 
 function Civic({kind}:{kind:'university'|'museum'|'hall'}) {

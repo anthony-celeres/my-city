@@ -644,7 +644,7 @@ function Stadium() {
     [8.95,5.56,1.06,0.52,0.95,'#5b7890'],
     [8.2,4.98,0.62,0.52,0.95,'#466178'],
   ];
-  return <>
+  return <group scale={[1.38,1.05,1.08]}>
     {/* Flat oval concourse base & terracotta field apron (completely open center!) */}
     <group scale={[1.48,1,1]}>
       <Round y={0.08} r={8.55} h={0.14} c="#c9c4b6" s={40}/>
@@ -707,7 +707,7 @@ function Stadium() {
       <Block x={side*0.4} y={4.25} w={0.08} h={1.45} d={1.65} c={maize} shadow={false}/>
       <Block x={side*0.44} y={4.25} z={0.25} w={0.05} h={0.75} d={1.05} c={navy} shadow={false}/>
     </group>)}
-  </>;
+  </group>;
 }
 
 const parcelTone={residential:'#94a378',academic:'#a0a77c',commercial:'#bdaf96',technology:'#aeb19b',civic:'#bbad93',park:'#7f9968'};
