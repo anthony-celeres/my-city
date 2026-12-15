@@ -83,12 +83,12 @@ function CornerParkingLot({ x, z, colors }: { x: number; z: number; colors: [str
 export function StadiumSurroundings() {
   return (
     <>
-      {/* === UNIFIED STADIUM COMPLEX PLINTH & LANDSCAPED GROUNDS (43.6 × 27.6) === */}
-      <Block y={0.05} w={43.6} h={0.1} d={27.6} c={stone} shadow={false} />
-      <Block y={0.11} w={42.9} h={0.04} d={26.9} c={lawn} shadow={false} />
+      {/* === UNIFIED STADIUM COMPLEX PLINTH & LANDSCAPED GROUNDS (59.0 × 27.6, extending north beyond screen limit) === */}
+      <Block x={7.7} y={0.05} w={59.0} h={0.1} d={27.6} c={stone} shadow={false} />
+      <Block x={7.7} y={0.11} w={58.3} h={0.04} d={26.9} c={lawn} shadow={false} />
 
-      {/* Broad Radial Sandstone Concourse Promenades leading to all 4 Stadium Gates */}
-      <Block y={0.14} w={42.8} h={0.05} d={8.8} c={paving} shadow={false} />
+      {/* Broad Radial Sandstone Concourse Promenades leading to all 4 Stadium Gates & extending North */}
+      <Block x={7.7} y={0.14} w={58.2} h={0.05} d={8.8} c={paving} shadow={false} />
       <Block y={0.14} w={11.0} h={0.05} d={26.8} c={paving} shadow={false} />
       {/* Inner Travertine Perimeter Ring hugging the Stadium Oval */}
       <group scale={[1.48, 1, 1]}>
@@ -137,17 +137,21 @@ export function StadiumSurroundings() {
         <Block y={0.32} w={0.55} h={0.18} d={2.6} c={brick} />
       </group>
 
-      {/* === 4 CORNER VIP / TAILGATE PARKING BAYS === */}
+      {/* === 4 CORNER VIP / TAILGATE PARKING BAYS + NORTH EXTENDED LOT BAYS === */}
       <CornerParkingLot x={-18.1} z={-10.9} colors={['#d9cba9', '#5a828f']} />
       <CornerParkingLot x={-18.1} z={10.9} colors={['#c66b53', '#84a9ac']} />
       <CornerParkingLot x={18.1} z={-10.9} colors={['#e1b96a', '#6596a1']} />
       <CornerParkingLot x={18.1} z={10.9} colors={['#b9b6a4', '#aa6d5a']} />
+      <CornerParkingLot x={25.4} z={-10.9} colors={['#6596a1', '#d9cba9']} />
+      <CornerParkingLot x={25.4} z={10.9} colors={['#84a9ac', '#c66b53']} />
+      <CornerParkingLot x={32.4} z={-10.9} colors={['#aa6d5a', '#e1b96a']} />
+      <CornerParkingLot x={32.4} z={10.9} colors={['#5a828f', '#b9b6a4']} />
 
       {/* === LUSH PERIMETER SHADE TREES ALONG EAST & WEST PROMENADES === */}
       {[-9.6, -6.4, 6.4, 9.6].flatMap((tx) =>
         [-12.2, 12.2].map((tz) => <PlazaTree key={tx + ':' + tz} x={tx} z={tz} s={0.86} />),
       )}
-      {[-15.2, 15.2].flatMap((tx) =>
+      {[-15.2, 15.2, 22.8, 29.0, 35.2].flatMap((tx) =>
         [-7.6, 7.6].map((tz) => <PlazaTree key={'c' + tx + ':' + tz} x={tx} z={tz} s={0.76} />),
       )}
     </>
