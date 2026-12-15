@@ -370,10 +370,7 @@ const westBackdrop=-84,eastBackdrop=84;
 const fullSideStreets=[westBackdrop,-101,-118,118];
 export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
   ...fullSideStreets.map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-116],[x,31.5]],kind:'collector'})),
-  ...[eastBackdrop,101].flatMap((x):{points:[Point,Point];kind:RoadClass}[]=>[
-    {points:[[x,-116],[x,-99]],kind:'collector'},
-    {points:[[x,-65],[x,31.5]],kind:'collector'},
-  ]),
+  ...[eastBackdrop,101].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-65],[x,31.5]],kind:'collector'})),
   {points:[[-120,-99],[120,-99]],kind:'avenue'},
   {points:[[-120,-116],[120,-116]],kind:'collector'},
   {points:[nodes.airportWest,[-25,-99]],kind:'collector'},
@@ -388,7 +385,7 @@ export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
   ...(['airportEnd','eastEdge','techEnd','worksEnd','shoreEast'] as const).map((id,i):{points:[Point,Point];kind:RoadClass}=>({
     points:[nodes[id],[120,nodes[id][1]]],kind:i<2?'avenue':i<4?'local':'collector',
   })),
-  ...[-56,-25,12,48].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-116],[x,-99]],kind:'local'})),
+  ...[-56,-25,-8,9,46,82].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-116],[x,-99]],kind:'local'})),
 ];
 
 const residentialBackdrop:SupportKind[]=['apartments','mixed','urban','apartments','highrise','hotel'];
@@ -441,19 +438,19 @@ export const backgroundBuildings:Support[] = [
       };
     }),
   ),
-  // Far-North horizon skyline rows (north of z = -99 avenue)
-  ...[-109.5,-77.5,-70,-62.5,-49.5,-40.8,-32.2,-18.5,-10.5,-2.5,5.5,18,26,34,42,54,62,70,77.6,109.5].flatMap((x,column)=>
+  // Far-North horizon skyline rows (north of z = -99 avenue: 2 small lots at -25..9, 3 wide lots at 9..118)
+  ...[-109.5,-77.5,-70,-62.5,-49.5,-40.8,-32.2,0.5,15.5,23.5,31.5,39.5,52,60,68,76,88,96,104,111.6].flatMap((x,column)=>
     [-105.0,-110.8].map((z,row):Support=>({
       at:[x,z],
-      kind:row===0&&x===54?'watertower':commercialCompact[(column+2*row)%6],
+      kind:row===0&&x===88?'watertower':commercialCompact[(column+2*row)%6],
       variant:(2*column+row)%5,
       angle:row%2===0?0:Math.PI,
     })),
   ),
-  ...[-95.5,-89.5,89.5,95.5].flatMap((x,column)=>
+  ...[-95.5,-89.5,-19.5,-13.5].flatMap((x,column)=>
     [-105.0,-110.8].map((z,row):Support=>({
       at:[x,z],
-      kind:row===0&&x>0?'windturbine':commercialCompact[(column+row+1)%6],
+      kind:row===0&&x>-25?'windturbine':commercialCompact[(column+row+1)%6],
       variant:(column*3+row)%5,
       angle:0,
     })),
