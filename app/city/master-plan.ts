@@ -49,7 +49,6 @@ export const roads:Road[] = [
   ...chain('collector','airportWest','northLake','uptownWest','campusGate','campus'),
   ...chain('collector','northMid','uptownMid','airportMid','market'),
   ...chain('collector','northEast','uptownEast','airportEast','research'),
-  ...chain('collector','northEnd','uptownEnd'),
   ...chain('collector','exchange','worksTop','shorePort'),
   // Oval City Circle roundabout around Central Park + 4 corner radial feeds
   {from:'market',to:'ovalNW',kind:'collector'},
@@ -98,7 +97,7 @@ export const landmarks = {
   construction:{at:[56.5,36.55],size:[7,4.75],angle:0},
 } satisfies Record<string,Site>;
 
-export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban'|'hospital'|'firestation'|'police'|'watertower'|'solar'|'sports'|'skyscraper'|'factory'|'powerplant'|'windturbine'|'waterplant'|'highrise'|'monument'|'billboard'|'stadium'|'researchlab';
+export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban'|'hospital'|'firestation'|'police'|'watertower'|'solar'|'sports'|'skyscraper'|'factory'|'powerplant'|'windturbine'|'waterplant'|'highrise'|'monument'|'billboard'|'stadium'|'researchlab'|'uptownmall';
 type Support = { at:Point; kind:SupportKind; angle?:number; variant?:number };
 export const supportSizes:Record<SupportKind,Point> = {
   cottage:[4.05,4.35],townhouse:[2.75,4.9],apartments:[7.45,6.5],retail:[7.05,5.75],
@@ -107,7 +106,7 @@ export const supportSizes:Record<SupportKind,Point> = {
   hospital:[15.2,7.6],firestation:[10.2,7.2],police:[10.6,7.2],watertower:[4.6,4.6],
   solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
   factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
-  highrise:[4.72,4.65],monument:[31.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],researchlab:[10.4,8.7],
+  highrise:[4.72,4.65],monument:[31.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],researchlab:[10.4,8.7],uptownmall:[37.0,11.4],
 };
 
 export const support:Support[] = [
@@ -181,11 +180,8 @@ export const support:Support[] = [
   {at:[22.5,-54.5],kind:'hotel',variant:2},
   {at:[31.0,-54.5],kind:'skyscraper',variant:0},
   {at:[18.0,-60.2],kind:'billboard',variant:1},
-  // Uptown East north block (41..66, z = -54.5; south block now hosts Hospital, Post Office & Fire Station)
-  {at:[45.5,-54.5],kind:'tower',variant:4},
-  {at:[53.5,-54.5],kind:'skyscraper',variant:1},
-  {at:[61.5,-54.5],kind:'office',variant:3},
-  {at:[53.5,-60.2],kind:'billboard',variant:2},
+  // Uptown Galleria: merged mega-plot (x = 40.8..80.8, z = -61.6..-47.8)
+  {at:[60.8,-54.7],kind:'uptownmall',variant:0},
   // Two lots moved west of the Airport (x = -25..-8 and x = -8..9, z = -96..-65)
   {at:[-19.5,-88.0],kind:'urban',variant:1},
   {at:[-13.5,-88.0],kind:'highrise',variant:2},
@@ -195,8 +191,7 @@ export const support:Support[] = [
   {at:[0.5,-76.5],kind:'powerplant',variant:0},
   // North-West Lakefront Heights: Colossal Wide-Oval Sports Stadium
   {at:[-50.5,-80.0],kind:'stadium',variant:0},
-  // East boulevard inner strip (77.3, south of Airport & west of 84 boulevard)
-  {at:[77.3,-55],kind:'powerplant',variant:0,angle:Math.PI},
+  // East boulevard inner strip (77.3, south of Uptown Galleria & west of 84 boulevard)
   {at:[77.3,-18.75],kind:'factory',variant:2,angle:Math.PI},
   {at:[77.3,-5.4],kind:'highrise',variant:0,angle:Math.PI},
   {at:[77.3,-0.4],kind:'urban',variant:1,angle:Math.PI},
@@ -232,7 +227,7 @@ export const parcels:Parcel[] = [
   block('North Parkside East','commercial',-5.2,-95.4,6.2,-68.3),
   block('Uptown West Skyline','commercial',-22.2,-61.6,-4.8,-47.8),
   block('Uptown Center Skyline','commercial',0.8,-61.6,35.2,-47.8),
-  block('Uptown East Skyline','commercial',40.8,-61.6,66.8,-47.8),
+  block('Uptown Galleria','commercial',40.8,-61.6,80.8,-47.8),
   block('Uptown West Towers','commercial',-22.2,-42.2,-4.8,-29.2),
   block('Malacañang City Hall','civic',0.8,-42.2,35.2,-29.2),
   block('Civic Services Plaza','civic',40.8,-42.2,80.8,-29.2),

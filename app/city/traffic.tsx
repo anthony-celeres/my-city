@@ -46,9 +46,9 @@ function pointCircuit(loop:readonly Point[],shift=0.82) {
 
 const outerTrafficLoops:readonly (readonly Point[])[] = [
   // New Uptown Skyline & North Pkwy inner loops
-  [[-25,-65],[70,-65],[70,-45],[-25,-45]],
+  [[-25,-65],[38,-65],[38,-45],[-25,-45]],
   [[-2,-45],[38,-45],[38,-26],[-2,-26]],
-  [[38,-65],[70,-65],[70,-45],[38,-45]],
+  [[38,-65],[84,-65],[84,-45],[38,-45]],
   // Far-North outer avenues (-99 & -116, west of Airport)
   [[-101,-99],[9,-99],[9,-116],[-101,-116]],
   // West side avenues & boulevards (routes cleanly around University mega-plot)

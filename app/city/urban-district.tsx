@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
-import { Block, Gable, ResearchLab, Round } from './architecture';
+import { Block, Gable, material, ResearchLab, Round } from './architecture';
 import { backgroundBuildings, coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
 import { PlanSurface, strip } from './plan-surface';
 
@@ -789,6 +789,92 @@ function Stadium() {
   </group>;
 }
 
+function UptownGalleria() {
+  // Modern Luxury Lifestyle Mall (~36.4w x 11.0d): circular glass rotunda dome, stepped sky-garden rooftop wings,
+  // slate & limestone cantilevered galleries, digital media screens, and landscaped valet plaza.
+  const limestone='#ebe4d2', stone='#d8d0be', slateRoof='#49636d', slateDark='#364b54';
+  const glass='#477783', warm='#f7cf88', cedar='#8c6d52', gardenGreen='#7a9a5e', gold='#d6b468';
+  return <>
+    {/* Grand Full-Plot Limestone Promenade Plinth */}
+    <Block y={0.14} w={36.4} h={0.26} d={11.0} c="#cfc7b4"/>
+    {/* South Landscaped Valet Forecourt & Central Circular Fountain */}
+    <Block y={0.29} z={4.15} w={35.2} h={0.08} d={2.2} c="#dcd4c2" shadow={false}/>
+    <Round y={0.38} z={4.25} r={1.25} h={0.18} c={limestone} s={20}/>
+    <Round y={0.49} z={4.25} r={0.98} h={0.08} c="#5eaab4" s={20}/>
+    <Round y={0.68} z={4.25} r={0.28} h={0.34} c={limestone} s={12}/>
+    {/* Flanking Valet Luxury Cars & Ornamental Promenade Trees */}
+    {[-14.5,-11.5,-7.5,7.5,11.5,14.5].map((vx,i)=><group key={'vc'+vx} position={[vx,0.34,4.25]} rotation={[0,Math.PI/2,0]}>
+      <Block y={0.18} w={0.68} h={0.28} d={1.32} c={['#4b6873','#dfd6be','#8c6d52','#3b4b52','#b5755e','#65858c'][i]}/>
+      <Block y={0.34} z={-0.08} w={0.56} h={0.18} d={0.68} c={glass}/>
+    </group>)}
+    {[-16.5,-4.5,4.5,16.5].map((tx,i)=><group key={'pt'+tx} position={[tx,0.28,4.35]}>
+      <Round y={0.55} r={0.09} h={0.95} c="#725842" s={6}/>
+      <mesh position={[0,1.25,0]} material={material(i%2===0?gardenGreen:'#678a4e')} castShadow><icosahedronGeometry args={[0.56,1]}/></mesh>
+    </group>)}
+
+    {/* === STEPPED EAST & WEST SKY-GARDEN LIFESTYLE WINGS === */}
+    {[-1,1].map(side=><group key={'gw'+side} position={[side*11.4,0,-0.85]}>
+      {/* Ground & 2nd-floor terraced retail podium */}
+      <Block y={1.45} w={13.4} h={2.55} d={7.8} c={stone}/>
+      {/* Cantilevered white limestone floor slabs */}
+      <Block y={1.42} w={13.9} h={0.18} d={8.25} c={limestone}/>
+      <Block y={2.78} w={14.0} h={0.22} d={8.35} c={limestone}/>
+      {/* Full-length floor-to-ceiling illuminated retail glass (Front & Rear) */}
+      <Block y={0.82} z={3.94} w={12.4} h={1.08} d={0.1} c={glass} shadow={false}/>
+      <Block y={2.12} z={3.94} w={12.4} h={1.12} d={0.1} c={glass} shadow={false}/>
+      <Block y={2.12} z={-3.94} w={12.4} h={1.12} d={0.1} c={glass} shadow={false}/>
+      {[-4.8,-2.4,0,2.4,4.8].map((wx,i)=><group key={wx}>
+        <Block x={wx} y={0.82} z={4.0} w={1.45} h={0.95} d={0.06} c={i%2===0?warm:'#63929c'} shadow={false}/>
+        <Block x={wx} y={2.12} z={4.0} w={1.45} h={0.98} d={0.06} c={i%2===1?warm:'#63929c'} shadow={false}/>
+        <Block x={wx} y={2.12} z={-4.0} w={1.45} h={0.98} d={0.06} c={i%2===0?warm:'#63929c'} shadow={false}/>
+        {/* Vertical dark-slate architectural facade fins */}
+        <Block x={wx-1.15} y={1.45} z={4.06} w={0.14} h={2.55} d={0.22} c={slateDark}/>
+      </group>)}
+      {/* Stepped 3rd-Floor Rooftop Dining Pavilion & Lush Sky-Garden Terrace */}
+      <Block y={2.94} w={13.2} h={0.1} d={7.6} c={gardenGreen} shadow={false}/>
+      <Block x={-side*1.2} y={3.02} z={1.65} w={8.8} h={0.09} d={3.2} c={cedar} shadow={false}/>
+      {/* Curved-edge glass sky-gallery dining pavilion on rear half of roof */}
+      <Block x={side*1.4} y={3.72} z={-1.15} w={8.6} h={1.48} d={3.8} c={glass}/>
+      <Block x={side*1.4} y={3.72} z={0.78} w={7.6} h={1.08} d={0.08} c={warm} shadow={false}/>
+      <Block x={side*1.4} y={4.52} z={-1.15} w={9.1} h={0.2} d={4.25} c={limestone}/>
+      <Block x={side*1.4} y={4.68} z={-1.15} w={8.4} h={0.14} d={3.65} c={slateRoof}/>
+      {/* Glowing linear skylight strip on dining pavilion roof */}
+      <Block x={side*1.4} y={4.78} z={-1.15} w={6.4} h={0.08} d={1.15} c={warm} shadow={false}/>
+      {/* Rooftop Sky-Garden Ornamental Trees & Planters */}
+      {[-4.6,-1.6,1.4].map((tx,ti)=><group key={'rt'+tx} position={[-side*tx,2.98,2.1]}>
+        <Round y={0.42} r={0.08} h={0.72} c="#725842" s={6}/>
+        <mesh position={[0,0.95,0]} material={material(ti%2===0?'#6e9454':'#89a868')} castShadow><icosahedronGeometry args={[0.46,1]}/></mesh>
+      </group>)}
+      {/* Glowing Digital Lifestyle Media Screen on Outer Corner */}
+      <Block x={side*5.2} y={2.05} z={4.12} w={2.4} h={1.25} d={0.12} c={slateDark}/>
+      <Block x={side*5.2} y={2.05} z={4.2} w={2.1} h={0.98} d={0.05} c={side<0?'#8de9d8':warm} shadow={false}/>
+    </group>)}
+
+    {/* === SIGNATURE CENTRAL CIRCULAR GLASS ROTUNDA DOME & GRAND ATRIUM === */}
+    <group position={[0,0,-0.85]}>
+      {/* Circular 3-story limestone & glass rotunda drum */}
+      <Round y={1.95} r={5.35} h={3.55} c={limestone} s={28}/>
+      <Round y={1.95} r={5.42} h={2.65} c={glass} s={28}/>
+      <Round y={1.95} r={5.46} h={1.25} c={warm} s={28}/>
+      {/* Cantilevered rotunda cornice rings */}
+      <Round y={3.82} r={5.75} h={0.26} c={limestone} s={28}/>
+      <Round y={4.06} r={5.4} h={0.22} c={slateRoof} s={28}/>
+      {/* Grand Ribbed Glass Atrium Dome */}
+      <mesh position={[0,4.15,0]} scale={[1,0.58,1]} material={material('#6194a0')} castShadow>
+        <sphereGeometry args={[5.15,24,14,0,Math.PI*2,0,Math.PI/2]}/>
+      </mesh>
+      {/* Glowing Golden Clerestory Ocular Crown on top of Dome */}
+      <Round y={6.95} r={1.65} h={0.38} c={limestone} s={16}/>
+      <Round y={7.15} r={1.38} h={0.22} c={warm} s={16}/>
+      <Round y={7.32} r={1.5} h={0.1} c={gold} s={16}/>
+      {/* Grand South Arched Entrance Canopy */}
+      <Block y={2.45} z={5.45} w={7.2} h={0.22} d={2.15} c={limestone}/>
+      <Block y={2.6} z={5.45} w={6.6} h={0.08} d={1.45} c={warm} shadow={false}/>
+      {[-3.0,-1.2,1.2,3.0].map(cx=><Round key={'rc'+cx} x={cx} y={1.28} z={6.25} r={0.13} h={2.25} c={limestone} s={8}/>)}
+    </group>
+  </>;
+}
+
 const parcelTone={residential:'#94a378',academic:'#a0a77c',commercial:'#bdaf96',technology:'#aeb19b',civic:'#bbad93',park:'#7f9968'};
 export function NeighborhoodSurfaces() {
   return parcels.map(({name,type,outline})=><PlanSurface key={name} polygons={name==='Lakeside Commons'?[[outline,lakeOutline]]:[[outline]]} color={parcelTone[type]} y={0.021}/>);
@@ -804,7 +890,7 @@ export function SurroundingBlocks() {
           kind==='hospital'?<Hospital/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
           kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
           kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
-          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:
+          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:kind==='uptownmall'?<UptownGalleria/>:
           kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}
