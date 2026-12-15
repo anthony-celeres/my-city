@@ -207,6 +207,8 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
   const runwayWest=runway.at[0]-runway.size[0]/2, runwayEast=runway.at[0]+runway.size[0]/2;
   const edge=runway.size[1]/2;
   const park=airport.parking;
+  const [ax,az]=airport.apron.at;
+  const parkedPlanes:[number,string][]=[[ax-10.0,'#3b5e7c'],[ax-1.7,'#b84c42'],[ax+6.6,'#4b8387'],[ax+14.9,'#d4a048']];
   return <>
     <PlanSurface polygons={airportGround} color={turf} y={0.037}/>
     <PlanSurface polygons={apronSurface} color="#a4a89b" y={0.075}/>
@@ -252,13 +254,13 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Block x={2.65} z={0.35} y={0.65} w={1.45} h={1.2} d={1.45} c="#b6baa9"/>
         <Round x={2.65} z={0.35} y={1.85} r={0.88} h={1.15} c="#eeeae0" s={12}/>
       </group>
-      {/* Second cargo hangar & aviation fuel depot (clear of apron, taxiway & fence trees) */}
-      <group position={[31.8,0,-71.2]}>
+      {/* Second cargo hangar & aviation fuel depot (positioned relative to apron) */}
+      <group position={[ax-16.7,0,az+4.8]}>
         <Block y={0.92} w={6.2} h={1.75} d={3.2} c="#aeb3a5"/>
         <Gable y={1.82} w={6.3} d={3.3} h={0.68} c="#5f7e86" ends="#aeb3a5"/>
         <Block z={-1.6} y={0.78} w={3.6} h={1.25} d={0.11} c="#4f5f61"/>
       </group>
-      <group position={[63.5,0,-70.4]}>
+      <group position={[ax+15.0,0,az+5.6]}>
         <Block y={0.08} w={7.6} h={0.14} d={2.8} c="#9e9f91"/>
         {[-2.4,-0.8,0.8,2.4].map(fx=><group key={fx} position={[fx,0,0]}>
           <Round y={0.78} r={0.68} h={1.38} c="#e7e3d4" s={14}/>
@@ -277,11 +279,10 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Block y={0.45} w={0.62} h={0.19} d={0.7} c="#587780"/>
       </group>)}
       {/* Paved parking apron extension + 4 well-spaced commercial airliners clear of taxiway */}
-      <Block x={51.5} z={-74.2} y={0.072} w={34.5} h={0.03} d={3.6} c="#a4a89b" shadow={false}/>
-      <group position={[38.5,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f0efe6" tail="#3b5e7c"/></group>
-      <group position={[46.8,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f4efe2" tail="#b84c42"/></group>
-      <group position={[55.1,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#eef1e8" tail="#4b8387"/></group>
-      <group position={[63.4,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f2ede2" tail="#d4a048"/></group>
+      <Block x={ax+3.0} z={az+1.8} y={0.072} w={34.5} h={0.03} d={3.6} c="#a4a89b" shadow={false}/>
+      {parkedPlanes.map(([px,tail],i)=><group key={i} position={[px,0.14,az+1.2]} rotation={[0,0,0]}>
+        <Plane color={['#f0efe6','#f4efe2','#eef1e8','#f2ede2'][i]} tail={tail}/>
+      </group>)}
       <Block x={airport.apron.at[0]+7.7} z={airport.apron.at[1]-0.43} y={0.3} w={1.21} h={0.48} d={0.67} c="#e4bd71"/>
       <Block x={airport.apron.at[0]+8.12} z={airport.apron.at[1]-0.43} y={0.61} w={0.41} h={0.27} d={0.61} c="#759494"/>
     </StaticGeometry>
@@ -293,7 +294,7 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
     {night&&<group>
       {/* Control tower red aviation beacon & parked aircraft wingtip markers */}
       <mesh position={[airport.tower.at[0],7.05,airport.tower.at[1]]}><sphereGeometry args={[0.12,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
-      {[38.5,46.8,55.1,63.4].map(px=><group key={px} position={[px,0.14,-74.8]}>
+      {parkedPlanes.map(([px])=><group key={px} position={[px,0.14,az+1.2]}>
         <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
         <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
         <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
