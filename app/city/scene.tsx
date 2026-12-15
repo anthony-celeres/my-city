@@ -284,7 +284,7 @@ const mapLabels:readonly MapLabel[] = [
   {id:'st-main',name:'Main Blvd',x:9,y:0.25,z:-11.5,kind:'street'},
   {id:'st-west-main',name:'Maple Ave',x:-44,y:0.25,z:-11.5,kind:'street'},
   {id:'st-civic',name:'Civic Ave',x:-26,y:0.25,z:15,kind:'street'},
-  {id:'st-tech',name:'Tech Ave',x:52,y:0.25,z:4.4,kind:'street'},
+  {id:'st-tech',name:'Tech Ave',x:52,y:0.25,z:2.65,kind:'street'},
   {id:'st-harbor',name:'Harbor Blvd',x:11,y:0.25,z:31.5,kind:'street'},
   {id:'st-west',name:'West Blvd',x:-84,y:0.25,z:2,kind:'street'},
   {id:'st-east',name:'East Blvd',x:66,y:0.25,z:11,kind:'street'},

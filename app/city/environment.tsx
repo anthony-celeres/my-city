@@ -90,11 +90,11 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   useFrame(({clock})=>{if(jets.current&&motion){jets.current.rotation.y=clock.elapsedTime*0.65;jets.current.scale.y=1+Math.sin(clock.elapsedTime*2.6)*0.15;}});
   const flowerColors=['#e38ca0','#f2c15a','#a98bd4','#ea8c68'];
   return <>
-    {/* Expansive Oval Central Park Turf & Perimeter Promenade (33.6 x 20.2 oval) */}
-    <group scale={[1.66,1,1]}>
-      <Round y={0.015} r={10.05} h={0.05} c="#88a466" s={48}/>
-      <Round y={0.032} r={9.45} h={0.04} c="#d9c6a3" s={48}/>
-      <Round y={0.048} r={8.65} h={0.04} c="#7c9c5a" s={48}/>
+    {/* Expansive Symmetric Oval Central Park Turf & Perimeter Promenade */}
+    <group scale={[1.63,1,1]}>
+      <Round y={0.015} r={10.45} h={0.05} c="#88a466" s={48}/>
+      <Round y={0.032} r={9.8} h={0.04} c="#d9c6a3" s={48}/>
+      <Round y={0.048} r={8.95} h={0.04} c="#7c9c5a" s={48}/>
     </group>
     {/* Grand Sandstone Cross Promenade Walkways (East-West & North-South axes) */}
     <Block y={0.068} w={31.0} h={0.08} d={1.65} c="#d9c6a3"/>
