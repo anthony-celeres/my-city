@@ -10,7 +10,11 @@ const segments=p=>p.slice(1).map((b,i)=>[p[i],b]);
 const near=(a,b)=>length(subtract(a,b))<0.0001;
 const inBounds=([x,z],b)=>x>=b.west&&x<=b.east&&z>=b.north&&z<=b.south;
 const polyRect=b=>[[b.west,b.north],[b.east,b.north],[b.east,b.south],[b.west,b.south]];
-function footprint({at,size,angle=0}) {
+function footprint({at,size,angle=0,name}) {
+  if(name==='innovation')return Array.from({length:64},(_,i)=>{
+    const a=i*Math.PI/32;
+    return [at[0]+Math.cos(a)*size[0]/2,at[1]+Math.sin(a)*size[1]/2];
+  });
   const c=Math.cos(angle),s=Math.sin(angle);
   return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,z])=>{
     x*=size[0]/2;z*=size[1]/2;
@@ -67,7 +71,7 @@ const roadClearance=roadSegments.flat().map(({a,b,road})=>{
   return {name:road.from+'–'+road.to,poly:[[a[0]+p[0],a[1]+p[1]],[b[0]+p[0],b[1]+p[1]],[b[0]-p[0],b[1]-p[1]],[a[0]-p[0],a[1]-p[1]]]};
 });
 for(const [i,s] of sites.entries()){
-  if(!s.poly.every(p=>inBounds(p,s.name.startsWith('airport')?limits.view:limits.city)))failures.push('Outside city: '+s.name);
+  if(!s.poly.every(p=>inBounds(p,s.name.startsWith('airport')||s.name.startsWith('stadium')?limits.view:limits.city)))failures.push('Outside city: '+s.name);
   for(const r of roadClearance)if(overlaps(s.poly,r.poly))failures.push('Street setback: '+s.name+' / '+r.name);
   for(const t of sites.slice(i+1))if(overlaps(s.poly,t.poly))failures.push('Building overlap: '+s.name+' / '+t.name);
 }

@@ -198,6 +198,8 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
   const color=districts[place.district];
   const extra=place.id==='park'||place.id==='kiosk'||place.id==='construction';
   const [fw,fd]=place.footprint;
+  const circular=place.id==='innovation';
+  const radius=fw/2;
   const border=active?0.36:hover?0.32:0.2;
   const edgeOpacity=active?0.98:hover?0.92:0.46;
   const lift=useRef<Group>(null);
@@ -222,25 +224,29 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
       onPointerOver={e=>{e.stopPropagation();onHover(place);}}
       onPointerOut={e=>{e.stopPropagation();onHover(null);}}
       onClick={e=>{e.stopPropagation();if(e.delta<=5)onSelect(place);}}>
-      <boxGeometry args={[fw+0.4,place.height+0.8,fd+0.4]}/>
+      {circular?<cylinderGeometry args={[radius,radius,place.height+0.8,64]}/>:<boxGeometry args={[fw+0.4,place.height+0.8,fd+0.4]}/>}
       <meshBasicMaterial transparent opacity={0} depthWrite={false}/>
     </mesh>
     {!extra&&<>
       <mesh rotation={[-Math.PI/2,0,0]} position={[0,0.012,0]} raycast={()=>null}>
-        <planeGeometry args={[fw+0.4,fd+0.4]}/>
+        {circular?<circleGeometry args={[radius,64]}/>:<planeGeometry args={[fw+0.4,fd+0.4]}/>}
         <meshBasicMaterial color={color} transparent opacity={active?0.34:hover?0.26:0.07} depthWrite={false}/>
       </mesh>
       {/* Expanding additive glow aura on hover / selection */}
       {focused&&<mesh ref={pulse} rotation={[-Math.PI/2,0,0]} position={[0,0.015,0]} raycast={()=>null}>
-        <planeGeometry args={[fw+1.4,fd+1.4]}/>
+        {circular?<circleGeometry args={[radius+0.5,64]}/>:<planeGeometry args={[fw+1.4,fd+1.4]}/>}
         <meshBasicMaterial color={color} transparent opacity={active?0.32:0.24} blending={AdditiveBlending} depthWrite={false}/>
       </mesh>}
       {/* Permanent crisp district-colored border frame around clickable portfolio buildings */}
-      {[-1,1].map(s=><mesh key={'z'+s} rotation={[-Math.PI/2,0,0]} position={[0,0.02,s*(fd/2+0.2)]} raycast={()=>null}>
+      {circular&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,0.02,0]} raycast={()=>null}>
+        <ringGeometry args={[radius-border,radius,64]}/>
+        <meshBasicMaterial color={focused?'#ffffff':color} transparent opacity={edgeOpacity} depthWrite={false}/>
+      </mesh>}
+      {!circular&&[-1,1].map(s=><mesh key={'z'+s} rotation={[-Math.PI/2,0,0]} position={[0,0.02,s*(fd/2+0.2)]} raycast={()=>null}>
         <planeGeometry args={[fw+0.4+border,border]}/>
         <meshBasicMaterial color={focused?'#ffffff':color} transparent opacity={edgeOpacity} depthWrite={false}/>
       </mesh>)}
-      {[-1,1].map(s=><mesh key={'x'+s} rotation={[-Math.PI/2,0,0]} position={[s*(fw/2+0.2),0.02,0]} raycast={()=>null}>
+      {!circular&&[-1,1].map(s=><mesh key={'x'+s} rotation={[-Math.PI/2,0,0]} position={[s*(fw/2+0.2),0.02,0]} raycast={()=>null}>
         <planeGeometry args={[border,fd+0.4]}/>
         <meshBasicMaterial color={focused?'#ffffff':color} transparent opacity={edgeOpacity} depthWrite={false}/>
       </mesh>)}
@@ -262,24 +268,28 @@ type MapLabel = { id:string; name:string; x:number; y:number; z:number; kind:'po
 const mapLabels:readonly MapLabel[] = [
   // Non-functional city POIs (Google Maps style)
   {id:'airport',name:'Celeres Int’l Airport',x:63.5,y:4.8,z:-93.5,kind:'poi',tone:'#8fc6d6'},
-  {id:'stadium',name:'Celeres Stadium',x:-52.0,y:6.5,z:-80.0,kind:'poi',tone:'#9ad489'},
+  {id:'stadium',name:'Celeres Stadium',x:-8.0,y:6.5,z:-90.8,kind:'poi',tone:'#9ad489'},
   {id:'monument',name:'Celeres Sky Tower',x:18,y:2.8,z:-15.2,kind:'poi',tone:'#e0b960'},
-  {id:'mall',name:'Bayfront Mall',x:1.4,y:4.0,z:22.25,kind:'poi',tone:'#e6bd76'},
+  {id:'mall',name:'Bayfront Mall',x:1.4,y:7.4,z:22.25,kind:'poi',tone:'#e6bd76'},
   {id:'solana',name:'Solana District',x:84,y:1.2,z:10.375,kind:'poi',tone:'#86dbb4'},
   {id:'meridian',name:'Meridian Mall',x:60.8,y:4.05,z:-18.75,kind:'poi',tone:'#f1b873'},
   {id:'uptownmall',name:'Uptown Galleria',x:60.8,y:7.6,z:-54.7,kind:'poi',tone:'#e6bd76'},
   {id:'harbor',name:'Harbor & Marina',x:46.5,y:1.5,z:45.5,kind:'poi',tone:'#7bc4d4'},
   {id:'lake',name:'Lakeside Commons',x:-47,y:0.8,z:-39.5,kind:'poi',tone:'#8ed4c4'},
   {id:'hospital',name:'City Hospital',x:-13.5,y:1.5,z:-14.8,kind:'poi',tone:'#f08882'},
-  {id:'fire',name:'Fire Station',x:60.2,y:5.2,z:-35.5,kind:'poi',tone:'#ef9576'},
-  {id:'police',name:'Police Station',x:73.8,y:4.8,z:-35.5,kind:'poi',tone:'#8cb5eb'},
-  {id:'aurelia',name:'Aurelia',x:-30.65,y:4.95,z:23.65,kind:'poi',tone:'#e6bd76'},
+  {id:'private-hospital',name:'St. Claire Medical Center',x:92.5,y:8.2,z:-54.7,kind:'poi',tone:'#f08882'},
+  {id:'freshstop',name:'FreshStop 24/7',x:92.5,y:4.5,z:-35.8,kind:'poi',tone:'#63c4a4'},
+  {id:'grand-hotel',name:'The Crestview Grand Hotel',x:109.5,y:12.0,z:-45.5,kind:'poi',tone:'#e6bd76'},
+  {id:'fire',name:'Fire Station',x:92.5,y:7.6,z:-18.75,kind:'poi',tone:'#ef9576'},
+  {id:'police',name:'Police Station',x:109.5,y:7.2,z:-18.75,kind:'poi',tone:'#8cb5eb'},
+  {id:'aurelia',name:'Aurelia',x:52.05,y:4.95,z:24.55,kind:'poi',tone:'#e6bd76'},
   {id:'library-lab',name:'Research Lab',x:-25.35,y:9.4,z:-1.85,kind:'poi',tone:'#64d2ba'},
   {id:'culturalcenter',name:'Cultural Center',x:52.2,y:8.4,z:11.0,kind:'poi',tone:'#e6bd76'},
-  {id:'sports',name:'University Dormitories',x:-63.7,y:6.8,z:23.65,kind:'poi',tone:'#d6a77a'},
-  {id:'solar',name:'Solar Station',x:53.4,y:2.2,z:24.65,kind:'poi',tone:'#82c8e8'},
-  {id:'factory',name:'Industrial Works',x:44.37,y:4.2,z:25.05,kind:'poi',tone:'#d6a77a'},
-  {id:'power',name:'Power Plant',x:0.5,y:4.6,z:-76.5,kind:'poi',tone:'#e5be74'},
+  {id:'universitynorth',name:'University Upper Campus',x:-44.6,y:11.6,z:-18.1,kind:'poi',tone:'#83a7f0'},
+  {id:'lowercampus',name:'University Lower Campus',x:-63.7,y:7.6,z:23.65,kind:'poi',tone:'#83a7f0'},
+  {id:'sports',name:'University Dormitories',x:-109.5,y:7.2,z:10.3,kind:'poi',tone:'#d6a77a'},
+  {id:'athletics',name:'Sports Complex',x:-92.5,y:5.5,z:10.3,kind:'poi',tone:'#7bc4d4'},
+  {id:'planetarium',name:'Horizon Planetarium',x:-30.65,y:6.9,z:23.65,kind:'poi',tone:'#83a7f0'},
   {id:'pier',name:'Waterfront Pier',x:-34,y:1.4,z:46.8,kind:'poi',tone:'#e0cb9e'},
   // Street names
   {id:'st-north',name:'North Pkwy',x:14,y:0.25,z:-65,kind:'street'},
