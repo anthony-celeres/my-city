@@ -26,11 +26,41 @@ const workshopTrees=[
   {x:40.34,z:-2.73,s:0.52,type:1},
 ];
 
+const innovationTrees=[
+  {x:24,z:18.55,s:0.92,type:1},
+  {x:25.72,z:17.8,s:0.59,type:0},
+  {x:27.37,z:17.19,s:0.51,type:2},
+  {x:29.04,z:16.77,s:0.68,type:1},
+  {x:30.89,z:16.23,s:0.98,type:0},
+  {x:32.85,z:16.34,s:1.05,type:1},
+  {x:34.02,z:18.18,s:0.91,type:0},
+  {x:31.98,z:17.62,s:0.5,type:2},
+];
+
+const culturalCenterTrees=[
+  {x:40.3,z:7.35,s:0.52,type:1},
+  {x:39.95,z:8.55,s:0.72,type:0},
+  {x:39.55,z:9.85,s:0.86,type:2},
+  {x:38.4,z:10.85,s:0.74,type:0},
+  {x:39.85,z:11.15,s:0.9,type:1},
+];
+
+const bayfrontMallTrees=[
+  {x:1.4,z:17.45,s:0.76,type:2},
+  {x:2.6,z:16.85,s:0.84,type:0},
+  {x:3.45,z:17.45,s:0.68,type:1},
+  {x:4.35,z:16.35,s:0.96,type:1},
+  {x:5.95,z:16.75,s:0.72,type:2},
+  {x:7.65,z:16.95,s:0.88,type:0},
+  {x:9.45,z:17.2,s:0.74,type:1},
+  {x:11.25,z:17.5,s:0.55,type:2},
+];
+
 const trees=[...groves,...backgroundGroves].flatMap(({at,span,count},group)=>Array.from({length:count},(_,i)=>({
   x:at[0]+((i/(count-1||1))-0.5)*span[0],
   z:at[1]+(Math.sin(i*2.4+group)*0.42)*span[1],
   s:0.75+(i*11+group*7)%9*0.071,type:(i+group)%3,
-}))).concat(museumTrees,workshopTrees).filter(({x,z,s})=>clearsRoadway(x,z,s*1.12+0.06));
+}))).concat(museumTrees,workshopTrees,innovationTrees,culturalCenterTrees,bayfrontMallTrees).filter(({x,z,s})=>clearsRoadway(x,z,s*1.12+0.06));
 
 function Grove({motion}:{motion:boolean}) {
   const grove=useRef<Group>(null);
@@ -104,99 +134,175 @@ export function Bench({x=0,z=0,angle=0}:{x?:number;z?:number;angle?:number}) {
 export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   const jets=useRef<Group>(null);
   useFrame(({clock})=>{if(jets.current&&motion){jets.current.rotation.y=clock.elapsedTime*0.65;jets.current.scale.y=1+Math.sin(clock.elapsedTime*2.6)*0.15;}});
+  const limestone='#ece5d4', trimLight='#faf5e8', stone='#dcd0b6', water='#4cb8c7', waterLight='#65cddb';
+  const slateRoof='#435c67', domeTeal='#527c84', glassWall='#477783', warmGlow='#f7cf88', gold='#e0b960';
+  const cedar='#8c6d52', hedge='#4f763f';
   const flowerColors=['#e38ca0','#f2c15a','#a98bd4','#ea8c68'];
+
   return <>
-    {/* Expansive Symmetric Oval Central Park Turf & Perimeter Promenade */}
+    {/* === GRAND OVAL CENTRAL PARK TURF, TRAVERTINE PROMENADE & INNER LAWN === */}
     <group scale={[1.63,1,1]}>
-      <Round y={0.015} r={10.45} h={0.05} c="#88a466" s={48}/>
-      <Round y={0.032} r={9.8} h={0.04} c="#d9c6a3" s={48}/>
-      <Round y={0.048} r={8.95} h={0.04} c="#7c9c5a" s={48}/>
+      <Round y={0.015} r={10.45} h={0.05} c="#84a162" s={56}/>
+      <Round y={0.032} r={9.88} h={0.04} c="#e4d8be" s={56}/>
+      <Round y={0.046} r={9.05} h={0.04} c="#769856" s={56}/>
     </group>
-    {/* Grand Sandstone Cross Promenade Walkways (East-West & North-South axes) */}
-    <Block y={0.068} w={31.0} h={0.08} d={1.65} c="#d9c6a3"/>
-    <Block y={0.068} w={1.65} h={0.08} d={18.4} c="#d4be9b"/>
-    {/* Central Circular Monumental Fountain Plaza */}
-    <Round y={0.075} r={4.35} h={0.08} c="#e4d6ba" s={32}/>
-    <Round y={0.088} r={3.45} h={0.07} c="#d0bd98" s={28}/>
 
-    {/* === WEST OVAL QUADRANT: Bandstand Gazebo & Colorful Flower Parterres === */}
-    <group position={[-8.6,0,-3.4]}>
-      <Round y={0.18} r={2.15} h={0.28} c="#dcd0b6" s={12}/>
-      <Round y={0.34} r={1.85} h={0.08} c="#c9b896" s={12}/>
+    {/* Grand Axial Travertine Boulevards (East-West & North-South) */}
+    <Block y={0.066} w={31.2} h={0.07} d={2.15} c="#e6dcc4"/>
+    <Block y={0.066} w={2.15} h={0.07} d={18.6} c="#e6dcc4"/>
+    {/* Grand Reflecting Water Canals flanking East & West Boulevards */}
+    {[-8.4,8.4].map(cx=><group key={'rc'+cx} position={[cx,0,0]}>
+      <Block y={0.11} w={6.2} h={0.12} d={0.95} c={limestone}/>
+      <Block y={0.18} w={5.85} h={0.05} d={0.65} c={water} shadow={false}/>
+      {/* Sleek center limestone pedestrian crossover */}
+      <Block y={0.21} w={1.15} h={0.08} d={1.12} c={trimLight}/>
+    </group>)}
+
+    {/* Grand Central Monumental Circular Plaza */}
+    <Round y={0.078} r={4.65} h={0.08} c={limestone} s={36}/>
+    <Round y={0.092} r={3.85} h={0.07} c="#dfd3ba" s={32}/>
+
+    {/* === CENTER MONUMENT: GRAND 3-TIER MARBLE FOUNTAIN & GOLDEN CELESTIAL GLOBE === */}
+    <Round y={0.28} r={3.05} h={0.38} c={limestone} s={36}/>
+    <Round y={0.49} r={2.7} h={0.14} c={water} s={36}/>
+    <Round y={0.57} r={1.85} h={0.05} c={warmGlow} s={28}/>
+    <Round y={0.59} r={1.68} h={0.05} c={water} s={28}/>
+    <Round y={0.82} r={0.54} r2={0.86} h={0.68} c={trimLight} s={18}/>
+    <Round y={1.24} r={1.42} r2={0.72} h={0.24} c={trimLight} s={24}/>
+    <Round y={1.39} r={1.2} h={0.06} c={waterLight} s={24}/>
+    <Round y={1.76} r={0.26} r2={0.44} h={0.68} c={limestone} s={14}/>
+    <Round y={2.16} r={0.66} r2={0.3} h={0.18} c={trimLight} s={16}/>
+    {/* Golden Celestial Sculpture crowning the Central Fountain */}
+    <Round y={2.48} r={0.14} h={0.48} c={gold} s={10}/>
+    <mesh position={[0,2.86,0]} material={material(gold)} castShadow>
+      <icosahedronGeometry args={[0.36,1]}/>
+    </mesh>
+    <group ref={jets} position={[0,0.8,0]}>
       {Array.from({length:8},(_,i)=>{
         const a=i*Math.PI/4;
-        return <Round key={i} x={Math.cos(a)*1.62} z={Math.sin(a)*1.62} y={1.32} r={0.08} h={1.95} c="#f2ead4" s={7}/>;
+        return <group key={i} rotation={[0,a,0]}>
+          <Block z={1.52} y={0.66} w={0.055} h={1.15} d={0.055} c="#a8e6e2" rx={0.54} shadow={false}/>
+          <Round z={1.08} y={1.22} r={0.09} h={0.18} c="#d6f2e8"/>
+        </group>;
       })}
-      <Round y={2.32} r={2.02} h={0.16} c="#f2ead4" s={12}/>
-      <Round y={2.92} r={0.24} r2={2.12} h={1.02} c="#53827c" s={12}/>
-      <Round y={3.58} r={0.07} h={0.42} c="#e0b960" s={6}/>
+      <Round y={1.68} r={0.09} h={1.12} c="#c5ece6"/>
     </group>
-    {/* Symmetrical Botanical Flower Beds tucked inside the Oval */}
-    {[[-9.2,3.4],[-4.6,-4.4],[4.6,-4.4],[-4.6,4.4],[4.6,4.4]].map(([bx,bz],bi)=><group key={bi} position={[bx,0,bz]}>
-      <Block y={0.065} w={2.8} h={0.1} d={3.6} c="#c4b592"/>
-      <Block y={0.125} w={2.45} h={0.1} d={3.25} c={bi%2===0?'#8ea868':'#829f61'}/>
-      {[-1.0,0,1.0].map((fz,fi)=><group key={fi} position={[0,0.2,fz]}>
-        <Block w={1.85} h={0.14} d={0.52} c="#678650"/>
-        {[-0.58,0,0.58].map((fx,ci)=><Round key={ci} x={fx} y={0.11} r={0.18} h={0.14} c={flowerColors[(bi+fi+ci)%flowerColors.length]} s={7}/>)}
+
+    {/* Four Classical Limestone & Cedar Pergola Arches framing the Cardinal Approaches */}
+    {[-6.5,6.5].map(pz=><group key={'np'+pz} position={[0,0,pz]}>
+      {[-1.45,1.45].map(px=><group key={px} position={[px,0,0]}>
+        <Block y={0.42} w={0.46} h={0.72} d={0.46} c={limestone}/>
+        <Round y={1.48} r={0.13} h={1.48} c={trimLight} s={10}/>
       </group>)}
+      <Block y={2.32} w={3.45} h={0.2} d={0.46} c={trimLight}/>
+      <Block y={2.46} w={3.2} h={0.12} d={0.38} c={slateRoof}/>
+      {[-0.95,0,0.95].map(vx=><Block key={vx} x={vx} y={2.56} w={0.56} h={0.12} d={0.42} c="#6d9258"/>)}
     </group>)}
 
-    {/* === CENTER ZONE (x = 0): Grand Two-Tier Marble Fountain & Pergolas === */}
-    <Round y={0.28} r={2.85} h={0.36} c="#dfd3ba" s={32}/>
-    <Round y={0.48} r={2.5} h={0.14} c="#4cb8c7" s={32}/>
-    <Round y={0.76} r={0.48} r2={0.78} h={0.62} c="#e8dec6" s={16}/>
-    <Round y={1.14} r={1.25} r2={0.62} h={0.22} c="#f0e7d1" s={24}/>
-    <Round y={1.28} r={1.06} h={0.06} c="#65cddb" s={24}/>
-    <Round y={1.6} r={0.24} r2={0.38} h={0.58} c="#e8dec6" s={12}/>
-    <Round y={1.95} r={0.55} r2={0.24} h={0.16} c="#f0e7d1" s={14}/>
-    <group ref={jets} position={[0,0.75,0]}>
-      {Array.from({length:8},(_,i)=>{
-        const a=i*Math.PI/4;
-        return <group key={i} rotation={[0,a,0]}><Block z={1.32} y={0.62} w={0.05} h={1.05} d={0.05} c="#a8e6e2" rx={0.54} shadow={false}/><Round z={0.94} y={1.15} r={0.085} h={0.18} c="#d6f2e8"/></group>;
-      })}
-      <Round y={1.52} r={0.09} h={1.02} c="#c5ece6"/>
-    </group>
-    {/* Vine-draped wooden pergolas on north & south central walkways */}
-    {[-6.2,6.2].map(pz=><group key={pz} position={[0,0,pz]}>
-      {[-1.15,1.15].map(px=><Block key={px} x={px} y={1.15} w={0.15} h={2.05} d={0.15} c="#9e7652"/>)}
-      <Block y={2.2} w={2.7} h={0.15} d={0.28} c="#b38860"/>
-      {[-0.85,0,0.85].map(px=><Block key={'v'+px} x={px} y={2.32} w={0.5} h={0.15} d={0.38} c="#6d9258"/>)}
-    </group>)}
-
-    {/* === EAST OVAL QUADRANT: Glass Botanical Conservatory Dome + Duck Pond & Bridge === */}
-    <group position={[8.8,0,-3.4]}>
-      <Block y={0.22} w={5.6} h={0.32} d={3.9} c="#dcd0b6"/>
-      <Block y={1.35} w={4.9} h={1.95} d={3.1} c="#76a0a3"/>
-      {[-1.8,-0.9,0,0.9,1.8].map(gx=><Block key={gx} x={gx} y={1.35} z={1.58} w={0.1} h={1.95} d={0.1} c="#f0e7d1"/>)}
-      <Block y={2.38} w={5.1} h={0.16} d={3.3} c="#f0e7d1"/>
-      <mesh position={[0,2.42,0]} scale={[1.25,0.9,0.88]} material={material('#8de9d8')} castShadow>
-        <sphereGeometry args={[1.55,20,12,0,Math.PI*2,0,Math.PI/2]}/>
+    {/* === NORTHWEST QUADRANT: OPEN-AIR SYMPHONY AMPHITHEATER & ACOUSTIC SHELL === */}
+    <group position={[-8.6,0,-3.55]}>
+      {/* Stepped Limestone Plaza Base & Semicircular Seating Tiers */}
+      <Round y={0.16} r={2.85} h={0.22} c={stone} s={24}/>
+      <Round y={0.3} r={2.15} h={0.16} c={limestone} s={20}/>
+      <Round y={0.42} z={-0.35} r={1.55} h={0.16} c={cedar} s={16}/>
+      {/* Sculptural Curved Modern-Classical Acoustic Shell Canopy */}
+      <Round y={1.52} z={-0.65} r={1.75} h={2.05} c={trimLight} s={16}/>
+      <Round y={1.52} z={-0.45} r={1.52} h={1.75} c={warmGlow} s={16}/>
+      <mesh position={[0,2.45,-0.55]} scale={[1.15,0.72,0.92]} material={material(domeTeal)} castShadow>
+        <sphereGeometry args={[1.72,18,10,0,Math.PI*2,0,Math.PI/2]}/>
       </mesh>
-      <Round y={3.92} r={0.12} r2={0.3} h={0.3} c="#e0b960" s={10}/>
-    </group>
-    {/* Scenic Park Duck Pond with Arched Wooden Footbridge */}
-    <group position={[8.8,0,3.5]}>
-      <group scale={[1.32,1,0.85]}>
-        <Round y={0.07} r={3.15} h={0.12} c="#c7bb9a" s={24}/>
-        <Round y={0.11} r={2.8} h={0.08} c="#4ba8b8" s={24}/>
-      </group>
-      {/* Arched wooden footbridge spanning the pond */}
-      <Block y={0.46} w={5.2} h={0.14} d={1.2} c="#a87c54"/>
-      {[-0.55,0.55].map(bz=><Block key={bz} y={0.8} z={bz} w={5.2} h={0.1} d={0.09} c="#8c6340"/>)}
-      {[-2.1,-1.05,0,1.05,2.1].flatMap(bx=>[-0.55,0.55].map(bz=><Block key={bx+':'+bz} x={bx} z={bz} y={0.62} w={0.09} h={0.42} d={0.09} c="#8c6340"/>))}
+      <Round y={3.82} z={-0.55} r={0.07} h={0.45} c={gold} s={8}/>
+      {/* Flanking Classical Columns */}
+      {[-1.55,1.55].map(cx=><Round key={cx} x={cx} y={1.38} z={0.35} r={0.11} h={2.1} c={trimLight} s={10}/>)}
     </group>
 
-    {/* Lush Cherry-Blossom & Shade Trees ringing the Oval Perimeter */}
-    {Array.from({length:16},(_,i)=>{
-      const a=(i+0.5)*Math.PI/8;
-      return [Math.cos(a)*14.2,Math.sin(a)*8.2];
-    }).map(([tx,tz],ti)=><group key={ti} position={[tx,0,tz]}>
-      <Round y={0.72} r={0.11} h={1.28} c="#725842" s={7}/>
-      <mesh position={[0,1.62,0]} material={material(ti%3===0?'#de98aa':ti%3===1?'#5f8c50':'#7ca159')} castShadow><icosahedronGeometry args={[0.82,1]}/></mesh>
-    </group>)}
-    {/* Ornamental Park Lamps ringing the Oval Promenade & Central Plaza */}
-    {[[-11.8,-3.5],[-11.8,3.5],[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4],[11.8,-3.5],[11.8,3.5]].map(([lx,lz],i)=><Lamp key={i} x={lx} z={lz} night={night}/>)}
-    {[-1,1].flatMap(x=>[-1,1].map(z=><Bench key={x+':'+z} x={x*3.2} z={z*2.8} angle={z===1?Math.PI:0}/>))}
+    {/* === NORTHEAST QUADRANT: CRYSTAL PALACE BOTANICAL CONSERVATORY === */}
+    <group position={[8.6,0,-3.55]}>
+      <Block y={0.2} w={6.6} h={0.3} d={4.4} c={stone}/>
+      {/* Flanking Arched Glass Exhibition Wings */}
+      <Block y={1.28} w={5.8} h={1.85} d={3.2} c={glassWall}/>
+      <Block y={1.28} z={1.62} w={5.1} h={1.45} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={1.28} z={-1.62} w={5.1} h={1.45} d={0.08} c={warmGlow} shadow={false}/>
+      {[-2.6,-1.3,0,1.3,2.6].map(gx=><group key={gx}>
+        <Block x={gx} y={1.28} z={1.66} w={0.12} h={1.88} d={0.14} c={trimLight}/>
+        <Block x={gx} y={1.28} z={-1.66} w={0.12} h={1.88} d={0.14} c={trimLight}/>
+      </group>)}
+      <Block y={2.26} w={6.1} h={0.18} d={3.5} c={trimLight}/>
+      {/* Central Raised Ribbed Crystal Glass Dome & Clerestory */}
+      <Round y={2.62} r={1.68} h={0.62} c={trimLight} s={20}/>
+      <Round y={2.62} r={1.72} h={0.38} c={warmGlow} s={20}/>
+      <mesh position={[0,2.92,0]} scale={[1.15,0.88,0.92]} material={material('#79a0a4')} castShadow>
+        <sphereGeometry args={[1.64,22,12,0,Math.PI*2,0,Math.PI/2]}/>
+      </mesh>
+      <Round y={4.52} r={0.12} r2={0.32} h={0.36} c={gold} s={10}/>
+    </group>
+
+    {/* === SOUTHEAST QUADRANT: BOTANICAL KOI LAGOON, ARCHED BRIDGE & VIEWING DECK === */}
+    <group position={[8.6,0,3.65]}>
+      <group scale={[1.42,1,0.88]}>
+        <Round y={0.07} r={3.25} h={0.12} c={limestone} s={28}/>
+        <Round y={0.11} r={2.92} h={0.08} c="#4ba8b8" s={28}/>
+      </group>
+      {/* Floating Botanical Lily Pads */}
+      {[[-2.4,-1.2],[-1.8,1.3],[2.2,-1.1],[2.6,0.9],[0.4,-1.8]].map(([lx,lz],li)=>(
+        <Round key={'lp'+li} x={lx} y={0.17} z={lz} r={0.34+(li%2)*0.12} h={0.04} c={li%2===0?'#659150':'#78a35c'} s={10}/>
+      ))}
+      {/* Stepped Arched Timber & Limestone Footbridge */}
+      <Block x={-1.95} y={0.34} w={1.45} h={0.12} d={1.25} rz={0.22} c={cedar}/>
+      <Block y={0.52} w={2.55} h={0.14} d={1.25} c={cedar}/>
+      <Block x={1.95} y={0.34} w={1.45} h={0.12} d={1.25} rz={-0.22} c={cedar}/>
+      {[-0.58,0.58].map(bz=><group key={bz}>
+        <Block y={0.86} z={bz} w={2.6} h={0.09} d={0.09} c="#6d4e34"/>
+        {[-1.2,0,1.2].map(bx=><Block key={bx} x={bx} z={bz} y={0.68} w={0.09} h={0.38} d={0.09} c={trimLight}/>)}
+      </group>)}
+      {/* Waterside Cedar Viewing Pavilion Deck (South-West edge of Lagoon) */}
+      <Block x={-3.55} y={0.22} z={1.35} w={1.9} h={0.16} d={1.8} c={cedar}/>
+      <Block x={-3.55} y={1.52} z={1.35} w={2.05} h={0.12} d={1.95} c={slateRoof}/>
+      {[-0.78,0.78].flatMap(dx=>[-0.75,0.75].map(dz=><Round key={dx+':'+dz} x={-3.55+dx} y={0.88} z={1.35+dz} r={0.07} h={1.22} c={trimLight} s={8}/>))}
+    </group>
+
+    {/* === SOUTHWEST QUADRANT: EUROPEAN FORMAL PARTERRE & GOLDEN SCULPTURE GARDEN === */}
+    <group position={[-8.6,0,3.65]}>
+      <Block y={0.08} w={6.6} h={0.12} d={4.6} c={limestone}/>
+      <Block y={0.15} w={6.1} h={0.06} d={4.1} c="#e6dcc4" shadow={false}/>
+      {/* Four Clipped Boxwood Hedge & Seasonal Flower Parterres */}
+      {[-1.75,1.75].flatMap((px,pi)=>[-1.1,1.1].map((pz,zi)=><group key={pi+':'+zi} position={[px,0.2,pz]}>
+        <Block w={2.15} h={0.22} d={1.35} c={hedge}/>
+        <Block y={0.06} w={1.65} h={0.16} d={0.88} c="#769856"/>
+        {[-0.52,0,0.52].map((fx,fi)=><Round key={fi} x={fx} y={0.16} r={0.19} h={0.14} c={flowerColors[(pi+zi+fi)%flowerColors.length]} s={7}/>)}
+      </group>))}
+      {/* Central Modernist Civic Golden Sculpture on Stepped Plinth */}
+      <Round y={0.28} r={0.78} h={0.24} c={trimLight} s={16}/>
+      <Block y={0.72} w={0.52} h={0.72} d={0.52} c={limestone}/>
+      <Round y={1.36} r={0.34} h={0.48} c={gold} s={14}/>
+    </group>
+
+    {/* Formal Linear Hedge & Flower Borders flanking Central Plaza */}
+    {[-4.7,4.7].flatMap((bx,bi)=>[-4.35,4.35].map((bz,zi)=><group key={'fl'+bi+':'+zi} position={[bx,0,bz]}>
+      <Block y={0.1} w={2.5} h={0.14} d={1.65} c={limestone}/>
+      <Block y={0.22} w={2.15} h={0.16} d={1.3} c={hedge}/>
+      {[-0.65,0,0.65].map((fx,fi)=><Round key={fi} x={fx} y={0.32} r={0.19} h={0.14} c={flowerColors[(bi+zi+fi)%flowerColors.length]} s={7}/>)}
+    </group>))}
+
+    {/* === LUSH MULTI-LAYERED BOTANICAL TREE CANOPY RINGING THE OVAL === */}
+    {Array.from({length:18},(_,i)=>{
+      const a=(i+0.5)*Math.PI/9;
+      return [Math.cos(a)*14.35,Math.sin(a)*8.25];
+    }).map(([tx,tz],ti)=>{
+      const mainColor=ti%4===0?'#de98aa':ti%4===1?'#55824a':ti%4===2?'#769c54':'#97a858';
+      const subColor=ti%4===0?'#e8aebc':'#6a9456';
+      const h=1.18+(ti%3)*0.22;
+      return <group key={'tr'+ti} position={[tx,0,tz]}>
+        <Round y={h*0.52} r={0.11} r2={0.14} h={h} c="#6d523d" s={7}/>
+        <mesh position={[0,h+0.42,0]} material={material(mainColor)} castShadow><icosahedronGeometry args={[0.78,1]}/></mesh>
+        <mesh position={[0.36,h+0.2,0.22]} material={material(subColor)} castShadow><icosahedronGeometry args={[0.48,1]}/></mesh>
+        <mesh position={[-0.32,h+0.16,-0.2]} material={material(mainColor)} castShadow><icosahedronGeometry args={[0.44,1]}/></mesh>
+      </group>;
+    })}
+
+    {/* Ornamental Park Lamps & Promenade Benches */}
+    {[[-12.2,-3.2],[-12.2,3.2],[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6],[12.2,-3.2],[12.2,3.2],[0,-8.0],[0,8.0]].map(([lx,lz],i)=><Lamp key={i} x={lx} z={lz} night={night}/>)}
+    {[-1,1].flatMap(x=>[-1,1].map(z=><Bench key={x+':'+z} x={x*3.35} z={z*2.95} angle={z===1?Math.PI:0}/>))}
   </>;
 }
 

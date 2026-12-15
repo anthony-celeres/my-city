@@ -16,18 +16,67 @@ function Portico({z,w=2.6,c=bronze}:{z:number;w?:number;c?:string}) {
 }
 
 function OvalHotel() {
+  // Sculptural Stepped Luxury Resort Hotel with bronze colonnade podium,
+  // interlocking stone-and-cedar loggia towers, mid-level sky terrace & rooftop infinity lounge.
   return <>
-    <group scale={[1.65,1,1]}>
-      <Round y={4.4} r={2.62} h={8.8} c={teal} s={36}/>
-      {range(10).map(i=><Round key={i} y={1.6+i*0.8} r={2.86} h={0.14} c={stone} s={36}/>)}
-      {range(18).map(i=><group key={i} rotation={[0,i*Math.PI/9,0]}>
-        <Block y={4.45} z={2.61} w={0.05} h={8.63} d={0.08} c={ink}/>
+    {/* 2-Story Bronze & Travertine Hotel Podium */}
+    <Block y={1.05} w={9.0} h={2.1} d={5.3} c={stone}/>
+    <Block y={1.05} w={9.08} h={1.55} d={4.8} c={ink}/>
+    <Block y={1.05} z={2.66} w={7.6} h={1.38} d={0.1} c={amber} shadow={false}/>
+    <Block y={1.05} z={-2.66} w={7.6} h={1.38} d={0.1} c={teal} shadow={false}/>
+    {[-4.1,-2.7,-1.35,1.35,2.7,4.1].map(x=><group key={'pc'+x}>
+      <Block x={x} y={1.05} z={2.7} w={0.18} h={2.05} d={0.22} c={bronze}/>
+      <Block x={x} y={1.05} z={-2.7} w={0.18} h={2.05} d={0.22} c={bronze}/>
+    </group>)}
+    <Block y={2.15} w={9.35} h={0.18} d={5.62} c={stone}/>
+
+    {/* Main West-Center 7-Story Travertine & Cedar Loggia Tower */}
+    <group position={[-1.25,2.24,0]}>
+      <Block y={3.15} w={6.2} h={6.3} d={4.6} c={stone}/>
+      <Block y={3.15} w={6.26} h={5.95} d={4.05} c="#2c5061"/>
+      {/* Rhythmic Horizontal Balcony Slabs & Recessed Warm Suite Windows */}
+      {range(7).map(i=><group key={'mf'+i} position={[0,i*0.9,0]}>
+        <Block y={0.86} w={6.46} h={0.13} d={4.92} c={stone}/>
+        {[-2.1,-0.7,0.7,2.1].map((wx,wi)=><group key={wi}>
+          <Block x={wx} y={0.44} z={2.34} w={0.98} h={0.62} d={0.08} c={(i+wi)%3===0?amber:teal} shadow={false}/>
+          <Block x={wx} y={0.44} z={-2.34} w={0.98} h={0.62} d={0.08} c={(i+wi)%2===0?teal:amber} shadow={false}/>
+        </group>)}
       </group>)}
-      <Round y={8.92} r={2.68} h={0.14} c={leaf} s={36}/>
-      <Round y={9} r={1.97} h={0.1} c={stone} s={36}/>
-      <Round y={9.07} r={1.8} h={0.08} c={pool} s={36}/>
+      {/* Vertical Cedar & Bronze Architectural Louver Fins */}
+      {[-2.85,-1.4,0,1.4,2.85].map(fx=><group key={'lf'+fx}>
+        <Block x={fx} y={3.15} z={2.44} w={0.14} h={6.25} d={0.22} c={cedar}/>
+        <Block x={fx} y={3.15} z={-2.44} w={0.14} h={6.25} d={0.22} c={cedar}/>
+      </group>)}
+
+      {/* Cantilevered Penthouse Sky-Lounge & Rooftop Infinity Pool */}
+      <Block y={6.96} z={-0.35} w={4.9} h={1.22} d={3.35} c={ink}/>
+      <Block y={6.96} z={1.34} w={4.2} h={0.92} d={0.08} c={amber} shadow={false}/>
+      <Block y={6.96} z={-2.04} w={4.2} h={0.92} d={0.08} c={amber} shadow={false}/>
+      <Block y={7.68} z={-0.25} w={5.85} h={0.18} d={4.15} c={stone}/>
+      <Block y={7.8} z={-0.25} w={5.95} h={0.07} d={4.25} c={bronze}/>
+      {/* South Edge Rooftop Infinity Pool */}
+      <Block y={6.42} z={1.82} w={5.2} h={0.16} d={0.92} c={stone}/>
+      <Block y={6.52} z={1.82} w={4.86} h={0.06} d={0.68} c={pool} shadow={false}/>
     </group>
-    <Portico z={2.71}/>
+
+    {/* Offset East 4-Story Executive Wing with Mid-Level Sky Terrace & Pergola */}
+    <group position={[2.75,2.24,0.18]}>
+      <Block y={1.8} w={3.45} h={3.6} d={4.85} c={stone}/>
+      <Block y={1.8} w={3.52} h={3.25} d={4.25} c={teal}/>
+      {range(4).map(i=><group key={'ef'+i} position={[0,i*0.9,0]}>
+        <Block y={0.86} w={3.72} h={0.13} d={5.15} c={stone}/>
+        {[-0.85,0.85].map((wx,wi)=><group key={wi}>
+          <Block x={wx} y={0.44} z={2.45} w={1.12} h={0.62} d={0.08} c={(i+wi)%2===0?amber:'#56848c'} shadow={false}/>
+          <Block x={wx} y={0.44} z={-2.45} w={1.12} h={0.62} d={0.08} c={teal} shadow={false}/>
+        </group>)}
+      </group>)}
+      {/* Mid-Level Cedar Sky-Terrace Deck & Bronze Pergola */}
+      <Block y={3.69} w={3.25} h={0.08} d={4.55} c={cedar}/>
+      {[-1.3,0,1.3].map(dz=><Block key={'ep'+dz} y={4.36} z={dz} w={2.8} h={0.07} d={0.1} c={ink}/>)}
+      {[-1.25,1.25].flatMap(dx=>[-1.55,1.55].map(dz=><Block key={dx+':'+dz} x={dx} y={4.02} z={dz} w={0.08} h={0.68} d={0.08} c={bronze}/>))}
+    </group>
+
+    <Portico z={2.74} w={2.9} c={bronze}/>
   </>;
 }
 

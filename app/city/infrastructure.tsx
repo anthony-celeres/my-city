@@ -88,28 +88,216 @@ function Rowboat({x,z,heading,color}:{x:number;z:number;heading:number;color:str
 const ripples:Point[]=[[-57,-38.7],[-54.3,-36],[-51.5,-45],[-51,-34.5],[-49.3,-41],[-47.3,-35.8],[-40.2,-37.8],[-44.5,-36.2]];
 export function InlandLake({motion}:{motion:boolean}) {
   const shimmer=useRef<Group>(null);
-  useFrame(({clock})=>{if(shimmer.current&&motion)shimmer.current.position.x=Math.sin(clock.elapsedTime*0.59)*0.19;});
+  const fountain=useRef<Group>(null);
+  useFrame(({clock})=>{
+    if(shimmer.current&&motion)shimmer.current.position.x=Math.sin(clock.elapsedTime*0.59)*0.19;
+    if(fountain.current&&motion){
+      fountain.current.rotation.y=clock.elapsedTime*0.6;
+      fountain.current.scale.y=1+Math.sin(clock.elapsedTime*2.4)*0.16;
+    }
+  });
+  const limestone='#ece5d4', trimLight='#faf5e8', slateRoof='#435c67', cedar='#8c6d52';
+  const glassWall='#477783', warmGlow='#f7cf88', gold='#e0b960', waterLight='#a8e6e2';
+
   return <>
     <PlanSurface polygons={lakeBank} color="#a7aa7b" y={0.023}/>
     <PlanSurface polygons={lakePath} color="#bfb38c" y={0.044}/>
     <PlanSurface polygons={[[lakeOutline]]} color={water} y={0.007}/>
     <StaticGeometry>
-      <Boardwalk x={lake.dock[0]-Math.sin(lake.dockAngle)*1.55} z={lake.dock[1]-Math.cos(lake.dockAngle)*1.55} w={1.2} d={3.45} y={0.17} angle={lake.dockAngle}/>
+      {/* === UPGRADED LAKESIDE BOATHOUSE & MARINA DECK (South-East Shore) === */}
+      <group position={[lake.dock[0],0,lake.dock[1]]} rotation={[0,lake.dockAngle,0]}>
+        <Boardwalk x={0} z={-1.85} w={2.45} d={4.6} y={0.18}/>
+        {/* Modern Timber & Glass Lakeside Boathouse Pavilion */}
+        <group position={[0,0.22,-0.15]}>
+          <Block y={0.88} w={2.2} h={1.55} d={2.1} c={glassWall}/>
+          <Block y={0.88} z={1.06} w={1.75} h={1.15} d={0.06} c={warmGlow} shadow={false}/>
+          <Block y={0.88} z={-1.06} w={1.75} h={1.15} d={0.06} c={warmGlow} shadow={false}/>
+          {[-1.02,1.02].flatMap(cx=>[-0.95,0.95].map(cz=><Block key={cx+':'+cz} x={cx} y={0.88} z={cz} w={0.12} h={1.6} d={0.12} c={cedar}/>))}
+          <Block y={1.74} w={2.65} h={0.16} d={2.55} c={trimLight}/>
+          <Block y={1.88} w={2.4} h={0.14} d={2.28} c={slateRoof}/>
+        </group>
+      </group>
+
+      {/* === PRIVATE VILLA NORTHWEST LOOKOUT PIER (Facing Villa Estate) === */}
+      <group position={[-57.6,0,-44.4]} rotation={[0,-0.62,0]}>
+        <Boardwalk x={0} z={1.45} w={1.55} d={3.65} y={0.18}/>
+        <Block y={0.28} z={3.05} w={2.25} h={0.12} d={1.65} c="#735844"/>
+        {[-0.95,0.95].map(lx=><Round key={lx} x={lx} y={0.62} z={3.68} r={0.08} h={0.65} c={warmGlow} s={8}/>)}
+      </group>
+
+      {/* === CENTRAL LANDSCAPED LAKE ISLAND & ILLUMINATED WATERSIDE PAVILION === */}
+      <group position={[-47.6,0,-39.2]}>
+        <group scale={[1.28,1,0.92]}>
+          <Round y={0.1} r={3.45} h={0.22} c={limestone} s={24}/>
+          <Round y={0.22} r={3.02} h={0.12} c="#7c9d5e" s={24}/>
+          <Round y={0.28} r={1.85} h={0.08} c="#e4d8be" s={20}/>
+        </group>
+        {/* Sculptural Modern-Japanese Cedar & Glass Lake Pavilion */}
+        <Block y={0.42} w={2.55} h={0.22} d={2.55} c={limestone}/>
+        <Block y={1.26} w={1.95} h={1.48} d={1.95} c={glassWall}/>
+        <Block y={1.26} w={2.02} h={1.08} d={1.55} c={warmGlow} shadow={false}/>
+        <Block y={1.26} w={1.55} h={1.08} d={2.02} c={warmGlow} shadow={false}/>
+        {[-1.12,1.12].flatMap(px=>[-1.12,1.12].map(pz=><Round key={px+':'+pz} x={px} y={1.26} z={pz} r={0.08} h={1.62} c={cedar} s={8}/>))}
+        <Block y={2.12} w={3.15} h={0.16} d={3.15} c={trimLight}/>
+        <Round y={2.56} r={0.32} r2={2.25} h={0.78} c={slateRoof} s={4}/>
+        <Round y={3.12} r={0.06} h={0.42} c={gold} s={8}/>
+        {/* Island Cherry-Blossom & Emerald Weeping Trees */}
+        {[[-2.65,-0.85,'#de98aa'],[2.65,0.65,'#648f52'],[-2.1,1.35,'#7ba15a']].map(([tx,tz,tc],ti)=>(
+          <group key={'it'+ti} position={[tx as number,0.26,tz as number]}>
+            <Round y={0.55} r={0.08} h={0.95} c="#6d523d" s={6}/>
+            <mesh position={[0,1.25,0]} material={material(tc as string)} castShadow><icosahedronGeometry args={[0.64,1]}/></mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* === GRACEFUL ARCHED FOOTBRIDGE (Connecting Central Island to South Shore) === */}
+      <group position={[-46.2,0,-34.7]} rotation={[0,-0.28,0]}>
+        <Block y={0.34} z={-2.25} w={1.38} h={0.14} d={1.95} rx={-0.18} c={cedar}/>
+        <Block y={0.52} z={0} w={1.38} h={0.14} d={2.85} c={cedar}/>
+        <Block y={0.34} z={2.25} w={1.38} h={0.14} d={1.95} rx={0.18} c={cedar}/>
+        {/* Bridge Limestone Piers & Timber Railings */}
+        {[-1.4,1.4].map(bz=><Block key={'bp'+bz} y={0.22} z={bz} w={1.55} h={0.44} d={0.32} c={limestone}/>)}
+        {[-0.64,0.64].map(bx=><group key={'br'+bx}>
+          <Block x={bx} y={0.86} w={0.08} h={0.09} d={3.1} c="#6d4e34"/>
+          {[-1.35,0,1.35].map(bz=><Block key={bz} x={bx} z={bz} y={0.68} w={0.08} h={0.38} d={0.08} c={trimLight}/>)}
+        </group>)}
+      </group>
+
+      {/* === FLOATING LAKE JET FOUNTAIN BASIN (West-North Cove) === */}
+      <group position={[-53.2,0,-42.2]}>
+        <Round y={0.08} r={1.28} h={0.14} c={limestone} s={20}/>
+        <Round y={0.16} r={0.98} h={0.06} c={warmGlow} s={18}/>
+        <Round y={0.18} r={0.78} h={0.06} c="#4cb8c7" s={16}/>
+      </group>
+
+      {/* === ROWBOATS, LAKESIDE SAILBOATS & BOTANICAL LILY-PAD CLUSTERS === */}
       {lake.boats.map(([x,z],i)=><Rowboat key={x} x={x} z={z} heading={i*1.06+0.43} color={i?'#b97e61':'#e2c295'}/>)}
+      {[[-41.5,-41.8,0.45],[-51.8,-35.6,-0.75]].map(([sx,sz,rot],si)=><group key={'sb'+si} position={[sx,0.06,sz]} rotation={[0,rot,0]}>
+        <Block y={0.12} w={0.58} h={0.22} d={1.55} c={si===0?'#f2ece0':'#435c67'}/>
+        <Round y={0.95} r={0.03} h={1.65} c={cedar} s={6}/>
+        <Block y={1.08} z={0.12} w={0.05} h={1.25} d={0.78} c="#faf5e8"/>
+      </group>)}
+      {[[-56.5,-36.5],[-55.4,-37.4],[-38.2,-40.8],[-37.6,-39.5],[-43.2,-46.4],[-44.5,-45.8]].map(([lx,lz],li)=>(
+        <Round key={'ll'+li} x={lx} y={0.03} z={lz} r={0.42+(li%2)*0.16} h={0.03} c={li%2===0?'#659150':'#7ca159'} s={10}/>
+      ))}
+
+      {/* === LAKESIDE PICNIC TABLES & UPGRADED MODERN LIMESTONE-CEDAR PERGOLAS === */}
       {streetFurniture.lakesideTables.map(([x,z])=><group key={x} position={[x,0,z]}>
         <Block y={0.51} w={1.16} h={0.11} d={0.65} c="#aa8460"/>
         <Block y={0.26} w={0.18} h={0.53} d={0.17} c="#685a47"/>
         {[-1,1].map(side=><Block key={side} z={side*0.58} y={0.31} w={1.16} h={0.11} d={0.26} c="#bf976a"/>)}
       </group>)}
       {publicSpaces.lakeShelters.map(([x,z],i)=><group key={x} position={[x,0.055,z]}>
-        <Round y={0.16} r={1.38} h={0.23} c="#c8ad8d" s={8}/>
-        {Array.from({length:6},(_,j)=>{
-          const angle=j*Math.PI/3;
-          return <Round key={j} x={Math.cos(angle)*1.01} z={Math.sin(angle)*1.01} y={0.94} r={0.067} h={1.51} c="#a98f69" s={7}/>;
-        })}
-        <Round y={1.88} r={0.15} r2={1.51} h={0.76} c={i===0?'#a16958':'#7e947a'} s={8}/>
+        <Block y={0.14} w={3.1} h={0.24} d={2.5} c={limestone}/>
+        <Block y={0.28} w={2.6} h={0.06} d={2.05} c={cedar}/>
+        {[-1.25,1.25].flatMap(px=>[-0.95,0.95].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={1.12} r={0.08} h={1.72} c={trimLight} s={8}/>))}
+        <Block y={2.02} w={3.4} h={0.16} d={2.8} c={i===0?slateRoof:'#4f636b'}/>
+        <Block y={1.92} w={2.2} h={0.05} d={1.6} c={warmGlow} shadow={false}/>
       </group>)}
+
+      {/* === NORTH SHORE LAKESIDE PROMENADE, CAFÉ & WELLNESS PAVILION (x = -61..-29, z = -60..-52) === */}
+      <group position={[-45.5,0,-56.4]}>
+        {/* Sweeping Travertine Lakeside Esplanade linking North Pkwy to the Lake */}
+        <Block y={0.08} w={31.5} h={0.14} d={7.2} c="#dfd6c3"/>
+        <Block y={0.16} z={2.6} w={29.6} h={0.06} d={1.45} c="#ece5d4" shadow={false}/>
+        {/* Central Reflecting Water Channel & Connecting North-South Walkway to Lake */}
+        <Block y={0.19} z={0.2} w={6.2} h={0.12} d={2.2} c={limestone}/>
+        <Block y={0.26} z={0.2} w={5.7} h={0.05} d={1.7} c="#4cb8c7" shadow={false}/>
+        <Block y={0.28} z={0.2} w={1.6} h={0.08} d={2.5} c={trimLight}/>
+        <Block y={0.12} z={4.8} w={2.4} h={0.08} d={3.2} c="#dfd6c3"/>
+
+        {/* West Pavilion: Lakeside Glass Bistro & Outdoor Dining Terrace */}
+        <group position={[-8.8,0.14,-0.35]}>
+          <Block y={0.1} w={10.2} h={0.18} d={5.2} c={limestone}/>
+          <Block x={-1.1} y={1.25} w={6.6} h={2.15} d={3.8} c={glassWall}/>
+          <Block x={-1.1} y={1.25} z={1.92} w={5.6} h={1.65} d={0.08} c={warmGlow} shadow={false}/>
+          <Block x={-1.1} y={1.25} z={-1.92} w={5.6} h={1.65} d={0.08} c={warmGlow} shadow={false}/>
+          {[-4.2,-2.1,0,2.1].map(px=><Block key={'bc'+px} x={px} y={1.25} z={1.96} w={0.14} h={2.15} d={0.16} c={trimLight}/>)}
+          <Block x={-0.6} y={2.42} w={8.2} h={0.2} d={4.6} c={trimLight}/>
+          <Block x={-0.6} y={2.58} w={7.6} h={0.16} d={4.1} c={slateRoof}/>
+          {/* Outdoor Cedar Dining Deck with Umbrellas */}
+          <Block x={3.4} y={0.22} w={2.8} h={0.08} d={4.4} c={cedar}/>
+          {[-1.15,1.15].map(uz=><group key={'um'+uz} position={[3.4,0.26,uz]}>
+            <Round y={0.55} r={0.05} h={1.05} c="#6d523d" s={6}/>
+            <Round y={1.12} r={0.1} r2={0.78} h={0.26} c="#faf5e8" s={10}/>
+          </group>)}
+        </group>
+
+        {/* East Pavilion: Lakeside Wellness & Botanical Conservatory */}
+        <group position={[8.6,0.14,-0.35]}>
+          <Block y={0.1} w={10.2} h={0.18} d={5.2} c={limestone}/>
+          <Block y={1.25} w={7.8} h={2.15} d={3.8} c={glassWall}/>
+          <Block y={1.25} z={1.92} w={6.8} h={1.65} d={0.08} c={warmGlow} shadow={false}/>
+          <Block y={1.25} z={-1.92} w={6.8} h={1.65} d={0.08} c={warmGlow} shadow={false}/>
+          {[-3.6,-1.2,1.2,3.6].map(px=><Block key={'wc'+px} x={px} y={1.25} z={1.96} w={0.16} h={2.15} d={0.18} c={trimLight}/>)}
+          <Block y={2.42} w={8.4} h={0.2} d={4.4} c={trimLight}/>
+          <Block y={2.64} w={6.2} h={0.34} d={3.1} c={slateRoof}/>
+          <Block y={2.86} w={4.8} h={0.14} d={1.65} c={warmGlow} shadow={false}/>
+        </group>
+
+        {/* Ornamental Blossom & Shade Trees framing the North Esplanade */}
+        {[[-15.0,-2.4],[-15.0,2.2],[15.0,-2.4],[15.0,2.2],[-3.6,-2.4],[3.6,-2.4]].map(([tx,tz],ti)=>(
+          <group key={'nt'+ti} position={[tx,0.14,tz]}>
+            <Round y={0.58} r={0.09} h={0.98} c="#6d523d" s={6}/>
+            <mesh position={[0,1.3,0]} material={material(ti%2===0?'#de98aa':'#5f8c50')} castShadow>
+              <icosahedronGeometry args={[0.68,1]}/>
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* === WEST MEADOW BOTANICAL ROSE & SCULPTURE GARDENS (South of Villa, x = -79..-66, z = -44..-19) === */}
+      <group position={[-72.8,0,-32.5]}>
+        {/* Formal Winding Stone Garden Walkways connecting Villa, Garden & Lake */}
+        <Block y={0.07} z={-6.5} w={2.2} h={0.08} d={14.5} c="#dfd6c3"/>
+        <Block y={0.07} x={4.8} z={-5.5} w={8.2} h={0.08} d={1.9} c="#dfd6c3"/>
+        {/* Formal Sunken Botanical Parterre & Sculpture Plaza */}
+        <Block y={0.1} w={11.8} h={0.16} d={12.6} c={limestone}/>
+        <Block y={0.19} w={10.8} h={0.06} d={11.6} c="#e6dcc4" shadow={false}/>
+        {/* Four Clipped Boxwood Hedge & Seasonal Flower Parterres */}
+        {[-3.0,3.0].flatMap((px,pi)=>[-3.2,3.2].map((pz,zi)=><group key={'wg'+pi+':'+zi} position={[px,0.24,pz]}>
+          <Block w={3.6} h={0.22} d={3.4} c="#4f763f"/>
+          <Block y={0.06} w={2.9} h={0.16} d={2.7} c="#769856"/>
+          {[-0.85,0,0.85].flatMap((fx,fi)=>[-0.75,0.75].map((fz,fzi)=>(
+            <Round key={fi+':'+fzi} x={fx} z={fz} y={0.18} r={0.22} h={0.14} c={['#e38ca0','#f2c15a','#a98bd4','#ea8c68'][(pi+zi+fi+fzi)%4]} s={7}/>
+          )))}
+        </group>))}
+        {/* Central Circular Marble Fountain & Pergola Rotunda */}
+        <Round y={0.28} r={1.85} h={0.24} c={trimLight} s={20}/>
+        <Round y={0.42} r={1.52} h={0.06} c="#4cb8c7" s={20}/>
+        <Round y={0.78} r={0.32} r2={0.48} h={0.68} c={limestone} s={12}/>
+        <Round y={1.24} r={0.26} h={0.28} c={gold} s={12}/>
+
+        {/* South-West Meadow Overlook Pergola & Blossom Grove (z = +10.2 → world z = -22.3) */}
+        <group position={[0.4,0,10.2]}>
+          <Block y={0.1} w={9.6} h={0.16} d={4.6} c={limestone}/>
+          <Block y={0.2} w={8.8} h={0.06} d={3.8} c={cedar}/>
+          {[-3.6,-1.2,1.2,3.6].flatMap(px=>[-1.5,1.5].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={1.15} r={0.08} h={1.82} c={trimLight} s={8}/>))}
+          <Block y={2.12} w={9.2} h={0.16} d={4.1} c={slateRoof}/>
+          <Block y={2.02} w={6.8} h={0.05} d={2.2} c={warmGlow} shadow={false}/>
+        </group>
+
+        {/* Lush Perimeter Blossom & Cypress Trees framing the West Gardens */}
+        {[[-6.2,-6.8],[6.2,-6.8],[-6.2,0],[6.2,0],[-6.2,6.8],[6.2,6.8],[-5.8,12.2],[5.8,12.2]].map(([tx,tz],ti)=>(
+          <group key={'wt'+ti} position={[tx,0.08,tz]}>
+            <Round y={0.62} r={0.09} h={1.08} c="#6d523d" s={6}/>
+            <mesh position={[0,1.4,0]} material={material(ti%3===0?'#de98aa':ti%3===1?'#55824a':'#769c54')} castShadow>
+              <icosahedronGeometry args={[0.72,1]}/>
+            </mesh>
+          </group>
+        ))}
+      </group>
     </StaticGeometry>
+    {/* Animated Lake Jet Fountain Plume */}
+    <group ref={fountain} position={[-53.2,0.22,-42.2]}>
+      <Round y={0.95} r={0.08} r2={0.14} h={1.85} c={waterLight} s={8}/>
+      {Array.from({length:6},(_,i)=>{
+        const a=i*Math.PI/3;
+        return <group key={i} rotation={[0,a,0]}>
+          <Block z={0.62} y={0.52} w={0.05} h={0.85} d={0.05} c={waterLight} rx={0.48} shadow={false}/>
+        </group>;
+      })}
+    </group>
     <group ref={shimmer}>
       {ripples.map(([x,z],i)=><Block key={x} x={x} z={z} y={0.019} w={0.45+i%3*0.4} h={0.008} d={0.042} c="#83afb0" shadow={false}/>)}
     </group>

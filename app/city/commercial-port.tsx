@@ -24,61 +24,143 @@ function Hedge({x,z,w=1.24}:{x:number;z:number;w?:number}) {
 }
 
 function MallAtrium() {
-  const dome=useMemo(()=>{
+  const vaultOuter=useMemo(()=>{
     const shape=new Shape();
-    shape.moveTo(-2.48,0);
-    shape.lineTo(2.48,0);
-    shape.quadraticCurveTo(2.26,1.14,0,1.39);
-    shape.quadraticCurveTo(-2.26,1.14,-2.48,0);
-    return new ExtrudeGeometry(shape,{depth:0.63,bevelEnabled:false,curveSegments:12});
+    shape.moveTo(-4.15,0);
+    shape.lineTo(4.15,0);
+    shape.quadraticCurveTo(3.75,1.85,0,2.22);
+    shape.quadraticCurveTo(-3.75,1.85,-4.15,0);
+    return new ExtrudeGeometry(shape,{depth:6.8,bevelEnabled:false,curveSegments:18});
   },[]);
-  useEffect(()=>()=>dome.dispose(),[dome]);
-  return <>
-    <mesh geometry={dome} material={material('#c9b89b')} position={[0,2.65,2.64]} castShadow receiveShadow/>
-    <mesh geometry={dome} material={material(teal)} position={[0,2.51,2.96]} scale={[0.88,0.90,1]} />
-    {[-1.52,-0.76,0,0.76,1.52].map(x=><Block key={x} x={x} y={2.88} z={3.603} w={0.064} h={0.76-0.15*Math.abs(x)} d={0.06} c="#c1cac0"/>)}
-    <Block y={1.48} z={3.02} w={4.58} h={2.47} d={1.25} c={cream}/>
-    <Block y={0.94} z={3.66} w={2.46} h={1.35} d={0.12} c="#467b85"/>
-    {[-0.82,0,0.82].map(x=><Block key={x} x={x} y={1.0} z={3.74} w={0.056} h={1.3} d={0.068} c="#aec1b7"/>)}
-    <Block y={1.74} z={3.73} w={3.35} h={0.15} d={0.43} c="#ded3ba"/>
-    <Block y={0.17} z={3.38} w={4.95} h={0.22} d={1.34} c={paving}/>
-  </>;
+  const vaultGlass=useMemo(()=>{
+    const shape=new Shape();
+    shape.moveTo(-3.82,0);
+    shape.lineTo(3.82,0);
+    shape.quadraticCurveTo(3.45,1.65,0,1.98);
+    shape.quadraticCurveTo(-3.45,1.65,-3.82,0);
+    return new ExtrudeGeometry(shape,{depth:7.05,bevelEnabled:false,curveSegments:18});
+  },[]);
+  useEffect(()=>()=>{vaultOuter.dispose();vaultGlass.dispose();},[vaultOuter,vaultGlass]);
+
+  const limestone='#ece5d4', trimLight='#faf5e8', slateDark='#33464f', slateRoof='#435c67';
+  const warmGlow='#f7cf88', gold='#e0b960', water='#52b6c4';
+
+  return <group>
+    {/* Central 3-story Grand Glass Atrium Core */}
+    <Block y={2.35} z={0.1} w={8.1} h={4.45} d={6.7} c={teal}/>
+    <Block y={2.35} z={3.48} w={7.1} h={3.85} d={0.1} c={warmGlow} shadow={false}/>
+    <Block y={2.35} z={-3.28} w={7.1} h={3.85} d={0.1} c={warmGlow} shadow={false}/>
+
+    {/* Architectural Limestone Atrium Framing Piers & Horizontal Mullions */}
+    {[-3.95,-2.0,2.0,3.95].map(px=><group key={'ap'+px}>
+      <Block x={px} y={2.35} z={3.52} w={0.28} h={4.5} d={0.28} c={trimLight}/>
+      <Block x={px} y={2.35} z={-3.32} w={0.28} h={4.5} d={0.28} c={trimLight}/>
+    </group>)}
+    {[-1.0,0,1.0].map(mx=><Block key={'am'+mx} x={mx} y={2.35} z={3.54} w={0.09} h={4.15} d={0.1} c={slateDark} shadow={false}/>)}
+    <Block y={4.6} z={0.1} w={8.65} h={0.24} d={7.15} c={trimLight}/>
+
+    {/* Soaring Curved Glass Barrel-Vault "Bayfront Wave" Roof */}
+    <mesh geometry={vaultOuter} material={material(slateRoof)} position={[0,4.68,-3.3]} castShadow receiveShadow/>
+    <mesh geometry={vaultGlass} material={material('#79a0a4')} position={[0,4.78,-3.42]} />
+    {/* Sculptural Curved Vault Ribs & Illuminated Ridge Crown */}
+    {[-3.2,-1.6,0,1.6,3.2].map(rz=><Block key={'vr'+rz} y={6.72} z={rz} w={2.45} h={0.14} d={0.16} c={trimLight}/>)}
+    <Block y={6.78} z={0.1} w={1.35} h={0.16} d={6.75} c={warmGlow} shadow={false}/>
+    <Block y={6.9} z={0.1} w={1.48} h={0.07} d={6.88} c={gold}/>
+
+    {/* Grand Cantilevered Waterfront Entrance Canopy (hosts BAYFRONT MALL marquee) */}
+    <Block y={2.52} z={4.08} w={7.65} h={0.34} d={1.42} c={trimLight}/>
+    <Block y={2.74} z={4.08} w={7.8} h={0.1} d={1.5} c={slateDark}/>
+    <Block y={2.34} z={4.02} w={6.6} h={0.06} d={0.95} c={warmGlow} shadow={false}/>
+    {[-3.45,-1.85,1.85,3.45].map(cx=><Round key={'ec'+cx} x={cx} y={1.32} z={4.52} r={0.13} h={2.2} c={limestone} s={10}/>)}
+
+    {/* Arrival Plaza Stepping Terrace & Flanking Waterfront Reflecting Basins */}
+    <Block y={0.16} z={4.05} w={8.6} h={0.22} d={1.55} c="#dfd6c3"/>
+    {[-5.55,5.55].map(bx=><group key={'fb'+bx} position={[bx,0,3.95]}>
+      <Block y={0.22} w={2.15} h={0.24} d={0.95} c={limestone}/>
+      <Block y={0.35} w={1.85} h={0.05} d={0.68} c={water} shadow={false}/>
+      <Round y={0.44} r={0.14} h={0.16} c={warmGlow} s={10}/>
+    </group>)}
+  </group>;
 }
 
 export function ShoppingMall() {
   const center=mall.building.at;
+  const limestone='#ece5d4', stone='#d9d0bc', trimLight='#faf5e8';
+  const slateRoof='#435c67', slateDark='#33464f', warmGlow='#f7cf88', cedar='#8c6d52', lawn='#7c9d5e';
+
   return <>
-    <PlanSurface polygons={mallGround} color="#b6ad92" y={0.035}/>
+    <PlanSurface polygons={mallGround} color="#bfb69d" y={0.035}/>
     <StaticGeometry>
       <group position={[center[0],0,center[1]]}>
-        {/* Main wide two-wing retail gallery */}
-        <Block y={1.32} w={30.4} h={2.6} d={6.0} c="#cfc2a6"/>
-        <Block y={2.68} w={30.7} h={0.2} d={6.2} c={cream}/>
-        {/* Upper clerestory galleria & wide central skylight vault */}
-        <Block y={3.04} w={21.6} h={0.62} d={4.18} c="#9daca2"/>
-        <Block y={3.4} w={21.9} h={0.16} d={4.4} c="#e6ddd0"/>
-        <Block y={3.5} z={-0.55} w={15.6} h={0.14} d={2.15} c="#79a0a4"/>
-        {[-6.5,-5.2,-3.9,-2.6,-1.3,0,1.3,2.6,3.9,5.2,6.5].map(x=><Block key={x} x={x} y={3.59} z={-0.55} w={0.07} h={0.055} d={2.15} c={cream}/>)}
-        {/* Flanking East & West Anchor Department Store Pavilions */}
-        {[-1,1].map(s=><group key={'anc'+s} position={[s*12.75,0,0.1]}>
-          <Block y={1.68} w={4.9} h={3.28} d={6.25} c="#d9cdb4"/>
-          <Block y={3.38} w={5.15} h={0.18} d={6.45} c={cream}/>
-          <Block y={1.75} z={3.15} w={3.4} h={2.2} d={0.12} c="#467b85"/>
-          {[-1.1,0,1.1].map(mx=><Block key={mx} x={mx} y={1.75} z={3.22} w={0.07} h={2.15} d={0.06} c="#b5beb0"/>)}
-          <Block y={2.92} z={3.24} w={3.8} h={0.24} d={0.28} c="#597f85"/>
-          {/* Anchor rooftop HVAC */}
-          <Block y={3.62} z={-1.5} w={1.85} h={0.34} d={1.65} c="#949e91"/>
-          <Round y={3.84} z={-1.5} r={0.42} h={0.14} c="#637371" s={12}/>
-        </group>)}
-        {/* Rhythmic Boutique Storefronts & Awnings along both wings */}
-        {[-1,1].flatMap(side=>[3.35,5.3,7.25,9.2].map((x,i)=><group key={side+':'+x} position={[side*x,0,3.02]}>
-          <Block y={1.06} w={1.55} h={1.5} d={0.12} c={i%2===1?'#759ba2':teal}/>
-          <Block y={1.98} w={1.72} h={0.32} d={0.18} c={['#a87962','#819a7e','#597f85','#c29864'][i]}/>
-          <Block y={1.82} z={0.15} w={1.78} h={0.07} d={0.62} c={cream} rx={0.18}/>
-          <Block y={1.04} z={0.08} w={0.07} h={1.42} d={0.08} c="#b5beb0"/>
+        {/* === UNIFIED WATERFRONT LIMESTONE PLINTH === */}
+        <Block y={0.14} w={30.8} h={0.26} d={7.4} c="#cfc6b2"/>
+
+        {/* === 2-STORY TERRACED GLASS & LIMESTONE RETAIL GALLERIES (West & East Wings) === */}
+        <Block y={2.05} w={29.6} h={3.65} d={6.1} c={stone}/>
+        {/* Sweeping Cantilevered Horizontal Limestone Wave Slabs (1st, 2nd & Roof Cornices) */}
+        <Block y={1.96} w={30.3} h={0.2} d={6.65} c={trimLight}/>
+        <Block y={3.92} w={30.5} h={0.24} d={6.8} c={trimLight}/>
+        <Block y={4.14} w={29.8} h={0.2} d={6.25} c={slateDark}/>
+
+        {/* Upper Clerestory Skylight Gallery running along both wings */}
+        <Block y={4.44} z={-0.35} w={21.4} h={0.44} d={3.25} c={slateRoof}/>
+        <Block y={4.7} z={-0.35} w={19.6} h={0.16} d={2.15} c="#79a0a4"/>
+        <Block y={4.8} z={-0.35} w={18.2} h={0.06} d={0.85} c={warmGlow} shadow={false}/>
+        {[-8.4,-6.8,-5.2,5.2,6.8,8.4].map(rx=><Block key={'sr'+rx} x={rx} y={4.82} z={-0.35} w={0.1} h={0.12} d={2.25} c={trimLight}/>)}
+
+        {/* Rhythmic Double-Height Luxury Flagship Storefronts & 2nd-Floor Dining Galleries */}
+        {[-1,1].flatMap(side=>[5.25,7.3,9.35].map((x,i)=><group key={side+':'+x} position={[side*x,0,3.08]}>
+          {/* Ground Floor Illuminated Boutique Glass */}
+          <Block y={1.06} w={1.72} h={1.58} d={0.12} c={i%2===0?'#467b85':teal} shadow={false}/>
+          <Block y={1.06} z={0.07} w={1.32} h={1.26} d={0.06} c={i%2===0?warmGlow:'#759ba2'} shadow={false}/>
+          {/* 2nd Floor Panoramic Waterfront Dining & Lounge Glass */}
+          <Block y={2.94} w={1.72} h={1.58} d={0.12} c={teal} shadow={false}/>
+          <Block y={2.94} z={0.07} w={1.36} h={1.25} d={0.06} c={i%2===1?warmGlow:'#79a0a4'} shadow={false}/>
+          {/* Vertical Dark-Slate Architectural Facade Fins */}
+          <Block x={-0.96} y={2.05} z={0.14} w={0.13} h={3.72} d={0.22} c={slateDark}/>
         </group>))}
-        {/* Rear north service & glass gallery windows for 360-degree viewing */}
-        {[-9,-5.4,-1.8,1.8,5.4,9].map(rx=><Block key={'rn'+rx} x={rx} y={1.35} z={-3.04} w={2.4} h={1.35} d={0.1} c="#63868a" shadow={false}/>)}
+
+        {/* Rear (North) Facade Matching 2-Story Illuminated Glass Galleries (360-degree fidelity) */}
+        {[-9.2,-6.8,-4.4,4.4,6.8,9.2].map((rx,i)=><group key={'rn'+rx} position={[rx,0,-3.08]}>
+          <Block y={1.06} w={1.95} h={1.52} d={0.1} c="#63868a" shadow={false}/>
+          <Block y={2.94} w={1.95} h={1.52} d={0.1} c={i%2===0?warmGlow:'#759ba2'} shadow={false}/>
+          <Block x={-1.12} y={2.05} z={-0.1} w={0.12} h={3.65} d={0.18} c={slateDark}/>
+        </group>)}
+
+        {/* === FLANKING WEST & EAST 3-STORY ANCHOR DEPARTMENT PAVILIONS === */}
+        {[-1,1].map(s=><group key={'anc'+s} position={[s*12.6,0,0.05]}>
+          <Block y={2.55} w={5.4} h={4.75} d={6.65} c={limestone}/>
+          {/* Horizontal Limestone Expressive Slab Bands */}
+          {[1.96,3.92,4.96].map(ay=><Block key={ay} y={ay} w={5.75} h={0.2} d={7.0} c={trimLight}/>)}
+          <Block y={5.16} w={5.52} h={0.22} d={6.75} c={slateDark}/>
+
+          {/* Wrap-Around Illuminated Corner Glass Curtain Walls (Front, Rear & Outer Side) */}
+          <Block y={2.55} z={3.36} w={4.15} h={4.1} d={0.12} c="#467b85" shadow={false}/>
+          <Block y={2.55} z={3.43} w={3.45} h={3.45} d={0.06} c={warmGlow} shadow={false}/>
+          <Block y={2.55} z={-3.36} w={4.15} h={4.1} d={0.12} c="#467b85" shadow={false}/>
+          <Block x={s*2.72} y={2.55} w={0.12} h={4.1} d={4.65} c="#467b85" shadow={false}/>
+          <Block x={s*2.78} y={2.55} w={0.06} h={3.35} d={3.65} c={warmGlow} shadow={false}/>
+
+          {/* Warm Cedar & Slate Vertical Brise-Soleil Architectural Louvers */}
+          {[-1.55,-0.52,0.52,1.55].map(lx=><Block key={'al'+lx} x={lx} y={2.55} z={3.49} w={0.11} h={4.25} d={0.16} c={slateDark}/>)}
+          {/* Glowing Waterfront Digital Lifestyle Media Screen on Outer Corner */}
+          <Block x={s*1.25} y={3.1} z={3.58} w={2.1} h={1.25} d={0.12} c={slateDark}/>
+          <Block x={s*1.25} y={3.1} z={3.65} w={1.82} h={0.98} d={0.05} c={s<0?'#8de9d8':warmGlow} shadow={false}/>
+
+          {/* Rooftop Waterfront Dining Deck, Cedar Pergola & Framed Planter */}
+          <Block y={5.3} w={5.05} h={0.1} d={6.25} c="#cfc7b4" shadow={false}/>
+          <Block y={5.35} z={0.85} w={4.1} h={0.08} d={3.4} c={cedar} shadow={false}/>
+          {[-1.0,0,1.0].map(dz=><Block key={'apg'+dz} y={5.95} z={0.85+dz} w={3.8} h={0.07} d={0.09} c={slateDark}/>)}
+          {[-1.7,1.7].flatMap(dx=>[-1.2,1.2].map(dz=><Block key={dx+':'+dz} x={dx} y={5.65} z={0.85+dz} w={0.08} h={0.58} d={0.08} c={slateDark}/>))}
+          {/* Rooftop Corner Planter & Ornamental Tree */}
+          <Block x={-s*1.35} y={5.38} z={-1.75} w={1.35} h={0.16} d={1.35} c={limestone}/>
+          <Block x={-s*1.35} y={5.47} z={-1.75} w={1.1} h={0.04} d={1.1} c={lawn} shadow={false}/>
+          <group position={[-s*1.35,5.46,-1.75]}>
+            <Round y={0.32} r={0.06} h={0.5} c="#6d5440" s={6}/>
+            <mesh position={[0,0.72,0]} material={material('#6a9456')} castShadow><icosahedronGeometry args={[0.36,1]}/></mesh>
+          </group>
+        </group>)}
+
         <MallAtrium/>
       </group>
       {/* Expanded Front Parking Lot */}
@@ -88,9 +170,9 @@ export function ShoppingMall() {
         <Block x={-0.57} w={0.054} h={0.019} d={2.28} c="#e2d9bc" shadow={false}/>
         {(i+s+5)%3!==0&&<group rotation={[0,s<0?Math.PI:0,0]}><Car color={parkingColors[(i+2)%5]}/></group>}
       </group>))}
-      {[-1,1].flatMap(s=>[2.4,7.2,12.0].map(x=><Hedge key={s+':'+x} x={center[0]+s*x} z={center[1]+4.02}/>))}
+      {[-1,1].flatMap(s=>[8.4,13.6].map(x=><Hedge key={s+':'+x} x={center[0]+s*x} z={center[1]+3.98} w={1.55}/>))}
     </StaticGeometry>
-    <InfrastructureSign text="BAYFRONT MALL" x={center[0]} y={2.18} z={center[1]+3.66} width={4.6} height={0.56}/>
+    <InfrastructureSign text="BAYFRONT MALL" x={center[0]} y={2.56} z={center[1]+4.84} width={5.2} height={0.58}/>
   </>;
 }
 
