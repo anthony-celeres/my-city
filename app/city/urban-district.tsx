@@ -2237,14 +2237,14 @@ function CityWaterworks() {
     <Block x={5.55} y={0.44} w={0.14} h={0.44} d={20.3} c="#8c9288"/>
 
     {/* === TWIN CIRCULAR WATER CLARIFICATION & FILTRATION BASINS (North & Center) === */}
-    {[-6.1,0.5].map((bz,bi)=><group key={'wb'+bi} position={[0,0.24,bz]}>
+    {[-6.45,0.5].map((bz,bi)=><group key={'wb'+bi} position={[0,0.24,bz]} scale={[0.88,1,0.88]}>
       {/* Outer Elevated Concrete Clarifier Basin Rim */}
       <Round y={0.58} r={3.65} h={1.12} c={limestone} s={28}/>
       <Round y={1.18} r={3.76} h={0.12} c={trimLight} s={28}/>
-      {/* Clean Shimmering Turquoise Reservoir Water */}
-      <Round y={1.06} r={3.25} h={0.24} c={bi===0?water:waterLight} s={28}/>
-      <Round y={1.2} r={2.25} h={0.04} c={cyan} s={24}/>
-      <Round y={1.22} r={2.05} h={0.04} c={bi===0?water:waterLight} s={24}/>
+      {/* Keep the water and ripple caps above the solid rim cap (y=1.24) and below the skimmer. */}
+      <Round y={1.25} r={3.25} h={0.08} c={bi===0?water:waterLight} s={28}/>
+      <Round y={1.30} r={2.25} h={0.04} c={cyan} s={24}/>
+      <Round y={1.33} r={2.05} h={0.04} c={bi===0?water:waterLight} s={24}/>
       {/* Central Pier & Steel Rotating Clarifier Skimmer Bridge */}
       <Round y={1.12} r={0.55} h={0.85} c={steel} s={14}/>
       <Block y={1.48} w={6.9} h={0.16} d={0.55} ry={bi===0?0.35:-0.45} c={slateDark}/>
