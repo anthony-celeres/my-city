@@ -571,17 +571,22 @@ function Highrise({variant}:{variant:number}) {
 }
 
 function Monument() {
+  // Celeres Sky Tower Tri-Tower Skybridge Complex (i--|--i)
   const marble='#eae3d0', gold='#e0b960', cyan='#8de9d8', pool='#4cc5d4';
+  const sideX=11.8;
   return <>
-    {/* Grand stepped circular marble plaza & turquoise reflecting pool */}
-    <Block y={0.12} w={11.0} h={0.22} d={7.8} c="#cfc4aa"/>
+    {/* Continuous Grand Marble Promenade Plaza spanning all three towers */}
+    <Block y={0.12} w={30.8} h={0.22} d={7.6} c="#cfc4aa"/>
+    <Block y={0.25} w={26.2} h={0.08} d={2.8} c={marble} shadow={false}/>
+
+    {/* === CENTRAL MAIN SKY TOWER (|) === */}
     <Round y={0.28} r={3.65} h={0.22} c={marble} s={28}/>
     <Round y={0.42} r={3.1} h={0.12} c={pool} s={28}/>
     <Round y={0.48} r={2.15} h={0.28} c={marble} s={24}/>
-    {/* Four corner architectural gardens */}
-    {[-4.2,4.2].flatMap(x=>[-2.75,2.75].map(z=><group key={x+':'+z} position={[x,0,z]}>
-      <Block y={0.32} w={1.6} h={0.24} d={1.6} c={marble}/>
-      <Round y={0.62} r={0.55} h={0.45} c="#6d9358" s={8}/>
+    {/* Four corner architectural gardens around main pool */}
+    {[-4.35,4.35].flatMap(x=>[-2.65,2.65].map(z=><group key={x+':'+z} position={[x,0,z]}>
+      <Block y={0.32} w={1.5} h={0.24} d={1.5} c={marble}/>
+      <Round y={0.62} r={0.52} h={0.42} c="#6d9358" s={8}/>
     </group>))}
     {/* Sweeping tripod buttress legs rising to the central observation core */}
     {[0,1,2].map(i=>{
@@ -594,6 +599,11 @@ function Monument() {
     {/* Soaring tapered central sky-needle shaft */}
     <Round y={6.6} r={0.62} r2={1.18} h={12.4} c={marble} s={16}/>
     <Round y={6.6} r={0.66} r2={1.22} h={0.22} c={gold} s={16}/>
+    {/* Skybridge Junction Collar Ring on Main Tower (y = 8.4) */}
+    <Round y={8.05} r={1.52} r2={1.08} h={0.48} c={marble} s={20}/>
+    <Round y={8.52} r={1.58} h={0.58} c="#2c6375" s={20}/>
+    <Round y={8.52} r={1.63} h={0.14} c={cyan} s={20}/>
+    <Round y={8.92} r={1.48} h={0.18} c={gold} s={20}/>
     {/* Iconic Panoramic Observation Pod & Glowing Sky-Deck */}
     <Round y={12.4} r={2.45} r2={1.15} h={0.95} c={marble} s={24}/>
     <Round y={13.15} r={2.55} h={0.65} c="#2c6375" s={24}/>
@@ -604,6 +614,55 @@ function Monument() {
     {/* Soaring golden antenna spire */}
     <Round y={16.5} r={0.07} r2={0.24} h={4.1} c={gold} s={10}/>
     <Round y={18.65} r={0.18} h={0.24} c={cyan} s={10}/>
+
+    {/* === TWIN FLANKING MINI SKY TOWERS (i) & ELEVATED SKYBRIDGES (--) === */}
+    {[-1,1].map(side=><group key={'wing'+side}>
+      {/* Flanking Mini Sky Tower */}
+      <group position={[side*sideX,0,0]}>
+        <Round y={0.28} r={2.6} h={0.22} c={marble} s={24}/>
+        <Round y={0.42} r={2.15} h={0.12} c={pool} s={24}/>
+        <Round y={0.48} r={1.45} h={0.26} c={marble} s={20}/>
+        {/* Mini tripod buttresses */}
+        {[0,1,2].map(i=>{
+          const a=i*Math.PI*2/3;
+          return <group key={i} rotation={[0,a,0]}>
+            <Block z={0.95} y={2.35} w={0.28} h={4.1} d={0.36} rx={-0.14} c={marble}/>
+            <Block z={0.78} y={2.35} w={0.1} h={4.1} d={0.4} rx={-0.14} c={gold}/>
+          </group>;
+        })}
+        {/* Mini tapered shaft */}
+        <Round y={4.4} r={0.45} r2={0.82} h={8.2} c={marble} s={14}/>
+        <Round y={4.4} r={0.49} r2={0.86} h={0.18} c={gold} s={14}/>
+        {/* Mini Panoramic Observation Pod (aligned at skybridge height y = 8.0..9.6) */}
+        <Round y={8.02} r={1.65} r2={0.78} h={0.68} c={marble} s={20}/>
+        <Round y={8.56} r={1.74} h={0.54} c="#2c6375" s={20}/>
+        <Round y={8.56} r={1.8} h={0.14} c={cyan} s={20}/>
+        <Round y={8.98} r={1.25} r2={1.74} h={0.34} c={marble} s={20}/>
+        <Round y={9.26} r={1.1} h={0.28} c="#f7cf88" s={16}/>
+        <Round y={9.48} r={1.2} h={0.14} c={gold} s={16}/>
+        {/* Mini golden spire & cyan beacon */}
+        <Round y={11.0} r={0.055} r2={0.16} h={2.9} c={gold} s={8}/>
+        <Round y={12.52} r={0.14} h={0.2} c={cyan} s={8}/>
+      </group>
+
+      {/* Elevated Glass-and-Gold Skybridge connecting Mini Sky Tower to Main Sky Tower */}
+      <group position={[side*(sideX/2),0,0]}>
+        {/* Structural marble & gold underside deck */}
+        <Block y={8.08} w={sideX-2.3} h={0.24} d={1.34} c={marble}/>
+        <Block y={7.94} w={sideX-2.5} h={0.12} d={1.12} c={gold}/>
+        {/* Panoramic enclosed glass skywalk tube + glowing warm interior walkway */}
+        <Block y={8.52} w={sideX-2.2} h={0.68} d={1.12} c="#2c6375"/>
+        <Block y={8.48} w={sideX-2.3} h={0.24} d={1.16} c="#f7cf88" shadow={false}/>
+        <Block y={8.74} w={sideX-2.2} h={0.09} d={1.19} c={cyan} shadow={false}/>
+        {/* Rhythmic vertical golden skybridge structural ribs */}
+        {[-3.4,-1.7,0,1.7,3.4].map(rx=><Block key={rx} x={rx} y={8.52} w={0.14} h={0.78} d={1.24} c={gold}/>)}
+        {/* Sleek roof cap */}
+        <Block y={8.94} w={sideX-2.3} h={0.16} d={1.28} c={marble}/>
+        {/* Sweeping diagonal support V-struts anchoring bridge into both towers */}
+        <Block x={-side*3.3} y={7.1} w={0.24} h={2.4} d={0.34} rz={side*0.62} c={gold}/>
+        <Block x={side*3.3} y={7.1} w={0.24} h={2.4} d={0.34} rz={-side*0.62} c={gold}/>
+      </group>
+    </group>)}
   </>;
 }
 
