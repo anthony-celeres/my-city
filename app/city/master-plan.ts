@@ -341,7 +341,8 @@ export const groves:{at:Point;span:Point;count:number}[] = [
   {at:[43,0.85],span:[3.15,0.35],count:4},{at:[59.95,15.55],span:[5.1,0.55],count:4},
   {at:[-31.8,19],span:[8.2,0.5],count:5},
   {at:[-43,36.6],span:[5.35,0.5],count:4},{at:[-19.3,37.85],span:[6.1,0.55],count:4},
-  {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[63.5,-111.5],span:[90,0.2],count:20},
+  {at:[19.6,36.8],span:[6.7,0.85],count:5},
+  {at:[13.1,-90.5],span:[0.3,38.0],count:11},{at:[113.8,-90.5],span:[0.3,38.0],count:11},
 ];
 
 
