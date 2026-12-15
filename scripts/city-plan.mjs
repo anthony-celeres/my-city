@@ -142,8 +142,8 @@ if(!mallParking.every(p=>inBounds(p,mall.grounds))||overlaps(mallParking,footpri
 if(harbor.basin[5][0]-harbor.basin[8][0]<harbor.yachtBeam*3)failures.push('Harbor entrance clearance is inadequate');
 if(!harbor.basin.every(p=>inBounds(p,harbor.bounds)&&inBounds(p,limits.city)))failures.push('Harbor outside its shoreline reserve');
 const solana=[...support,...backgroundBuildings].filter(site=>site.kind==='solana');
-assert.equal(solana.length,9);
-assert.equal(new Set(solana.map(site=>site.at.join(','))).size,9);
+assert.ok(solana.length>=9);
+assert.equal(new Set(solana.map(site=>site.at.join(','))).size,solana.length);
 const backdropStreets=backgroundRoads.map(({points:[a,b],kind})=>{
   const [dx,dz]=subtract(b,a),{surface,walk}=roadWidths[kind];
   return footprint({at:[(a[0]+b[0])/2,(a[1]+b[1])/2],

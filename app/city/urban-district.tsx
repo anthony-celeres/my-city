@@ -4,6 +4,12 @@ import { PrivateHospital } from './private-hospital';
 import { FreshStopMart } from './freshstop-mart';
 import { GrandHotel } from './grand-hotel';
 import { StadiumSurroundings } from './stadium-grounds';
+import { BroadcastCenter, ITCompanyHQ } from './uptown-media-tech';
+import { EcoFactory } from './eco-factory';
+import { SchoolCampus } from './school-campus';
+import { VillageEast, VillageWest } from './maple-village';
+import { WillowbrookPark } from './willowbrook-park';
+import { FastFoodPlaza } from './northside-plazas';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -1650,6 +1656,240 @@ function UniversityLowerCampus() {
   </>;
 }
 
+function TrainStation() {
+  // Grand Metro & High-Speed Rail Terminal on merged upper-left mega-plot (28.6w, facing South +Z)
+  // Stays strictly within the lot's east-west width (28.6w) while tracks, platforms & train shed
+  // extend seamlessly northward (-Z) beyond the top screen limit.
+  const limestone='#ece5d4', trimLight='#faf5e8', slateRoof='#435c67', slateDark='#33464f';
+  const glassWall='#477783', glassLight='#6f9ba3', cyan='#8de9d8', gold='#e0b960', ballast='#8a877c', rail='#bcc6c9';
+
+  return <>
+    {/* === FULL-LOT TERMINAL PLAZA & NORTH-EXTENDING RAIL CORRIDOR (Strictly within 28.6w) === */}
+    <Block y={0.12} z={-11.0} w={28.6} h={0.22} d={35.0} c="#cfc6b2"/>
+    <Block y={0.18} z={-14.5} w={26.8} h={0.16} d={27.0} c={ballast}/>
+
+    {/* === 4 PARALLEL NORTH-SOUTH RAIL TRACKS EXTENDING BEYOND TOP SCREEN LIMIT === */}
+    {[-9.2,-3.2,3.2,9.2].map((tx,ti)=><group key={'nst'+ti} position={[tx,0.28,0]}>
+      <Block x={-0.38} z={-14.5} w={0.1} h={0.08} d={26.5} c={rail} shadow={false}/>
+      <Block x={0.38} z={-14.5} w={0.1} h={0.08} d={26.5} c={rail} shadow={false}/>
+      {Array.from({length:14},(_,si)=>(
+        <Block key={si} y={-0.02} z={-1.8-si*1.85} w={1.12} h={0.06} d={0.22} c="#6d695f" shadow={false}/>
+      ))}
+      {/* Terminal track bumper at south concourse end */}
+      <Block y={0.24} z={-1.0} w={1.1} h={0.42} d={0.35} c="#c4453c"/>
+    </group>)}
+
+    {/* === 3 ILLUMINATED BOARDING PLATFORMS RUNNING NORTH === */}
+    {[-6.2,0,6.2].map((px,pi)=><group key={'pl'+pi} position={[px,0.42,-14.5]}>
+      <Block w={2.2} h={0.34} d={26.2} c={limestone}/>
+      <Block x={-0.96} y={0.18} w={0.12} h={0.03} d={25.8} c={gold} shadow={false}/>
+      <Block x={0.96} y={0.18} w={0.12} h={0.03} d={25.8} c={gold} shadow={false}/>
+      {/* Platform Overhead Info Signs */}
+      {[-3.0,-11.0].map(dz=><group key={dz} position={[0,1.25,dz]}>
+        <Block w={1.55} h={0.48} d={0.14} c={slateDark}/>
+        <Block z={0.08} w={1.32} h={0.3} d={0.04} c={pi===1?cyan:glassLight} shadow={false}/>
+      </group>)}
+    </group>)}
+
+    {/* === HIGH-SPEED BULLET TRAIN & METRO TRAINS HEADING NORTH OFF-SCREEN === */}
+    {/* High-Speed Bullet Train at Track 2 (docked at concourse, extending north) */}
+    <group position={[-3.2,0.36,-11.5]}>
+      {[7.5,2.0,-3.5,-9.0].map((cz,ci)=><group key={'bt'+ci} position={[0,0,cz]}>
+        <Block y={0.7} w={1.18} h={1.24} d={5.05} c="#f2ece0"/>
+        <Block y={0.92} w={1.22} h={0.32} d={5.1} c={glassWall} shadow={false}/>
+        <Block y={0.56} w={1.21} h={0.14} d={5.12} c="#2f588a" shadow={false}/>
+        <Block y={1.36} w={0.95} h={0.08} d={4.6} c={slateRoof}/>
+      </group>)}
+      <Block y={0.6} z={10.35} w={1.08} h={0.9} d={0.85} c="#f2ece0"/>
+      <Block y={0.56} z={10.8} w={0.88} h={0.26} d={0.12} c={cyan} shadow={false}/>
+    </group>
+    {/* Commuter Metro Train at Track 3 extending past top edge */}
+    <group position={[3.2,0.36,-16.5]}>
+      {[5.5,0,-5.5,-11.0].map((cz,ci)=><group key={'mt'+ci} position={[0,0,cz]}>
+        <Block y={0.68} w={1.16} h={1.22} d={5.0} c="#e4dfd2"/>
+        <Block y={0.88} w={1.2} h={0.34} d={5.06} c="#3e6773" shadow={false}/>
+        <Block y={0.52} w={1.2} h={0.16} d={5.08} c="#c4453c" shadow={false}/>
+      </group>)}
+    </group>
+
+    {/* === SOARING VAULTED GLASS-AND-STEEL TRAIN SHED EXTENDING NORTH === */}
+    <group position={[0,0,-13.0]}>
+      {/* Perimeter Structural Columns along West & East edges of Shed */}
+      {[-13.0,13.0].flatMap(px=>[9.5,3.5,-2.5,-8.5,-14.5].map(pz=>(
+        <Block key={'sc'+px+':'+pz} x={px} z={pz} y={2.55} w={0.42} h={4.85} d={0.42} c={slateDark}/>
+      )))}
+      {/* Stepped Arched Vaulted Glass-and-Slate Shed Roof */}
+      <Block y={5.1} w={26.8} h={0.24} d={24.8} c={trimLight}/>
+      <Block y={5.68} w={22.8} h={0.92} d={24.4} c={glassLight}/>
+      <Block y={6.38} w={15.8} h={0.62} d={24.0} c="#79a0a4"/>
+      <Block y={6.82} w={8.8} h={0.28} d={23.6} c={slateRoof}/>
+      {/* Sculptural Exterior Arch Ribs spanning East-West */}
+      {[9.5,3.5,-2.5,-8.5,-14.5].map(rz=><group key={'ar'+rz}>
+        <Block y={6.12} z={rz} w={23.4} h={1.95} d={0.34} c={trimLight}/>
+        <Block y={6.92} z={rz} w={9.4} h={0.38} d={0.38} c={slateDark}/>
+      </group>)}
+    </group>
+
+    {/* === MONUMENTAL SOUTH STATION CONCOURSE HEADHOUSE (Facing z = -99 Avenue, +Z) === */}
+    <group position={[0,0,2.2]}>
+      <Block y={2.2} w={27.4} h={4.15} d={5.2} c={limestone}/>
+      {/* Cool Sea-Glass Double-Height Concourse Facade */}
+      <Block y={2.2} z={2.64} w={24.6} h={3.25} d={0.14} c={glassWall} shadow={false}/>
+      <Block y={2.2} z={2.71} w={23.2} h={2.55} d={0.08} c={glassLight} shadow={false}/>
+      {/* Rhythmic Limestone Colonnade Piers */}
+      {[-12.2,-9.15,-6.1,-3.05,3.05,6.1,9.15,12.2].map(px=>(
+        <Block key={'hc'+px} x={px} y={2.2} z={2.75} w={0.34} h={4.15} d={0.34} c={trimLight}/>
+      ))}
+      <Block y={4.38} w={28.0} h={0.26} d={5.7} c={trimLight}/>
+      <Block y={4.62} w={27.2} h={0.24} d={5.05} c={slateRoof}/>
+      {/* Central Station Clock & Cantilevered Glass-Slate Arrival Canopy */}
+      <Round y={3.58} z={2.84} r={0.76} h={0.14} c={slateDark} s={18} rx={Math.PI/2}/>
+      <Round y={3.58} z={2.92} r={0.58} h={0.1} c={trimLight} s={16} rx={Math.PI/2}/>
+      <Block y={2.05} z={3.45} w={10.8} h={0.24} d={1.65} c={trimLight}/>
+      <Block y={2.22} z={3.45} w={11.0} h={0.1} d={1.75} c={slateDark}/>
+      <Block y={1.9} z={3.38} w={9.6} h={0.06} d={1.15} c={cyan} shadow={false}/>
+      {[-4.8,-1.8,1.8,4.8].map(cx=><Round key={'ec'+cx} x={cx} y={1.05} z={4.05} r={0.13} h={1.85} c={trimLight} s={8}/>)}
+
+      {/* Commuter Drop-Off Forecourt with Taxis */}
+      <Block y={0.25} z={3.65} w={26.8} h={0.08} d={1.85} c="#dcd4c2" shadow={false}/>
+      {[-9.8,-7.4,7.4,9.8].map((vx,vi)=><group key={'tx'+vi} position={[vx,0.32,3.85]} rotation={[0,Math.PI/2,0]}>
+        <Block y={0.18} w={0.72} h={0.28} d={1.45} c={vi%2===0?'#e8b339':'#435c67'}/>
+        <Block y={0.35} z={-0.08} w={0.58} h={0.18} d={0.72} c={glassWall}/>
+      </group>)}
+    </group>
+  </>;
+}
+
+function SolarPowerPlant() {
+  // Utility-Scale Solar Energy Farm & Battery Storage Hub (22.4w, extending north beyond screen limit)
+  const pad='#c8c2b2', fence='#7c8687', panel='#2b5369', frame='#d4dde0';
+  const limestone='#ece5d4', slateDark='#33464f', cyan='#8de9d8', warmGlow='#f7cf88';
+  return <>
+    {/* Full-Lot Gravel & Concrete Utility Pad + West/East/South Perimeter Security Fence (Open North) */}
+    <Block y={0.12} z={-7.6} w={22.4} h={0.22} d={25.6} c={pad}/>
+    <Block y={0.25} z={-7.6} w={21.6} h={0.05} d={24.8} c="#b8b4a4" shadow={false}/>
+    <Block y={0.44} z={5.05} w={22.0} h={0.42} d={0.1} c={fence}/>
+    <Block x={-11.05} y={0.44} z={-7.6} w={0.1} h={0.42} d={25.3} c={fence}/>
+    <Block x={11.05} y={0.44} z={-7.6} w={0.1} h={0.42} d={25.3} c={fence}/>
+
+    {/* 8 Rows x Wide Banks of Tilted Photovoltaic Solar Arrays extending beyond top screen limit */}
+    {[3.15,0,-3.15,-6.3,-9.45,-12.6,-15.75,-18.9].flatMap((rz,ri)=>
+      (ri<3?[-8.1,-4.3,-0.5,3.3]:[-8.1,-4.3,-0.5,3.3,7.6]).map((rx,ci)=><group key={ri+':'+ci} position={[rx,0.28,rz]}>
+        {/* Dual steel mounting pedestals */}
+        {[-1.1,1.1].map(px=><Block key={px} x={px} y={0.32} w={0.14} h={0.62} d={0.14} c={slateDark}/>)}
+        {/* Tilted Photovoltaic Panel Frame & Deep Blue-Teal Cells */}
+        <group position={[0,0.72,0]} rotation={[0.34,0,0]}>
+          <Block w={3.35} h={0.08} d={2.15} c={frame}/>
+          <Block y={0.05} w={3.15} h={0.04} d={1.95} c={panel} shadow={false}/>
+          {[-1.05,0,1.05].map(gx=><Block key={gx} x={gx} y={0.075} w={0.04} h={0.02} d={1.95} c="#7ca5b8" shadow={false}/>)}
+          <Block y={0.075} w={3.15} h={0.02} d={0.04} c="#7ca5b8" shadow={false}/>
+        </group>
+      </group>),
+    )}
+
+    {/* Modern Solar Control, Inverter & Megapack Battery Storage Hub (South-East) */}
+    <group position={[8.1,0.24,0]}>
+      {/* Inverter Control Building */}
+      <Block y={1.15} z={-2.1} w={4.4} h={2.2} d={4.1} c={limestone}/>
+      <Block y={1.15} z={-0.02} w={3.4} h={1.35} d={0.1} c="#477783" shadow={false}/>
+      <Block y={2.32} z={-2.1} w={4.65} h={0.18} d={4.35} c={slateDark}/>
+      <Block y={2.44} z={-2.1} w={4.45} h={0.1} d={4.15} c={cyan}/>
+      {/* Grid-Scale Battery Storage Packs (South-East) */}
+      {[-1.25,0.15,1.55].map((bx,bi)=><group key={'bp'+bi} position={[bx,0.78,2.25]}>
+        <Block w={1.08} h={1.48} d={2.85} c="#e6e2d6"/>
+        <Block y={0.78} w={1.12} h={0.1} d={2.9} c={slateDark}/>
+        <Block y={0.42} z={1.45} w={0.72} h={0.14} d={0.05} c={bi===1?cyan:warmGlow} shadow={false}/>
+      </group>)}
+    </group>
+  </>;
+}
+
+function ElectricalPowerStation() {
+  // Full-Scale Electrical Power Generation Plant & High-Voltage Substation Switchyard (25.2w, extending north beyond screen limit)
+  const pad='#c2bdb0', limestone='#dfd8c8', trimLight='#faf5e8', slate='#435c67', slateDark='#33464f';
+  const steel='#5a6b72', hazard='#c4453c', warmGlow='#f7cf88', cyan='#8de9d8';
+  return <>
+    {/* Reinforced Concrete Compound Slab & West/East/South Perimeter Safety Wall (Open North) */}
+    <Block y={0.12} z={-7.4} w={25.2} h={0.22} d={25.2} c={pad}/>
+    <Block y={0.25} z={-7.4} w={24.4} h={0.05} d={24.4} c="#b2aea2" shadow={false}/>
+    <Block y={0.48} z={5.05} w={24.8} h={0.5} d={0.16} c="#8c8f88"/>
+    <Block x={-12.45} y={0.48} z={-7.4} w={0.16} h={0.5} d={24.9} c="#8c8f88"/>
+    <Block x={12.45} y={0.48} z={-7.4} w={0.16} h={0.5} d={24.9} c="#8c8f88"/>
+
+    {/* === 4 HYPERBOLIC COOLING TOWERS MARCHING NORTH (West Side) === */}
+    {[2.35,-2.65,-8.15,-13.85].map((cz,ci)=><group key={'ct'+ci} position={[-9.2,0.24,cz]}>
+      <Round y={1.5} r={1.42} r2={2.05} h={3.0} c={limestone} s={20}/>
+      <Round y={4.05} r={1.65} r2={1.42} h={2.2} c={limestone} s={20}/>
+      <Round y={4.82} r={1.68} h={0.34} c={hazard} s={20}/>
+      <Round y={5.18} r={1.68} h={0.12} c={slateDark} s={20}/>
+      {/* Subtle Clean Steam Plume */}
+      <mesh position={[0,5.85,0]} material={material('#eef4f0')}>
+        <icosahedronGeometry args={[0.92,1]}/>
+      </mesh>
+      <mesh position={[0.45,6.45,-0.25]} material={material('#eef4f0')}>
+        <icosahedronGeometry args={[0.62,1]}/>
+      </mesh>
+    </group>)}
+
+    {/* === MAIN TURBINE & GENERATOR HALL + NORTH BOILER ANNEX (Center) === */}
+    <group position={[-1.4,0.24,0]}>
+      <Block y={2.05} w={10.6} h={4.0} d={6.8} c={limestone}/>
+      {/* Structural Exterior Steel Buttress Ribs */}
+      {[-4.6,-2.3,0,2.3,4.6].map(rx=><group key={'tr'+rx}>
+        <Block x={rx} y={2.05} z={3.44} w={0.28} h={4.05} d={0.22} c={slateDark}/>
+        <Block x={rx} y={2.05} z={-3.44} w={0.28} h={4.05} d={0.22} c={slateDark}/>
+      </group>)}
+      {/* Glowing Turbine-Hall Clerestory Windows (Front & Rear) */}
+      <Block y={3.15} z={3.42} w={9.6} h={0.85} d={0.1} c={warmGlow} shadow={false}/>
+      <Block y={3.15} z={-3.42} w={9.6} h={0.85} d={0.1} c={warmGlow} shadow={false}/>
+      {/* Heavy Industrial Roll-Up Service Bays */}
+      {[-2.4,2.4].map(bx=><Block key={'sb'+bx} x={bx} y={1.15} z={3.44} w={2.2} h={2.05} d={0.12} c={slate}/>)}
+      {/* Stepped Slate Roof, Exhaust Stacks & Rooftop Conduit */}
+      <Block y={4.16} w={11.0} h={0.22} d={7.2} c={trimLight}/>
+      <Block y={4.42} w={10.2} h={0.32} d={6.4} c={slateDark}/>
+      <Block y={4.72} w={8.2} h={0.28} d={2.8} c={slate}/>
+      {[-3.2,0,3.2].map(sx=><Round key={'st'+sx} x={sx} y={5.55} z={-1.85} r={0.32} r2={0.42} h={1.85} c={steel} s={12}/>)}
+
+      {/* North Boiler & Generator Annex extending beyond top screen limit */}
+      <group position={[0,0,-11.2]}>
+        <Block y={1.9} w={10.4} h={3.7} d={12.8} c={limestone}/>
+        <Block y={3.85} w={10.8} h={0.2} d={13.2} c={trimLight}/>
+        <Block y={4.1} w={9.8} h={0.3} d={12.2} c={slateDark}/>
+        <Block y={4.38} w={7.6} h={0.26} d={9.6} c={slate}/>
+        {[-4.4,-1.5,1.5,4.4].map(rz=><group key={'nr'+rz}>
+          <Block x={-5.24} y={1.9} z={rz} w={0.22} h={3.75} d={0.28} c={slateDark}/>
+          <Block x={5.24} y={1.9} z={rz} w={0.22} h={3.75} d={0.28} c={slateDark}/>
+        </group>)}
+        {[-3.2,0,3.2].map(sx=><Round key={'nst'+sx} x={sx} y={5.2} z={-2.5} r={0.32} r2={0.42} h={1.85} c={steel} s={12}/>)}
+      </group>
+      {/* Overhead Steam Conduit Pipe Bridge linking Halls */}
+      {[-2.2,2.2].map(px=><Block key={'spb'+px} x={px} y={2.85} z={-4.1} w={0.42} h={0.42} d={2.6} c={steel}/>)}
+    </group>
+
+    {/* === HIGH-VOLTAGE ELECTRICAL SUBSTATION SWITCHYARD EXTENDING NORTH (East Side) === */}
+    <group position={[8.0,0.24,0]}>
+      <Block y={0.06} z={-7.5} w={7.6} h={0.08} d={23.2} c="#9e9c92" shadow={false}/>
+      {/* Step-Up Power Transformers marching north */}
+      {[2.6,0,-2.6,-6.2,-9.8,-13.4,-17.0].map((tz,ti)=><group key={'tf'+ti} position={[-1.65,0.1,tz]}>
+        <Block y={0.75} w={2.15} h={1.45} d={1.65} c={steel}/>
+        <Block y={1.54} w={2.25} h={0.14} d={1.75} c={slateDark}/>
+        {[-0.55,0,0.55].map(bx=><Round key={bx} x={bx} y={1.92} r={0.1} r2={0.15} h={0.68} c="#ece8dc" s={8}/>)}
+        <Block x={1.1} y={0.95} w={0.08} h={0.28} d={0.9} c={ti%2===1?cyan:warmGlow} shadow={false}/>
+      </group>)}
+
+      {/* High-Voltage Steel Lattice Transmission Gantries marching north */}
+      {[3.1,-3.1,-9.5,-15.9].map(gz=><group key={'hg'+gz} position={[2.1,0.1,gz]}>
+        <Block y={2.55} w={0.26} h={5.1} d={0.26} c={slateDark}/>
+        <Block y={4.55} w={2.6} h={0.18} d={0.22} c={steel}/>
+        <Block y={3.45} w={1.95} h={0.14} d={0.18} c={steel}/>
+      </group>)}
+      {/* Overhead High-Voltage Busbar Lines running north off-screen */}
+      {[-0.85,0,0.85].map(bx=><Block key={'bb'+bx} x={2.1+bx} y={4.65} z={-7.8} w={0.06} h={0.06} d={22.8} c="#cfd8dc" shadow={false}/>)}
+      {[2.6,0,-2.6,-6.2,-9.8,-13.4,-17.0].map(tz=><Block key={'tb'+tz} x={0.25} y={2.45} z={tz} w={3.8} h={0.06} d={0.06} c="#cfd8dc" shadow={false}/>)}
+    </group>
+  </>;
+}
+
 function UniversityNorthCampus() {
   // University North Campus Extension (~33.4w x 6.6d, along Lakeside Dr & Maple Ave behind University)
   // Linear lakeside graduate & research complex with a central Campanile Clock Tower Atrium
@@ -1845,6 +2085,219 @@ function CulturalCenter() {
   </>;
 }
 
+function WaterfrontPavilion({variant}:{variant:number}) {
+  // Bright Mediterranean & Seaside Boardwalk Pavilions (14.6w x 4.4d) — 4 distinct coastal styles, zero negative scale.
+  const white='#f7f4ec', cream='#ece4d2', teak='#b89066', slate='#38505a', glassWall='#4b7e8c';
+  const lawn='#72965a', warmInterior='#f6dfb0';
+  const themes=[
+    {roof:'#b56b52', awning:'#c7684e', umbrella:'#c4634f', rightDeck:true},   // 0: Mediterranean Terracotta Bistro
+    {roof:'#4c7a8a', awning:'#3f6c7d', umbrella:'#2f5b78', rightDeck:false},  // 1: Coastal Blue Oyster Bar
+    {roof:'#5c8478', awning:'#4d7c72', umbrella:'#4d8278', rightDeck:true},   // 2: Sage Seaside Coffee House
+    {roof:'#a67458', awning:'#5b838e', umbrella:'#4b7e8c', rightDeck:false},  // 3: Boardwalk Gelateria & Lounge
+  ];
+  const theme=themes[variant%themes.length];
+  const bldgX=theme.rightDeck?-2.25:2.25;
+  const deckX=theme.rightDeck?3.95:-3.95;
+
+  return <>
+    {/* Sunlit Limestone & Warm Teak Boardwalk Base */}
+    <Block y={0.11} w={14.6} h={0.22} d={4.4} c="#dfd7c4"/>
+    <Block y={0.24} w={14.1} h={0.05} d={3.9} c={teak} shadow={false}/>
+
+    {/* === MAIN SEASIDE BISTRO / PAVILION BUILDING === */}
+    <group position={[bldgX,0.26,-0.1]}>
+      {/* Crisp whitewashed coastal walls */}
+      <Block y={1.08} w={7.6} h={2.05} d={3.1} c={white}/>
+      {/* Panoramic oceanfront & promenade storefront windows */}
+      <Block y={1.05} z={1.58} w={6.4} h={1.45} d={0.08} c={glassWall} shadow={false}/>
+      <Block y={1.02} z={1.61} w={5.8} h={1.15} d={0.04} c={warmInterior} shadow={false}/>
+      <Block y={1.05} z={-1.58} w={6.4} h={1.45} d={0.08} c={glassWall} shadow={false}/>
+      {/* Crisp white facade columns */}
+      {[-3.4,-1.15,1.15,3.4].map(px=><Block key={'wc'+px} x={px} y={1.08} z={1.62} w={0.18} h={2.05} d={0.16} c={white}/>)}
+      {/* Breezy Striped Coastal Café Awning along Oceanfront (+Z) */}
+      <Block y={1.86} z={1.96} w={6.8} h={0.1} d={0.78} rx={0.26} c={theme.awning}/>
+      {[-2.4,-0.8,0.8,2.4].map(ax=><Block key={'aw'+ax} x={ax} y={1.88} z={1.96} w={0.75} h={0.11} d={0.78} rx={0.26} c={white} shadow={false}/>)}
+      {/* Crisp Architectural Cornice & Bright Coastal Pitched Roof */}
+      <Block y={2.16} w={8.1} h={0.16} d={3.55} c={white}/>
+      <Gable y={2.24} w={8.0} d={3.5} h={0.96} c={theme.roof} ends={cream}/>
+    </group>
+
+    {/* === OPEN-AIR SEASIDE UMBRELLA DINING DECK === */}
+    <group position={[deckX,0.26,0]}>
+      {/* Low white coastal deck balustrade */}
+      <Block y={0.22} z={1.78} w={4.4} h={0.34} d={0.1} c={white}/>
+      <Block y={0.22} z={-1.78} w={4.4} h={0.34} d={0.1} c={white}/>
+      {/* Open-Air Café Tables & Colorful Coastal Umbrellas (no heavy dark roof blocking them!) */}
+      {[-1.55,0,1.55].map((ux,ui)=><group key={'um'+ui} position={[ux,0,0.32*(ui%2===0?1:-1)]}>
+        <Round y={0.32} r={0.05} h={0.62} c={slate} s={6}/>
+        <Round y={0.65} r={0.44} h={0.07} c={white} s={12}/>
+        <Round y={1.12} r={0.035} h={0.96} c={slate} s={6}/>
+        <Round y={1.64} r={0.1} r2={0.82} h={0.28} c={ui===1?white:theme.umbrella} s={8}/>
+      </group>)}
+    </group>
+
+    {/* === FLANKING COASTAL LIMESTONE PLANTERS & SHADE TREES === */}
+    {[-6.6,6.6].map((px,pi)=><group key={'wp'+pi} position={[px,0.26,0]}>
+      <Block y={0.16} w={1.1} h={0.3} d={3.3} c={white}/>
+      <Block y={0.33} w={0.88} h={0.06} d={3.05} c={lawn} shadow={false}/>
+      {[-0.95,0.95].map((tz,ti)=><group key={'wt'+ti} position={[0,0.35,tz]}>
+        <Round y={0.34} r={0.055} h={0.62} c="#6d5440" s={6}/>
+        <mesh position={[0,0.82,0]} material={material(ti===0?'#669254':'#7ba562')} castShadow>
+          <icosahedronGeometry args={[0.38,1]}/>
+        </mesh>
+      </group>)}
+    </group>)}
+  </>;
+}
+
+function UptownHotel({variant}:{variant:number}) {
+  // Plot-Maximizing Vertical Luxury High-Rise Hotel (6.6w x 12.8d, facing South +Z & North -Z)
+  // Two complementary Uptown designs (variant 0: Limestone & Sea-Glass; variant 1: Heritage Sandstone & Slate)
+  const tall=variant%2===1;
+  const floors=tall?9:8;
+  const h=floors*1.12;
+  const wall=tall?'#d9c5ab':'#ece5d4';
+  const accent=tall?'#b87b5e':'#477783';
+  const trimLight='#faf5e8', slateDark='#33464f', slateRoof='#435c67';
+  const glassWall='#3e6773', warmGlow='#f7cf88', cedar='#8c6d52', water='#52b6c4', gold='#e0b960';
+
+  return <>
+    {/* Full-Plot Limestone Hotel Terrace Plinth */}
+    <Block y={0.14} w={6.6} h={0.26} d={12.8} c="#cfc6b2"/>
+
+    {/* 2-Story Double-Height Glazed Grand Lobby Podium */}
+    <Block y={1.25} w={6.25} h={2.0} d={11.8} c={glassWall}/>
+    <Block y={1.25} z={5.92} w={5.2} h={1.55} d={0.08} c={warmGlow} shadow={false}/>
+    <Block y={1.25} z={-5.92} w={5.2} h={1.55} d={0.08} c={warmGlow} shadow={false}/>
+    {[-2.85,-1.0,1.0,2.85].flatMap(px=>[-5.96,5.96].map(pz=>(
+      <Block key={px+':'+pz} x={px} y={1.25} z={pz} w={0.22} h={2.02} d={0.22} c={trimLight}/>
+    )))}
+    <Block y={2.32} w={6.55} h={0.2} d={12.2} c={trimLight}/>
+
+    {/* South Grand Valet Arrival Canopy */}
+    <Block y={1.92} z={6.25} w={4.4} h={0.2} d={0.95} c={trimLight}/>
+    <Block y={2.05} z={6.25} w={4.5} h={0.08} d={1.02} c={slateDark}/>
+    {[-1.9,1.9].map(cx=><Round key={'hc'+cx} x={cx} y={1.0} z={6.55} r={0.1} h={1.75} c={trimLight} s={8}/>)}
+
+    {/* Main Vertical Guest-Suite Tower Shaft (y = 2.4..2.4+h) */}
+    <Block y={2.42+h/2} w={5.95} h={h} d={11.2} c={wall}/>
+    <Block y={2.42+h/2} w={6.02} h={h-0.3} d={10.35} c={accent} shadow={false}/>
+
+    {/* Rhythmic Horizontal Limestone Balcony Slabs & Glowing Suite Windows on All 4 Facades */}
+    {Array.from({length:floors},(_,fi)=>{
+      const fy=2.42+(fi+0.5)*1.12;
+      return <group key={'fl'+fi}>
+        <Block y={2.42+(fi+1)*1.12} w={6.32} h={0.14} d={11.65} c={trimLight}/>
+        {/* East & West Long Facades (6 vertical bays along Z) */}
+        {[-4.2,-2.52,-0.84,0.84,2.52,4.2].map((wz,wi)=><group key={wi}>
+          {[-1,1].map(sx=>(
+            <Block key={sx} x={sx*3.04} y={fy} z={wz} w={0.08} h={0.74} d={1.15} c={(fi+wi)%3===0?warmGlow:glassWall} shadow={false}/>
+          ))}
+        </group>)}
+        {/* South & North End Facades (3 vertical bays along X) */}
+        {[-1.75,0,1.75].map((wx,wi)=><group key={'e'+wi}>
+          {[-1,1].map(sz=>(
+            <Block key={sz} x={wx} y={fy} z={sz*5.64} w={1.15} h={0.74} d={0.08} c={(fi+wi)%2===0?warmGlow:glassWall} shadow={false}/>
+          ))}
+        </group>)}
+      </group>;
+    })}
+
+    {/* Full-Height Corner Limestone Architectural Fins */}
+    {[-3.05,3.05].flatMap(fx=>[-5.68,5.68].map(fz=>(
+      <Block key={'hf'+fx+':'+fz} x={fx} z={fz} y={2.42+h/2} w={0.24} h={h+0.3} d={0.24} c={trimLight}/>
+    )))}
+
+    {/* === ROOFTOP SKY-POOL, CEDAR SUN DECK & PENTHOUSE SKY-BAR === */}
+    <Block y={2.58+h} w={6.15} h={0.22} d={11.45} c={slateDark}/>
+    <Block y={2.72+h} w={5.65} h={0.08} d={10.85} c="#cfc7b4" shadow={false}/>
+    {/* Rooftop Infinity Pool (South half) */}
+    <Block y={2.8+h} z={2.65} w={4.2} h={0.14} d={4.4} c={trimLight}/>
+    <Block y={2.88+h} z={2.65} w={3.75} h={0.05} d={3.95} c={water} shadow={false}/>
+    {/* Cedar Lounge Deck & Illuminated Penthouse Sky-Bar Crown (North half) */}
+    <Block y={2.78+h} z={-2.55} w={4.8} h={0.08} d={4.6} c={cedar} shadow={false}/>
+    <Block y={3.42+h} z={-2.75} w={4.2} h={1.25} d={3.6} c={glassWall}/>
+    <Block y={3.42+h} z={-0.92} w={3.4} h={0.88} d={0.06} c={warmGlow} shadow={false}/>
+    <Block y={4.12+h} z={-2.75} w={4.65} h={0.18} d={4.05} c={trimLight}/>
+    <Block y={4.25+h} z={-2.75} w={4.4} h={0.1} d={3.8} c={tall?gold:slateRoof}/>
+  </>;
+}
+
+function CityWaterworks() {
+  // Full-Lot Municipal Water Treatment, Filtration & Reservoir Facility (11.4w x 20.6d)
+  const pad='#c8c2b2', limestone='#ece5d4', trimLight='#faf5e8', slate='#435c67', slateDark='#33464f';
+  const steel='#5c6e75', water='#4cb8c7', waterLight='#65cddb', cyan='#8de9d8', warmGlow='#f7cf88';
+  return <>
+    {/* Full-Lot Concrete Utility Compound Slab & Perimeter Safety Wall */}
+    <Block y={0.12} w={11.4} h={0.22} d={20.6} c={pad}/>
+    <Block y={0.25} w={10.8} h={0.05} d={20.0} c="#b8b4a6" shadow={false}/>
+    <Block y={0.44} z={-10.15} w={11.1} h={0.44} d={0.14} c="#8c9288"/>
+    <Block y={0.44} z={10.15} w={11.1} h={0.44} d={0.14} c="#8c9288"/>
+    <Block x={-5.55} y={0.44} w={0.14} h={0.44} d={20.3} c="#8c9288"/>
+    <Block x={5.55} y={0.44} w={0.14} h={0.44} d={20.3} c="#8c9288"/>
+
+    {/* === TWIN CIRCULAR WATER CLARIFICATION & FILTRATION BASINS (North & Center) === */}
+    {[-6.1,0.5].map((bz,bi)=><group key={'wb'+bi} position={[0,0.24,bz]}>
+      {/* Outer Elevated Concrete Clarifier Basin Rim */}
+      <Round y={0.58} r={3.65} h={1.12} c={limestone} s={28}/>
+      <Round y={1.18} r={3.76} h={0.12} c={trimLight} s={28}/>
+      {/* Clean Shimmering Turquoise Reservoir Water */}
+      <Round y={1.06} r={3.25} h={0.24} c={bi===0?water:waterLight} s={28}/>
+      <Round y={1.2} r={2.25} h={0.04} c={cyan} s={24}/>
+      <Round y={1.22} r={2.05} h={0.04} c={bi===0?water:waterLight} s={24}/>
+      {/* Central Pier & Steel Rotating Clarifier Skimmer Bridge */}
+      <Round y={1.12} r={0.55} h={0.85} c={steel} s={14}/>
+      <Block y={1.48} w={6.9} h={0.16} d={0.55} ry={bi===0?0.35:-0.45} c={slateDark}/>
+      <Block y={1.68} w={6.9} h={0.08} d={0.62} ry={bi===0?0.35:-0.45} c={trimLight}/>
+    </group>)}
+
+    {/* Heavy Interconnecting Steel Water Distribution Pipes */}
+    {[-1.6,1.6].map(px=><group key={'wp'+px}>
+      <Block x={px} y={0.65} z={-2.8} w={0.38} h={0.38} d={2.2} c={steel}/>
+      <Block x={px} y={0.65} z={4.1} w={0.38} h={0.38} d={2.6} c={steel}/>
+    </group>)}
+
+    {/* === ELEVATED MUNICIPAL WATER TOWER (South-West) === */}
+    <group position={[-2.55,0.24,6.75]}>
+      <Round y={0.14} r={2.15} h={0.24} c={limestone} s={16}/>
+      {/* 4 Steel Support Legs + Central Riser Pipe */}
+      {[[-1.15,-1.15],[1.15,-1.15],[1.15,1.15],[-1.15,1.15]].map(([lx,lz],i)=>(
+        <Round key={i} x={lx} z={lz} y={2.1} r={0.13} h={4.1} c={steel} s={8}/>
+      ))}
+      <Round y={2.1} r={0.36} h={4.1} c={slate} s={12}/>
+      {/* Horizontal Structural Bracing Rings */}
+      {[1.55,2.95].map(by=><group key={by}>
+        <Block y={by} z={1.15} w={2.35} h={0.1} d={0.1} c={steel}/>
+        <Block y={by} z={-1.15} w={2.35} h={0.1} d={0.1} c={steel}/>
+        <Block y={by} x={1.15} w={0.1} h={0.1} d={2.35} c={steel}/>
+        <Block y={by} x={-1.15} w={0.1} h={0.1} d={2.35} c={steel}/>
+      </group>)}
+      {/* Elevated Cylindrical Storage Tank & Domed Cap */}
+      <Round y={4.32} r={1.95} r2={1.25} h={0.55} c={slateDark} s={20}/>
+      <Round y={5.42} r={1.95} h={1.72} c={limestone} s={20}/>
+      <Round y={5.42} r={1.99} h={0.42} c="#477783" s={20}/>
+      <Round y={6.12} r={1.99} h={0.12} c={cyan} s={20}/>
+      <Round y={6.52} r={0.55} r2={2.05} h={0.58} c={slate} s={20}/>
+      <Round y={7.02} r={0.08} h={0.48} c={cyan} s={8}/>
+    </group>
+
+    {/* === MODERN PUMPING STATION & FILTRATION CONTROL HALL (South-East) === */}
+    <group position={[2.45,0.24,6.75]}>
+      <Block y={1.55} w={4.65} h={3.05} d={5.6} c={limestone}/>
+      <Block y={3.14} w={4.9} h={0.18} d={5.85} c={trimLight}/>
+      <Block y={3.32} w={4.45} h={0.18} d={5.35} c={slateDark}/>
+      <Block y={3.46} w={4.2} h={0.08} d={5.1} c={cyan}/>
+      {/* Illuminated Control Room & Pump Hall Windows */}
+      <Block y={2.05} z={2.84} w={3.55} h={0.95} d={0.08} c={warmGlow} shadow={false}/>
+      <Block x={2.36} y={2.05} w={0.08} h={0.95} d={3.85} c="#477783" shadow={false}/>
+      <Block y={0.85} z={2.84} w={1.85} h={1.25} d={0.1} c={slate}/>
+      {/* Rooftop Pump Exhaust & Filtration Unit */}
+      <Block y={3.72} z={-1.15} w={2.4} h={0.46} d={1.95} c={steel}/>
+      {[-0.6,0.6].map(vx=><Round key={vx} x={vx} y={4.04} z={-1.15} r={0.34} h={0.18} c={slateDark} s={10}/>)}
+    </group>
+  </>;
+}
+
 const parcelTone={residential:'#94a378',academic:'#a0a77c',commercial:'#bdaf96',technology:'#aeb19b',civic:'#bbad93',park:'#7f9968'};
 export function NeighborhoodSurfaces() {
   return parcels.map(({name,type,outline})=><PlanSurface key={name} polygons={name==='Lakeside Commons'?[[outline,lakeOutline]]:[[outline]]} color={parcelTone[type]} y={0.021}/>);
@@ -1857,14 +2310,14 @@ export function SurroundingBlocks() {
       return <group key={at.join(',')} position={[at[0],0.06,at[1]]} rotation={[0,angle,0]}>
         {kind==='solana'?<SolanaBlock index={variant}/>:kind==='cottage'?<Cottage variant={variant}/>:kind==='townhouse'?<RowHome variant={variant}/>:kind==='cafe'?<Cafe variant={variant}/>:
           kind==='mews'?<MewsHome variant={variant}/>:kind==='storefront'?<Storefront variant={variant}/>:
-          kind==='hospital'?<Hospital/>:kind==='privatehospital'?<PrivateHospital/>:kind==='freshstop'?<FreshStopMart/>:kind==='grandhotel'?<GrandHotel/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
+          kind==='hospital'?<Hospital/>:kind==='privatehospital'?<PrivateHospital/>:kind==='freshstop'?<FreshStopMart/>:kind==='grandhotel'?<GrandHotel/>:kind==='broadcastcenter'?<BroadcastCenter/>:kind==='itcampus'?<ITCompanyHQ/>:kind==='ecofactory'?<group scale={[1,1,0.865]}><EcoFactory/></group>:kind==='schoolcampus'?<SchoolCampus/>:kind==='villagewest'?<VillageWest/>:kind==='villageeast'?<VillageEast/>:kind==='willowbrookpark'?<WillowbrookPark/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
           kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
           kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
           kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='megabillboard'?<MegaBillboard/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:
           kind==='steelFrame'||kind==='foundation'?<WorkshopSite kind={kind}/>:
           kind==='meridianWing'?<MeridianWing/>:kind==='meridianBridge'?<MeridianBridge/>:
           kind==='planetarium'?<HorizonPlanetarium/>:kind==='restaurant'?<Aurelia/>:
-          kind==='campuslab'?<group scale={[1.16,1.2,1.4]}><ResearchLab/></group>:kind==='uptownmall'?<UptownGalleria/>:kind==='dormitories'?<UniversityDormitories/>:kind==='lowercampus'?<UniversityLowerCampus/>:kind==='universitynorth'?<group scale={[0.96,1,0.98]}><UniversityNorthCampus/></group>:kind==='culturalcenter'?<CulturalCenter/>:kind==='sportscomplex'?<AthleticComplex/>:
+          kind==='campuslab'?<group scale={[1.16,1.2,1.4]}><ResearchLab/></group>:kind==='uptownmall'?<UptownGalleria/>:kind==='dormitories'?<UniversityDormitories/>:kind==='lowercampus'?<UniversityLowerCampus/>:kind==='universitynorth'?<group scale={[0.96,1,0.98]}><UniversityNorthCampus/></group>:kind==='trainstation'?<group scale={[0.9,1,1]}><TrainStation/></group>:kind==='solarplant'?<SolarPowerPlant/>:kind==='powerstation'?<group scale={[1.125,1,1.02]}><ElectricalPowerStation/></group>:kind==='uptownhotel'?<UptownHotel variant={variant}/>:kind==='waterworks'?<group scale={[1,1,1.27]}><CityWaterworks/></group>:kind==='fastfoodplaza'?<group scale={[variant>=2?0.94:1.05,1,1.04]}><FastFoodPlaza variant={variant}/></group>:kind==='culturalcenter'?<CulturalCenter/>:kind==='sportscomplex'?<AthleticComplex/>:kind==='waterfrontpavilion'?<WaterfrontPavilion variant={variant}/>:
           kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}
@@ -1888,22 +2341,25 @@ const promenade=[[strip(coast.promenade,1.96)]];
 export function Coast() {
   return <>
     <PlanSurface polygons={promenade} color="#cec0a1" y={0.04} depth={0.062}/>
-    {coast.shoreline.slice(1).filter(b=>b[0]<=23).flatMap((b,i)=>{
+    {coast.shoreline.slice(1).flatMap((b,i)=>{
       const a=coast.shoreline[i],count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2.35);
       const yaw=-Math.atan2(b[1]-a[1],b[0]-a[0]),w=Math.hypot(b[0]-a[0],b[1]-a[1])/count;
-      return Array.from({length:count},(_,j)=><group key={i+':'+j}
-        position={[a[0]+(b[0]-a[0])*j/count,0,a[1]+(b[1]-a[1])*j/count-0.21]} rotation={[0,yaw,0]}>
-        <Block y={0.42} w={0.092} d={0.087} h={0.64} c={slate}/>
-        <Block x={w/2} y={0.69} w={w} d={0.052} h={0.044} c={slate}/>
-      </group>);
+      return Array.from({length:count},(_,j)=>{
+        const x=a[0]+(b[0]-a[0])*j/count, z=a[1]+(b[1]-a[1])*j/count-0.21;
+        if((x>=-29.5&&x<=29.5)||(x>=42.5&&x<=50.5)||x>120)return null;
+        return <group key={i+':'+j} position={[x,0,z]} rotation={[0,yaw,0]}>
+          <Block y={0.42} w={0.092} d={0.087} h={0.64} c={slate}/>
+          <Block x={w/2} y={0.69} w={w} d={0.052} h={0.044} c={slate}/>
+        </group>;
+      });
     })}
-    {[-63,-46,-40,-30,-15,-0.8,17,21].map((x,i)=><group key={x}>
+    {[-108,-94,-80,-63,-46,-40,-32,31,39,53,64,76,90,105,116].map((x,i)=><group key={x}>
       <Planter x={x} z={shorelineZ(x)-1.03} w={1.48}/>
       {i%2===0&&<Seating x={x+1.35} z={shorelineZ(x)-1.14} angle={Math.PI}/>}
     </group>)}
     {Array.from({length:74},(_,i)=>{
       const x=Math.sin(i*78.25)*75, z=shorelineZ(x)+1+(i%15)*1.81;
-      if(x>=24&&x<=69&&z<57)return null;
+      if(x>=-30&&x<=30&&z<62)return null;
       return <Block key={i} x={x} z={z} y={-0.611} w={0.72+(i%5)*0.42} d={0.054} h={0.012} c="#679aa4" shadow={false}/>;
     })}
   </>;

@@ -37,20 +37,25 @@ export function FlatTerrain() {
       w={limits.geometry.east-limits.geometry.west} d={limits.geometry.south-coast.z+4} h={0.22} c="#4b858f" shadow={false}/>
     <PlanSurface polygons={seawall} color="#a4a18e" y={-0.593} depth={0.693}/>
     <StaticGeometry>
-      {/* Golden sandy beach terrace along the western/central waterfront */}
-      <Block x={-26} z={41.45} y={-0.58} w={88} d={3.4} h={0.14} c="#dfd0a7" shadow={false}/>
-      <Block x={-26} z={43.25} y={-0.615} w={86} d={1.4} h={0.08} c="#c7bc95" shadow={false}/>
+      {/* Golden sandy beach terrace along the western waterfront & east bridge coves */}
+      <Block x={-73.75} z={41.45} y={-0.58} w={88.5} d={3.4} h={0.14} c="#dfd0a7" shadow={false}/>
+      <Block x={-73.75} z={43.25} y={-0.615} w={86.5} d={1.4} h={0.08} c="#c7bc95" shadow={false}/>
+      <Block x={35.25} z={41.45} y={-0.58} w={11.5} d={3.2} h={0.14} c="#dfd0a7" shadow={false}/>
+      <Block x={87.5} z={41.45} y={-0.58} w={70} d={3.4} h={0.14} c="#dfd0a7" shadow={false}/>
+      <Block x={87.5} z={43.25} y={-0.615} w={68} d={1.4} h={0.08} c="#c7bc95" shadow={false}/>
       {/* Beach umbrellas & coastal boulders */}
-      {[-62,-54,-45,-25,-16,-6,4,14].map((x,i)=><group key={x} position={[x,-0.48,41.6+(i%2)*0.45]}>
+      {[-112,-102,-91,-81,-72,-62,-54,-45,35,56,64,74,83,92,102,112].map((x,i)=><group key={x} position={[x,-0.48,41.6+(i%2)*0.45]}>
         <Round y={0.55} r={0.035} h={1.05} c="#7a6852" s={6}/>
         <Round y={1.08} r={0.1} r2={0.85} h={0.28} c={['#c65a4e','#4a8594','#d8a94e','#679678'][i%4]} s={8}/>
         <Block x={0.72} y={0.1} w={0.45} h={0.09} d={0.95} c="#efe6cf"/>
       </group>)}
-      {/* Wooden scenic waterfront pier */}
-      <Boardwalk x={-34} z={44.6} w={2.35} d={8.2} y={-0.24}/>
-      <Round x={-34} z={48.6} y={-0.05} r={1.85} h={0.18} c="#9e8061" s={10}/>
-      <Round x={-34} z={48.6} y={0.95} r={0.14} r2={1.65} h={0.72} c="#557985" s={8}/>
-      {[-0.95,0.95].flatMap(px=>[-0.95,0.95].map(pz=><Round key={px+':'+pz} x={-34+px} z={48.6+pz} y={0.35} r={0.07} h={1.1} c="#d9cfb8" s={6}/>))}
+      {/* Wooden scenic waterfront piers (main pier at -34 & extended west pier at -96) */}
+      {[-34,-96].map(px=><group key={'wp'+px}>
+        <Boardwalk x={px} z={44.6} w={2.35} d={8.2} y={-0.24}/>
+        <Round x={px} z={48.6} y={-0.05} r={1.85} h={0.18} c="#9e8061" s={10}/>
+        <Round x={px} z={48.6} y={0.95} r={0.14} r2={1.65} h={0.72} c="#557985" s={8}/>
+        {[-0.95,0.95].flatMap(dx=>[-0.95,0.95].map(dz=><Round key={dx+':'+dz} x={px+dx} z={48.6+dz} y={0.35} r={0.07} h={1.1} c="#d9cfb8" s={6}/>))}
+      </group>)}
       {/* Rolling terraced green hills along expanded outer horizon edges */}
       {[[-126,-126,11,3.2],[-106,-128,12,3.6],[-82,-129,13,3.4],[-46,-129,15,4.0],[0,-130,16,3.8],[42,-129,14,3.8],[86,-129,13,3.5],[125,-126,11,3.3],
         [-127,-88,9,2.8],[-127,-45,8.5,2.5],[-127,12,8.5,2.6],[127,-88,9,2.8],[127,-42,8.5,2.5],[127,12,8.5,2.6]].map(([hx,hz,r,h],i)=><group key={i} position={[hx,0,hz]}>

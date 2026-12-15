@@ -207,20 +207,27 @@ function Boat({beam,length,kind,night=false}:{beam:number;length:number;kind:str
   },[length]);
   useEffect(()=>()=>sailGeometry.dispose(),[sailGeometry]);
   return <>
-    <mesh geometry={hull} material={material(large?'#eee6d2':'#deded0')} castShadow receiveShadow/>
-    <Block y={large?0.368:0.228} z={-length*0.22} w={beam*0.75} d={length*0.44} h={0.035} c="#b9a27b"/>
+    <mesh geometry={hull} material={material(large?'#f7f4ec':'#f2efe6')} castShadow receiveShadow/>
+    {/* Crisp navy waterline hull stripe */}
+    <Block y={large?0.26:0.16} z={0.02} w={beam*0.98} d={length*0.72} h={0.055} c="#26475c" shadow={false}/>
+    {/* Warm teak aft deck */}
+    <Block y={large?0.368:0.228} z={-length*0.22} w={beam*0.76} d={length*0.44} h={0.035} c="#b88d62"/>
     {sail?<>
-      <Round y={1.18} r={0.035} h={2.03} c="#8e8f78" s={7}/>
-      <mesh geometry={sailGeometry} material={material('#eee7d1')} position={[0.01,0.36,0.03]} rotation={[0,Math.PI/2,0]} castShadow/>
+      <Round y={1.22} r={0.034} h={2.12} c="#d6d8d4" s={7}/>
+      <mesh geometry={sailGeometry} material={material('#faf7ef')} position={[0.01,0.36,0.03]} rotation={[0,Math.PI/2,0]} castShadow/>
+      <Block y={0.34} z={-0.18} w={beam*0.58} h={0.14} d={length*0.28} c="#f6f3eb"/>
     </>:<>
-      <Block y={large?0.59:0.39} z={0.03} w={beam*0.82} d={length*0.43} h={large?0.52:0.31} c={cream}/>
-      <Block y={large?0.71:0.51} z={0.095} w={beam*0.85} d={length*0.45} h={0.16} c={teal}/>
-      <Block y={large?0.87:0.61} z={0.065} w={beam*0.94} d={length*0.53} h={0.147} c="#eee6d1"/>
+      <Block y={large?0.59:0.39} z={0.03} w={beam*0.82} d={length*0.44} h={large?0.52:0.32} c="#faf7f0"/>
+      <Block y={large?0.71:0.51} z={0.1} w={beam*0.86} d={length*0.46} h={0.16} c="#244d5c" shadow={false}/>
+      <Block y={large?0.87:0.61} z={0.065} w={beam*0.94} d={length*0.54} h={0.14} c="#f5f0e2"/>
       {large&&<>
-        <Block y={1.015} z={-0.20} w={beam*0.7} d={length*0.23} h={0.19} c="#d9d9c4"/>
-        <Block y={1.15} z={-0.22} w={beam*0.66} d={length*0.23} h={0.075} c="#77999a"/>
-        <Round y={1.22} z={0.27} r={0.037} h={0.51} c={teal} s={6}/>
-        {[-1,1].map(s=><Block key={s} x={s*beam*0.44} y={0.56} z={-length*.24} w={0.045} h={0.045} d={length*.41} c={cream}/>)}
+        <Block y={1.015} z={-0.18} w={beam*0.72} d={length*0.26} h={0.2} c="#f7f4ec"/>
+        <Block y={1.15} z={-0.2} w={beam*0.68} d={length*0.24} h={0.075} c="#2e5c6b"/>
+        {/* Swept-back radar arch & satellite dome */}
+        <Block y={1.28} z={-0.28} w={beam*0.62} h={0.08} d={0.14} c="#faf7f0"/>
+        <Round y={1.38} z={-0.28} r={0.12} h={0.16} c="#fdfbf5" s={8}/>
+        <Round y={1.28} z={0.28} r={0.032} h={0.55} c="#c89b5d" s={6}/>
+        {[-1,1].map(s=><Block key={s} x={s*beam*0.44} y={0.56} z={-length*.24} w={0.045} h={0.045} d={length*.41} c="#e6dec9"/>)}
       </>}
     </>}
     {night&&<>
@@ -265,22 +272,59 @@ function QuayFence({points}:{points:Point[]}) {
       const x=a[0]+(b[0]-a[0])*j/n,z=a[1]+(b[1]-a[1])*j/n;
       const w=distance(a,b)/n;
       return <group key={i+':'+j} position={[x,0,z]} rotation={[0,yaw,0]}>
-        <Block y={0.46} w={0.085} h={0.6} d={0.088} c={slate}/>
-        <Block x={w/2} y={0.7} w={w} h={0.043} d={0.054} c={slate}/>
+        <Block y={0.44} w={0.085} h={0.56} d={0.088} c="#364c56"/>
+        <Block x={w/2} y={0.69} w={w} h={0.048} d={0.062} c="#f0e8d4"/>
+        <Block x={w/2} y={0.44} w={w} h={0.028} d={0.036} c="#c89b5d" shadow={false}/>
       </group>;
     });
   });
 }
 
 function ServiceBuilding({warehouse=false}:{warehouse?:boolean}) {
+  // Modern International Yacht Club Terminal (warehouse=true, 9.15×4.25) & Marina Concierge Pavilion (5.5×4.05)
   const w=warehouse?8.8:5.2;
+  const pearl='#f5efe2', glassWall='#376775', bronze='#c89b5d', warmGlow='#fae0a2', cedar='#9a7250', navy='#2b4657';
   return <>
-    <Block y={0.86} w={w} h={1.62} d={3.53} c={warehouse?'#b6bcab':'#d7c3a5'}/>
-    <Gable y={1.67} w={w+0.12} d={3.68} h={0.64} c={warehouse?'#78918e':'#5f8189'} ends="#d6d4be"/>
-    {[-1,0,1].map(i=><group key={i} position={[i*w*0.255,0,1.79]}>
-      <Block y={0.68} w={w*0.194} h={1.12} d={0.096} c={warehouse?slate:teal}/>
-      <Block y={1.31} w={w*0.201} h={0.12} d={0.128} c={cream}/>
+    {/* Raised travertine waterfront terrace */}
+    <Block y={0.14} w={w+0.35} h={0.24} d={3.85} c="#dfd6c3"/>
+    {/* Ground floor glazed maritime lounge & terminal hall */}
+    <Block y={1.08} w={w} h={1.68} d={3.45} c={pearl}/>
+    <Block y={1.08} w={w+0.08} h={1.32} d={2.85} c={glassWall} shadow={false}/>
+    <Block y={1.08} z={1.74} w={w-0.6} h={1.24} d={0.08} c={glassWall} shadow={false}/>
+    <Block y={1.08} z={-1.74} w={w-0.6} h={1.24} d={0.08} c={glassWall} shadow={false}/>
+    {/* Warm illuminated waterfront interiors */}
+    <Block y={1.05} z={-1.77} w={w-1.2} h={1.02} d={0.05} c={warmGlow} shadow={false}/>
+    <Block y={1.05} z={1.77} w={w-1.4} h={1.02} d={0.05} c={warmGlow} shadow={false}/>
+    {/* Vertical champagne-bronze facade mullions */}
+    {(warehouse?[-3.6,-1.8,0,1.8,3.6]:[-1.8,0,1.8]).map(fx=><group key={'mf'+fx}>
+      <Block x={fx} y={1.08} z={-1.78} w={0.12} h={1.68} d={0.16} c={bronze}/>
+      <Block x={fx} y={1.08} z={1.78} w={0.12} h={1.68} d={0.16} c={bronze}/>
     </group>)}
+    {/* Sweeping cantilevered architectural roof canopy with cedar soffit */}
+    <Block y={1.96} w={w+0.62} h={0.16} d={4.15} c={pearl}/>
+    <Block y={1.86} w={w+0.48} h={0.08} d={3.98} c={cedar}/>
+    <Block y={2.08} w={w+0.68} h={0.09} d={4.22} c={bronze}/>
+    {warehouse?<>
+      {/* 2nd-Story Yacht Club Sky-Lounge & Panoramic Observation Pavilion */}
+      <Block y={2.78} z={0.15} w={5.6} h={1.32} d={2.65} c={pearl}/>
+      <Block y={2.78} z={0.15} w={5.7} h={0.96} d={2.15} c={glassWall} shadow={false}/>
+      <Block y={2.78} z={-1.2} w={4.6} h={0.86} d={0.06} c={warmGlow} shadow={false}/>
+      <Block y={2.78} z={1.5} w={4.6} h={0.86} d={0.06} c={warmGlow} shadow={false}/>
+      {/* Sculptural curved-feel maritime wing roof & glowing clerestory crown */}
+      <Block y={3.52} z={0.15} w={6.45} h={0.18} d={3.25} c={pearl}/>
+      <Block y={3.64} z={0.15} w={6.25} h={0.1} d={3.05} c={navy}/>
+      <Block y={3.72} z={0.15} w={3.6} h={0.1} d={1.15} c={warmGlow} shadow={false}/>
+      {/* Open-air east & west observation decks with glass-and-bronze railings */}
+      {[-3.65,3.65].map(dx=><group key={'od'+dx} position={[dx,2.14,0]}>
+        <Block y={0.04} w={1.45} h={0.06} d={3.45} c={cedar} shadow={false}/>
+        <Block y={0.28} z={-1.68} w={1.45} h={0.05} d={0.06} c={bronze}/>
+      </group>)}
+    </>:<>
+      {/* Waterfront Concierge & Marina Café Rooftop Terrace with Pergola */}
+      <Block y={2.18} w={4.6} h={0.07} d={3.2} c={cedar} shadow={false}/>
+      {[-1.4,-0.45,0.45,1.4].map(px=><Block key={'pg'+px} x={px} y={2.92} w={0.1} h={0.08} d={2.5} c={cedar}/>)}
+      {[-1.4,1.4].flatMap(px=>[-1.1,1.1].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={2.54} r={0.045} h={0.76} c={navy} s={6}/>))}
+    </>}
   </>;
 }
 
@@ -457,48 +501,151 @@ function Superyacht({startX,z,speed,motion,night,withHeli=false}:{
 export function DockPort({motion,night=false}:{motion:boolean;night?:boolean}) {
   const office=harbor.office;
   return <>
-    <PlanSurface polygons={portGround} color="#a8a895" y={0.033}/>
-    <PlanSurface polygons={portArms} color="#aca38b" y={waterline} depth={0.75}/>
-    <PlanSurface polygons={portArms} color={paving} y={0.135} depth={0.026}/>
+    <PlanSurface polygons={portGround} color="#d6ceb8" y={0.033}/>
+    <PlanSurface polygons={portArms} color="#c2b89f" y={waterline} depth={0.75}/>
+    <PlanSurface polygons={portArms} color="#dfd7c4" y={0.135} depth={0.026}/>
     <StaticGeometry>
       <group position={[harbor.warehouse.at[0],0,harbor.warehouse.at[1]]} rotation={[0,harbor.warehouse.angle,0]}><ServiceBuilding warehouse/></group>
       <group position={[harbor.service.at[0],0,harbor.service.at[1]]} rotation={[0,harbor.service.angle,0]}><ServiceBuilding/></group>
+      {/* Modern Glazed Harbor Control Pavilion & Sculptural Coastal Lighthouse Beacon */}
       <group position={[office.at[0],0.16,office.at[1]]}>
-        <Block y={0.7} w={5.97} h={1.38} d={2.02} c="#e6d6b4"/>
-        <Gable y={1.42} w={6.08} d={2.08} h={0.82} c="#557c89" ends="#d7d7bf"/>
-        <Block y={0.72} z={1.04} w={1.08} h={1.13} d={0.1} c={teal}/>
-        {[-1,1].map(s=><Block key={s} x={s*1.75} z={1.068} y={0.81} w={1.3} h={0.72} d={0.095} c="#63868a"/>)}
+        <Block y={0.82} x={0.45} w={5.05} h={1.58} d={2.02} c="#f4efe2"/>
+        <Block y={0.86} x={0.45} w={5.14} h={1.06} d={1.62} c="#336270" shadow={false}/>
+        <Block y={0.86} x={0.45} z={1.04} w={4.1} h={0.96} d={0.06} c="#fae0a2" shadow={false}/>
+        <Block y={0.86} x={0.45} z={-1.04} w={4.1} h={0.96} d={0.06} c="#fae0a2" shadow={false}/>
+        <Block y={1.68} x={0.45} w={5.45} h={0.16} d={2.38} c="#faf7f0"/>
+        <Block y={1.8} x={0.45} w={5.3} h={0.09} d={2.24} c="#c89b5d"/>
+        {/* Sculptural Coastal Beacon Lighthouse on West End facing Harbor Entrance */}
+        <group position={[-2.35,0,0]}>
+          <Round y={1.85} r={0.46} r2={0.62} h={3.65} c="#faf7f0" s={16}/>
+          <Round y={2.85} r={0.52} h={0.28} c="#2b4657" s={16}/>
+          <Round y={3.72} r={0.64} h={0.12} c="#c89b5d" s={16}/>
+          <Round y={4.08} r={0.42} h={0.62} c="#fff1be" s={14}/>
+          <Round y={4.52} r={0.1} r2={0.54} h={0.34} c="#2b4657" s={14}/>
+          <Round y={4.86} r={0.04} h={0.45} c="#c89b5d" s={6}/>
+        </group>
       </group>
+      {/* West Breakwater Arm Entrance Beacon Pillar */}
+      <group position={[-8.3,0.16,59.3]}>
+        <Round y={0.95} r={0.24} r2={0.34} h={1.85} c="#f4efe2" s={12}/>
+        <Round y={1.96} r={0.28} h={0.1} c="#2b4657" s={12}/>
+        <Round y={2.18} r={0.18} h={0.34} c="#79d696" s={10}/>
+        <Round y={2.42} r={0.06} r2={0.24} h={0.16} c="#2b4657" s={10}/>
+      </group>
+      {/* Premium Teak-Decked Floating Yacht Pontoons with Composite Edges & Shore-Power Pedestals */}
       {harbor.pontoons.map(({at,size},i)=><group key={i} position={[at[0],-0.43,at[1]]}>
-        <Block w={size[0]} h={0.27} d={size[1]} c="#9d8969"/>
-        <Block y={0.157} h={0.076} w={size[0]+0.02} d={size[1]} c="#beaa84"/>
+        <Block w={size[0]} h={0.26} d={size[1]} c="#e8e2d2"/>
+        <Block y={0.155} h={0.075} w={size[0]-0.1} d={size[1]-0.1} c="#b88e60"/>
         {Array.from({length:7},(_,j)=><Block key={j} x={size[0]>size[1]?(j-3)*size[0]/7:0} z={size[1]>size[0]?(j-3)*size[1]/7:0}
-          y={0.2} w={size[0]>size[1]?0.021:size[0]} d={size[1]>size[0]?0.022:size[1]} h={0.015} c="#968269" shadow={false}/>)}
-        {[-1,1].map(s=><Round key={s} x={size[0]>size[1]?s*(size[0]/2-0.13):0} z={size[1]>size[0]?s*(size[1]/2-0.18):0}
-          y={0.133} r={0.075} h={0.65} c="#6e6c58" s={7}/>)}
+          y={0.198} w={size[0]>size[1]?0.022:size[0]-0.12} d={size[1]>size[0]?0.022:size[1]-0.12} h={0.014} c="#926f48" shadow={false}/>)}
+        {[-1,1].map(s=><group key={s} position={[size[0]>size[1]?s*(size[0]/2-0.16):0,0.18,size[1]>size[0]?s*(size[1]/2-0.22):0]}>
+          <Round y={0.26} r={0.072} h={0.54} c="#2e4959" s={8}/>
+          <Round y={0.56} r={0.068} h={0.1} c="#ffeaad" s={8}/>
+        </group>)}
       </group>)}
-      <QuayFence points={[[26.3,40.4],[26.3,51.6],[30.25,55.85],[39.93,55.85]]}/>
-      <QuayFence points={[[53.08,55.82],[63.02,55.82],[67.48,52.22],[67.48,40.32]]}/>
+      <QuayFence points={[[-28.1,40.4],[-28.1,55.0],[-22.7,60.2],[-8.0,60.2]]}/>
+      <QuayFence points={[[8.0,60.2],[22.7,60.2],[28.1,55.0],[28.1,40.4]]}/>
       {harbor.buoys.map(([x,z],i)=><group key={x} position={[x,-0.51,z]}>
-        <Round r={0.21} h={0.12} c="#d9d9bf" s={8}/>
-        <Round y={0.21} r={0.11} r2={0.157} h={0.39} c={i===0?'#7c9b72':'#b96c60'} s={8}/>
-        <Round y={0.445} r={0.091} h={0.1} c="#f0ddb2" s={8}/>
+        <Round r={0.22} h={0.13} c="#f0ece0" s={10}/>
+        <Round y={0.22} r={0.11} r2={0.16} h={0.4} c={i===0?'#48a868':'#d1584d'} s={10}/>
+        <Round y={0.46} r={0.095} h={0.11} c="#fff0bd" s={10}/>
       </group>)}
+      {/* Modern Navy-and-Gold Marine Yacht Hoist / Port Gantry */}
       <group position={[harbor.cargoAt[0],0,harbor.cargoAt[1]]}>
-        {[-1,1].flatMap(s=>[-1,1].map(t=><Block key={s+':'+t} x={s*1.31} z={t*0.69} y={1.57} w={0.13} h={3.03} d={0.124} c="#c09a54"/>))}
-        <Block y={3.11} w={4.56} h={0.27} d={1.45} c="#c4a157"/>
-        <Block y={3.31} w={3.95} h={0.1} d={0.62} c="#d0af66"/>
-        <Block x={0.89} z={0.19} y={2.47} w={0.036} h={1.2} d={0.046} c={slate}/>
-        <Block x={-0.54} z={-0.96} y={0.44} w={1.84} h={0.77} d={0.65} c="#7f9b8f"/>
-        <Block x={-0.34} z={-0.97} y={0.94} w={1.5} h={0.44} d={0.62} c="#b78364"/>
+        <Block y={0.08} w={4.4} h={0.14} d={2.5} c="#cbc3b0"/>
+        {[-1,1].flatMap(s=>[-1,1].map(t=><Block key={s+':'+t} x={s*1.38} z={t*0.72} y={1.65} w={0.16} h={3.18} d={0.16} c="#2c495c"/>))}
+        <Block y={3.24} w={4.75} h={0.28} d={1.58} c="#2c495c"/>
+        <Block y={3.4} w={4.82} h={0.09} d={1.64} c="#d4a759"/>
+        <Block y={3.52} w={3.6} h={0.12} d={0.68} c="#f4efe2"/>
+        <Block x={0.85} z={0.18} y={2.55} w={0.04} h={1.22} d={0.045} c="#c89b5d"/>
+        {/* Crisp maritime supply containers */}
+        <Block x={-0.55} z={-0.96} y={0.5} w={1.88} h={0.78} d={0.68} c="#2e5e6e"/>
+        <Block x={-0.32} z={-0.97} y={1.0} w={1.52} h={0.46} d={0.64} c="#c97254"/>
       </group>
-      {[29.96,36.36,50.48,64.23].map(x=><Hedge key={x} x={x} z={38.79} w={1.61}/>)}
+      {/* === WORLD-CLASS MARINA WATERFRONT ESPLANADE (x = -28.2..+28.2, z = 34.1..39.5) === */}
+      {/* Continuous Teak Quay Boardwalk & Nautical Mooring Bollards */}
+      <Block x={0} y={0.075} z={38.9} w={56.0} h={0.05} d={1.32} c="#b88e60" shadow={false}/>
+      <Block x={0} y={0.09} z={39.52} w={56.2} h={0.07} d={0.22} c="#f0e8d4" shadow={false}/>
+      {Array.from({length:11},(_,i)=>{
+        const bx=-26+i*5.2;
+        return <Round key={'qb'+i} x={bx} z={39.32} y={0.24} r={0.08} h={0.32} c="#2c4657" s={8}/>;
+      })}
+
+      {/* West Gap (x = -15.4..-5.7): Nautical Compass Plaza & Waterfront Café Terrace */}
+      <group position={[-10.55,0.06,36.2]}>
+        <Block y={0.02} w={8.8} h={0.04} d={3.9} c="#e4dcc8" shadow={false}/>
+        <Round y={0.045} r={1.55} h={0.03} c="#f5efe2" s={24}/>
+        <Round y={0.058} r={1.25} h={0.025} c="#2c495c" s={24}/>
+        <Round y={0.07} r={0.95} h={0.025} c="#e6dec9" s={24}/>
+        <Block y={0.08} w={2.1} h={0.02} d={0.14} c="#c89b5d" shadow={false}/>
+        <Block y={0.08} w={0.14} h={0.02} d={2.1} c="#c89b5d" shadow={false}/>
+        {/* 3 Chic Coastal Café Umbrella Tables */}
+        {[-3.1,0,3.1].map((ux,ui)=><group key={'cu'+ui} position={[ux,0.04,ui===1?1.35:0.35]}>
+          <Round y={0.32} r={0.05} h={0.6} c="#2e4552" s={6}/>
+          <Round y={0.62} r={0.44} h={0.07} c="#faf7f0" s={12}/>
+          <Round y={1.12} r={0.035} h={0.96} c="#2e4552" s={6}/>
+          <Round y={1.64} r={0.09} r2={0.82} h={0.28} c={ui===1?'#2c495c':'#f2ead8'} s={8}/>
+        </group>)}
+      </group>
+
+      {/* East Gap (x = +5.7..+17.6): Yacht Club Viewing Pergola & VIP Valet Drop-Off */}
+      <group position={[11.4,0.06,36.5]}>
+        <Block y={0.02} w={9.8} h={0.04} d={4.1} c="#e4dcc8" shadow={false}/>
+        {/* Shaded Glass-and-Cedar Marina Viewing Pergola */}
+        <group position={[0,0.04,0.45]}>
+          <Block y={0.06} w={6.6} h={0.1} d={2.3} c="#b88e60"/>
+          {[-2.9,-1.45,0,1.45,2.9].map(px=><Block key={'vp'+px} x={px} y={1.72} w={0.12} h={0.09} d={2.25} c="#9a6d48"/>)}
+          <Block y={1.82} w={6.8} h={0.12} d={2.45} c="#f5efe2"/>
+          <Block y={1.9} w={6.9} h={0.06} d={2.52} c="#c89b5d"/>
+          {[-3.1,0,3.1].flatMap(px=>[-0.95,0.95].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={0.92} r={0.065} h={1.76} c="#2c4657" s={6}/>))}
+          {/* Warm lounge seating beneath pergola */}
+          {[-1.5,1.5].map(sx=><Block key={'ls'+sx} x={sx} y={0.32} w={2.1} h={0.36} d={0.78} c="#f5efe2"/>)}
+        </group>
+        {/* VIP Valet Drop-Off Bay along Harbor Blvd with 2 Luxury Cars */}
+        {[-2.1,2.1].map((vx,vi)=><group key={'vc'+vi} position={[vx,0.05,-1.55]} rotation={[0,Math.PI/2,0]}>
+          <Block y={0.2} w={0.78} h={0.28} d={1.58} c={vi===0?'#2b4352':'#f2ead8'}/>
+          <Block y={0.4} z={-0.08} w={0.64} h={0.26} d={0.78} c="#3b5a64"/>
+        </group>)}
+      </group>
+
+      {/* Ornamental Coastal Trees Framing the Entire Marina Esplanade */}
+      {[-25.2,-14.9,-6.3,6.3,16.4,25.2].map((tx,ti)=><group key={'mt'+ti} position={[tx,0.06,36.2]}>
+        <Block y={0.14} w={1.35} h={0.24} d={1.35} c="#e4dcc8"/>
+        <Round y={0.68} r={0.09} h={0.98} c="#6d533e" s={6}/>
+        <mesh position={[0,1.42,0]} material={material(ti%2===0?'#5c8a50':'#729958')} castShadow>
+          <icosahedronGeometry args={[0.56,1]}/>
+        </mesh>
+      </group>)}
+
+      {/* Breakwater Waterfront Benches & Coastal Planters */}
+      {[[-27.1,44.5,Math.PI/2],[-27.1,51.0,Math.PI/2],[27.1,44.5,-Math.PI/2],[27.1,51.0,-Math.PI/2]].map(([bx,bz,ry],i)=><group key={'mb'+i} position={[bx,0.16,bz]} rotation={[0,ry,0]}>
+        <Block y={0.26} w={1.6} h={0.1} d={0.46} c="#a87c52"/>
+        <Block y={0.48} z={-0.2} w={1.6} h={0.22} d={0.08} c="#966c46"/>
+      </group>)}
+      {[-24.2,-14.0,-7.6,7.6,14.5,24.8].map(x=><Hedge key={x} x={x} z={38.05} w={1.65}/>)}
     </StaticGeometry>
-    <InfrastructureSign text="HARBOR OFFICE" x={office.at[0]} y={1.35} z={office.at[1]+1.12} width={3.63} height={0.35}/>
+    {/* Moored International Luxury Yacht & Sailboat Fleet in Outer West & East Slips */}
+    {([
+      [-15.2,41.9,Math.PI/2,5.1,1.82,'yacht'],[-15.2,46.1,Math.PI/2,3.9,1.34,'motor'],
+      [-15.2,50.3,Math.PI/2,3.3,1.08,'sail'],[-15.2,54.4,Math.PI/2,4.8,1.72,'yacht'],
+      [-22.3,44.6,0,5.4,1.88,'yacht'],[-22.3,51.0,0,3.8,1.32,'motor'],
+      [15.2,41.9,-Math.PI/2,4.9,1.78,'yacht'],[15.2,46.1,-Math.PI/2,3.4,1.1,'sail'],
+      [15.2,50.3,-Math.PI/2,5.1,1.82,'yacht'],[15.2,54.4,-Math.PI/2,4.0,1.38,'motor'],
+      [22.3,44.6,0,5.2,1.84,'yacht'],[22.3,51.0,0,3.6,1.18,'sail'],
+    ] as const).map(([mx,mz,rot,len,bm,k],i)=><group key={'mv'+i} position={[mx,navigationY,mz]} rotation={[0,rot,0]}>
+      <Boat length={len} beam={bm} kind={k} night={night}/>
+    </group>)}
+    {night&&<>
+      {/* Glowing Lighthouse & Breakwater Entrance Beacons at night */}
+      <mesh position={[office.at[0]-2.35,4.24,office.at[1]]}><sphereGeometry args={[0.38,10,10]}/><meshBasicMaterial color="#fff3c4"/></mesh>
+      <mesh position={[-8.3,2.34,59.3]}><sphereGeometry args={[0.2,8,8]}/><meshBasicMaterial color="#4de07e"/></mesh>
+    </>}
+    <InfrastructureSign text="CELERES INT'L MARINA" x={harbor.warehouse.at[0]} y={2.26} z={harbor.warehouse.at[1]+2.22} width={5.8} height={0.44}/>
+    <InfrastructureSign text="HARBOR CONTROL" x={office.at[0]+0.45} y={1.72} z={office.at[1]+1.22} width={3.6} height={0.34}/>
     {berthRoutes.map((_,i)=><MovingHarborBoat key={i} index={i} motion={motion} night={night}/>)}
-    {/* Well-separated offshore sea lanes (south of harbor mouth & buoys, zero overlap) */}
-    <Superyacht startX={-48} z={65.5} speed={2.2} motion={motion} night={night} withHeli/>
-    <LuxuryCruiseShip startX={8} z={71.8} speed={-1.5} motion={motion} night={night}/>
-    <Superyacht startX={46} z={78.0} speed={2.0} motion={motion} night={night}/>
+    {/* Well-separated offshore sea lanes (south of expanded harbor mouth & buoys, sailing cleanly under Celeres Bay Bridge) */}
+    <Superyacht startX={-48} z={68.5} speed={2.2} motion={motion} night={night} withHeli/>
+    <LuxuryCruiseShip startX={8} z={75.0} speed={-1.5} motion={motion} night={night}/>
+    <Superyacht startX={46} z={81.5} speed={2.0} motion={motion} night={night}/>
   </>;
 }
