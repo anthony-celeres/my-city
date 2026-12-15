@@ -1,3 +1,4 @@
+import { SolanaBlock } from './solana';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -108,6 +109,126 @@ function Planter({x,z,w=1.3,d=0.65}:{x:number;z:number;w?:number;d?:number}) {
     <Block y={0.22} w={w} h={0.31} d={d} c={paving}/>
     <Block y={0.4} w={w*0.91} h={0.19} d={d*0.82} c={garden}/>
     {[-1,0,1].map(i=><Round key={i} x={i*w*0.28} y={0.57} r={d*0.28} r2={d*0.37} h={0.33} c={i===0?'#9bad68':'#647f58'} s={7}/>)}
+  </group>;
+}
+
+function WorkshopSite({kind}:{kind:'steelFrame'|'foundation'}) {
+  const [w,d]=supportSizes[kind];
+  const tall=kind==='steelFrame', levels=tall?3:1;
+  const steel='#42545e', rust='#c75b39', yellow='#e8b339', concrete='#b9b3a4';
+  const half=w/2-0.55, rear=-d/2+0.5, front=d/2-1.65;
+  return <>
+    <Block y={0.09} w={w} h={0.18} d={d} c={tall?concrete:'#b59b74'}/>
+    {Array.from({length:levels},(_,level)=><group key={level} position={[0,level*1.68,0]}>
+      <Block y={0.26} z={-0.575} w={w-0.58} h={0.19} d={d-1.66} c={concrete}/>
+      {[rear,front].map(z=><group key={z} position={[0,0,z]}>
+        {[-half,0,half].map(x=><group key={x} position={[x,0,0]}>
+          <Block y={1.14} w={0.17} h={1.64} d={0.17} c={tall?rust:'#94958d'}/>
+          <Block y={1.99} w={0.07} h={0.37} d={0.07} c={steel}/>
+        </group>)}
+        <Block y={1.86} w={w-0.8} h={0.14} d={0.15} c={steel}/>
+      </group>)}
+      {[-half,0,half].map(x=><Block key={x} x={x} y={1.86} z={-0.575} w={0.14} h={0.14} d={front-rear} c={steel}/>)}
+      {tall&&[-1,1].map(side=><Block key={side} x={side*half} y={1.1} z={-0.575}
+        w={0.09} h={0.09} d={Math.hypot(front-rear,1.5)} rx={side*Math.atan2(1.5,front-rear)} c={steel}/>)}
+    </group>)}
+    {/* Stacked lumber, striped barricade and cones along the site entrance */}
+    {[0,1,2].map(i=><Block key={i} x={-w/4} y={0.26+i*0.16} z={d/2-1} w={1.76} h={0.14} d={0.66} c={i===1?'#ac794c':'#dbac73'}/>)}
+    <group position={[-w/4,0,d/2-0.25]}>
+      <Block y={0.55} w={1.94} h={0.32} d={0.12} c={yellow}/>
+      {[-0.66,0,0.66].map(x=><Block key={x} x={x} y={0.55} z={0.07} w={0.23} h={0.32} d={0.03} c={steel}/>)}
+      {[-0.75,0.75].map(x=><Block key={x} x={x} y={0.3} w={0.1} h={0.25} d={0.3} c={steel}/>)}
+    </group>
+    {[0.45,1.2,1.95].map(x=><group key={x} position={[x,0,d/2-0.37]}>
+      <Block y={0.22} w={0.3} h={0.07} d={0.3} c={steel}/>
+      <Round y={0.45} r={0.035} r2={0.13} h={0.4} c="#ef702c" s={8}/>
+      <Round y={0.46} r={0.076} r2={0.095} h={0.08} c={ivory} s={8}/>
+    </group>)}
+  </>;
+}
+
+function Aurelia() {
+  const brass='#d6ad6e', timber='#613d32', champagne='#ffda93', jade='#224d4b', wine='#843e49';
+  return <group scale={[1.35,1,1.1]}>
+    <Block y={0.14} z={-0.2} w={15.9} h={0.26} d={8.7} c="#baa789"/>
+    <Block y={0.29} z={-0.2} w={15.78} h={0.08} d={8.7} c={ivory}/>
+    {[-1,1].map(side=><group key={side} position={[side*5.86,0,-0.95]}>
+      <Block y={1.43} w={3.64} h={2.2} d={5.98} c="#f1dfbc"/>
+      <Block y={2.55} w={3.98} h={0.2} d={6.35} c={ivory}/>
+      <Block y={2.69} w={3.52} h={0.1} d={5.86} c={garden}/>
+      <Block y={2.8} w={1.82} h={0.18} d={3.48} c={ivory}/>
+      <Block y={2.91} w={1.54} h={0.08} d={3.2} c={jade}/>
+      {[-1,0,1].map(x=><group key={x}>
+        {[-3,3].map(z=><Block key={z} x={x} y={1.39} z={z} w={0.81} h={1.55} d={0.08} c={jade}/>)}
+      </group>)}
+      {[-2,-1,0,1,2].map(z=><Block key={z} x={side*1.83} z={z*1.12} y={1.39} w={0.09} h={1.55} d={0.84} c={jade}/>)}
+      <group position={[side*1.53,0.32,4.04]}><Planter x={0} z={0} w={0.76} d={0.91}/></group>
+      <Block y={2.19} z={3.27} w={3.45} h={0.1} d={0.8} rx={0.29} c={wine}/>
+    </group>)}
+    {/* Curved dining room and recessed upper terrace */}
+    {[0,1].map(level=><group key={level} position={[0,0.33+level*2.2,-0.82-level*0.48]}
+      scale={level?[3.23,0.78,2.13]:[4.48,1,3.15]}>
+      <Round y={1.05} r={1} h={2.1} c={jade} s={40}/>
+      {Array.from({length:20},(_,i)=><group key={i} rotation={[0,i*Math.PI/10,0]}>
+        <Block z={0.995} y={1.04} w={0.034} d={0.045} h={1.96} c={brass}/>
+      </group>)}
+      <Round y={0.21} r={1.012} h={0.11} c={brass} s={40}/>
+      <Round y={2.05} r={1.055} h={0.07} c={brass} s={40}/>
+      <Round y={2.17} r={1.06} h={0.19} c={ivory} s={40}/>
+      <Round y={2.28} r={0.91} h={0.06} c={level?jade:timber} s={40}/>
+    </group>)}
+    <group position={[0,4.34,-1.3]} scale={[1.55,1,1]}>
+      <Round r={1.36} h={0.1} c={brass} s={28}/>
+      <Round y={0.06} r={1.23} h={0.05} c="#679493" s={28}/>
+      {[-0.56,0,0.56].map(z=><Block key={z} z={z} y={0.1} w={z===0?2.5:2.24} h={0.04} d={0.065} c={brass}/>)}
+    </group>
+    <Block y={1.19} z={2.35} w={1.62} h={1.72} d={0.22} c={timber}/>
+    <Block y={2.09} z={3.16} w={2.46} h={0.17} d={2.05} c={brass}/>
+    <Block y={2.21} z={3.16} w={2.5} h={0.12} d={2.08} c={wine}/>
+    <Block y={0.35} z={3.3} w={1.48} h={0.04} d={1.9} c={wine}/>
+    {[0,1,2].map(i=><Block key={i} y={0.05+i*0.055} z={4.59-i*0.19} w={1.96} h={0.1+i*0.11} d={0.2} c={ivory}/>)}
+    {[-1,1].map(side=><group key={side}>
+      <group position={[side*5.94,0,3.12]}>
+        <Round y={1.34} r={0.035} h={1.16} c={timber}/>
+        <Round y={1.95} r={0.1} r2={0.97} h={0.37} c="#ffedc9" s={8}/>
+        <Round y={1.76} r={0.97} h={0.07} c={wine} s={8}/>
+      </group>
+      <Block x={side*0.36} y={1.15} z={2.48} w={0.65} h={1.61} d={0.06} c={champagne}/>
+      <Round x={side*1.02} y={1.17} z={4} r={0.06} h={1.7} c={brass}/>
+      <group position={[side*4.4,0.31,3.05]}><Planter x={0} z={0} w={0.72} d={0.86}/></group>
+      {[[2.82,2.2],[2.82,3.68],[5.94,3.12]].map(([x,z])=><group key={z} position={[side*x,0.33,z]}>
+        <Round y={0.29} r={0.075} h={0.58} c={brass}/>
+        <Round y={0.6} r={0.45} h={0.08} c={ivory}/>
+        <Round y={0.76} r={0.08} h={0.26} c={champagne}/>
+        {[-1,1].map(seat=><group key={seat} position={[seat*0.68,0,0]}>
+          <Round y={0.21} r={0.22} h={0.42} c={jade}/>
+          <Block x={seat*0.18} y={0.51} w={0.09} h={0.38} d={0.38} c={jade}/>
+        </group>)}
+      </group>)}
+    </group>)}
+  </group>;
+}
+
+function ScholarsPark() {
+  const [x,z]=publicSpaces.scholarsPark.at;
+  return <group position={[x,0.03,z]}>
+    <Round y={0.04} r={2.28} h={0.08} c={paving} s={24}/>
+    <Round y={0.23} r={1.52} h={0.32} c={ivory} s={24}/>
+    <Round y={0.4} r={1.32} h={0.045} c="#70b7c2" s={24}/>
+    <Round y={0.72} r={0.16} r2={0.32} h={0.63} c={ivory}/>
+    <Round y={1.08} r={0.69} r2={0.37} h={0.22} c={ivory} s={16}/>
+    <Round y={1.2} r={0.59} h={0.04} c="#84cbd0" s={16}/>
+    {[-1,1].map(side=><group key={side}>
+      <Seating x={side*2.8} angle={-side*Math.PI/2}/>
+      <Seating x={side*6.65} angle={-side*Math.PI/2}/>
+      <Planter x={side*8.75} z={0.1} w={2.1} d={0.9}/>
+      {[-1,1].flatMap(row=>[3.8,8.9].map(offset=>
+        <group key={row+':'+offset} position={[side*offset,0,row*1.79]}>
+          <Round y={0.72} r={0.11} h={1.44} c="#775840" s={7}/>
+          <Round y={1.67} r={0.92} r2={0.64} h={1.17} c={row===1?'#618855':'#729755'} s={9}/>
+          <Round y={2.42} r={0.45} r2={0.92} h={0.45} c="#96ae65" s={9}/>
+        </group>))}
+    </group>)}
   </group>;
 }
 
@@ -789,6 +910,60 @@ function Stadium() {
   </group>;
 }
 
+const meridian={glass:'#1e5062',shell:'#f0e6d1',light:'#ffda98',bronze:'#bf8656'};
+
+function MeridianWing() {
+  const {glass,shell,light,bronze}=meridian;
+  const [width,depth]=supportSizes.meridianWing;
+  return <>
+    <Block y={0.1} w={width} h={0.2} d={depth} c={paving}/>
+    <Block y={2.22} w={width-0.56} h={4.12} d={6.72} c={glass}/>
+    {[0.3,1.94,3.22,4.32].map(y=><Block key={y} y={y} w={width-0.1} h={0.18} d={7.14} c={shell}/>)}
+    {[-1,1].map(side=><group key={side} rotation={[0,side===1?0:Math.PI,0]}>
+      {[-5.36,-3.48,-1.6,1.6,3.48,5.36].map(x=>
+        <Block key={x} x={x} y={2.28} z={3.39} w={0.22} h={4.03} d={0.24} c={shell}/>)}
+      {[-4.4,-2.54,2.54,4.4].map(x=><Block key={x} x={x} y={1.08} z={3.37} w={1.46} h={1.22} d={0.06} c="#56838b"/>)}
+      <Block y={1.08} z={3.41} w={2.36} h={1.52} d={0.08} c={light}/>
+      {[-1.14,0,1.14].map(x=><Block key={x} x={x} y={1.08} z={3.48} w={0.08} h={1.54} d={0.11} c={slate}/>)}
+      <Block y={1.84} z={3.6} w={3.55} h={0.14} d={0.8} c={bronze}/>
+      {[-1,1].map(end=><group key={end}>
+        <Block x={end*1.59} y={2.27} z={3.54} w={0.23} h={4.14} d={0.21} c={bronze}/>
+        {[-1,0,1].map(i=><Block key={i} x={end*4.44+i*0.47} y={3.14} z={3.51}
+          w={0.15} h={2.22} d={0.29} ry={0.35} c={bronze}/>)}
+      </group>)}
+      <Block y={4.28} z={3.54} w={3.41} h={0.18} d={0.21} c={bronze}/>
+      <Block y={4.46} x={3.95} w={2.34} h={0.15} d={6.32} c={garden}/>
+    </group>)}
+    <Block y={4.54} w={4.74} h={0.26} d={5.46} c={shell}/>
+    <Block y={4.72} w={4.32} h={0.13} d={5.1} c="#48899a"/>
+    {[-1.3,0,1.3].map(z=><Block key={z} y={4.81} z={z} w={4.4} h={0.07} d={0.1} c={shell}/>)}
+  </>;
+}
+
+function MeridianBridge() {
+  const {glass,shell,bronze}=meridian;
+  const [span,depth]=supportSizes.meridianBridge;
+  const courtDepth=(supportSizes.meridianWing[1]-depth)/2;
+  return <>
+    <Block y={2.58} w={span+0.6} h={1.26} d={depth-0.32} c={glass}/>
+    {[1.94,3.22].map(y=><Block key={y} y={y} w={span} h={0.17} d={depth} c={shell}/>)}
+    <Block y={3.34} w={span-0.6} h={0.09} d={depth-0.7} c={glass}/>
+    <Block y={3.41} w={span-1.6} h={0.09} d={1.95} c="#73b1b7"/>
+    {[-1,1].map(side=><Block key={side} y={3.44} z={side*1.02} w={span-1.6} h={0.12} d={0.12} c={bronze}/>)}
+    {Array.from({length:9},(_,i)=><Block key={i} x={(i-4)*span/8} y={2.58} w={0.1} h={1.24} d={depth-0.13} c={bronze}/>)}
+    {[-span/4,span/4].map(x=><Block key={x} x={x} y={0.95} w={0.6} h={1.9} d={depth-1.4} c={shell}/>)}
+    {/* Garden courts leave both long faces of the skybridge visible. */}
+    {[-1,1].map(side=><group key={side} position={[0,0,side*(depth+courtDepth)/2]}>
+      <Block y={0.04} w={span} h={0.08} d={courtDepth} c={paving}/>
+      {[-span/4,span/4].map(x=><group key={x} position={[x,0.08,0]}>
+        <Block y={0.08} w={4.2} h={0.16} d={1.48} c={shell}/>
+        <Block y={0.17} w={3.92} h={0.04} d={1.22} c="#62a7ae"/>
+      </group>)}
+      {[-7.25,-1,1,7.25].map(x=><Planter key={x} x={x} z={0} w={1.48} d={1.1}/>)}
+    </group>)}
+  </>;
+}
+
 function UptownGalleria() {
   // Modern Luxury Lifestyle Mall (~36.4w x 11.0d): circular glass rotunda dome, stepped sky-garden rooftop wings,
   // slate & limestone cantilevered galleries, digital media screens, and landscaped valet plaza.
@@ -875,6 +1050,266 @@ function UptownGalleria() {
   </>;
 }
 
+function UniversityDormitories() {
+  // World-Class Collegiate Residential Halls Complex (~31.4w x 9.4d mega-plot)
+  // Four stepped limestone, heritage-brick & sea-glass residence halls linked by elevated glass
+  // study skybridges, a central glazed Student Commons pavilion, rooftop sky-gardens & social courtyards.
+  const limestone='#ece5d4', stone='#dfd6c3', trimLight='#faf5e8', brick='#c28d6e';
+  const slateRoof='#435c67', slateDark='#33464f', glassWall='#477783';
+  const warmGlow='#f7cf88', cedar='#8c6d52', lawn='#7c9d5e', hedge='#527841', solar='#375464';
+
+  return <>
+    {/* === UNIFIED LANDSCAPED CAMPUS RESIDENCE PLINTH & COURTYARDS === */}
+    <Block y={0.14} w={31.4} h={0.26} d={9.4} c="#d5ccb8"/>
+    {/* Refined limestone courtyard paving & central north-south promenade aligning with University Gate */}
+    <Block y={0.29} w={30.0} h={0.06} d={8.4} c="#dfd6c3" shadow={false}/>
+    <Block y={0.33} w={3.8} h={0.05} d={9.0} c="#e8dfc9" shadow={false}/>
+    <Block y={0.33} z={0.15} w={29.4} h={0.05} d={1.55} c="#e8dfc9" shadow={false}/>
+
+    {/* === OUTER WEST & EAST LANDMARK RESIDENCE TOWERS (5-Story Stepped Collegiate Halls) === */}
+    {[-1,1].map(side=><group key={'ot'+side} position={[side*11.75,0,0]}>
+      {/* Ground-floor glazed student lounge podium */}
+      <Block y={0.95} w={6.6} h={1.38} d={7.2} c={stone}/>
+      <Block y={0.95} w={6.7} h={1.08} d={6.5} c={glassWall} shadow={false}/>
+      <Block y={0.95} z={3.62} w={5.6} h={0.96} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={0.95} z={-3.62} w={5.6} h={0.96} d={0.08} c={warmGlow} shadow={false}/>
+
+      {/* 4 Upper Residential Stories (Limestone frame + recessed warm heritage brick infill) */}
+      <Block y={3.92} w={6.45} h={4.55} d={7.0} c={limestone}/>
+      <Block y={3.92} z={3.5} w={5.65} h={4.2} d={0.08} c={brick} shadow={false}/>
+      <Block y={3.92} z={-3.5} w={5.65} h={4.2} d={0.08} c={brick} shadow={false}/>
+      <Block x={side*3.22} y={3.92} w={0.08} h={4.2} d={5.8} c={brick} shadow={false}/>
+
+      {/* Cantilevered Horizontal Limestone Floor Slabs */}
+      {[1.68,2.82,3.96,5.1,6.22].map(fy=>(
+        <Block key={fy} y={fy} w={6.88} h={0.16} d={7.42} c={trimLight}/>
+      ))}
+      <Block y={6.42} w={6.65} h={0.22} d={7.18} c={slateDark}/>
+
+      {/* Rhythmic Student Dorm Windows & Recessed Glass-Rail Balconies (South + North Facades) */}
+      {[2.25,3.39,4.53,5.66].map((wy,fi)=>[-2.05,-0.68,0.68,2.05].map((wx,wi)=><group key={fi+':'+wi}>
+        {[1,-1].map(fz=><group key={fz}>
+          <Block x={wx} y={wy} z={fz*3.56} w={0.86} h={0.78} d={0.08} c={(fi+wi)%3===0?'#5d939e':warmGlow} shadow={false}/>
+          {(fi+wi)%2===0 && <group position={[wx,wy-0.28,fz*3.72]}>
+            <Block w={1.06} h={0.08} d={0.34} c={trimLight}/>
+            <Block y={0.18} z={fz*0.14} w={1.04} h={0.26} d={0.05} c={slateDark} shadow={false}/>
+          </group>}
+        </group>)}
+      </group>))}
+
+      {/* Outer Side Facade Windows */}
+      {[2.25,3.39,4.53,5.66].map((wy,fi)=>[-2.0,0,2.0].map((wz,wi)=>(
+        <Block key={'s'+fi+':'+wi} x={side*3.29} y={wy} z={wz} w={0.08} h={0.76} d={1.05} c={(fi+wi)%2===0?warmGlow:'#5d939e'} shadow={false}/>
+      )))}
+
+      {/* Architectural Stone & Slate Rooftop Terrace, Cedar Pergola & Clean Solar Array */}
+      <Block y={6.56} w={6.1} h={0.1} d={6.6} c="#cfc7b4" shadow={false}/>
+      <Block x={-side*1.2} y={6.6} z={1.35} w={3.1} h={0.08} d={2.8} c={cedar} shadow={false}/>
+      {/* Rooftop Pergola Beams */}
+      {[-0.7,0,0.7].map(dz=><Block key={dz} x={-side*1.2} y={7.18} z={1.35+dz*1.25} w={2.8} h={0.07} d={0.09} c={slateDark}/>)}
+      {[-1.25,1.25].flatMap(dx=>[-1.0,1.0].map(dz=><Block key={dx+':'+dz} x={-side*1.2+dx} y={6.88} z={1.35+dz} w={0.08} h={0.58} d={0.08} c={slateDark}/>))}
+      {/* Rooftop Solar Panels (sustainability matching city's tech-forward character) */}
+      {[-1.55,-0.55].map(sz=><Block key={'sp'+sz} x={side*1.25} y={6.76} z={sz} w={2.25} h={0.07} d={0.78} rx={0.22} c={solar}/>)}
+      {/* Compact Corner Planter Box & Single Ornamental Tree */}
+      <Block x={side*1.5} y={6.64} z={2.05} w={1.35} h={0.16} d={1.35} c={limestone}/>
+      <Block x={side*1.5} y={6.73} z={2.05} w={1.12} h={0.05} d={1.12} c={lawn} shadow={false}/>
+      <group position={[side*1.5,6.72,2.05]}>
+        <Round y={0.32} r={0.06} h={0.52} c="#6d5440" s={6}/>
+        <mesh position={[0,0.74,0]} material={material('#6a9456')} castShadow><icosahedronGeometry args={[0.36,1]}/></mesh>
+      </group>
+    </group>)}
+
+    {/* === INNER WEST & EAST COURTYARD RESIDENCE WINGS (4-Story Stepped Halls) === */}
+    {[-1,1].map(side=><group key={'iw'+side} position={[side*4.65,0,0.45]}>
+      {/* Ground floor glazed student study lounge */}
+      <Block y={0.92} w={5.2} h={1.32} d={6.3} c={stone}/>
+      <Block y={0.92} w={5.3} h={1.02} d={5.6} c={glassWall} shadow={false}/>
+      <Block y={0.92} z={3.18} w={4.3} h={0.92} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={0.92} z={-3.18} w={4.3} h={0.92} d={0.08} c={warmGlow} shadow={false}/>
+
+      {/* 3 Upper Residential Floors */}
+      <Block y={3.32} w={5.08} h={3.45} d={6.12} c={limestone}/>
+      {/* Cantilevered Limestone Floor Slabs & Slate Roof Parapet */}
+      {[1.62,2.76,3.9,5.04].map(fy=>(
+        <Block key={fy} y={fy} w={5.45} h={0.15} d={6.52} c={trimLight}/>
+      ))}
+      <Block y={5.24} w={5.25} h={0.2} d={6.3} c={slateDark}/>
+
+      {/* Corner Glazed Study Lounges facing the Central Courtyard */}
+      <Block x={-side*2.55} y={3.32} z={-1.8} w={0.12} h={3.1} d={2.1} c={glassWall} shadow={false}/>
+      <Block x={-side*2.61} y={3.32} z={-1.8} w={0.06} h={2.6} d={1.6} c={warmGlow} shadow={false}/>
+
+      {/* South & North Student Dorm Windows + Vertical Slate Mullion Fins */}
+      {[2.18,3.32,4.46].map((wy,fi)=>[-1.55,0,1.55].map((wx,wi)=><group key={fi+':'+wi}>
+        {[1,-1].map(fz=><group key={fz}>
+          <Block x={wx} y={wy} z={fz*3.12} w={0.96} h={0.78} d={0.08} c={(fi+wi)%3===1?'#5d939e':warmGlow} shadow={false}/>
+          <Block x={wx-0.68} y={wy} z={fz*3.16} w={0.1} h={0.95} d={0.14} c={slateDark}/>
+        </group>)}
+      </group>))}
+
+      {/* Clean Stepped Architectural Stone & Slate Roof with Illuminated Skylight Pavilion */}
+      <Block y={5.38} w={4.75} h={0.1} d={5.75} c="#d4ccba" shadow={false}/>
+      <Block y={5.64} z={-0.15} w={3.1} h={0.42} d={3.8} c={slateRoof}/>
+      <Block y={5.88} z={-0.15} w={2.35} h={0.14} d={2.95} c={warmGlow} shadow={false}/>
+      <Block y={5.98} z={-0.15} w={2.48} h={0.07} d={3.08} c={slateDark}/>
+      <Block x={side*1.35} y={5.46} z={2.05} w={1.15} h={0.14} d={1.15} c={limestone}/>
+      <Block x={side*1.35} y={5.54} z={2.05} w={0.92} h={0.04} d={0.92} c={lawn} shadow={false}/>
+    </group>)}
+
+    {/* === ELEVATED GLASS STUDY SKYBRIDGES (Linking Outer & Inner Residence Halls) === */}
+    {[-1,1].map(side=><group key={'dsb'+side} position={[side*7.85,0,0.2]}>
+      <Block y={3.32} w={2.15} h={1.25} d={2.15} c={glassWall}/>
+      <Block y={3.32} z={1.1} w={1.75} h={0.82} d={0.06} c={warmGlow} shadow={false}/>
+      <Block y={3.32} z={-1.1} w={1.75} h={0.82} d={0.06} c={warmGlow} shadow={false}/>
+      <Block y={2.66} w={2.28} h={0.16} d={2.35} c={trimLight}/>
+      <Block y={3.98} w={2.28} h={0.16} d={2.35} c={trimLight}/>
+      <Block y={4.12} w={2.1} h={0.1} d={2.1} c={slateRoof}/>
+      {/* Subtle Pocket Courtyard Planters & Trees beneath Skybridges */}
+      {[2.75,-2.75].map((tz,ti)=><group key={tz} position={[0,0.3,tz]}>
+        <Block y={0.08} w={1.45} h={0.16} d={1.45} c={limestone}/>
+        <Block y={0.17} w={1.2} h={0.04} d={1.2} c={lawn} shadow={false}/>
+        <Round y={0.48} r={0.07} h={0.68} c="#6d5440" s={6}/>
+        <mesh position={[0,1.02,0]} material={material(ti===0&&side>0?'#d894a4':'#6a9456')} castShadow><icosahedronGeometry args={[0.45,1]}/></mesh>
+      </group>)}
+    </group>)}
+
+    {/* === CENTRAL GLAZED STUDENT COMMONS & DINING PAVILION (North Center, facing University) === */}
+    <group position={[0,0,-1.85]}>
+      <Block y={1.45} w={4.1} h={2.35} d={3.6} c={glassWall}/>
+      <Block y={1.45} z={1.82} w={3.45} h={1.85} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={1.45} z={-1.82} w={3.45} h={1.85} d={0.08} c={warmGlow} shadow={false}/>
+      {/* Vertical limestone columns framing the glass commons */}
+      {[-1.95,-0.65,0.65,1.95].flatMap(cx=>[-1.78,1.78].map(cz=>(
+        <Block key={cx+':'+cz} x={cx} y={1.45} z={cz} w={0.16} h={2.35} d={0.16} c={trimLight}/>
+      )))}
+      {/* Cantilevered Modern Limestone & Slate Roof Overhang with Illuminated Skylight */}
+      <Block y={2.72} w={4.75} h={0.2} d={4.3} c={trimLight}/>
+      <Block y={2.92} w={4.4} h={0.22} d={3.95} c={slateRoof}/>
+      <Block y={3.08} w={2.85} h={0.12} d={2.35} c={warmGlow} shadow={false}/>
+    </group>
+
+    {/* === CENTRAL SOUTH STUDENT SOCIAL COURTYARD & STUDY DECK === */}
+    <group position={[0,0,2.25]}>
+      <Block y={0.36} w={3.65} h={0.08} d={3.5} c="#c4a984" shadow={false}/>
+      {/* Low formal hedge borders */}
+      {[-1.85,1.85].map(hx=><Block key={hx} x={hx} y={0.5} w={0.24} h={0.28} d={3.2} c={hedge}/>)}
+      {/* Outdoor student study/picnic tables */}
+      {[-0.85,0.85].map(tz=><group key={tz} position={[0,0.4,tz]}>
+        <Block y={0.22} w={1.45} h={0.08} d={0.56} c={cedar}/>
+        <Block y={0.12} z={0.42} w={1.3} h={0.06} d={0.18} c={limestone}/>
+        <Block y={0.12} z={-0.42} w={1.3} h={0.06} d={0.18} c={limestone}/>
+      </group>)}
+    </group>
+  </>;
+}
+
+function CulturalCenter() {
+  // Iconic Modernist Travertine & Glass Cultural Center (~21.2w x 8.4d footprint, facing South +Z)
+  // Inspired by monumental cantilevered performing arts centers (CCP / Lincoln Center),
+  // harmonized with the city's limestone, slate, sea-glass, gold, and warm glowing lighting.
+  const travertine='#f0e8d5', limestone='#e3dac6', trimLight='#faf5e8', stone='#cfc6b2';
+  const slateRoof='#435c67', slateDark='#33464f', glassWall='#477783';
+  const warmGlow='#f7cf88', gold='#e0b960', water='#52b6c4', cedar='#8c6d52';
+
+  return <>
+    {/* === MONUMENTAL TRAVERTINE PLAZA PLINTH & ARRIVAL FORECOURT === */}
+    <Block y={0.14} w={21.2} h={0.28} d={8.4} c={stone}/>
+    <Block y={0.3} z={2.6} w={20.2} h={0.08} d={2.85} c="#e6dcc4" shadow={false}/>
+
+    {/* Iconic Front Reflecting Pool with Twin Illuminated Fountains */}
+    <Block y={0.38} z={2.85} w={14.6} h={0.16} d={1.65} c={limestone}/>
+    <Block y={0.47} z={2.85} w={14.1} h={0.05} d={1.25} c={water} shadow={false}/>
+    {[-4.2,4.2].map(fx=><group key={'cf'+fx} position={[fx,0.48,2.85]}>
+      <Round y={0.12} r={0.42} h={0.2} c={trimLight} s={14}/>
+      <Round y={0.34} r={0.12} r2={0.22} h={0.36} c={warmGlow} s={10}/>
+      <Round y={0.56} r={0.14} h={0.12} c={gold} s={10}/>
+    </group>)}
+
+    {/* Grand Ceremonial Entrance Bridge & Steps spanning the Reflecting Pool */}
+    <Block y={0.52} z={2.85} w={4.4} h={0.22} d={2.15} c={trimLight}/>
+    <Block y={0.38} z={3.92} w={4.6} h={0.16} d={0.45} c={limestone}/>
+    <Block y={0.62} z={2.85} w={3.6} h={0.05} d={2.05} c={cedar} shadow={false}/>
+
+    {/* Sculptural Modern Art Pedestals & Ornamental Plaza Trees */}
+    {[-1,1].map(side=><group key={'cp'+side}>
+      <group position={[side*2.75,0.34,3.62]}>
+        <Block y={0.36} w={0.62} h={0.72} d={0.62} c={limestone}/>
+        <Round y={0.96} r={0.24} h={0.42} c={gold} s={12}/>
+      </group>
+      <group position={[side*9.3,0.3,2.95]}>
+        <Block y={0.08} w={1.35} h={0.16} d={1.35} c={limestone}/>
+        <Block y={0.17} w={1.1} h={0.04} d={1.1} c="#7c9d5e" shadow={false}/>
+        <Round y={0.5} r={0.07} h={0.72} c="#6d5440" s={6}/>
+        <mesh position={[0,1.06,0]} material={material(side<0?'#6a9456':'#d894a4')} castShadow>
+          <icosahedronGeometry args={[0.48,1]}/>
+        </mesh>
+      </group>
+    </group>)}
+
+    {/* === RECESSED DOUBLE-HEIGHT GLAZED GRAND FOYER PODIUM === */}
+    <group position={[0,0,-0.75]}>
+      <Block y={1.58} w={11.4} h={2.58} d={4.4} c={glassWall}/>
+      {/* Warm Illuminated Grand Lobby Glass (South & North Facades) */}
+      <Block y={1.58} z={2.22} w={10.2} h={2.05} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={1.58} z={-2.22} w={10.2} h={2.05} d={0.08} c={warmGlow} shadow={false}/>
+      {/* Slender Rhythmic Colonnade Pillars supporting the Floating Monolith */}
+      {[-5.2,-3.45,-1.75,0,1.75,3.45,5.2].map(cx=><group key={'fc'+cx}>
+        <Block x={cx} y={1.58} z={2.36} w={0.22} h={2.6} d={0.24} c={trimLight}/>
+        <Block x={cx} y={1.58} z={-2.36} w={0.22} h={2.6} d={0.24} c={trimLight}/>
+      </group>)}
+      {/* Warm Uplighted Soffit Reveal under the Cantilever */}
+      <Block y={2.9} w={13.6} h={0.16} d={5.3} c={slateDark}/>
+      <Block y={2.84} z={2.55} w={12.8} h={0.08} d={0.35} c={warmGlow} shadow={false}/>
+
+      {/* === ICONIC CANTILEVERED FLOATING TRAVERTINE MAIN THEATER BLOCK === */}
+      <Block y={4.68} w={14.0} h={3.38} d={5.45} c={travertine}/>
+      {/* Crisp Top & Bottom Architectural Cornice Bands */}
+      <Block y={3.02} w={14.25} h={0.18} d={5.68} c={trimLight}/>
+      <Block y={6.42} w={14.35} h={0.22} d={5.75} c={trimLight}/>
+      <Block y={6.6} w={13.8} h={0.18} d={5.25} c={slateRoof}/>
+
+      {/* Sculptural Fluted Vertical Travertine Ribs (South & North Facades) */}
+      {[-6.2,-5.0,-3.8,-2.6,2.6,3.8,5.0,6.2].map(rx=><group key={'rib'+rx}>
+        <Block x={rx} y={4.7} z={2.78} w={0.26} h={3.2} d={0.16} c={limestone}/>
+        <Block x={rx} y={4.7} z={-2.78} w={0.26} h={3.2} d={0.16} c={limestone}/>
+      </group>)}
+      {/* Recessed Vertical Light Slots flanking the Central Emblem */}
+      {[-3.2,-4.4,3.2,4.4].map(lx=><Block key={'ls'+lx} x={lx} y={4.7} z={2.75} w={0.18} h={2.55} d={0.06} c={warmGlow} shadow={false}/>)}
+
+      {/* Monumental Central Golden Cultural Medallion & Recessed Balcony Loggia */}
+      <Block y={4.7} z={2.76} w={3.9} h={2.45} d={0.14} c={slateDark} shadow={false}/>
+      <Block y={4.7} z={2.82} w={3.45} h={2.05} d={0.06} c={glassWall} shadow={false}/>
+      <Round y={4.75} z={2.88} r={0.78} h={0.12} c={gold} s={18} rx={Math.PI/2}/>
+      <Round y={4.75} z={2.94} r={0.5} h={0.1} c={warmGlow} s={14} rx={Math.PI/2}/>
+
+      {/* === STEPPED ACOUSTIC FLY-TOWER & ILLUMINATED CLERESTORY CROWN === */}
+      <Block y={7.28} w={8.0} h={1.25} d={3.75} c={limestone}/>
+      <Block y={7.28} w={8.12} h={0.42} d={3.86} c={warmGlow} shadow={false}/>
+      <Block y={7.96} w={8.35} h={0.18} d={4.05} c={trimLight}/>
+      <Block y={8.12} w={7.6} h={0.16} d={3.45} c={slateDark}/>
+    </group>
+
+    {/* === FLANKING WEST & EAST PERFORMING ARTS & EXHIBITION GALLERY WINGS === */}
+    {[-1,1].map(side=><group key={'cw'+side} position={[side*7.85,0,-0.8]}>
+      <Block y={1.85} w={4.8} h={3.15} d={5.1} c={limestone}/>
+      <Block y={1.85} w={4.9} h={2.35} d={4.4} c={glassWall} shadow={false}/>
+      {/* Warm Illuminated Gallery Showcase Windows (South, North & Outer Sides) */}
+      <Block y={1.85} z={2.58} w={3.85} h={2.05} d={0.08} c={warmGlow} shadow={false}/>
+      <Block y={1.85} z={-2.58} w={3.85} h={2.05} d={0.08} c={warmGlow} shadow={false}/>
+      <Block x={side*2.44} y={1.85} w={0.08} h={2.05} d={3.65} c={warmGlow} shadow={false}/>
+      {/* Vertical Dark-Slate Sun-Shading Fins */}
+      {[-1.4,0,1.4].map(fx=><group key={'wf'+fx}>
+        <Block x={fx} y={1.85} z={2.64} w={0.12} h={2.85} d={0.18} c={slateDark}/>
+        <Block x={fx} y={1.85} z={-2.64} w={0.12} h={2.85} d={0.18} c={slateDark}/>
+      </group>)}
+      {/* Cantilevered Travertine Roof Canopy & Illuminated Gallery Skylight */}
+      <Block y={3.52} w={5.35} h={0.22} d={5.6} c={trimLight}/>
+      <Block y={3.72} w={4.75} h={0.22} d={4.95} c={slateRoof}/>
+      <Block y={3.88} w={3.1} h={0.14} d={2.8} c={warmGlow} shadow={false}/>
+    </group>)}
+  </>;
+}
+
 const parcelTone={residential:'#94a378',academic:'#a0a77c',commercial:'#bdaf96',technology:'#aeb19b',civic:'#bbad93',park:'#7f9968'};
 export function NeighborhoodSurfaces() {
   return parcels.map(({name,type,outline})=><PlanSurface key={name} polygons={name==='Lakeside Commons'?[[outline,lakeOutline]]:[[outline]]} color={parcelTone[type]} y={0.021}/>);
@@ -885,19 +1320,23 @@ export function SurroundingBlocks() {
     {[...support,...backgroundBuildings].map(({at,kind,angle=0,variant=0})=>{
       const [w,d]=supportSizes[kind];
       return <group key={at.join(',')} position={[at[0],0.06,at[1]]} rotation={[0,angle,0]}>
-        {kind==='cottage'?<Cottage variant={variant}/>:kind==='townhouse'?<RowHome variant={variant}/>:kind==='cafe'?<Cafe variant={variant}/>:
+        {kind==='solana'?<SolanaBlock index={variant}/>:kind==='cottage'?<Cottage variant={variant}/>:kind==='townhouse'?<RowHome variant={variant}/>:kind==='cafe'?<Cafe variant={variant}/>:
           kind==='mews'?<MewsHome variant={variant}/>:kind==='storefront'?<Storefront variant={variant}/>:
           kind==='hospital'?<Hospital/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
           kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
           kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
-          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:kind==='uptownmall'?<UptownGalleria/>:
+          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:kind==='researchlab'?<ResearchLab/>:
+          kind==='steelFrame'||kind==='foundation'?<WorkshopSite kind={kind}/>:
+          kind==='meridianWing'?<MeridianWing/>:kind==='meridianBridge'?<MeridianBridge/>:
+          kind==='restaurant'?<Aurelia/>:
+          kind==='campuslab'?<group scale={[1.16,1.2,1.4]}><ResearchLab/></group>:kind==='uptownmall'?<UptownGalleria/>:kind==='dormitories'?<UniversityDormitories/>:kind==='culturalcenter'?<CulturalCenter/>:
           kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}
         {kind==='cottage'&&<Block x={w*0.26} y={-0.006} z={d*0.29} w={0.73} h={0.03} d={d*0.45} c={paving} shadow={false}/>}
       </group>;
     })}
-    <group position={[publicSpaces.westPlayground.at[0],0.035,publicSpaces.westPlayground.at[1]]} scale={[0.48,1,0.33]}><PocketPark playground/></group>
+    <ScholarsPark/>
     <group position={[publicSpaces.campusCourt.at[0],0.04,publicSpaces.campusCourt.at[1]]} rotation={[0,Math.PI/2,0]}>
       <Seating x={-1.05}/><Seating x={1.02}/><Planter x={-2.03} z={0.15}/>
     </group>

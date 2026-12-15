@@ -137,6 +137,9 @@ const mallParking=footprint(mall.parking);
 if(!mallParking.every(p=>inBounds(p,mall.grounds))||overlaps(mallParking,footprint(mall.building)))failures.push('Invalid mall parking');
 if(harbor.basin[5][0]-harbor.basin[8][0]<harbor.yachtBeam*3)failures.push('Harbor entrance clearance is inadequate');
 if(!harbor.basin.every(p=>inBounds(p,harbor.bounds)&&inBounds(p,limits.city)))failures.push('Harbor outside its shoreline reserve');
+const solana=[...support,...backgroundBuildings].filter(site=>site.kind==='solana');
+assert.equal(solana.length,9);
+assert.equal(new Set(solana.map(site=>site.at.join(','))).size,9);
 const backdropStreets=backgroundRoads.map(({points:[a,b],kind})=>{
   const [dx,dz]=subtract(b,a),{surface,walk}=roadWidths[kind];
   return footprint({at:[(a[0]+b[0])/2,(a[1]+b[1])/2],
@@ -178,6 +181,8 @@ ${rect(airport.grounds,'#9aa88c')}${drawPoly(footprint(airport.runway),'#566465'
 ${airport.taxiway.map(p=>line(p,'#666e66',1.6)).join('')}
 ${roads.map(r=>line(sampleRoad(r),'#f1ebd5',roadWidths[r.kind].surface+2*roadWidths[r.kind].walk)).join('')}
 ${roads.map(r=>line(sampleRoad(r),'#59645d',roadWidths[r.kind].surface)).join('')}
+${backgroundBuildings.filter(s=>s.kind==='solana').map(s=>drawPoly(footprint({...s,size:supportSizes[s.kind]}),'#8c8371','stroke="#4e5f53" stroke-width=".24"')).join('')}
+<text x="92.5" y="3.9" fill="#29453c" font-size="2.7" text-anchor="middle">Solana District</text>
 ${sites.map(s=>drawPoly(s.poly,s.name in landmarks?'#b57859':'#8c8371','stroke="#4e5f53" stroke-width=".24"')).join('')}
 ${Object.entries(landmarks).map(([id,s])=>`<circle cx="${s.at[0]}" cy="${s.at[1]}" r="1.85" fill="#29453c"/><text x="${s.at[0]}" y="${s.at[1]+.69}" font-size="1.9" text-anchor="middle" fill="#fff7e7">${labels[id]}</text>`).join('')}
 ${walks.map(p=>line(p,'#ede2c6',0.55)).join('')}

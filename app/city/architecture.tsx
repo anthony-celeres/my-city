@@ -147,6 +147,39 @@ function House() {
   </group>;
 }
 
+function Museum() {
+  const copper='#477873', brass='#d8ac61';
+  return <>
+    <group position={[0,0,4.45]} scale={[1,1.23,1.1]}><Civic kind="museum"/></group>
+    <group position={[0,0,-3.7]}>
+      <Block y={0.23} w={9.35} h={0.44} d={11.8} c={stone}/>
+      <Block y={2.48} w={8.6} h={4.14} d={11.56} c="#c9b9a4"/>
+      <Block y={4.56} w={9.2} h={0.32} d={11.8} c={trim}/>
+      <Block y={4.8} w={8.9} h={0.2} d={11.62} c={copper}/>
+      {[-1,1].map(side=><group key={side}>
+        {indices(7).map(i=><group key={i} position={[side*4.32,0,(i-3)*1.6]}>
+          <Block y={2.48} w={0.09} h={2.98} d={1.1} c="#365967"/>
+          <Block y={2.48} w={0.14} h={2.98} d={0.065} c={brass}/>
+          <Block y={2.45} z={-0.72} w={0.48} h={4.02} d={0.25} c={cream}/>
+        </group>)}
+        <Block x={side*3.26} y={5.01} w={1.7} h={0.22} d={10.8} c="#365a59"/>
+
+      </group>)}
+      <group rotation={[0,Math.PI,0]}>{indices(5).map(i=><Window key={i} x={(i-2)*1.65} y={2.5} z={5.8} w={0.92} h={2.5}/>)}</group>
+      {/* Barrel-vaulted glass gallery with brass ribs */}
+      <group position={[0,4.88,0]} scale={[1,0.74,1]}>
+        <mesh rotation={[Math.PI/2,0,0]} material={material('#74a9ae')} castShadow>
+          <cylinderGeometry args={[2.15,2.15,10.6,24,1,false,Math.PI/2,Math.PI]}/>
+        </mesh>
+        {indices(9).map(i=><mesh key={i} position={[0,0,(i-4)*1.32]} material={material(brass)}>
+          <torusGeometry args={[2.16,0.065,6,24,Math.PI]}/>
+        </mesh>)}
+        <Block y={2.17} w={0.18} h={0.1} d={10.7} c={brass}/>
+      </group>
+    </group>
+  </>;
+}
+
 function Civic({kind}:{kind:'university'|'museum'|'hall'}) {
   const hall=kind==='hall', university=kind==='university', museum=kind==='museum';
   const w=university?8.8:hall?7.6:7.2, d=4.5, wall=university?'#cea484':hall?'#e2c59a':'#b9aaa0', roof=university?'#a94f47':hall?'#59666e':'#4b666c';
@@ -532,89 +565,257 @@ function Post() {
 }
 
 function University() {
-  // Grand Inverted-U (|‾‾‾‾|) Collegiate Campus (29.0 x 16.8 footprint)
-  // North Main Hall along z = -5.3, West Academic Wing along x = -11.4, East Academic Wing along x = +11.4
-  const brick='#c4896a', roof='#a64b42', limestone='#eae2cc', gold='#e0b960';
+  // World-Class Flagship International University Campus (29.4w x 17.0d footprint, facing South +Z)
+  // Blends monumental neoclassical limestone & Great Dome rotunda with contemporary glass research wings,
+  // elevated skybridges, rooftop sky-gardens, and a formal reflecting-pool quadrangle.
+  const limestone='#ece5d4', stone='#dfd6c3', trimLight='#faf5e8', brick='#c28d6e';
+  const slateRoof='#435c67', slateDark='#33464f', domeTeal='#527c84', glassWall='#477783';
+  const warmGlow='#f7cf88', cedar='#8c6d52', gold='#e0b960', lawn='#7c9d5e', hedge='#527841';
+  const water='#52b6c4', academicBlue='#2f588a';
+
   return <>
-    {/* Campus stone perimeter terrace & manicured central quadrangle lawn */}
-    <Block y={0.14} w={29.2} h={0.22} d={16.8} c="#cfc5ad"/>
-    <Block y={0.26} z={2.1} w={17.2} h={0.08} d={11.8} c="#84a364"/>
-    {/* Sandstone quadrangle walkways (central axis + cross path + entrance promenade) */}
-    <Block y={0.31} z={2.6} w={2.4} h={0.06} d={11.2} c="#dfd3b6"/>
-    <Block y={0.31} z={1.8} w={16.8} h={0.06} d={1.6} c="#dfd3b6"/>
-    <Round y={0.33} z={1.8} r={2.35} h={0.08} c="#e6dcc2" s={24}/>
-    {/* Central Quad Fountain / Academic Monument */}
-    <Round y={0.48} z={1.8} r={1.45} h={0.26} c={limestone} s={20}/>
-    <Round y={0.62} z={1.8} r={1.18} h={0.08} c="#52b6c4" s={20}/>
-    <Round y={1.15} z={1.8} r={0.24} r2={0.42} h={1.05} c={limestone} s={12}/>
-    <Round y={1.78} z={1.8} r={0.22} h={0.28} c={gold} s={10}/>
-    {/* Quad ornamental trees & benches */}
-    {[-5.2,5.2].flatMap(qx=>[-1.2,4.8].map(qz=><group key={qx+':'+qz} position={[qx,0.28,qz]}>
-      <Round y={0.52} r={0.08} h={0.9} c="#6d5440" s={6}/>
-      <mesh position={[0,1.18,0]} material={material(qz<0?'#6a9456':'#d894a4')} castShadow><icosahedronGeometry args={[0.62,1]}/></mesh>
-    </group>))}
+    {/* === MONUMENTAL CAMPUS LIMESTONE PLINTH & FORMAL QUADRANGLE === */}
+    <Block y={0.14} w={29.4} h={0.26} d={17.0} c="#d5ccb8"/>
+    {/* Manicured emerald central quadrangle lawn */}
+    <Block y={0.29} z={2.05} w={17.0} h={0.08} d={11.8} c={lawn} shadow={false}/>
+    {/* Geometric sandstone walkways: central ceremonial axis, cross promenade & perimeter terrace */}
+    <Block y={0.34} z={2.55} w={3.6} h={0.06} d={11.4} c="#e6dcc4" shadow={false}/>
+    <Block y={0.34} z={2.0} w={17.0} h={0.06} d={1.85} c="#e6dcc4" shadow={false}/>
+    <Round y={0.35} z={2.0} r={2.85} h={0.07} c="#ece3ce" s={28}/>
 
-    {/* === MAIN NORTH HALL (‾‾‾‾, 28.0 wide x 5.2 deep at z = -5.3) === */}
-    <Block y={2.2} z={-5.3} w={28.0} h={3.9} d={5.2} c={brick}/>
-    {[0.65,2.2,3.85].map(y=><Block key={y} y={y} z={-5.3} w={28.25} h={0.14} d={5.4} c={trim}/>)}
-    <Block y={4.22} z={-5.3} w={28.5} h={0.22} d={5.6} c={limestone}/>
-    <group position={[0,0,-5.3]} rotation={[0,Math.PI/2,0]}>
-      <Gable y={4.32} w={5.4} d={28.4} h={1.55} c={roof} ends={brick}/>
-    </group>
-    {/* Glowing lecture-hall windows along North Hall south & north facades */}
-    {[-11,-8.5,-6,-3.5,3.5,6,8.5,11].flatMap(x=>[1.35,2.95].map(y=><group key={x+':'+y}>
-      <Window x={x} y={y} z={-2.68} w={0.78} h={0.98} c="#f7cf88"/>
-      <Window x={x} y={y} z={-7.92} w={0.78} h={0.98} c="#f7cf88"/>
-    </group>))}
-    {/* Grand Columned Main Portico facing the Quad */}
-    <Block y={0.42} z={-1.95} w={5.6} h={0.52} d={1.8} c={limestone}/>
-    {[-2.1,-0.9,0.9,2.1].map(cx=><Round key={cx} x={cx} z={-1.35} y={2.15} r={0.16} r2={0.2} h={3.1} c={limestone} s={10}/>)}
-    <Block y={3.82} z={-1.95} w={5.8} h={0.36} d={2.1} c={limestone}/>
-    <Gable y={4.0} z={-1.95} w={6.1} d={2.2} h={1.08} c={roof} ends={trim}/>
-    <Door z={-2.66} y={1.45} w={1.85} c="#6d4731"/>
-    {/* Monumental Central Collegiate Bell & Clock Tower with Golden Spire */}
-    <Block y={7.1} z={-5.3} w={2.55} h={4.1} d={2.55} c={brick}/>
-    <Block y={9.18} z={-5.3} w={2.85} h={0.24} d={2.85} c={limestone}/>
-    {[0,Math.PI/2,-Math.PI/2,Math.PI].map(a=><group key={a} position={[0,7.75,-5.3]} rotation={[0,a,0]}>
-      <Round z={1.32} r={0.62} h={0.12} c="#5b554d" rx={Math.PI/2}/>
-      <Round z={1.39} r={0.5} h={0.08} c="#f7cf88" rx={Math.PI/2}/>
-    </group>)}
-    <Round y={10.1} z={-5.3} r={0.22} r2={1.58} h={1.65} s={4} c={roof}/>
-    <Round y={11.35} z={-5.3} r={0.08} h={1.15} c={gold} s={8}/>
-    {/* Twin dormers flanking the bell tower */}
-    {[-7.2,7.2].map(dx=><group key={dx} position={[dx,0,-5.3]}>
-      <Block y={5.65} w={1.65} h={0.95} d={1.45} c={brick}/>
-      <Window x={0} z={0.75} y={5.75} w={0.62} h={0.52} c="#f7cf88"/>
-      <Round y={6.5} r={0.16} r2={1.18} h={0.85} s={4} c={roof}/>
+    {/* Central Reflecting Pool & Tiered Academic Fountain Monument */}
+    <Block y={0.42} z={2.0} w={2.5} h={0.16} d={5.6} c={limestone}/>
+    <Block y={0.51} z={2.0} w={2.12} h={0.05} d={5.22} c={water} shadow={false}/>
+    <Round y={0.48} z={2.0} r={1.58} h={0.24} c={limestone} s={24}/>
+    <Round y={0.61} z={2.0} r={1.3} h={0.08} c={water} s={24}/>
+    <Round y={0.92} z={2.0} r={0.52} r2={0.62} h={0.54} c={trimLight} s={16}/>
+    <Round y={1.36} z={2.0} r={0.24} r2={0.38} h={0.48} c={limestone} s={14}/>
+    <Round y={1.74} z={2.0} r={0.22} h={0.26} c={gold} s={12}/>
+
+    {/* Sculpted low quad hedges, ornamental trees & stone benches */}
+    {[-1,1].map(side=><group key={'qh'+side}>
+      <Block x={side*5.2} y={0.48} z={5.4} w={4.4} h={0.32} d={0.38} c={hedge}/>
+      <Block x={side*5.2} y={0.48} z={-0.65} w={4.4} h={0.32} d={0.38} c={hedge}/>
+      {/* Quad benches along the reflecting pool */}
+      <Block x={side*3.25} y={0.52} z={2.0} w={0.34} h={0.24} d={1.35} c={cedar}/>
+      {[-1.15,4.95].map((qz,qi)=><group key={qz} position={[side*5.6,0.3,qz]}>
+        <Round y={0.55} r={0.09} h={0.95} c="#6d5440" s={6}/>
+        <mesh position={[0,1.25,0]} material={material(qi===0?'#679153':'#d894a4')} castShadow>
+          <icosahedronGeometry args={[0.64,1]}/>
+        </mesh>
+      </group>)}
     </group>)}
 
-    {/* === WEST & EAST ACADEMIC WINGS (| ... |, spanning South from North Hall) === */}
-    {[-1,1].map(side=><group key={side} position={[side*11.4,0,2.1]}>
-      <Block y={2.05} w={5.2} h={3.65} d={11.8} c={brick}/>
-      {[0.65,2.1,3.7].map(y=><Block key={y} y={y} w={5.4} h={0.14} d={12.0} c={trim}/>)}
-      <Block y={3.96} w={5.55} h={0.2} d={12.2} c={limestone}/>
-      <Gable y={4.06} w={5.5} d={12.1} h={1.35} c={roof} ends={brick}/>
-      {/* Quad-facing & outer-facing glowing academic windows */}
-      {[-3.6,-1.2,1.2,3.6].flatMap(wz=>[1.3,2.85].map(wy=><group key={wz+':'+wy}>
-        <group position={[-side*2.62,wy,wz]} rotation={[0,-side*Math.PI/2,0]}><Window x={0} y={0} z={0} w={0.78} h={0.95} c="#f7cf88"/></group>
-        <group position={[side*2.62,wy,wz]} rotation={[0,side*Math.PI/2,0]}><Window x={0} y={0} z={0} w={0.78} h={0.95} c="#f7cf88"/></group>
-      </group>))}
-      {/* South end pediment & ceremonial wing entrance */}
-      <Window x={-1.15} y={2.75} z={5.92} w={0.72} h={0.92} c="#f7cf88"/>
-      <Window x={1.15} y={2.75} z={5.92} w={0.72} h={0.92} c="#f7cf88"/>
-      <Door z={5.95} y={1.2} w={1.35} c="#6d4731"/>
-      {/* Decorative domed turret crowning each wing */}
-      <Round y={5.65} z={3.2} r={1.08} h={0.72} c={limestone} s={14}/>
-      <mesh position={[0,6.0,3.2]} scale={[1,0.75,1]} material={material('#578c86')} castShadow>
-        <sphereGeometry args={[1.05,14,9,0,Math.PI*2,0,Math.PI/2]}/>
+    {/* === SOUTH CEREMONIAL CAMPUS GATE, BALUSTRADE & UNIVERSITY FLAGPOLES === */}
+    {[-1,1].map(side=><group key={'sg'+side}>
+      {/* Monumental Entrance Gate Piers with Golden Lanterns */}
+      <Block x={side*3.65} y={1.08} z={8.12} w={0.78} h={1.85} d={0.78} c={limestone}/>
+      <Block x={side*3.65} y={2.06} z={8.12} w={0.92} h={0.14} d={0.92} c={trimLight}/>
+      <Round x={side*3.65} y={2.32} z={8.12} r={0.22} h={0.3} c={warmGlow} s={10}/>
+      <Round x={side*3.65} y={2.52} z={8.12} r={0.1} r2={0.24} h={0.16} c={gold} s={10}/>
+      {/* Low classical limestone balustrade & lamp piers */}
+      <Block x={side*6.15} y={0.56} z={8.15} w={4.2} h={0.56} d={0.28} c={limestone}/>
+      <Block x={side*6.15} y={0.86} z={8.15} w={4.3} h={0.08} d={0.34} c={trimLight}/>
+      {/* Ceremonial University Flagpoles (Academic Blue & Gold) */}
+      <group position={[side*4.85,0.28,7.45]}>
+        <Round y={2.25} r={0.05} h={4.5} c={trimLight} s={8}/>
+        <Round y={4.56} r={0.1} h={0.12} c={gold} s={8}/>
+        <Block x={0.44} y={3.95} w={0.84} h={0.44} d={0.05} c={academicBlue}/>
+        <Block x={0.44} y={3.95} w={0.26} h={0.22} d={0.07} c={gold}/>
+      </group>
+    </group>)}
+
+    {/* === MAIN NORTH ACADEMIC HALL: CENTRAL GREAT DOME ROTUNDA === */}
+    <group position={[0,0,-4.95]}>
+      {/* Ground-floor rusticated stone base & upper honed limestone piano nobile */}
+      <Block y={1.38} w={11.4} h={2.25} d={6.2} c={stone}/>
+      <Block y={4.28} w={11.1} h={3.55} d={5.95} c={limestone}/>
+      {/* Classical horizontal cornices & parapet */}
+      <Block y={2.54} w={11.85} h={0.2} d={6.55} c={trimLight}/>
+      <Block y={6.12} w={12.0} h={0.26} d={6.65} c={trimLight}/>
+      <Block y={6.42} w={11.5} h={0.34} d={6.2} c={limestone}/>
+      {/* Stepped slate mansard base around the rotunda */}
+      <Block y={6.72} w={11.2} h={0.34} d={5.9} c={slateRoof}/>
+      {/* Classical corner pilasters */}
+      {[-5.35,-3.65,3.65,5.35].flatMap(px=>[-2.92,2.92].map(pz=>(
+        <Block key={px+':'+pz} x={px} y={3.85} z={pz} w={0.34} h={4.75} d={0.34} c={trimLight}/>
+      )))}
+      {/* Flanking tall glowing hall windows (South & North facades) */}
+      {[-4.5,4.5].map(wx=><group key={'rw'+wx}>
+        <Window x={wx} y={1.42} z={3.06} w={0.95} h={1.25} c={warmGlow}/>
+        <Window x={wx} y={4.28} z={2.98} w={1.05} h={2.15} c={warmGlow}/>
+        <Window x={wx} y={1.42} z={-3.06} w={0.95} h={1.25} c={warmGlow}/>
+        <Window x={wx} y={4.28} z={-2.98} w={1.05} h={2.15} c={warmGlow}/>
+      </group>)}
+      {/* Rear (North) central tall illuminated atrium windows */}
+      {[-1.8,0,1.8].map(rx=><group key={'rn'+rx}>
+        <Window x={rx} y={1.42} z={-3.06} w={0.92} h={1.25} c={warmGlow}/>
+        <Window x={rx} y={4.28} z={-2.98} w={1.02} h={2.1} c={warmGlow}/>
+      </group>)}
+
+      {/* Grand Hexastyle (6-Column) Classical Portico facing the Quadrangle */}
+      <Block y={0.48} z={3.95} w={7.6} h={0.54} d={2.15} c={stone}/>
+      <Steps z={5.05} w={5.6} y={0.22}/>
+      {[-3.2,-1.92,-0.64,0.64,1.92,3.2].map(cx=><group key={'col'+cx} position={[cx,0,4.72]}>
+        <Block y={0.86} w={0.44} h={0.24} d={0.44} c={trimLight}/>
+        <Round y={3.18} r={0.17} r2={0.21} h={4.4} c={trimLight} s={12}/>
+        <Block y={5.46} w={0.46} h={0.2} d={0.46} c={trimLight}/>
+      </group>)}
+      {/* Monumental recessed glass-and-bronze entrance & upper glowing balcony windows */}
+      <Block y={2.85} z={3.02} w={5.4} h={4.4} d={0.14} c={glassWall} shadow={false}/>
+      <Door z={3.08} y={1.52} w={2.35} c="#3e3128"/>
+      {[-1.95,0,1.95].map(px=><Window key={'pw'+px} x={px} y={4.15} z={3.06} w={0.96} h={1.75} c={warmGlow}/>)}
+      {/* Classical Entablature, Triangular Pediment & Golden University Seal */}
+      <Block y={5.74} z={3.92} w={7.85} h={0.42} d={2.35} c={trimLight}/>
+      <Gable y={5.95} z={3.92} w={7.95} d={2.45} h={1.38} c={slateRoof} ends={limestone}/>
+      <Round y={6.52} z={5.14} r={0.44} h={0.1} c={gold} s={16} rx={Math.PI/2}/>
+      <Round y={6.52} z={5.2} r={0.26} h={0.08} c={academicBlue} s={12} rx={Math.PI/2}/>
+
+      {/* === ICONIC GREAT ACADEMIC DOME & ILLUMINATED CLERESTORY DRUM === */}
+      {/* Base octagonal plinth */}
+      <Round y={7.15} r={3.25} h={0.62} c={limestone} s={16}/>
+      <Round y={7.5} r={3.42} h={0.16} c={trimLight} s={16}/>
+      {/* Colonnaded Clerestory Drum with Warm Glowing Windows */}
+      <Round y={8.28} r={2.82} h={1.42} c={warmGlow} s={24}/>
+      <Round y={8.28} r={2.76} h={1.48} c={limestone} s={24}/>
+      {indices(12).map(i=>{
+        const a=i*Math.PI/6;
+        return <group key={'dr'+i}>
+          <Round x={Math.cos(a)*2.92} y={8.28} z={Math.sin(a)*2.92} r={0.13} h={1.42} c={trimLight} s={8}/>
+          <Block x={Math.cos(a+Math.PI/12)*2.84} y={8.28} z={Math.sin(a+Math.PI/12)*2.84} w={0.56} h={0.96} d={0.12} ry={-(a+Math.PI/12)+Math.PI/2} c={warmGlow} shadow={false}/>
+        </group>;
+      })}
+      {/* Upper Drum Cornice */}
+      <Round y={9.06} r={3.12} h={0.2} c={trimLight} s={24}/>
+      <Round y={9.24} r={2.94} h={0.18} c={slateDark} s={24}/>
+      {/* Grand Patina Slate-Teal Great Dome */}
+      <mesh position={[0,9.3,0]} scale={[1,0.78,1]} material={material(domeTeal)} castShadow>
+        <sphereGeometry args={[2.82,24,14,0,Math.PI*2,0,Math.PI/2]}/>
       </mesh>
-      <Round y={6.95} z={3.2} r={0.05} h={0.52} c={gold} s={6}/>
+      {/* Dome Cupola Lantern & Golden Finial Spire */}
+      <Round y={11.55} r={0.78} h={0.62} c={trimLight} s={12}/>
+      <Round y={11.55} r={0.68} h={0.44} c={warmGlow} s={12}/>
+      <Round y={11.92} r={0.86} h={0.14} c={trimLight} s={12}/>
+      <mesh position={[0,11.98,0]} scale={[1,0.85,1]} material={material(domeTeal)} castShadow>
+        <sphereGeometry args={[0.72,14,8,0,Math.PI*2,0,Math.PI/2]}/>
+      </mesh>
+      <Round y={12.95} r={0.06} r2={0.12} h={0.92} c={gold} s={8}/>
+      <Round y={13.45} r={0.16} h={0.16} c="#f0cc75" s={10}/>
+    </group>
+
+    {/* === CONNECTING NORTH ACADEMIC GALLERIES (East & West of Rotunda) === */}
+    {[-1,1].map(side=><group key={'ng'+side} position={[side*8.6,0,-5.15]}>
+      <Block y={1.32} w={6.2} h={2.12} d={5.1} c={stone}/>
+      <Block y={3.82} w={6.05} h={2.92} d={4.95} c={limestone}/>
+      {/* Subtle recessed warm heritage brick spandrels */}
+      <Block y={3.82} z={2.48} w={5.2} h={2.25} d={0.08} c={brick} shadow={false}/>
+      <Block y={3.82} z={-2.48} w={5.2} h={2.25} d={0.08} c={brick} shadow={false}/>
+      {/* Horizontal limestone belt & roof cornices */}
+      <Block y={2.42} w={6.45} h={0.18} d={5.35} c={trimLight}/>
+      <Block y={5.34} w={6.55} h={0.22} d={5.45} c={trimLight}/>
+      {/* Stepped architectural slate hipped roof with glowing linear skylight */}
+      <Block y={5.64} w={6.65} h={0.26} d={5.55} c={slateDark}/>
+      <Block y={6.06} w={5.55} h={0.62} d={4.35} c={slateRoof}/>
+      <Block y={6.48} w={4.1} h={0.24} d={1.65} c={warmGlow} shadow={false}/>
+      <Block y={6.62} w={4.25} h={0.08} d={1.78} c={slateDark}/>
+      {/* Rhythmic lecture hall windows (South & North) */}
+      {[-1.75,0,1.75].map(gx=><group key={gx}>
+        <Window x={gx} y={1.36} z={2.56} w={0.82} h={1.12} c={warmGlow}/>
+        <Window x={gx} y={3.82} z={2.54} w={0.88} h={1.72} c={warmGlow}/>
+        <Window x={gx} y={1.36} z={-2.56} w={0.82} h={1.12} c={warmGlow}/>
+        <Window x={gx} y={3.82} z={-2.54} w={0.88} h={1.72} c={warmGlow}/>
+      </group>)}
     </group>)}
 
-    {/* South Campus Entrance Gate Pillars along Civic Ave */}
-    {[-3.2,3.2].map(gx=><group key={gx} position={[gx,0,8.1]}>
-      <Block y={0.95} w={0.75} h={1.65} d={0.75} c={limestone}/>
-      <Round y={1.92} r={0.28} h={0.28} c={gold} s={10}/>
+    {/* === ELEVATED GLASS SKYBRIDGES (Linking Main Hall to Research & Commons Wings) === */}
+    {[-1,1].map(side=><group key={'sb'+side} position={[side*8.75,0,-1.45]}>
+      <Block y={3.35} w={2.4} h={1.48} d={2.2} c={glassWall}/>
+      <Block y={3.35} z={1.12} w={1.95} h={0.95} d={0.06} c={warmGlow} shadow={false}/>
+      <Block y={2.58} w={2.55} h={0.18} d={2.42} c={trimLight}/>
+      <Block y={4.16} w={2.55} h={0.18} d={2.42} c={trimLight}/>
+      <Block y={4.32} w={2.35} h={0.1} d={2.15} c={slateRoof}/>
+      {/* Sleek supporting limestone piers */}
+      {[-0.75,0.75].map(pz=><Round key={pz} z={pz} y={1.42} r={0.16} h={2.25} c={limestone} s={10}/>)}
+    </group>)}
+
+    {/* === WEST & EAST FLAGSHIP ACADEMIC WINGS (Science/Engineering & Global Commons) === */}
+    {[-1,1].map(side=><group key={'wing'+side} position={[side*11.6,0,1.6]}>
+      {/* 3-Story Stepped Limestone & Sea-Glass Academic Volume */}
+      <Block y={1.42} w={5.8} h={2.3} d={12.4} c={stone}/>
+      <Block y={3.72} w={5.65} h={2.35} d={12.2} c={limestone}/>
+      {/* Cantilevered Limestone Floor Slabs & Roof Parapet */}
+      <Block y={2.56} w={6.25} h={0.2} d={12.85} c={trimLight}/>
+      <Block y={4.98} w={6.35} h={0.22} d={12.95} c={trimLight}/>
+      <Block y={5.24} w={6.1} h={0.28} d={12.6} c={slateDark}/>
+
+      {/* Full-length Glazed Curtain Walls & Vertical Slate Architectural Fins (Inner Quad & Outer Faces) */}
+      <Block x={-side*2.86} y={1.42} w={0.12} h={1.75} d={11.0} c={glassWall} shadow={false}/>
+      <Block x={-side*2.86} y={3.72} w={0.12} h={1.85} d={11.0} c={glassWall} shadow={false}/>
+      <Block x={side*2.86} y={1.42} w={0.12} h={1.75} d={11.0} c={glassWall} shadow={false}/>
+      <Block x={side*2.86} y={3.72} w={0.12} h={1.85} d={11.0} c={glassWall} shadow={false}/>
+
+      {[-4.2,-2.1,0,2.1,4.2].map((wz,wi)=><group key={wz}>
+        {/* Illuminated studio bays on both inner and outer facades */}
+        <Block x={-side*2.94} y={1.42} z={wz} w={0.07} h={1.38} d={1.42} c={wi%2===0?warmGlow:'#5d939e'} shadow={false}/>
+        <Block x={-side*2.94} y={3.72} z={wz} w={0.07} h={1.48} d={1.42} c={wi%2===1?warmGlow:'#5d939e'} shadow={false}/>
+        <Block x={side*2.94} y={1.42} z={wz} w={0.07} h={1.38} d={1.42} c={wi%2===1?warmGlow:'#5d939e'} shadow={false}/>
+        <Block x={side*2.94} y={3.72} z={wz} w={0.07} h={1.48} d={1.42} c={wi%2===0?warmGlow:'#5d939e'} shadow={false}/>
+        {/* Vertical dark-slate brise-soleil architectural fins */}
+        <Block x={-side*2.98} y={2.58} z={wz-1.05} w={0.22} h={4.65} d={0.14} c={slateDark}/>
+        <Block x={side*2.98} y={2.58} z={wz-1.05} w={0.22} h={4.65} d={0.14} c={slateDark}/>
+      </group>)}
+
+      {/* South Ceremonial Wing Entrance Facade (facing Scholar Ave & Dormitories) */}
+      <Block y={2.56} z={6.18} w={4.4} h={4.35} d={0.16} c={glassWall} shadow={false}/>
+      <Block y={3.78} z={6.26} w={3.65} h={1.65} d={0.08} c={warmGlow} shadow={false}/>
+      <Door z={6.24} y={1.35} w={1.65} c="#3e3128"/>
+      {/* Cantilevered Limestone Entry Canopy */}
+      <Block y={2.48} z={6.72} w={4.8} h={0.2} d={1.15} c={trimLight}/>
+      <Block y={2.6} z={6.72} w={4.9} h={0.08} d={1.22} c={slateDark}/>
+      {[-2.1,2.1].map(cx=><Round key={'wc'+cx} x={cx} y={1.32} z={7.1} r={0.12} h={2.2} c={trimLight} s={8}/>)}
+
+      {/* Lush Rooftop Sky-Garden Deck on both wings */}
+      <Block y={5.42} w={5.45} h={0.1} d={11.8} c={lawn} shadow={false}/>
+      <Block y={5.46} z={3.85} w={4.4} h={0.08} d={3.2} c={cedar} shadow={false}/>
+      {[-1.4,1.4].map((tx,ti)=><group key={'wt'+tx} position={[tx,5.48,4.15]}>
+        <Round y={0.38} r={0.07} h={0.62} c="#6d5440" s={6}/>
+        <mesh position={[0,0.88,0]} material={material(ti===0?'#6e9454':'#89a868')} castShadow>
+          <icosahedronGeometry args={[0.42,1]}/>
+        </mesh>
+      </group>)}
+
+      {/* Distinctive 4th-Floor Crown Pavilions */}
+      {side<0 ? (
+        /* West Wing: School of Science & Engineering — Glazed Innovation Pavilion & Research Dome */
+        <group position={[0,5.42,-1.15]}>
+          <Block y={0.92} w={4.55} h={1.75} d={6.8} c={glassWall}/>
+          <Block y={0.92} z={3.44} w={3.6} h={1.25} d={0.06} c={warmGlow} shadow={false}/>
+          <Block x={2.3} y={0.92} w={0.06} h={1.25} d={5.6} c={warmGlow} shadow={false}/>
+          <Block y={1.88} w={4.95} h={0.2} d={7.2} c={trimLight}/>
+          <Block y={2.02} w={4.65} h={0.12} d={6.9} c="#8de9d8"/>
+          <Block y={2.12} w={4.4} h={0.1} d={6.6} c={slateRoof}/>
+          {/* Sleek White Science & Astronomy Observatory Dome */}
+          <Round y={2.48} z={-1.35} r={1.32} h={0.68} c={limestone} s={18}/>
+          <mesh position={[0,2.8, -1.35]} scale={[1,0.82,1]} material={material('#eef4f0')} castShadow>
+            <sphereGeometry args={[1.28,18,12,0,Math.PI*2,0,Math.PI/2]}/>
+          </mesh>
+          <Block y={3.45} z={-0.75} w={0.28} h={0.9} d={1.15} rx={0.42} c="#8de9d8"/>
+        </group>
+      ) : (
+        /* East Wing: Graduate School & Global Commons — Illuminated Glass Conservatory Atrium */
+        <group position={[0,5.42,-1.15]}>
+          <Block y={0.92} w={4.55} h={1.75} d={6.8} c={limestone}/>
+          <Block y={0.92} w={4.65} h={1.32} d={6.1} c={glassWall}/>
+          <Block x={-2.36} y={0.92} w={0.07} h={1.15} d={5.5} c={warmGlow} shadow={false}/>
+          <Block y={0.92} z={3.44} w={3.6} h={1.25} d={0.06} c={warmGlow} shadow={false}/>
+          <Block y={1.88} w={4.95} h={0.22} d={7.2} c={trimLight}/>
+          {/* Stepped Illuminated Glass Conservatory Skylight Crown */}
+          <Block y={2.28} w={3.6} h={0.62} d={5.8} c="#5d939e"/>
+          <Block y={2.66} w={2.5} h={0.34} d={4.8} c={warmGlow} shadow={false}/>
+          <Block y={2.86} w={2.65} h={0.1} d={4.95} c={slateRoof}/>
+          {[-2.2,-0.75,0.75,2.2].map(rz=><Block key={rz} y={2.45} z={rz} w={3.72} h={0.82} d={0.1} c={trimLight}/>)}
+        </group>
+      )}
     </group>)}
   </>;
 }
@@ -810,9 +1011,9 @@ export function Building({id}:{id:PlaceId}) {
     case 'house': return <House/>;
     case 'university': return <University/>;
     case 'hall': return <MalacanangHall/>;
-    case 'museum': return <Civic kind={id}/>;
+    case 'museum': return <Museum/>;
     case 'innovation': case 'office': return <Tech kind={id}/>;
-    case 'library': return <Library/>;
+    case 'library': return <group scale={[1.3,1.3,1.45]}><Library/></group>;
     case 'workshop': return <Workshop/>;
     case 'post': return <Post/>;
     default: return null;

@@ -11,13 +11,13 @@ export const districts = {
 
 const portfolio = [
   { id:'house', name:'Villa', section:'About Me', district:'Residential', height:6.6, topics:['Background','Interests','Career aspirations'], description:'I’m Anthony L. Celeres, a computer science student, developer, and researcher.' },
-  { id:'university', name:'University', section:'Education', district:'Academic', height:11.8, topics:['Academic background','Degree and coursework','Milestones'] },
+  { id:'university', name:'University', section:'Education', district:'Academic', height:13.8, topics:['Academic background','Degree and coursework','Milestones'] },
   { id:'office', name:'Office Tower', section:'Experience', district:'Business', height:20.2, topics:['Internships and employment','Freelance and client projects','Professional responsibilities'] },
   { id:'workshop', name:'Workshop', section:'Skills', district:'Technology', height:9.2, topics:['Programming languages','Frameworks','Development tools'] },
-  { id:'library', name:'Library', section:'Publications', district:'Academic', height:6.8, topics:['Articles and tutorials','Documentation','Learning resources'] },
+  { id:'library', name:'Library', section:'Publications', district:'Academic', height:8.84, topics:['Articles and tutorials','Documentation','Learning resources'] },
   { id:'hall', name:'City Hall', section:'Leadership', district:'Civic', height:9.8, topics:['Leadership roles','Organizations and student governance','Community involvement'] },
   { id:'innovation', name:'Innovation Center', section:'Projects', district:'Technology', height:7.8, topics:['Web and mobile applications','Open source','Demos and technical implementations'] },
-  { id:'museum', name:'Museum', section:'Achievements', district:'Civic', height:7.8, topics:['Awards and recognition','Certifications','Competitions'] },
+  { id:'museum', name:'Museum', section:'Achievements', district:'Civic', height:9.6, topics:['Awards and recognition','Certifications','Competitions'] },
   { id:'post', name:'Post Office', section:'Contact', district:'Civic', height:8.2, topics:['Email','GitHub','LinkedIn','Collaborations'] },
   { id:'park', name:'Central Park', section:'Interests', district:'Public', height:3.4, topics:['Hobbies','Personal interests'] },
   { id:'kiosk', name:'Information Kiosk', section:'Résumé', district:'Public', height:3.2, topics:[] },

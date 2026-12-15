@@ -10,11 +10,27 @@ import { Coast, NeighborhoodSurfaces, SurroundingBlocks, WindTurbineRotors } fro
 import { FlatTerrain, InlandLake, RegionalAirport } from './infrastructure';
 import { DockPort, ShoppingMall } from './commercial-port';
 
+// The two lawns taper to the midpoint of the museum's curved frontage.
+const museumTrees=[-1,1].flatMap(side=>[
+  {x:-3.67,z:1.75+side*8.97,s:0.82,type:0},
+  {x:-2.16,z:1.75+side*8.59,s:0.71,type:1},
+  {x:-3.51,z:1.75+side*7.35,s:0.91,type:1},
+  {x:-3.91,z:1.75+side*5.86,s:0.61,type:0},
+]);
+
+const workshopTrees=[
+  {x:39.82,z:-7.12,s:0.88,type:1},
+  {x:38.31,z:-6.82,s:0.74,type:0},
+  {x:39.46,z:-5.51,s:0.88,type:2},
+  {x:39.96,z:-4.02,s:0.69,type:0},
+  {x:40.34,z:-2.73,s:0.52,type:1},
+];
+
 const trees=[...groves,...backgroundGroves].flatMap(({at,span,count},group)=>Array.from({length:count},(_,i)=>({
   x:at[0]+((i/(count-1||1))-0.5)*span[0],
   z:at[1]+(Math.sin(i*2.4+group)*0.42)*span[1],
   s:0.75+(i*11+group*7)%9*0.071,type:(i+group)%3,
-}))).filter(({x,z,s})=>clearsRoadway(x,z,s*1.12+0.06));
+}))).concat(museumTrees,workshopTrees).filter(({x,z,s})=>clearsRoadway(x,z,s*1.12+0.06));
 
 function Grove({motion}:{motion:boolean}) {
   const grove=useRef<Group>(null);
