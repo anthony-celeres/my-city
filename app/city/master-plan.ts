@@ -20,8 +20,7 @@ export const roadWidths:Record<RoadClass,{surface:number;walk:number}> = {
 
 export const nodes:Record<string,Point> = {
   airportWest:[-25,-96], northLotMidN:[-8,-96], northAirportGateN:[9,-96],
-  airportAveW:[9,-82], airportAveMid:[46,-82], airportAveE:[70,-82],
-  northWest:[-81,-65], northLake:[-25,-65], northLotMidS:[-8,-65], northMid:[-2,-65], northAirportGateS:[9,-65], northEast:[38,-65], northWideMidS:[46,-65], northEnd:[70,-65],
+  northWest:[-81,-65], northLake:[-25,-65], northLotMidS:[-8,-65], northMid:[-2,-65], northAirportGateS:[9,-65], northEast:[38,-65], northEnd:[70,-65],
   uptownWest:[-25,-45], uptownMid:[-2,-45], uptownEast:[38,-45], uptownEnd:[70,-45],
   campusGate:[-25,-26], airportMid:[-2,-26], airportEast:[38,-26], airportEnd:[70,-26],
   westEdge:[-66,-11.5], maple:[-44,-11.5], campus:[-25,-11.5], elm:[-17,-11.5], market:[-2,-11.5],
@@ -38,11 +37,9 @@ export const nodes:Record<string,Point> = {
 
 const chain=(kind:RoadClass,...keys:string[]):Road[]=>keys.slice(1).map((to,i)=>({from:keys[i],to,kind}));
 export const roads:Road[] = [
-  ...chain('avenue','northWest','northLake','northLotMidS','northMid','northAirportGateS','northEast','northWideMidS','northEnd'),
-  ...chain('avenue','airportAveW','airportAveMid','airportAveE'),
+  ...chain('avenue','northWest','northLake','northLotMidS','northMid','northAirportGateS','northEast','northEnd'),
   ...chain('collector','northLotMidN','northLotMidS'),
-  ...chain('collector','northAirportGateN','airportAveW','northAirportGateS'),
-  ...chain('collector','airportAveMid','northWideMidS'),
+  ...chain('collector','northAirportGateN','northAirportGateS'),
   ...chain('collector','uptownWest','uptownMid','uptownEast','uptownEnd'),
   ...chain('avenue','campusGate','airportMid','airportEast','airportEnd'),
   ...chain('avenue','westEdge','maple','campus','elm','market'),
@@ -196,15 +193,6 @@ export const support:Support[] = [
   {at:[-13.5,-76.5],kind:'storefront',variant:3},
   {at:[0.5,-88.0],kind:'apartments',variant:1},
   {at:[0.5,-76.5],kind:'powerplant',variant:0},
-  // Two wide lots moved south of the Airport (x = 9..46 and x = 46..82, z = -82..-65)
-  ...[15.5,23.5,31.5,39.5,52,60,68,76].flatMap((x,column)=>
-    [-70.8,-76.1].map((z,row):Support=>({
-      at:[x,z],
-      kind:(['highrise','urban','storefront','highrise','urban','cafe'] as SupportKind[])[(column+2*row)%6],
-      variant:(2*column+row)%5,
-      angle:row%2===0?0:Math.PI,
-    })),
-  ),
   // North-West Lakefront Heights: Colossal Wide-Oval Sports Stadium
   {at:[-50.5,-80.0],kind:'stadium',variant:0},
   // East boulevard inner strip (77.3, south of Airport & west of 84 boulevard)
@@ -242,8 +230,6 @@ export const parcels:Parcel[] = [
   block('Workshop quarter','technology',40.6,20.05,63.5,29.1),
   block('North Parkside West','commercial',-22.2,-95.4,-10.8,-68.3),
   block('North Parkside East','commercial',-5.2,-95.4,6.2,-68.3),
-  block('Airport Boulevard West','commercial',12.2,-79.0,43.0,-68.3),
-  block('Airport Boulevard East','commercial',49.0,-79.0,79.0,-68.3),
   block('Uptown West Skyline','commercial',-22.2,-61.6,-4.8,-47.8),
   block('Uptown Center Skyline','commercial',0.8,-61.6,35.2,-47.8),
   block('Uptown East Skyline','commercial',40.8,-61.6,66.8,-47.8),
@@ -269,17 +255,28 @@ export const lakeOutline:Point[]=lake.shore.flatMap((p,i,shoreline)=>{
   });
 });
 
+/** Celeres International: dual parallel runways (09L/27R & 09R/27L), parallel taxiways,
+ *  a wide gate apron, a curved-roof terminal with a central concourse pier, and a landside forecourt. */
 export const airport = {
-  grounds:{west:12.2,east:114.8,north:-112.4,south:-85.3},
-  runway:{at:[63.5,-106.6] as Point,size:[96,6.2] as Point},
-  taxiway:[[[18.5,-106.6],[18.5,-100.2]],[[18.5,-100.2],[107.5,-100.2]],[[107.5,-100.2],[107.5,-106.6]],[[82,-100.2],[82,-93.2]]] as [Point,Point][],
-  taxiLoop:[[18.5,-100.2],[107.5,-100.2],[107.5,-106.6],[18.5,-106.6]] as Point[],
-  apron:{at:[82.5,-93.0] as Point,size:[46,5.2] as Point},
-  terminal:{at:[40.5,-90.2],size:[30,6.8],angle:0,access:[40.5,-83.01]} satisfies Site,
-  tower:{at:[60.0,-90.4],size:[3.45,3.6],angle:0} satisfies Site,
-  hangars:[{at:[109.0,-91.0],size:[8.4,5.8],angle:0}] satisfies Site[],
-  parking:{at:[19.2,-87.6] as Point,size:[11.2,3.35] as Point},
-  parkedPlane:[94.0,-91.6] as Point,
+  grounds:{west:12.2,east:114.8,north:-112.4,south:-68.3},
+  runway:{at:[63.5,-107.6] as Point,size:[94,4.6] as Point},
+  runway2:{at:[63.5,-99.0] as Point,size:[86,4.6] as Point},
+  taxiway:[
+    [[18.5,-103.3],[108.5,-103.3]],[[18.5,-94.2],[108.5,-94.2]],
+    [[18.5,-107.6],[18.5,-94.2]],[[108.5,-107.6],[108.5,-94.2]],
+    [[40,-103.3],[40,-94.2]],[[87,-103.3],[87,-94.2]],
+    [[29,-94.2],[29,-92.0]],[[98,-94.2],[98,-92.0]],
+  ] as [Point,Point][],
+  taxiLoop:[[18.5,-94.2],[108.5,-94.2],[108.5,-107.6],[18.5,-107.6]] as Point[],
+  apron:{at:[63.5,-88.6] as Point,size:[80,8.3] as Point},
+  terminal:{at:[63.5,-79.8],size:[56,6.5],angle:0,access:[63.5,-66.01]} satisfies Site,
+  tower:{at:[17.5,-81.0],size:[3.5,3.5],angle:0} satisfies Site,
+  hangars:[
+    {at:[106.5,-80.5],size:[12,8],angle:0},
+    {at:[18.5,-73.0],size:[9,5],angle:0},
+  ] satisfies Site[],
+  parking:{at:[44.5,-70.9] as Point,size:[17,3.6] as Point},
+  parkedPlane:[94.0,-88.6] as Point,
 };
 export const mall = {
   building:{at:[1.4,22.25],size:[30.8,8.1],angle:0,access:[1.4,30.71]} satisfies Site,
@@ -344,8 +341,7 @@ export const groves:{at:Point;span:Point;count:number}[] = [
   {at:[43,0.85],span:[3.15,0.35],count:4},{at:[59.95,15.55],span:[5.1,0.55],count:4},
   {at:[-31.8,19],span:[8.2,0.5],count:5},
   {at:[-43,36.6],span:[5.35,0.5],count:4},{at:[-19.3,37.85],span:[6.1,0.55],count:4},
-  {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[58,-111.0],span:[68,0.85],count:16},
-  {at:[76.0,-85.95],span:[18.0,0.45],count:7},
+  {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[63.5,-111.5],span:[90,0.2],count:20},
 ];
 
 
@@ -386,8 +382,6 @@ export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
   ...fullSideStreets.map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-116],[x,31.5]],kind:'collector'})),
   ...[eastBackdrop,101].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-65],[x,31.5]],kind:'collector'})),
   {points:[[-120,-99],[9,-99]],kind:'avenue'},
-  {points:[nodes.airportAveE,[120,-82]],kind:'avenue'},
-  {points:[[82,-82],[82,-65]],kind:'local'},
   {points:[[-120,-116],[120,-116]],kind:'collector'},
   {points:[nodes.airportWest,[-25,-99]],kind:'collector'},
   {points:[nodes.northLotMidN,[-8,-99]],kind:'collector'},
@@ -459,15 +453,6 @@ export const backgroundBuildings:Support[] = [
     [-105.0,-110.8].map((z,row):Support=>({
       at:[x,z],
       kind:commercialCompact[(column+2*row)%6],
-      variant:(2*column+row)%5,
-      angle:row%2===0?0:Math.PI,
-    })),
-  ),
-  // Third wide lot moved south of the Airport (x = 82..118, z = -82..-65)
-  ...[88,96,104,111.6].flatMap((x,column)=>
-    [-70.8,-76.1].map((z,row):Support=>({
-      at:[x,z],
-      kind:row===0&&x===88?'watertower':commercialCompact[(column+2*row)%6],
       variant:(2*column+row)%5,
       angle:row%2===0?0:Math.PI,
     })),

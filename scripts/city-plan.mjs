@@ -83,7 +83,7 @@ for(const [id,s] of Object.entries({...landmarks,terminal:airport.terminal,mall:
   if(minDistance>3.3&&!walks.some(walk=>near(walk[0],s.access)))failures.push('Missing road or sidewalk access: '+id);
 }
 const security=polyRect(airport.grounds);
-for(const p of [...footprint(airport.runway),...footprint(airport.apron),...footprint(airport.parking),...airport.taxiway.flat()]){
+for(const p of [...footprint(airport.runway),...footprint(airport.runway2),...footprint(airport.apron),...footprint(airport.parking),...airport.taxiway.flat()]){
   if(!inBounds(p,airport.grounds)||!inBounds(p,limits.view))failures.push('Airport infrastructure outside its grounds');
 }
 for(const r of roadClearance)if(overlaps(r.poly,security))failures.push('Street crosses airport grounds: '+r.name);
@@ -174,7 +174,7 @@ ${rect(limits.city,'none','stroke="#42665e" stroke-width=".48"')}
 ${rect(limits.target,'none','stroke="#6a7e70" stroke-width=".35" stroke-dasharray="1 1"')}
 ${parcels.map(p=>drawPoly(p.outline,districtColors[p.type])).join('')}
 ${drawPoly(lakeOutline,'#669eaa')}${line([...lake.path,lake.path[0]],'#efe4cb',.55)}
-${rect(airport.grounds,'#9aa88c')}${drawPoly(footprint(airport.runway),'#566465')}${drawPoly(footprint(airport.apron),'#aaa99d')}${drawPoly(footprint(airport.parking),'#767c76')}
+${rect(airport.grounds,'#9aa88c')}${drawPoly(footprint(airport.runway),'#566465')}${drawPoly(footprint(airport.runway2),'#566465')}${drawPoly(footprint(airport.apron),'#aaa99d')}${drawPoly(footprint(airport.parking),'#767c76')}
 ${airport.taxiway.map(p=>line(p,'#666e66',1.6)).join('')}
 ${roads.map(r=>line(sampleRoad(r),'#f1ebd5',roadWidths[r.kind].surface+2*roadWidths[r.kind].walk)).join('')}
 ${roads.map(r=>line(sampleRoad(r),'#59645d',roadWidths[r.kind].surface)).join('')}

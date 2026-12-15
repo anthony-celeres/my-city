@@ -297,6 +297,6 @@ export const Environment=memo(function Environment({night,motion}:{night:boolean
     <Grove motion={motion}/><Traffic motion={motion} night={night}/>
     {lamps.map(([x,z])=><Lamp key={x+':'+z} x={x} z={z} night={night}/>)}
     {[-60,-43,-20,2,23,48,63].map(x=><Lamp key={x} x={x} z={shorelineZ(x)-1.37} night={night}/>)}
-    <Lamp x={airport.terminal.at[0]-8} z={airport.terminal.at[1]+4.1} night={night}/><Lamp x={landmarks.park.at[0]+4.4} z={landmarks.park.at[1]+4.6} night={night}/>
+    <Lamp x={airport.terminal.at[0]-6.5} z={airport.terminal.at[1]+9.8} night={night}/><Lamp x={landmarks.park.at[0]+4.4} z={landmarks.park.at[1]+4.6} night={night}/>
   </>;
 });

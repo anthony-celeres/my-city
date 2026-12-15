@@ -49,9 +49,8 @@ const outerTrafficLoops:readonly (readonly Point[])[] = [
   [[-25,-65],[70,-65],[70,-45],[-25,-45]],
   [[-2,-45],[38,-45],[38,-26],[-2,-26]],
   [[38,-65],[70,-65],[70,-45],[38,-45]],
-  // Far-North outer avenues (-99 & -116, west of Airport) + Airport Ave (-82 & -65)
+  // Far-North outer avenues (-99 & -116, west of Airport)
   [[-101,-99],[9,-99],[9,-116],[-101,-116]],
-  [[9,-82],[118,-82],[118,-65],[9,-65]],
   // West side avenues & boulevards (routes cleanly around University mega-plot)
   [[-101,-99],[-84,-99],[-84,31.5],[-101,31.5]],
   [[-101,-65],[-84,-65],[-84,-11.5],[-101,-11.5]],

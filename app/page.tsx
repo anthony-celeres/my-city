@@ -28,8 +28,8 @@ function MiniMap({onSelect,selected,viewport}:{onSelect:(place:Place)=>void;sele
       {parcels.map(parcel=><polygon key={parcel.name} points={mapLine(parcel.outline)} fill={parcel.type==='park'?'#718c63':'#687c66'}/>)}
       <polygon points={mapLine(lakeOutline)} fill="#73a5ad" stroke="#94bfb6" strokeWidth=".75"><title>Inland lake</title></polygon>
       <rect x={airport.grounds.west} y={airport.grounds.north} width={airport.grounds.east-airport.grounds.west} height={airport.grounds.south-airport.grounds.north} fill="#82906f"/>
-      <rect x={airport.runway.at[0]-airport.runway.size[0]/2} y={airport.runway.at[1]-airport.runway.size[1]/2}
-        width={airport.runway.size[0]} height={airport.runway.size[1]} fill="#354e51"><title>Regional airport runway</title></rect>
+      {[airport.runway,airport.runway2].map((r,i)=><rect key={i} x={r.at[0]-r.size[0]/2} y={r.at[1]-r.size[1]/2}
+        width={r.size[0]} height={r.size[1]} fill="#354e51"><title>International airport runway</title></rect>)}
       {airport.taxiway.map((p,i)=><polyline key={i} points={mapLine(p)} stroke="#607269" strokeWidth="1.05" fill="none"/>)}
       {mapRoads.map(({road,line})=><polyline key={road.from+road.to} points={line} stroke="#b1aa8f" strokeWidth={roadWidths[road.kind].surface*0.46} fill="none"/>)}
       {support.map(site=><rect key={site.at.join(',')} {...mapBuilding(site.at,supportSizes[site.kind])}
