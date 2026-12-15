@@ -138,10 +138,12 @@ function Cottage({variant}:{variant:number}) {
     <Gable y={h+0.08} w={3.27} d={3.25} h={0.67+variant%2*0.22} c={roof} ends={wall}/>
     <Block x={0.66} y={0.58} z={1.58} w={0.51} h={0.99} d={0.108} c={slate}/>
     <Block x={-0.57} y={0.83} z={1.59} w={0.91} h={0.63} d={0.11} c="#edba72"/>
+    {[-1,1].map(s=><Block key={s} x={s*1.55} y={0.85} z={0.15} w={0.09} h={0.58} d={0.78} c="#edba72" shadow={false}/>)}
+    <Block y={0.85} z={-1.57} w={0.85} h={0.58} d={0.09} c="#edba72" shadow={false}/>
     <Block x={0.57} z={1.82} y={0.17} w={1.06} h={0.24} d={0.63} c={paving}/>
     <Block x={0.57} z={1.66} y={1.19} w={1.14} h={0.12} d={0.76} c={roof}/>
     <Planter x={-1.03} z={1.83} w={0.79} d={0.39}/>
-    {variant%2===1&&<Block y={1.7} z={1.58} w={0.64} h={0.56} d={0.11} c={glass}/>}
+    {variant%2===1&&<Block y={1.7} z={1.58} w={0.64} h={0.56} d={0.11} c="#e3c688"/>}
   </>;
 }
 
@@ -149,7 +151,9 @@ function Cafe({variant}:{variant:number}) {
   return <>
     <Block x={-0.62} y={0.9} w={3.92} h={1.57} d={2.86} c={walls[variant%walls.length]}/>
     <Gable x={-0.62} y={1.68} w={4.09} d={3} h={0.64} c={roofs[variant%roofs.length]}/>
-    <Block x={-0.62} y={0.91} z={1.44} w={3.28} h={0.83} d={0.09} c={glass}/>
+    <Block x={-0.62} y={0.91} z={1.44} w={3.28} h={0.83} d={0.09} c="#edba72" shadow={false}/>
+    <Block x={-0.62} y={0.95} z={-1.44} w={2.4} h={0.62} d={0.09} c="#e3c688" shadow={false}/>
+    {[-2.59,1.35].map(x=><Block key={x} x={x} y={0.92} z={0} w={0.09} h={0.68} d={1.45} c="#edba72" shadow={false}/>)}
     {Array.from({length:9},(_,i)=><Block key={i} x={-2.33+i*0.42} y={1.45} z={1.59} w={0.42} d={0.67} h={0.092} c={i%2?'#e6d6b3':'#ad745d'} rx={0.17}/>)}
     <Round x={1.88} y={0.29} z={0.92} r={0.39} h={0.21} c="#ae8761" s={9}/>
     <Round x={1.88} y={0.76} z={0.92} r={0.036} h={1.18} c={slate} s={6}/>
@@ -165,8 +169,9 @@ function MewsHome({variant}:{variant:number}) {
     {variant%3===0?<Block y={height+0.17} w={2.55} h={0.16} d={2.74} c={roof}/>:
       <Gable y={height+0.1} w={2.42} d={2.61} h={0.52} c={roof} ends={face}/>}
     <Block x={0.6} y={0.53} z={1.28} w={0.48} h={0.93} d={0.13} c={slate}/>
-    <Block x={-0.58} y={0.8} z={1.29} w={0.59} h={0.52} d={0.11} c="#cbb882"/>
-    {[-0.58,0.58].map(x=><Block key={x} x={x} y={height-0.29} z={1.31} w={0.63} h={0.4} d={0.1} c={glass}/>)}
+    <Block x={-0.58} y={0.8} z={1.29} w={0.59} h={0.52} d={0.11} c="#edba72"/>
+    {[-0.58,0.58].map((x,i)=><Block key={x} x={x} y={height-0.29} z={1.31} w={0.63} h={0.4} d={0.1} c={i===0?'#e3c688':glass}/>)}
+    {[-1,1].map(s=><Block key={s} x={s*1.21} y={height-0.45} z={0} w={0.08} h={0.52} d={0.68} c="#e3c688" shadow={false}/>)}
     <Block x={0.56} y={0.17} z={1.43} w={0.85} h={0.16} d={0.46} c={paving}/>
   </>;
 }
@@ -176,7 +181,9 @@ function Storefront({variant}:{variant:number}) {
   return <>
     <Block y={0.88} w={3.48} h={1.65} d={2.62} c={color}/>
     <Block y={1.74} w={3.61} h={0.17} d={2.77} c={ivory}/>
-    {[-1,1].map(s=><Block key={s} x={s*0.86} y={0.79} z={1.35} w={1.41} h={0.99} d={0.124} c={glass}/>)}
+    {[-1,1].map(s=><Block key={s} x={s*0.86} y={0.79} z={1.35} w={1.41} h={0.99} d={0.124} c="#edba72" shadow={false}/>)}
+    {[-1,1].map(s=><Block key={'s'+s} x={s*1.76} y={0.86} z={0} w={0.09} h={0.76} d={1.35} c="#e3c688" shadow={false}/>)}
+    <Block y={0.88} z={-1.33} w={2.1} h={0.66} d={0.09} c="#e3c688" shadow={false}/>
     <Block z={1.46} y={1.46} w={3.3} h={0.25} d={0.15} c={roofs[variant%roofs.length]}/>
     {Array.from({length:10},(_,i)=><Block key={i} x={(i-4.5)*0.328} z={1.53} y={1.24} w={0.33} d={0.36} h={0.073} c={i%2?ivory:roofs[variant%roofs.length]} rx={0.21}/>)}
     <Block x={(variant%2?1:-1)*0.95} z={-0.71} y={1.96} w={1.02} d={0.66} h={0.32} c="#959c8d"/>
@@ -234,8 +241,8 @@ function Hospital() {
     </group>
     {/* Ribbon windows */}
     {[0,1,2].map(row=><group key={row} position={[0,1.05+row*1.02,-0.45]}>
-      {[-2.2,-1.1,0,1.1,2.2].map(x=><Block key={x} x={x} z={2.09} w={0.78} h={0.54} d={0.07} c={glass} shadow={false}/>)}
-      {[-2.2,-1.1,0,1.1,2.2].map(x=><Block key={'b'+x} x={x} z={-2.09} w={0.78} h={0.54} d={0.07} c={glass} shadow={false}/>)}
+      {[-2.2,-1.1,0,1.1,2.2].map((x,i)=><Block key={x} x={x} z={2.09} w={0.78} h={0.54} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>)}
+      {[-2.2,-1.1,0,1.1,2.2].map((x,i)=><Block key={'b'+x} x={x} z={-2.09} w={0.78} h={0.54} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>)}
     </group>)}
     {/* Rooftop Helipad + Red Cross */}
     <Round x={1.55} z={-0.45} y={4.13} r={1.22} h={0.08} c="#6d787a" s={18}/>
@@ -298,7 +305,7 @@ function PoliceStation() {
     {[-0.95,0.95].map(x=><Round key={x} x={x} z={2.0} y={0.74} r={0.11} h={1.15} c={ivory} s={7}/>)}
     <Block y={0.78} z={1.46} w={1.25} h={1.12} d={0.12} c={navy}/>
     {/* Windows */}
-    {[0,1].map(row=>[-2.25,-1.2,1.2,2.25].map(x=><Block key={row+':'+x} x={x} y={1.05+row*1.12} z={1.45} w={0.72} h={0.58} d={0.08} c={glass} shadow={false}/>))}
+    {[0,1].map(row=>[-2.25,-1.2,1.2,2.25].map((x,i)=><Block key={row+':'+x} x={x} y={1.05+row*1.12} z={1.45} w={0.72} h={0.58} d={0.08} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>))}
     {/* Rooftop comms mast */}
     <Block x={1.95} z={-0.95} y={3.8} w={1.2} h={0.58} d={1.1} c="#959b95"/>
     <Round x={1.95} z={-0.95} y={4.85} r={0.045} h={1.6} c={slate} s={6}/>
@@ -397,12 +404,14 @@ function Skyscraper({variant}:{variant:number}) {
     {[-1.5,0,1.5].map(x=><Block key={x} x={x} y={0.72} z={2.75} w={1.05} h={0.95} d={0.12} c={glass}/>)}
     {/* Main tower shaft */}
     <Block y={1.55+h/2} w={4.35} h={h} d={4.45} c={glassTone}/>
-    {/* Floor spandrel bands + lit office window accents */}
+    {/* Floor spandrel bands + 4-sided lit office window accents */}
     {Array.from({length:floors},(_,r)=><group key={r} position={[0,1.92+r*0.74,0]}>
       <Block w={4.48} h={0.12} d={4.58} c={trim} shadow={r%3===0}/>
-      {[-1.3,0,1.3].map((x,i)=><group key={i}>
-        <Block x={x} y={0.34} z={2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant)%3===0?'#e3c688':glass} shadow={false}/>
-        <Block x={x} y={0.34} z={-2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant+1)%3===0?'#e3c688':glass} shadow={false}/>
+      {[-1.3,0,1.3].map((pos,i)=><group key={i}>
+        <Block x={pos} y={0.34} z={2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={pos} y={0.34} z={-2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant+1)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={2.19} y={0.34} z={pos} w={0.06} h={0.42} d={0.86} c={(r+i+variant+2)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={-2.19} y={0.34} z={pos} w={0.06} h={0.42} d={0.86} c={(r+i+variant)%3===0?'#e3c688':glass} shadow={false}/>
       </group>)}
     </group>)}
     {/* Corner vertical fins */}
@@ -425,8 +434,11 @@ function Factory() {
       <Block w={1.62} h={0.16} d={4.25} c={roof}/>
       <Block x={0.65} y={-0.16} w={0.12} h={0.34} d={4.1} c={glass} shadow={false}/>
     </group>)}
-    {/* Loading bay doors + shipping crates */}
-    {[-1.85,-0.25].map(x=><Block key={x} x={x} y={0.78} z={1.85} w={1.22} h={1.18} d={0.1} c="#4e585a"/>)}
+    {/* Loading bay doors + lit upper clerestory windows + shipping crates */}
+    {[-1.85,-0.25].map(x=><group key={x}>
+      <Block x={x} y={0.78} z={1.85} w={1.22} h={1.18} d={0.1} c="#4e585a"/>
+      <Block x={x} y={1.78} z={1.86} w={1.15} h={0.36} d={0.08} c="#e3c688" shadow={false}/>
+    </group>)}
     <Block x={1.85} y={0.55} z={1.45} w={1.2} h={0.78} d={0.75} c="#b88454"/>
     <Block x={1.95} y={0.48} z={0.35} w={1.05} h={0.64} d={0.72} c="#5b7c86"/>
     {/* Twin industrial smokestacks with red-and-white safety bands */}
@@ -448,7 +460,7 @@ function PowerPlant() {
     <Block x={-1.1} y={1.35} z={0.65} w={4.35} h={2.35} d={3.35} c={concrete}/>
     <Block x={-1.1} y={2.6} z={0.65} w={4.55} h={0.18} d={3.55} c={turbine}/>
     <Block x={-1.1} y={2.15} z={2.35} w={4.38} h={0.18} d={0.08} c={hazard} shadow={false}/>
-    {[-2.35,-1.1,0.15].map(x=><Block key={x} x={x} y={1.35} z={2.35} w={0.78} h={0.78} d={0.08} c={glass} shadow={false}/>)}
+    {[-2.35,-1.1,0.15].map((x,i)=><Block key={x} x={x} y={1.35} z={2.35} w={0.78} h={0.78} d={0.08} c={i===1?glass:'#e3c688'} shadow={false}/>)}
     {/* Cooling tower (stepped hyperboloid silhouette) */}
     <group position={[2.05,0,-1.05]}>
       <Round y={1.05} r={1.05} r2={1.38} h={1.95} c={concrete} s={16}/>
@@ -521,7 +533,7 @@ function WaterPlant() {
     <Block x={-0.75} y={1.05} z={1.82} w={4.65} h={1.75} d={1.85} c={house}/>
     <Block x={-0.75} y={1.98} z={1.82} w={4.82} h={0.16} d={2.02} c={accent}/>
     <Block x={-0.75} y={2.08} z={1.82} w={4.35} h={0.08} d={1.55} c={slate}/>
-    {[-2.1,-0.75,0.6].map(x=><Block key={x} x={x} y={1.05} z={2.76} w={0.82} h={0.62} d={0.08} c={glass} shadow={false}/>)}
+    {[-2.1,-0.75,0.6].map((x,i)=><Block key={x} x={x} y={1.05} z={2.76} w={0.82} h={0.62} d={0.08} c={i===1?glass:'#e3c688'} shadow={false}/>)}
     {/* Pressurized blue water storage tank */}
     <Round x={2.45} z={1.82} y={0.82} r={0.62} h={1.35} c={accent} s={14}/>
     <Round x={2.45} z={1.82} y={1.54} r={0.54} h={0.14} c={ivory} s={14}/>
@@ -543,14 +555,136 @@ function Highrise({variant}:{variant:number}) {
     <Block y={1.38+h/2} w={3.85} h={h} d={3.72} c={body}/>
     {Array.from({length:floors},(_,r)=><group key={r} position={[0,1.72+r*0.76,0]}>
       <Block y={-0.3} w={3.96} h={0.11} d={3.84} c={trim} shadow={r%2===0}/>
-      {[-1.15,0,1.15].map(x=><Block key={x} x={x} z={1.88} w={0.78} h={0.44} d={0.07} c={(x+r+variant)%4===0?'#e3c688':glass} shadow={false}/>)}
-      {[-1.15,0,1.15].map(x=><Block key={'b'+x} x={x} z={-1.88} w={0.78} h={0.44} d={0.07} c={glass} shadow={false}/>)}
+      {[-1.15,0,1.15].map((pos,i)=><group key={i}>
+        <Block x={pos} z={1.88} w={0.78} h={0.44} d={0.07} c={(i+r+variant)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={pos} z={-1.88} w={0.78} h={0.44} d={0.07} c={(i+r+variant+1)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={1.94} z={pos} w={0.07} h={0.44} d={0.74} c={(i+r+variant+2)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={-1.94} z={pos} w={0.07} h={0.44} d={0.74} c={(i+r+variant)%3===0?'#e3c688':glass} shadow={false}/>
+      </group>)}
     </group>)}
     {/* Rooftop terrace + mechanical penthouse */}
     <Block y={1.42+h} w={4.02} h={0.14} d={3.9} c={trim}/>
     <Block x={-0.45} z={-0.4} y={1.42+h+0.42} w={2.15} h={0.72} d={1.95} c={trim}/>
     <Block x={0.75} z={0.75} y={1.42+h+0.12} w={1.35} h={0.09} d={1.15} c={garden}/>
     {variant%2===1&&<Round x={-0.65} z={-0.5} y={1.42+h+1.35} r={0.04} h={1.25} c={slate} s={6}/>}
+  </>;
+}
+
+function Monument() {
+  const marble='#eae3d0', gold='#e0b960', cyan='#8de9d8', pool='#4cc5d4';
+  return <>
+    {/* Grand stepped circular marble plaza & turquoise reflecting pool */}
+    <Block y={0.12} w={11.0} h={0.22} d={9.0} c="#cfc4aa"/>
+    <Round y={0.28} r={4.2} h={0.22} c={marble} s={28}/>
+    <Round y={0.42} r={3.55} h={0.12} c={pool} s={28}/>
+    <Round y={0.48} r={2.35} h={0.28} c={marble} s={24}/>
+    {/* Four corner architectural gardens */}
+    {[-4.2,4.2].flatMap(x=>[-3.2,3.2].map(z=><group key={x+':'+z} position={[x,0,z]}>
+      <Block y={0.32} w={1.6} h={0.24} d={1.6} c={marble}/>
+      <Round y={0.62} r={0.55} h={0.45} c="#6d9358" s={8}/>
+    </group>))}
+    {/* Sweeping tripod buttress legs rising to the central observation core */}
+    {[0,1,2].map(i=>{
+      const a=i*Math.PI*2/3;
+      return <group key={i} rotation={[0,a,0]}>
+        <Block z={1.4} y={3.4} w={0.42} h={6.2} d={0.52} rx={-0.14} c={marble}/>
+        <Block z={1.15} y={3.4} w={0.14} h={6.2} d={0.58} rx={-0.14} c={gold}/>
+      </group>;
+    })}
+    {/* Soaring tapered central sky-needle shaft */}
+    <Round y={6.6} r={0.62} r2={1.18} h={12.4} c={marble} s={16}/>
+    <Round y={6.6} r={0.66} r2={1.22} h={0.22} c={gold} s={16}/>
+    {/* Iconic Panoramic Observation Pod & Glowing Sky-Deck */}
+    <Round y={12.4} r={2.45} r2={1.15} h={0.95} c={marble} s={24}/>
+    <Round y={13.15} r={2.55} h={0.65} c="#2c6375" s={24}/>
+    <Round y={13.15} r={2.62} h={0.18} c={cyan} s={24}/>
+    <Round y={13.68} r={1.85} r2={2.55} h={0.45} c={marble} s={24}/>
+    <Round y={14.08} r={1.65} h={0.36} c="#f7cf88" s={20}/>
+    <Round y={14.38} r={1.78} h={0.16} c={gold} s={20}/>
+    {/* Soaring golden antenna spire */}
+    <Round y={16.5} r={0.07} r2={0.24} h={4.1} c={gold} s={10}/>
+    <Round y={18.65} r={0.18} h={0.24} c={cyan} s={10}/>
+  </>;
+}
+
+function Billboard({variant}:{variant:number}) {
+  const screens=['#8de9d8','#f7cf88','#f08882','#8cb5eb'];
+  const accent=screens[variant%screens.length];
+  return <>
+    <Block y={0.08} w={4.3} h={0.14} d={1.85} c={paving}/>
+    {/* Twin steel lattice support columns */}
+    {[-1.35,1.35].map(x=><Round key={x} x={x} y={1.75} r={0.14} h={3.35} c="#455558" s={8}/>)}
+    <Block y={1.6} w={2.75} h={0.12} d={0.12} c="#56676b"/>
+    {/* Double-sided glowing digital billboard cabinet */}
+    <Block y={4.05} w={4.25} h={2.15} d={0.42} c="#23363d"/>
+    <Block y={4.05} z={0.23} w={3.85} h={1.75} d={0.06} c={accent} shadow={false}/>
+    <Block y={4.05} z={-0.23} w={3.85} h={1.75} d={0.06} c={accent} shadow={false}/>
+    {/* Graphic stripes across digital screen */}
+    <Block x={-0.85} y={4.25} z={0.27} w={1.45} h={0.32} d={0.04} c="#1b3038" shadow={false}/>
+    <Block x={0.65} y={3.75} z={0.27} w={1.85} h={0.24} d={0.04} c="#ffffff" shadow={false}/>
+    {/* Top lighting rig */}
+    {[-1.2,0,1.2].map(x=><group key={x} position={[x,5.2,0.38]}>
+      <Block w={0.24} h={0.12} d={0.45} c="#455558"/>
+      <Block y={-0.06} z={0.18} w={0.2} h={0.08} d={0.12} c="#fff4cf" shadow={false}/>
+    </group>)}
+  </>;
+}
+
+function Stadium() {
+  // Grand Oval Athletic & Football Stadium (25.2 x 16.8 footprint)
+  const turf='#4c8e4b', stripe='#579a55', track='#b6624d', line='#f2efe4', bowl='#dcd5c4', tier1='#b55348', tier2='#355875', canopy='#f0f2ec';
+  const segments=24;
+  return <>
+    {/* Oval concourse plaza */}
+    <group scale={[1.5,1,1]}>
+      <Round y={0.1} r={8.4} h={0.18} c="#c2bdb0" s={36}/>
+      {/* Outer sculpted oval concrete stadium bowl */}
+      <Round y={1.55} r={8.05} r2={7.55} h={2.85} c={bowl} s={36}/>
+      {/* Stepped oval seating tiers (navy + crimson + inner concrete rim) */}
+      <Round y={2.55} r={7.35} h={1.05} c={tier2} s={32}/>
+      <Round y={1.85} r={6.65} h={1.15} c={tier1} s={32}/>
+      <Round y={1.15} r={5.95} h={1.1} c={tier2} s={32}/>
+      {/* Terracotta oval running track */}
+      <Round y={0.58} r={5.35} h={0.22} c={track} s={32}/>
+      <Round y={0.7} r={4.95} h={0.04} c={line} s={32}/>
+      <Round y={0.71} r={4.86} h={0.04} c={track} s={32}/>
+      {/* Inner emerald stadium field */}
+      <Round y={0.73} r={4.35} h={0.06} c={turf} s={32}/>
+    </group>
+    {/* Crisp striped pitch & white football markings inside the oval track */}
+    <Block y={0.77} w={10.2} h={0.03} d={6.2} c={turf} shadow={false}/>
+    {[-3.6,-1.2,1.2,3.6].map(x=><Block key={x} x={x} y={0.78} w={1.2} h={0.025} d={6.0} c={stripe} shadow={false}/>)}
+    <Block z={-2.85} y={0.8} w={9.6} h={0.02} d={0.1} c={line} shadow={false}/>
+    <Block z={2.85} y={0.8} w={9.6} h={0.02} d={0.1} c={line} shadow={false}/>
+    <Block x={-4.8} y={0.8} w={0.1} h={0.02} d={5.8} c={line} shadow={false}/>
+    <Block x={4.8} y={0.8} w={0.1} h={0.02} d={5.8} c={line} shadow={false}/>
+    <Block y={0.8} w={0.1} h={0.02} d={5.7} c={line} shadow={false}/>
+    <Round y={0.8} r={1.05} h={0.02} c={line} s={20}/>
+    <Round y={0.81} r={0.94} h={0.02} c={turf} s={20}/>
+    {[-1,1].map(s=><group key={s} position={[s*4.1,0.8,0]}>
+      <Block x={-s*0.7} w={0.09} h={0.02} d={2.8} c={line} shadow={false}/>
+      <Block z={-1.4} w={1.4} h={0.02} d={0.09} c={line} shadow={false}/>
+      <Block z={1.4} w={1.4} h={0.02} d={0.09} c={line} shadow={false}/>
+      <Block x={s*0.78} y={0.36} w={0.18} h={0.72} d={1.35} c="#f4f2eb"/>
+    </group>)}
+    {/* Sculpted 360-degree Oval Stadium Canopy Roof Ring */}
+    {Array.from({length:segments},(_,i)=>{
+      const a=(i/segments)*Math.PI*2;
+      const rx=10.6, rz=7.05;
+      const cx=Math.cos(a)*rx, cz=Math.sin(a)*rz;
+      const tx=-Math.sin(a)*rx, tz=Math.cos(a)*rz;
+      const yaw=Math.atan2(tx,tz);
+      return <group key={i} position={[cx,3.55,cz]} rotation={[0,yaw,0]}>
+        <Block w={2.45} h={0.22} d={2.85} c={canopy}/>
+        <Block y={0.12} w={2.15} h={0.08} d={2.5} c="#7ca3ae"/>
+      </group>;
+    })}
+    {/* Four Towering Corner Stadium Floodlight Masts */}
+    {[-10.4,10.4].flatMap(fx=>[-6.4,6.4].map(fz=><group key={fx+':'+fz} position={[fx,0,fz]}>
+      <Round y={3.75} r={0.16} r2={0.26} h={7.3} c={slate} s={8}/>
+      <Block y={7.55} w={1.5} h={0.78} d={0.35} ry={Math.atan2(-fx,-fz)} c="#2b383d"/>
+      <Block y={7.55} w={1.28} h={0.54} d={0.39} ry={Math.atan2(-fx,-fz)} c="#f7cf88" shadow={false}/>
+    </group>))}
   </>;
 }
 
@@ -569,6 +703,7 @@ export function SurroundingBlocks() {
           kind==='hospital'?<Hospital/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
           kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
           kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
+          kind==='monument'?<Monument/>:kind==='billboard'?<Billboard variant={variant}/>:kind==='stadium'?<Stadium/>:
           kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}

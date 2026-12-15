@@ -4,7 +4,7 @@ import { Component, useCallback, useEffect, useRef, useState, type CSSProperties
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, OrbitControls, OrthographicCamera } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { MOUSE, TOUCH, OrthographicCamera as Ortho, Vector3 } from 'three';
+import { AdditiveBlending, MOUSE, TOUCH, OrthographicCamera as Ortho, Vector3, type Group, type Mesh } from 'three';
 import { Building, material } from './architecture';
 import { districts, places, type Place } from './content';
 import { Construction, Environment, Kiosk, Park } from './environment';
@@ -19,10 +19,10 @@ type SceneProps = {
   command:CameraCommand; onSelect:(place:Place)=>void; onUnavailable:()=>void; onView:(corners:readonly Point[])=>void;
 };
 
-const defaultOffset = new Vector3(14,105,87);
-const overviewTarget = new Vector3(5.5,0,5.6);
+const defaultOffset = new Vector3(0,108,84);
+const overviewTarget = new Vector3(0,0,-16);
 const initialPosition = defaultOffset.clone().add(overviewTarget);
-const minZoom=0.82, maxZoom=3.65;
+const minZoom=0.82, initialZoom=0.86, maxZoom=3.65;
 const overviewSpan=(width:number,height:number)=>Math.max(107,Math.min(132,174*height/Math.max(1,width)));
 
 function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'command'|'motion'|'onView'>) {
@@ -63,7 +63,7 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
     const offset=camera.position.clone().sub(orbit.target);
     const target=orbit.target.clone();
     if(command.kind==='reset'){
-      destination.current={target:overviewTarget.clone(),offset:defaultOffset.clone(),zoom:1};
+      destination.current={target:overviewTarget.clone(),offset:defaultOffset.clone(),zoom:initialZoom};
     }else if(command.kind==='rotate'){
       destination.current={target,offset:offset.applyAxisAngle(new Vector3(0,1,0),Math.PI/4),zoom:camera.zoom};
     }else{
@@ -140,15 +140,36 @@ function Lighting({night,motion}:{night:boolean;motion:boolean}) {
       pane.emissiveIntensity=night?1.25:0.035;
       return pane;
     });
+    const mallWindows=['#477783','#467b85','#759ba2','#79a0a4','#63868a'].map(color=>{
+      const pane=material(color);
+      pane.emissive.set('#f2cf82');
+      pane.emissiveIntensity=night?0.85:0.02;
+      return pane;
+    });
     const glassWindows=['#57777b','#78a1a4','#75999a','#729197','#486e76','#397d8b','#76a0a3','#477883','#23485c','#1f4354'].map(color=>{
       const pane=material(color);
-      pane.emissive.set('#89c2c9');
-      pane.emissiveIntensity=night?0.36:0.015;
+      pane.emissive.set('#9fd4db');
+      pane.emissiveIntensity=night?0.55:0.015;
       return pane;
+    });
+    const goldAccents=['#d9b057','#f0cc75','#e0b152'].map(color=>{
+      const accent=material(color);
+      accent.emissive.set('#e8b84b');
+      accent.emissiveIntensity=night?0.45:0.08;
+      return accent;
+    });
+    const billboardScreens=['#f08882','#8cb5eb'].map(color=>{
+      const screen=material(color);
+      screen.emissive.set(color);
+      screen.emissiveIntensity=night?1.15:0.08;
+      return screen;
     });
     return ()=>{
       warmWindows.forEach(pane=>{pane.emissiveIntensity=0;});
+      mallWindows.forEach(pane=>{pane.emissiveIntensity=0;});
       glassWindows.forEach(pane=>{pane.emissiveIntensity=0;});
+      goldAccents.forEach(accent=>{accent.emissiveIntensity=0;});
+      billboardScreens.forEach(screen=>{screen.emissiveIntensity=0;});
     };
   },[night]);
   useFrame(({clock})=>{
@@ -167,40 +188,128 @@ function Lighting({night,motion}:{night:boolean;motion:boolean}) {
   </>;
 }
 
-function Model({place,selected,hovered,motion,onSelect,onHover}:{
-  place:Place;selected:Place|null;hovered:Place|null;motion:boolean;
+function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
+  place:Place;selected:Place|null;hovered:Place|null;motion:boolean;night:boolean;
   onSelect:SceneProps['onSelect'];onHover:(place:Place|null)=>void;
 }) {
   const hover=hovered?.id===place.id;
   const active=selected?.id===place.id;
+  const focused=hover||active;
   const color=districts[place.district];
   const extra=place.id==='park'||place.id==='kiosk'||place.id==='construction';
-  return <group position={[place.x,0.085,place.z]} rotation={[0,place.angle,0]}
-    onPointerOver={e=>{e.stopPropagation();onHover(place);}}
-    onPointerOut={()=>onHover(null)}
-    onClick={e=>{e.stopPropagation();if(e.delta<=5)onSelect(place);}}>
-    {(active||hover)&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,0.012,0]} raycast={()=>null}>
-      <planeGeometry args={[place.footprint[0],place.footprint[1]]}/>
-      <meshBasicMaterial color={color} transparent opacity={active?0.31:0.19} depthWrite={false}/>
+  const [fw,fd]=place.footprint;
+  const border=active?0.36:hover?0.32:0.2;
+  const edgeOpacity=active?0.98:hover?0.92:0.46;
+  const lift=useRef<Group>(null);
+  const pulse=useRef<Mesh>(null);
+  useFrame(({clock},dt)=>{
+    const speed=motion?1-Math.exp(-dt*12):1;
+    if(lift.current){
+      const targetY=focused&&!extra?0.36:0;
+      const targetS=focused&&!extra?1.045:1;
+      lift.current.position.y+=(targetY-lift.current.position.y)*speed;
+      const nextS=lift.current.scale.x+(targetS-lift.current.scale.x)*speed;
+      lift.current.scale.set(nextS,nextS,nextS);
+    }
+    if(pulse.current&&focused){
+      const wave=motion?1+Math.sin(clock.elapsedTime*4.5)*0.04:1.02;
+      pulse.current.scale.set(wave,wave,1);
+    }
+  });
+  return <group position={[place.x,0.085,place.z]} rotation={[0,place.angle,0]}>
+    {/* Stationary invisible hitbox prevents pointer-out flicker while the visual building lifts */}
+    <mesh position={[0,(place.height+0.8)/2,0]}
+      onPointerOver={e=>{e.stopPropagation();onHover(place);}}
+      onPointerOut={e=>{e.stopPropagation();onHover(null);}}
+      onClick={e=>{e.stopPropagation();if(e.delta<=5)onSelect(place);}}>
+      <boxGeometry args={[fw+0.4,place.height+0.8,fd+0.4]}/>
+      <meshBasicMaterial transparent opacity={0} depthWrite={false}/>
+    </mesh>
+    {!extra&&<>
+      <mesh rotation={[-Math.PI/2,0,0]} position={[0,0.012,0]} raycast={()=>null}>
+        <planeGeometry args={[fw+0.4,fd+0.4]}/>
+        <meshBasicMaterial color={color} transparent opacity={active?0.34:hover?0.26:0.07} depthWrite={false}/>
+      </mesh>
+      {/* Expanding additive glow aura on hover / selection */}
+      {focused&&<mesh ref={pulse} rotation={[-Math.PI/2,0,0]} position={[0,0.015,0]} raycast={()=>null}>
+        <planeGeometry args={[fw+1.4,fd+1.4]}/>
+        <meshBasicMaterial color={color} transparent opacity={active?0.32:0.24} blending={AdditiveBlending} depthWrite={false}/>
+      </mesh>}
+      {/* Permanent crisp district-colored border frame around clickable portfolio buildings */}
+      {[-1,1].map(s=><mesh key={'z'+s} rotation={[-Math.PI/2,0,0]} position={[0,0.02,s*(fd/2+0.2)]} raycast={()=>null}>
+        <planeGeometry args={[fw+0.4+border,border]}/>
+        <meshBasicMaterial color={focused?'#ffffff':color} transparent opacity={edgeOpacity} depthWrite={false}/>
+      </mesh>)}
+      {[-1,1].map(s=><mesh key={'x'+s} rotation={[-Math.PI/2,0,0]} position={[s*(fw/2+0.2),0.02,0]} raycast={()=>null}>
+        <planeGeometry args={[border,fd+0.4]}/>
+        <meshBasicMaterial color={focused?'#ffffff':color} transparent opacity={edgeOpacity} depthWrite={false}/>
+      </mesh>)}
+      {focused&&<pointLight position={[0,place.height+2.2,0]} color={color} intensity={16} distance={14} decay={2}/>}
+    </>}
+    {extra&&(active||hover)&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,0.012,0]} raycast={()=>null}>
+      <planeGeometry args={[fw,fd]}/>
+      <meshBasicMaterial color={color} transparent opacity={active?0.31:0.22} depthWrite={false}/>
     </mesh>}
-    {place.id==='park'?<Park motion={motion}/>:<StaticGeometry>
-      {place.id==='kiosk'?<Kiosk/>:place.id==='construction'?<Construction/>:<Building id={place.id}/>}
-    </StaticGeometry>}
+    <group ref={lift}>
+      {place.id==='park'?<Park motion={motion} night={night}/>:<StaticGeometry>
+        {place.id==='kiosk'?<Kiosk/>:place.id==='construction'?<Construction/>:<Building id={place.id}/>}
+      </StaticGeometry>}
+    </group>
   </group>;
 }
 
-type PinRefs = RefObject<Map<Place['id'], HTMLButtonElement>>;
+type MapLabel = { id:string; name:string; x:number; y:number; z:number; kind:'poi'|'street'; tone?:string };
+const mapLabels:readonly MapLabel[] = [
+  // Non-functional city POIs (Google Maps style)
+  {id:'airport',name:'Celeres Int’l Airport',x:16,y:3.6,z:-80.5,kind:'poi',tone:'#8fc6d6'},
+  {id:'stadium',name:'Celeres Stadium',x:-52.0,y:6.5,z:-80.0,kind:'poi',tone:'#9ad489'},
+  {id:'monument',name:'Celeres Sky Tower',x:18,y:19.2,z:-35.5,kind:'poi',tone:'#e0b960'},
+  {id:'mall',name:'Celeres Mall',x:8.95,y:3.6,z:22.25,kind:'poi',tone:'#e6bd76'},
+  {id:'harbor',name:'Harbor & Marina',x:46.5,y:1.5,z:45.5,kind:'poi',tone:'#7bc4d4'},
+  {id:'lake',name:'Lakeside Commons',x:-47,y:0.8,z:-39.5,kind:'poi',tone:'#8ed4c4'},
+  {id:'hospital',name:'City Hospital',x:4.4,y:4.6,z:-18.7,kind:'poi',tone:'#f08882'},
+  {id:'fire',name:'Fire Station',x:32,y:4.8,z:-19,kind:'poi',tone:'#ef9576'},
+  {id:'police',name:'Police Precinct',x:29.05,y:4.2,z:24.8,kind:'poi',tone:'#8cb5eb'},
+  {id:'sports',name:'University Dormitories',x:-63.0,y:4.2,z:23.5,kind:'poi',tone:'#d6a77a'},
+  {id:'solar',name:'Solar Station',x:53.4,y:2.2,z:24.65,kind:'poi',tone:'#82c8e8'},
+  {id:'factory',name:'Industrial Works',x:44.37,y:4.2,z:25.05,kind:'poi',tone:'#d6a77a'},
+  {id:'power',name:'Power Plant',x:77.3,y:4.6,z:-89,kind:'poi',tone:'#e5be74'},
+  {id:'pier',name:'Waterfront Pier',x:-34,y:1.4,z:46.8,kind:'poi',tone:'#e0cb9e'},
+  // Street names
+  {id:'st-north',name:'North Pkwy',x:14,y:0.25,z:-65,kind:'street'},
+  {id:'st-uptown',name:'Uptown Blvd',x:14,y:0.25,z:-45,kind:'street'},
+  {id:'st-airport',name:'Midtown Ave',x:14,y:0.25,z:-26,kind:'street'},
+  {id:'st-lakeside',name:'Lakeside Dr',x:-46,y:0.25,z:-24,kind:'street'},
+  {id:'st-main',name:'Main Blvd',x:9,y:0.25,z:-11.5,kind:'street'},
+  {id:'st-west-main',name:'Maple Ave',x:-44,y:0.25,z:-11.5,kind:'street'},
+  {id:'st-civic',name:'Civic Ave',x:-26,y:0.25,z:15,kind:'street'},
+  {id:'st-tech',name:'Tech Ave',x:52,y:0.25,z:4.4,kind:'street'},
+  {id:'st-harbor',name:'Harbor Blvd',x:11,y:0.25,z:31.5,kind:'street'},
+  {id:'st-west',name:'West Blvd',x:-84,y:0.25,z:2,kind:'street'},
+  {id:'st-east',name:'East Blvd',x:66,y:0.25,z:11,kind:'street'},
+];
 
-function ProjectPins({pins}:{pins:PinRefs}) {
+type PinRefs = RefObject<Map<Place['id'], HTMLButtonElement>>;
+type LabelRefs = RefObject<Map<string, HTMLSpanElement>>;
+
+function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) {
   const point=useRef(new Vector3());
   useFrame(({camera,size})=>{
     if(!(camera as Ortho).isOrthographicCamera||size.width<1||size.height<1)return;
     for(const place of places){
       const element=pins.current.get(place.id);
       if(!element)continue;
-      point.current.set(place.x,place.height+0.085,place.z).project(camera);
+      point.current.set(place.x,place.height+0.45,place.z).project(camera);
       const {x,y,z}=point.current;
       element.style.visibility=Math.abs(x)>1.07||Math.abs(y)>1.07||Math.abs(z)>1?'hidden':'visible';
+      element.style.transform=`translate3d(${(x+1)*size.width/2}px,${(1-y)*size.height/2}px,0) translate(-50%,calc(-100% - 14px))`;
+    }
+    for(const label of mapLabels){
+      const element=mapLabelRefs.current.get(label.id);
+      if(!element)continue;
+      point.current.set(label.x,label.y,label.z).project(camera);
+      const {x,y,z}=point.current;
+      element.style.visibility=Math.abs(x)>1.05||Math.abs(y)>1.05||Math.abs(z)>1?'hidden':'visible';
       element.style.transform=`translate3d(${(x+1)*size.width/2}px,${(1-y)*size.height/2}px,0) translate(-50%,-50%)`;
     }
   });
@@ -228,7 +337,17 @@ export default function Scene(props:SceneProps) {
   const [ready,setReady]=useState(false);
   const [hovered,setHovered]=useState<Place|null>(null);
   const pins=useRef(new Map<Place['id'],HTMLButtonElement>());
-  const onHover=useCallback((place:Place|null)=>setHovered(place),[]);
+  const mapLabelRefs=useRef(new Map<string,HTMLSpanElement>());
+  const hoverTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const onHover=useCallback((place:Place|null)=>{
+    if(hoverTimer.current){clearTimeout(hoverTimer.current);hoverTimer.current=null;}
+    if(place){
+      setHovered(place);
+    }else{
+      hoverTimer.current=setTimeout(()=>setHovered(null),65);
+    }
+  },[]);
+  useEffect(()=>()=>{if(hoverTimer.current)clearTimeout(hoverTimer.current);},[]);
   return <SceneBoundary onUnavailable={props.onUnavailable}>
     {!ready&&<div className="map-loading" role="status"><i/> Loading Celeres City</div>}
     <div className={'scene-canvas'+(hovered?' over-building':'')}>
@@ -238,12 +357,17 @@ export default function Scene(props:SceneProps) {
         <AdaptiveDpr/>
         <Lighting night={props.night} motion={props.motion}/>
         <Environment night={props.night} motion={props.motion}/>
-        {places.map(place=><Model key={place.id} place={place} selected={props.selected} hovered={hovered} motion={props.motion} onSelect={props.onSelect} onHover={onHover}/>)}
-        <ProjectPins pins={pins}/>
+        {places.map(place=><Model key={place.id} place={place} selected={props.selected} hovered={hovered} motion={props.motion} night={props.night} onSelect={props.onSelect} onHover={onHover}/>)}
+        <ProjectPins pins={pins} mapLabelRefs={mapLabelRefs}/>
         <CanvasStatus onUnavailable={props.onUnavailable}/>
       </Canvas>
     </div>
     {ready&&<div className="map-pins">
+      {props.labels&&mapLabels.map(label=><span key={label.id}
+        ref={element=>{if(element)mapLabelRefs.current.set(label.id,element);else mapLabelRefs.current.delete(label.id);}}
+        className={label.kind==='poi'?'poi-label':'street-label'}>
+        {label.name}
+      </span>)}
       {places.map(place=>{
         const active=props.selected?.id===place.id;
         const hover=hovered?.id===place.id;
@@ -252,8 +376,8 @@ export default function Scene(props:SceneProps) {
         const Icon=placeIcons[place.id];
         return <button key={place.id} ref={element=>{if(element)pins.current.set(place.id,element);else pins.current.delete(place.id);}}
           type="button" tabIndex={-1} aria-label={place.name+', '+place.section}
-          className={'map-pin'+(active?' is-selected':'')} style={{'--pin-color':districts[place.district]} as CSSProperties}
-          onPointerEnter={()=>onHover(place)} onPointerLeave={()=>onHover(null)} onClick={()=>props.onSelect(place)}>
+          className={'map-pin'+(active?' is-selected':'')+(hover?' is-hovered':'')+(extra&&!active?' is-passive':'')} style={{'--pin-color':districts[place.district]} as CSSProperties}
+          onPointerEnter={()=>onHover(place)} onPointerMove={()=>onHover(place)} onPointerLeave={()=>onHover(null)} onClick={()=>props.onSelect(place)}>
           <span className="pin-icon"><Icon size={15} strokeWidth={1.85}/></span>
           <span className="pin-title">{place.name}<small>{place.section}</small></span>
         </button>;
@@ -266,6 +390,6 @@ function CityProjection() {
   const size=useThree(state=>state.size);
   const aspect=Math.max(0.02,size.width/Math.max(1,size.height));
   const height=overviewSpan(size.width,size.height);
-  return <OrthographicCamera makeDefault manual position={initialPosition} near={0.1} far={240}
+  return <OrthographicCamera makeDefault manual position={initialPosition} zoom={initialZoom} near={0.1} far={240}
     left={-height*aspect/2} right={height*aspect/2} top={height/2} bottom={-height/2}/>;
 }

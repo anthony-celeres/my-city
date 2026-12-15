@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { ArrowDownToLine, ArrowUpRight, ChevronRight, CodeXml, Compass, Crosshair, Eye, EyeOff, Grid2X2, Info, Map, Minus, Moon, Mouse, Plus, RotateCw, Sun, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, ChevronRight, Compass, Crosshair, Eye, EyeOff, Grid2X2, Info, Map, Minus, Moon, Mouse, Plus, RotateCw, Sun, X } from 'lucide-react';
 import { districts, places, resumePath, type Place } from './city/content';
 import { placeIcons } from './city/icons';
 import type { CameraCommand } from './city/scene';
@@ -126,9 +126,7 @@ export default function Portfolio() {
   const panelPlace=selected??lastPlace;
   return <main className={'experience'+(city?' city-active':'')+(night?' night':'')}>
     <header className="topbar">
-      <div className="identity"><span className="brand-icon"><CodeXml size={25}/></span><div>
-        <h1>Anthony L. Celeres</h1><p>Computer Science Student <b>·</b> Developer <b>·</b> Researcher</p>
-      </div></div>
+      <div className="identity"><h1 className="city-brand">Celeres City</h1></div>
       <nav className="navigation" aria-label="Portfolio">
         {available&&<button type="button" aria-pressed={city} onClick={()=>{setSelected(null);setOverview('city');}}><Map size={17}/> <span>The City</span></button>}
         <button ref={directoryButton} type="button" aria-pressed={!city} onClick={()=>{setSelected(null);setOverview('directory');}}><Grid2X2 size={16}/> <span>Directory</span></button>
@@ -142,7 +140,6 @@ export default function Portfolio() {
 
     {city?<section className="city-view" aria-label="Interactive 3D city">
       <Scene night={night} motion={motion} labels={labels} selected={selected} command={command} onSelect={choose} onUnavailable={onUnavailable} onView={onView}/>
-      <div className="city-title"><p><span/> INTERACTIVE PORTFOLIO</p><h2>Celeres City</h2><div>Explore my portfolio, building by building.</div></div>
       <aside className="map-tools" aria-label="Map controls">
         <MiniMap selected={selected} onSelect={choose} viewport={mapViewport}/>
         <div className="controls">
