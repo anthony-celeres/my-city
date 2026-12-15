@@ -48,7 +48,7 @@ const outerTrafficLoops:readonly (readonly Point[])[] = [
   // New Uptown Skyline & North Pkwy inner loops
   [[-25,-65],[70,-65],[70,-45],[-25,-45]],
   [[-2,-45],[38,-45],[38,-26],[-2,-26]],
-  [[38,-65],[70,-65],[70,-26],[38,-26]],
+  [[38,-65],[70,-65],[70,-45],[38,-45]],
   // Far-North outer avenues (-99 & -116)
   [[-101,-99],[101,-99],[101,-116],[-101,-116]],
   // West side avenues & boulevards (routes cleanly around University mega-plot)
