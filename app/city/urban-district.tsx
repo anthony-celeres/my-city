@@ -222,69 +222,53 @@ function CityBuilding({variant,kind}:{variant:number;kind:'tower'|'mixed'|'urban
 }
 
 function Hospital() {
-  // Crisp White Metropolitan City Hospital Medical Center (~14.8w x 7.2d)
-  const white='#ffffff', offWhite='#f2f5f7', roofWhite='#e6ecef', red='#d93b3b', medGlass='#5ea0b5';
+  // Clean Architectural White City Hospital Medical Center (~14.8w x 7.2d)
+  const white='#f5f3ec', wingWhite='#edeae0', roofLight='#dde0da', trim='#e5e1d5', red='#c85249';
   return <>
-    <Block y={0.14} w={14.8} h={0.24} d={7.2} c="#d9ddd8"/>
-    {/* Central 4-Story Bright-White Hospital Tower */}
-    <Block y={2.48} z={-0.65} w={8.0} h={4.55} d={4.5} c={white}/>
-    <Block y={4.82} z={-0.65} w={8.3} h={0.22} d={4.78} c={white}/>
-    <Block y={4.95} z={-0.65} w={7.85} h={0.1} d={4.3} c={roofWhite}/>
-    {/* Signature Red Medical Fascia Band wrapping the Central Tower Crown */}
-    <Block y={4.58} z={-0.65} w={8.12} h={0.22} d={4.62} c={red}/>
-
-    {/* Standing Prominent Front-Facing Red Cross Beacon Crown on Central Roof */}
-    <Block y={5.68} z={1.38} w={2.55} h={1.55} d={0.34} c={white}/>
-    <Block y={5.68} z={1.58} w={1.35} h={0.42} d={0.1} c={red} shadow={false}/>
-    <Block y={5.68} z={1.58} w={0.42} h={1.25} d={0.1} c={red} shadow={false}/>
-    {/* Rear matching Red Cross on Crown for 360-degree visibility */}
-    <Block y={5.68} z={1.18} w={1.35} h={0.42} d={0.1} c={red} shadow={false}/>
-    <Block y={5.68} z={1.18} w={0.42} h={1.25} d={0.1} c={red} shadow={false}/>
-    {/* Central Rooftop Helipad (H) cleanly visible behind the crown */}
-    <Round x={0} z={-1.15} y={5.04} r={1.45} h={0.08} c="#5d7078" s={20}/>
-    <Round x={0} z={-1.15} y={5.08} r={1.26} h={0.04} c={white} s={20}/>
-    <Round x={0} z={-1.15} y={5.1} r={1.12} h={0.04} c="#5d7078" s={20}/>
-    <Block x={-0.34} z={-1.15} y={5.12} w={0.16} h={0.03} d={0.92} c={white} shadow={false}/>
-    <Block x={0.34} z={-1.15} y={5.12} w={0.16} h={0.03} d={0.92} c={white} shadow={false}/>
-    <Block x={0} z={-1.15} y={5.12} w={0.74} h={0.03} d={0.16} c={white} shadow={false}/>
-
-    {/* Flanking 3-Story Bright-White Inpatient Wings */}
-    {[-5.35,5.35].map((wx,wi)=><group key={'wing'+wx} position={[wx,0,-0.65]}>
-      <Block y={1.85} w={3.65} h={3.3} d={4.1} c={offWhite}/>
-      <Block y={3.58} w={3.85} h={0.18} d={4.32} c={white}/>
-      <Block y={3.7} w={3.45} h={0.09} d={3.9} c={roofWhite}/>
-      <Block y={3.38} w={3.72} h={0.16} d={4.18} c={red}/>
+    <Block y={0.14} w={14.8} h={0.24} d={7.2} c={paving}/>
+    {/* Central 4-Story Clean White Hospital Tower */}
+    <Block y={2.48} z={-0.65} w={8.2} h={4.55} d={4.5} c={white}/>
+    <Block y={4.82} z={-0.65} w={8.48} h={0.18} d={4.75} c={trim}/>
+    <Block y={4.94} z={-0.65} w={7.95} h={0.09} d={4.25} c={roofLight}/>
+    {/* Flanking 3-Story East & West Inpatient Wings */}
+    {[-5.4,5.4].map(wx=><group key={'wing'+wx} position={[wx,0,-0.65]}>
+      <Block y={1.85} w={3.65} h={3.3} d={4.1} c={wingWhite}/>
+      <Block y={3.58} w={3.85} h={0.16} d={4.3} c={trim}/>
+      <Block y={3.68} w={3.4} h={0.08} d={3.85} c={roofLight}/>
       {[0,1,2].map(row=>[-1.0,0,1.0].map((x,i)=><group key={row+':'+x}>
-        <Block x={x} y={0.92+row*0.9} z={2.07} w={0.74} h={0.48} d={0.07} c={(i+row)%3===0?'#f7cf88':medGlass} shadow={false}/>
-        <Block x={x} y={0.92+row*0.9} z={-2.07} w={0.74} h={0.48} d={0.07} c={(i+row)%3===1?'#f7cf88':medGlass} shadow={false}/>
+        <Block x={x} y={0.92+row*0.95} z={2.07} w={0.72} h={0.5} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>
+        <Block x={x} y={0.92+row*0.95} z={-2.07} w={0.72} h={0.5} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>
       </group>))}
-      {/* Bold Rooftop Red Medical Crosses on BOTH side wings */}
-      <Block y={3.79} z={0} w={2.1} h={0.12} d={0.62} c={red}/>
-      <Block y={3.79} z={0} w={0.62} h={0.12} d={2.1} c={red}/>
-      {wi===1&&<Block x={0.9} y={3.86} z={-1.2} w={0.7} h={0.22} d={0.6} c="#c4cdd1"/>}
+      <Block y={3.86} z={-0.4} w={1.35} h={0.28} d={1.15} c="#b8beb8"/>
     </group>)}
-
-    {/* Central Tower Crisp Clinical Ribbon Windows (Front & Rear) */}
-    {[0,1,2,3].map(row=><group key={row} position={[0,0.98+row*0.92,-0.65]}>
-      {[-2.9,-1.75,-0.6,0.6,1.75,2.9].map((x,i)=><Block key={x} x={x} z={2.27} w={0.84} h={0.5} d={0.07} c={(i+row)%3===0?'#f7cf88':medGlass} shadow={false}/>)}
-      {[-2.9,-1.75,-0.6,0.6,1.75,2.9].map((x,i)=><Block key={'b'+x} x={x} z={-2.27} w={0.84} h={0.5} d={0.07} c={(i+row)%3===1?'#f7cf88':medGlass} shadow={false}/>)}
+    {/* Central Tower Ribbon Windows (Front & Rear) */}
+    {[0,1,2,3].map(row=><group key={row} position={[0,1.05+row*0.96,-0.65]}>
+      {[-3.0,-1.8,-0.6,0.6,1.8,3.0].map((x,i)=><Block key={x} x={x} z={2.27} w={0.82} h={0.52} d={0.07} c={(i+row)%2===0?'#e3c688':glass} shadow={false}/>)}
+      {[-3.0,-1.8,-0.6,0.6,1.8,3.0].map((x,i)=><Block key={'b'+x} x={x} z={-2.27} w={0.82} h={0.52} d={0.07} c={(i+row)%2===1?'#e3c688':glass} shadow={false}/>)}
     </group>)}
-
-    {/* Bright-White Emergency Entrance Lobby & Dual-Bay Ambulance Canopy */}
+    {/* Emergency Department Entrance Wing & Dual Ambulance Canopy */}
     <Block x={-1.8} y={1.18} z={2.05} w={5.2} h={1.9} d={1.75} c={white}/>
-    <Block x={-1.8} y={2.16} z={2.05} w={5.36} h={0.14} d={1.88} c={red}/>
-    <Block x={-1.8} y={0.88} z={2.94} w={1.8} h={1.1} d={0.08} c={medGlass} shadow={false}/>
-    <Block x={2.65} y={1.25} z={2.15} w={3.65} h={0.2} d={1.65} c={red}/>
+    <Block x={2.65} y={1.22} z={2.15} w={3.65} h={0.18} d={1.65} c={red}/>
     {[-1.55,0,1.55].map(dx=><Round key={dx} x={2.65+dx} z={2.85} y={0.68} r={0.08} h={1.15} c={white} s={6}/>)}
-    {/* Two Crisp White Ambulances with Red Stripes */}
+    {/* Two Parked Ambulances */}
     {[1.85,3.45].map(ax=><group key={ax} position={[ax,0.28,2.25]}>
       <Block y={0.22} w={0.72} h={0.42} d={1.18} c={white}/>
-      <Block y={0.28} z={-0.05} w={0.75} h={0.1} d={0.76} c={red}/>
-      <Block y={0.46} z={0.25} w={0.26} h={0.08} d={0.16} c={red}/>
+      <Block y={0.28} z={-0.05} w={0.75} h={0.09} d={0.74} c={red}/>
+      <Block y={0.46} z={0.25} w={0.24} h={0.08} d={0.16} c={red}/>
     </group>)}
-    {/* Bold Front Facade Red Cross above Lobby */}
-    <Block x={-1.8} z={2.96} y={1.72} w={1.08} h={0.3} d={0.08} c={red} shadow={false}/>
-    <Block x={-1.8} z={2.96} y={1.72} w={0.3} h={0.95} d={0.08} c={red} shadow={false}/>
+    {/* Clean Rooftop Helipad (East) + Single Crisp Medical Cross (West) */}
+    <Round x={1.95} z={-0.65} y={5.02} r={1.38} h={0.08} c="#6d787a" s={18}/>
+    <Round x={1.95} z={-0.65} y={5.06} r={1.18} h={0.04} c={white} s={18}/>
+    <Round x={1.95} z={-0.65} y={5.08} r={1.04} h={0.04} c="#6d787a" s={18}/>
+    <Block x={1.62} z={-0.65} y={5.1} w={0.14} h={0.03} d={0.85} c={white} shadow={false}/>
+    <Block x={2.28} z={-0.65} y={5.1} w={0.14} h={0.03} d={0.85} c={white} shadow={false}/>
+    <Block x={1.95} z={-0.65} y={5.1} w={0.68} h={0.03} d={0.14} c={white} shadow={false}/>
+    {/* Single Crisp Rooftop Medical Cross on Light Roof */}
+    <Block x={-1.95} z={-0.65} y={5.06} w={1.85} h={0.12} d={0.56} c={red}/>
+    <Block x={-1.95} z={-0.65} y={5.06} w={0.56} h={0.12} d={1.85} c={red}/>
+    {/* Subtle Front Facade Cross */}
+    <Block x={-1.8} z={2.95} y={1.42} w={0.78} h={0.24} d={0.08} c={red} shadow={false}/>
+    <Block x={-1.8} z={2.95} y={1.42} w={0.24} h={0.78} d={0.08} c={red} shadow={false}/>
   </>;
 }
 
