@@ -220,52 +220,77 @@ function RunwayMarkings({runway}:{runway:RunwaySite}) {
   </>;
 }
 
-/** Modern international terminal: glass hall, white departures deck, triple-vault wave roof, central concourse pier. */
+/** Modern International Terminal: soaring glass-and-steel central atrium, ribbed slate-teal concourse wings,
+ *  illuminated rooftop skylights, central concourse pier, and clean ground-level departures drop-off plaza. */
 function Terminal() {
-  const [w,d]=airport.terminal.size,glass='#5f8d96',white='#ece8dc',steel='#c8ccc4';
-  const vaults=42,vaultSpan=w/3;
-  const roofY=(x:number)=>3.25+0.85*Math.abs(Math.sin(Math.PI*(x+w/2)/vaultSpan));
+  const [w,d]=airport.terminal.size;
+  const glass='#477783', white='#ece6d6', stone='#d8d1be', roofSlate='#55707a', roofDark='#3e5660', warm='#f7cf88';
   return <>
-    <Block y={0.12} w={w+0.6} h={0.22} d={d+0.6} c="#cfcabb"/>
-    {/* Arrivals hall (glass) & departures level (white cladding + ribbon glazing) */}
-    <Block y={1.12} w={w-0.6} h={1.85} d={d-0.4} c={glass}/>
-    <Block y={2.48} w={w-1.2} h={0.92} d={d-0.7} c={white}/>
-    <Block y={2.48} z={d/2-0.33} w={w-2.4} h={0.5} d={0.06} c="#76a0a3" shadow={false}/>
-    <Block y={2.48} z={-d/2+0.33} w={w-2.4} h={0.5} d={0.06} c="#76a0a3" shadow={false}/>
-    {Array.from({length:28},(_,i)=><group key={'m'+i}>
-      <Block x={-w/2+1.3+i*((w-2.6)/27)} y={1.12} z={d/2-0.18} w={0.09} h={1.85} d={0.07} c={steel}/>
-      <Block x={-w/2+1.3+i*((w-2.6)/27)} y={1.12} z={-d/2+0.18} w={0.09} h={1.85} d={0.07} c={steel}/>
-      <Block x={-w/2+1.3+i*((w-2.6)/27)+0.95} y={1.0} z={d/2-0.16} w={1.2} h={0.75} d={0.05} c={i%4===1?'#cbb882':'#76a0a3'} shadow={false}/>
+    {/* Terminal Stone Terrace Plinth */}
+    <Block y={0.12} w={w+0.8} h={0.24} d={d+0.8} c="#cfc8b6"/>
+
+    {/* === FLANKING EAST & WEST CONCOURSE WINGS (stepped lower than central atrium) === */}
+    {[-1,1].map(side=><group key={'wing'+side} position={[side*19.2,0,0]}>
+      {/* Two-story glass & limestone concourse wing */}
+      <Block y={1.38} w={17.4} h={2.35} d={d-0.5} c={stone}/>
+      {/* Full-length glowing departures curtain wall (front & apron-side) */}
+      <Block y={1.35} z={(d-0.5)/2+0.04} w={16.2} h={1.82} d={0.1} c={glass} shadow={false}/>
+      <Block y={1.35} z={-(d-0.5)/2-0.04} w={16.2} h={1.82} d={0.1} c={glass} shadow={false}/>
+      {Array.from({length:8},(_,i)=><group key={i}>
+        <Block x={-7.0+i*2.0} y={1.35} z={(d-0.5)/2+0.09} w={1.15} h={1.45} d={0.05} c={i%2===0?warm:'#63929c'} shadow={false}/>
+        <Block x={-7.0+i*2.0} y={1.35} z={-(d-0.5)/2-0.09} w={1.15} h={1.45} d={0.05} c={i%2===1?warm:'#63929c'} shadow={false}/>
+      </group>)}
+      {/* Crisp overhanging white cornice & slate-teal ribbed roof deck */}
+      <Block y={2.66} w={18.0} h={0.24} d={d+0.35} c={white}/>
+      <Block y={2.86} w={17.2} h={0.18} d={d-0.2} c={roofSlate}/>
+      {/* Architectural roof structural ribs */}
+      {[-7.2,-4.8,-2.4,0,2.4,4.8,7.2].map(rx=><Block key={rx} x={rx} y={2.99} w={0.18} h={0.1} d={d-0.1} c={white}/>)}
+      {/* Long illuminated linear skylight gallery down the center of each wing */}
+      <Block y={3.02} w={14.6} h={0.18} d={1.65} c={roofDark}/>
+      <Block y={3.13} w={14.2} h={0.08} d={1.35} c={warm} shadow={false}/>
+      {/* Curbside departures canopy along each wing */}
+      <Block y={2.2} z={(d-0.5)/2+0.95} w={16.8} h={0.14} d={1.65} c={white}/>
+      {[-6.5,0,6.5].map(cx=><Round key={cx} x={cx} y={1.12} z={(d-0.5)/2+1.55} r={0.1} h={2.05} c="#b8beb8" s={8}/>)}
     </group>)}
-    {/* Signature triple-vault wave roof with deep overhanging eaves */}
-    {Array.from({length:vaults},(_,i)=>{
-      const x0=-w/2-0.6+i*(w+1.2)/vaults,x1=x0+(w+1.2)/vaults;
-      const y0=roofY(Math.max(-w/2,Math.min(w/2,x0))),y1=roofY(Math.max(-w/2,Math.min(w/2,x1)));
-      const len=Math.hypot(x1-x0,y1-y0);
-      return <Block key={'r'+i} x={(x0+x1)/2} y={(y0+y1)/2} w={len+0.04} h={0.2} d={d+2.2} rz={Math.atan2(y1-y0,x1-x0)} c={i%2?'#f2efe6':'#e8e4d8'}/>;
-    })}
-    {/* Tree-like steel roof columns along the landside */}
-    {[-24,-15,-6,6,15,24].map(x=><group key={'col'+x} position={[x,0,d/2+0.75]}>
-      <Round y={1.6} r={0.12} h={3.1} c={steel} s={8}/>
-      {[-1,1].map(s=><Block key={s} x={s*0.38} y={3.0} w={0.08} h={0.9} d={0.08} rz={-s*0.55} c={steel}/>)}
+
+    {/* === GRAND CENTRAL INTERNATIONAL ATRIUM PAVILION === */}
+    <Block y={1.95} w={21.6} h={3.55} d={d+0.55} c={white}/>
+    {/* Monumental floor-to-ceiling glass curtain wall (front & rear) */}
+    <Block y={1.92} z={(d+0.55)/2+0.04} w={20.2} h={3.1} d={0.12} c={glass} shadow={false}/>
+    <Block y={1.92} z={-(d+0.55)/2-0.04} w={20.2} h={3.1} d={0.12} c={glass} shadow={false}/>
+    {Array.from({length:10},(_,i)=><group key={'cg'+i}>
+      <Block x={-9.0+i*2.0} y={1.85} z={(d+0.55)/2+0.1} w={1.35} h={2.45} d={0.06} c={i%3===1?'#63929c':warm} shadow={false}/>
+      <Block x={-9.0+i*2.0} y={1.85} z={-(d+0.55)/2-0.1} w={1.35} h={2.45} d={0.06} c={i%3===0?'#63929c':warm} shadow={false}/>
+      <Block x={-10.0+i*2.0} y={1.92} z={(d+0.55)/2+0.12} w={0.11} h={3.1} d={0.08} c={white}/>
     </group>)}
-    {/* Departures curbside canopy & elevated departures roadway */}
-    <Block y={2.05} z={d/2+1.0} w={42} h={0.12} d={1.9} c="#f2efe6"/>
-    <Block y={1.62} z={d/2+2.75} w={44} h={0.26} d={2.3} c="#7a817f"/>
-    <Block y={1.79} z={d/2+1.68} w={44} h={0.12} d={0.07} c="#d8d3c4"/>
-    <Block y={1.79} z={d/2+3.86} w={44} h={0.12} d={0.07} c="#d8d3c4"/>
-    {Array.from({length:12},(_,i)=><Block key={'dash'+i} x={-20+i*3.65} y={1.76} z={d/2+2.75} w={1.2} h={0.02} d={0.07} c="#e6dfc4" shadow={false}/>)}
-    {[-20,-12,-4,4,12,20].map(x=><Round key={'pier'+x} x={x} y={0.75} z={d/2+2.75} r={0.22} h={1.5} c="#bdb8aa" s={8}/>)}
-    {/* Ramps down to ground level at both ends */}
-    {[-1,1].map(s=><Block key={'ramp'+s} x={s*25.3} y={0.82} z={d/2+2.75} w={6.8} h={0.2} d={2.3} rz={s*0.24} c="#7a817f"/>)}
-    {/* Central concourse pier with glass gate lounges & rotunda */}
-    <Block y={1.25} z={-d/2-3.6} w={3.0} h={1.9} d={7.4} c={glass}/>
-    <Block y={2.28} z={-d/2-3.6} w={3.3} h={0.18} d={7.7} c="#f2efe6"/>
-    <Round y={1.25} z={-d/2-7.2} r={1.7} h={1.9} c={glass} s={20}/>
-    <Round y={2.3} z={-d/2-7.2} r={1.85} r2={1.9} h={0.2} c="#f2efe6" s={20}/>
-    <Round y={2.6} z={-d/2-7.2} r={0.5} r2={1.4} h={0.45} c="#e8e4d8" s={16}/>
-    {/* Rooftop skylights */}
-    {[-18,0,18].map(x=><Block key={'sky'+x} x={x} y={roofY(x)+0.16} w={4.5} h={0.08} d={2.2} c="#8fb8bb" shadow={false}/>)}
+    {/* Soaring Stepped Steel-and-Glass Atrium Vault Roof */}
+    <Block y={3.85} w={22.6} h={0.28} d={d+1.3} c={white}/>
+    <Block y={4.16} w={21.0} h={0.38} d={d+0.35} c={roofSlate}/>
+    {/* Central Glowing Glass Barrel Skylight Spine */}
+    <Block y={4.52} w={17.8} h={0.42} d={3.25} c={roofDark}/>
+    <Block y={4.76} w={17.2} h={0.14} d={2.75} c={warm} shadow={false}/>
+    {/* Transverse architectural steel ribs arching across the central skylight */}
+    {[-8.0,-5.35,-2.65,0,2.65,5.35,8.0].map(rx=><Block key={'cr'+rx} x={rx} y={4.58} w={0.22} h={0.58} d={d+0.5} c={white}/>)}
+    {/* Grand Glass Entry Canopy Portico */}
+    <Block y={2.65} z={(d+0.55)/2+1.35} w={13.5} h={0.18} d={2.45} c={white}/>
+    <Block y={2.76} z={(d+0.55)/2+1.35} w={11.8} h={0.06} d={1.6} c="#76a0a3" shadow={false}/>
+    {[-5.6,-2.2,2.2,5.6].map(cx=><Round key={'cp'+cx} x={cx} y={1.35} z={(d+0.55)/2+2.3} r={0.13} h={2.5} c={white} s={8}/>)}
+
+    {/* Clean Ground-Level Departures Drop-Off Boulevard (replaces floating ramps) */}
+    <Block y={0.08} z={d/2+2.75} w={54} h={0.06} d={2.45} c="#6d7573" shadow={false}/>
+    {Array.from({length:14},(_,i)=><Block key={'dash'+i} x={-23.5+i*3.6} y={0.115} z={d/2+2.75} w={1.35} h={0.015} d={0.08} c="#e6dfc4" shadow={false}/>)}
+    {/* Crosswalk connecting drop-off lane to the central plaza */}
+    {[-1.5,-0.9,-0.3,0.3,0.9,1.5].map(cx=><Block key={'cw'+cx} x={cx} y={0.118} z={d/2+2.75} w={0.28} h={0.015} d={2.1} c="#ece6d6" shadow={false}/>)}
+
+    {/* Central Concourse Pier with Illuminated Glass Gate Lounges & Rotunda */}
+    <Block y={1.25} z={-d/2-3.6} w={3.2} h={1.95} d={7.4} c={glass}/>
+    <Block y={1.3} z={-d/2-3.6} w={3.3} h={0.75} d={6.4} c={warm} shadow={false}/>
+    <Block y={2.32} z={-d/2-3.6} w={3.55} h={0.2} d={7.7} c={white}/>
+    <Block y={2.46} z={-d/2-3.6} w={1.55} h={0.1} d={6.2} c={roofSlate}/>
+    <Round y={1.25} z={-d/2-7.2} r={1.8} h={1.95} c={glass} s={20}/>
+    <Round y={1.3} z={-d/2-7.2} r={1.85} h={0.75} c={warm} s={20}/>
+    <Round y={2.34} z={-d/2-7.2} r={2.0} h={0.2} c={white} s={20}/>
+    <Round y={2.62} z={-d/2-7.2} r={0.55} r2={1.45} h={0.42} c={roofSlate} s={16}/>
   </>;
 }
 
@@ -432,23 +457,30 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
       </group>)}
     </StaticGeometry>
     <group position={[tx,0,tz]}>
-      <Block y={3.0} z={airport.terminal.size[1]/2+0.12} w={14} h={0.6} d={0.13} c="#36576a"/>
-      <InfrastructureSign text="CELERES INTERNATIONAL AIRPORT" y={3.02} z={airport.terminal.size[1]/2+0.2} width={13.4} height={0.66}/>
+      <Block y={3.92} z={airport.terminal.size[1]/2+0.92} w={15.2} h={0.68} d={0.14} c="#2c4959"/>
+      <InfrastructureSign text="CELERES INTERNATIONAL AIRPORT" y={3.94} z={airport.terminal.size[1]/2+1.02} width={14.4} height={0.72}/>
     </group>
     <group ref={taxiA} scale={planeScale}><Plane color="#e7ebdf" tail="#3b5e7c" night={night} taxiing/></group>
     <group ref={taxiB} scale={planeScale}><Plane color="#f3eee2" tail="#c4453c" night={night} taxiing/></group>
     {night&&<group>
-      {/* Control tower beacon, apron floodlights & parked aircraft nav lights */}
+      {/* Control tower red aviation beacon & glowing ATC observation cab */}
       <mesh position={[airport.tower.at[0],15.4,airport.tower.at[1]]}><sphereGeometry args={[0.14,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      <mesh position={[airport.tower.at[0],13.1,airport.tower.at[1]]}><cylinderGeometry args={[1.64,1.5,0.72,12]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.55}/></mesh>
+      {/* Full-length illuminated terminal skylight strips & architectural night uplighting */}
+      <mesh position={[tx,4.86,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[17.2,2.7]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.82}/></mesh>
+      {[-19.2,19.2].map(wx=><mesh key={'ws'+wx} position={[tx+wx,3.2,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[14.2,1.35]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.75}/></mesh>)}
+      <mesh position={[tx,2.81,tz+airport.terminal.size[1]/2+1.62]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[11.8,1.55]}/><meshBasicMaterial color="#9ee3dc" transparent opacity={0.45}/></mesh>
       {parkedPlanes.map((p,i)=><group key={'nl'+i} position={[p.x,0.14,p.z]} rotation={[0,p.angle,0]} scale={planeScale}>
         <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
         <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
         <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.065,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
       </group>)}
       {runways.map((r,i)=><pointLight key={i} position={[r.at[0],3,r.at[1]]} color="#ffe09e" intensity={18} distance={26} decay={2}/>)}
-      <pointLight position={[tx,5,tz+5]} color="#ffd98a" intensity={30} distance={24} decay={2}/>
-      <pointLight position={[ax-20,4,az]} color="#cfe8f5" intensity={22} distance={20} decay={2}/>
-      <pointLight position={[ax+20,4,az]} color="#cfe8f5" intensity={22} distance={20} decay={2}/>
+      {/* 5 balanced warm lights illuminating the entire 56-unit terminal & drop-off forecourt */}
+      {[-22,-11,0,11,22].map(dx=><pointLight key={'tl'+dx} position={[tx+dx,5.5,tz+4.5]} color="#ffdf96" intensity={28} distance={22} decay={2}/>)}
+      <pointLight position={[ax-22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+      <pointLight position={[ax,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+      <pointLight position={[ax+22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
     </group>}
   </>;
 }
