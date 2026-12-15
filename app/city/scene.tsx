@@ -23,7 +23,6 @@ const defaultOffset = new Vector3(14,105,87);
 const overviewTarget = new Vector3(5.5,0,5.6);
 const initialPosition = defaultOffset.clone().add(overviewTarget);
 const minZoom=0.82, maxZoom=3.65;
-const minAzimuth=-0.24,maxAzimuth=0.69;
 const overviewSpan=(width:number,height:number)=>Math.max(107,Math.min(132,174*height/Math.max(1,width)));
 
 function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'command'|'motion'|'onView'>) {
@@ -66,9 +65,7 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
     if(command.kind==='reset'){
       destination.current={target:overviewTarget.clone(),offset:defaultOffset.clone(),zoom:1};
     }else if(command.kind==='rotate'){
-      const current=Math.atan2(offset.x,offset.z);
-      const next=current>maxAzimuth-0.14?minAzimuth+0.05:Math.min(maxAzimuth,current+0.34);
-      destination.current={target,offset:offset.applyAxisAngle(new Vector3(0,1,0),next-current),zoom:camera.zoom};
+      destination.current={target,offset:offset.applyAxisAngle(new Vector3(0,1,0),Math.PI/4),zoom:camera.zoom};
     }else{
       const zoom=Math.min(maxZoom,Math.max(boundary.current.minimumZoom,(destination.current?.zoom??camera.zoom)*(command.kind==='in'?1.25:0.8)));
       destination.current={target,offset,zoom};
@@ -129,26 +126,35 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
   },-0.5);
 
   return <OrbitControls ref={controls} makeDefault regress target={overviewTarget}
-    minZoom={minZoom} maxZoom={maxZoom} minPolarAngle={0.56} maxPolarAngle={0.9} minAzimuthAngle={minAzimuth} maxAzimuthAngle={maxAzimuth}
-    screenSpacePanning={false} enableDamping={motion} dampingFactor={0.13} rotateSpeed={0.64} zoomSpeed={0.85}
+    minZoom={minZoom} maxZoom={maxZoom} minPolarAngle={0.35} maxPolarAngle={1.05}
+    screenSpacePanning={false} enableDamping={motion} dampingFactor={0.13} rotateSpeed={0.75} zoomSpeed={0.85}
     onStart={()=>{destination.current=null;}} mouseButtons={{LEFT:MOUSE.PAN,MIDDLE:MOUSE.DOLLY,RIGHT:MOUSE.ROTATE}}
     touches={{ONE:TOUCH.ROTATE,TWO:TOUCH.DOLLY_PAN}} />;
 }
 
 function Lighting({night,motion}:{night:boolean;motion:boolean}) {
   useEffect(()=>{
-    const windows=['#edba72','#f7cf88','#cbb882'].map(color=>{
+    const warmWindows=['#edba72','#f7cf88','#cbb882','#e3c688','#f0cf82'].map(color=>{
       const pane=material(color);
       pane.emissive.set(color);
-      pane.emissiveIntensity=night?0.58:0.035;
+      pane.emissiveIntensity=night?1.25:0.035;
       return pane;
     });
-    return ()=>windows.forEach(pane=>{pane.emissiveIntensity=0;});
+    const glassWindows=['#57777b','#78a1a4','#75999a','#729197','#486e76','#397d8b','#76a0a3','#477883','#23485c','#1f4354'].map(color=>{
+      const pane=material(color);
+      pane.emissive.set('#89c2c9');
+      pane.emissiveIntensity=night?0.36:0.015;
+      return pane;
+    });
+    return ()=>{
+      warmWindows.forEach(pane=>{pane.emissiveIntensity=0;});
+      glassWindows.forEach(pane=>{pane.emissiveIntensity=0;});
+    };
   },[night]);
   useFrame(({clock})=>{
     const sign=material('#8de9d8');
     sign.emissive.set('#53decb');
-    sign.emissiveIntensity=night?(motion?0.79+Math.sin(clock.elapsedTime*1.45)*0.11:0.79):0.065;
+    sign.emissiveIntensity=night?(motion?1.1+Math.sin(clock.elapsedTime*1.45)*0.14:1.1):0.065;
   });
   return <>
     <color attach="background" args={[night?'#172e3b':'#729e99']}/>

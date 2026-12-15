@@ -1,3 +1,6 @@
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import type { Group } from 'three';
 import { Block, Gable, Round } from './architecture';
 import { backgroundBuildings, coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
 import { PlanSurface, strip } from './plan-surface';
@@ -211,6 +214,346 @@ function CityBuilding({variant,kind}:{variant:number;kind:'tower'|'mixed'|'urban
   </>;
 }
 
+function Hospital() {
+  const red='#c6524b', white='#e9e3d3';
+  return <>
+    <Block y={0.14} w={7.15} h={0.22} d={6.15} c={paving}/>
+    {/* Main clinical wing */}
+    <Block y={2.05} z={-0.45} w={6.55} h={3.7} d={4.15} c={white}/>
+    <Block y={3.96} z={-0.45} w={6.75} h={0.16} d={4.35} c="#d6cfbe"/>
+    <Block y={4.06} z={-0.45} w={6.25} h={0.08} d={3.85} c={slate}/>
+    {/* Stepped lower emergency wing + ambulance canopy */}
+    <Block x={-1.1} y={1.15} z={1.95} w={3.6} h={1.85} d={1.6} c={white}/>
+    <Block x={1.75} y={1.18} z={2.05} w={2.15} h={0.16} d={1.45} c={red}/>
+    {[-0.85,0.85].map(dx=><Round key={dx} x={1.75+dx} z={2.65} y={0.62} r={0.08} h={1.1} c={ivory} s={6}/>)}
+    {/* Parked ambulance */}
+    <group position={[1.75,0.28,2.15]}>
+      <Block y={0.22} w={0.72} h={0.42} d={1.15} c="#f2ede0"/>
+      <Block y={0.28} z={-0.05} w={0.75} h={0.09} d={0.72} c={red}/>
+      <Block y={0.46} z={0.25} w={0.24} h={0.08} d={0.16} c={red}/>
+    </group>
+    {/* Ribbon windows */}
+    {[0,1,2].map(row=><group key={row} position={[0,1.05+row*1.02,-0.45]}>
+      {[-2.2,-1.1,0,1.1,2.2].map(x=><Block key={x} x={x} z={2.09} w={0.78} h={0.54} d={0.07} c={glass} shadow={false}/>)}
+      {[-2.2,-1.1,0,1.1,2.2].map(x=><Block key={'b'+x} x={x} z={-2.09} w={0.78} h={0.54} d={0.07} c={glass} shadow={false}/>)}
+    </group>)}
+    {/* Rooftop Helipad + Red Cross */}
+    <Round x={1.55} z={-0.45} y={4.13} r={1.22} h={0.08} c="#6d787a" s={18}/>
+    <Round x={1.55} z={-0.45} y={4.17} r={1.04} h={0.04} c="#dfd6be" s={18}/>
+    <Round x={1.55} z={-0.45} y={4.185} r={0.92} h={0.04} c="#6d787a" s={18}/>
+    {/* H marking on helipad */}
+    <Block x={1.25} z={-0.45} y={4.21} w={0.13} h={0.03} d={0.76} c="#f0e7cf" shadow={false}/>
+    <Block x={1.85} z={-0.45} y={4.21} w={0.13} h={0.03} d={0.76} c="#f0e7cf" shadow={false}/>
+    <Block x={1.55} z={-0.45} y={4.21} w={0.62} h={0.03} d={0.13} c="#f0e7cf" shadow={false}/>
+    {/* Rooftop medical cross */}
+    <Block x={-1.65} z={-0.45} y={4.18} w={1.35} h={0.12} d={0.42} c={red}/>
+    <Block x={-1.65} z={-0.45} y={4.18} w={0.42} h={0.12} d={1.35} c={red}/>
+    {/* Front facade cross */}
+    <Block x={-1.1} z={2.77} y={1.35} w={0.68} h={0.22} d={0.08} c={red} shadow={false}/>
+    <Block x={-1.1} z={2.77} y={1.35} w={0.22} h={0.68} d={0.08} c={red} shadow={false}/>
+  </>;
+}
+
+function FireStation() {
+  const brick='#b3594a', trim='#e4dac3', door='#8f392e';
+  return <>
+    <Block y={0.14} w={6.15} h={0.22} d={5.6} c={paving}/>
+    {/* Main firehouse hall */}
+    <Block x={-0.55} y={1.45} z={-0.35} w={4.45} h={2.5} d={3.95} c={brick}/>
+    <Block x={-0.55} y={2.77} z={-0.35} w={4.68} h={0.2} d={4.18} c={trim}/>
+    <Block x={-0.55} y={2.88} z={-0.35} w={4.15} h={0.09} d={3.65} c={slate}/>
+    {/* Hose-drying bell tower */}
+    <Block x={2.1} y={2.35} z={-0.95} w={1.35} h={4.3} d={1.35} c={brick}/>
+    <Block x={2.1} y={4.55} z={-0.95} w={1.52} h={0.18} d={1.52} c={trim}/>
+    <Gable x={2.1} y={4.65} z={-0.95} w={1.42} d={1.42} h={0.65} c={slate} ends={brick}/>
+    {/* Two garage bay doors */}
+    {[-1.55,0.45].map(x=><group key={x} position={[x,0,1.65]}>
+      <Block y={0.92} w={1.55} h={1.55} d={0.12} c={trim}/>
+      <Block y={0.86} z={0.04} w={1.34} h={1.38} d={0.09} c={door}/>
+      <Block y={1.76} z={0.04} w={1.58} h={0.12} d={0.18} c={trim}/>
+    </group>)}
+    {/* Upper windows */}
+    {[-1.55,0.45].map(x=><Block key={'w'+x} x={x} y={2.25} z={1.65} w={0.95} h={0.48} d={0.08} c="#edba72" shadow={false}/>)}
+    {/* Parked fire engine out front */}
+    <group position={[-1.55,0.28,2.25]}>
+      <Block y={0.26} w={0.78} h={0.46} d={1.32} c="#cc463b"/>
+      <Block y={0.54} z={-0.12} w={0.42} h={0.12} d={1.08} c="#e4e0d2"/>
+      <Block y={0.54} z={0.45} w={0.34} h={0.09} d={0.14} c="#f0c05a"/>
+    </group>
+  </>;
+}
+
+function PoliceStation() {
+  const stone='#cfc8b5', navy='#354f6b', accent='#4f79a6';
+  return <>
+    <Block y={0.14} w={7.15} h={0.22} d={6.15} c={paving}/>
+    {/* Main precinct block */}
+    <Block y={1.75} z={-0.55} w={6.45} h={3.1} d={3.95} c={stone}/>
+    <Block y={3.38} z={-0.55} w={6.65} h={0.18} d={4.15} c={navy}/>
+    <Block y={3.49} z={-0.55} w={6.15} h={0.1} d={3.65} c={slate}/>
+    {/* Blue civic trim band */}
+    <Block y={2.98} z={1.45} w={6.48} h={0.26} d={0.09} c={accent} shadow={false}/>
+    {/* Entry portico */}
+    <Block y={1.35} z={1.65} w={2.45} h={0.22} d={0.95} c={navy}/>
+    {[-0.95,0.95].map(x=><Round key={x} x={x} z={2.0} y={0.74} r={0.11} h={1.15} c={ivory} s={7}/>)}
+    <Block y={0.78} z={1.46} w={1.25} h={1.12} d={0.12} c={navy}/>
+    {/* Windows */}
+    {[0,1].map(row=>[-2.25,-1.2,1.2,2.25].map(x=><Block key={row+':'+x} x={x} y={1.05+row*1.12} z={1.45} w={0.72} h={0.58} d={0.08} c={glass} shadow={false}/>))}
+    {/* Rooftop comms mast */}
+    <Block x={1.95} z={-0.95} y={3.8} w={1.2} h={0.58} d={1.1} c="#959b95"/>
+    <Round x={1.95} z={-0.95} y={4.85} r={0.045} h={1.6} c={slate} s={6}/>
+    <Round x={1.95} z={-0.95} y={5.2} r={0.34} h={0.06} c={accent} s={10}/>
+    {/* Two patrol cruisers */}
+    {[-1.95,2.05].map(x=><group key={x} position={[x,0.26,2.15]}>
+      <Block y={0.16} w={0.62} h={0.28} d={1.08} c="#f0ede3"/>
+      <Block y={0.32} z={-0.06} w={0.52} h={0.18} d={0.56} c={navy}/>
+      <Block y={0.44} z={-0.04} w={0.32} h={0.06} d={0.1} c={accent}/>
+    </group>)}
+  </>;
+}
+
+function WaterTower() {
+  const steel='#69777b', tank='#d9d3c2', cap='#788d91';
+  const legs:[number,number][]=[[-1.1,-1.1],[1.1,-1.1],[1.1,1.1],[-1.1,1.1]];
+  return <>
+    <Block y={0.08} w={4.35} h={0.14} d={4.35} c="#b8b39e"/>
+    {/* Perimeter low wall */}
+    <Block z={-2.08} y={0.28} w={4.25} h={0.32} d={0.12} c="#8c9288"/>
+    <Block z={2.08} y={0.28} w={4.25} h={0.32} d={0.12} c="#8c9288"/>
+    <Block x={-2.08} y={0.28} w={0.12} h={0.32} d={4.25} c="#8c9288"/>
+    <Block x={2.08} y={0.28} w={0.12} h={0.32} d={4.25} c="#8c9288"/>
+    {/* Four support stilts + central riser pipe */}
+    {legs.map(([lx,lz],i)=><Round key={i} x={lx*0.78} z={lz*0.78} y={2.15} r={0.11} h={4.1} c={steel} s={7}/>)}
+    <Round y={2.15} r={0.26} h={4.1} c="#7d8a8d" s={10}/>
+    {/* Horizontal bracing rings */}
+    {[1.4,2.85].map(y=><group key={y}>
+      <Block y={y} z={0.86} w={1.72} h={0.09} d={0.09} c={steel}/>
+      <Block y={y} z={-0.86} w={1.72} h={0.09} d={0.09} c={steel}/>
+      <Block y={y} x={0.86} w={0.09} h={0.09} d={1.72} c={steel}/>
+      <Block y={y} x={-0.86} w={0.09} h={0.09} d={1.72} c={steel}/>
+    </group>)}
+    {/* Catwalk & cylindrical tank */}
+    <Round y={4.15} r={1.62} h={0.12} c={steel} s={14}/>
+    <Round y={5.1} r={1.38} h={1.85} c={tank} s={16}/>
+    <Round y={5.1} r={1.41} h={0.14} c="#6d8c93" s={16}/>
+    <Round y={6.42} r={0.18} r2={1.48} h={0.82} c={cap} s={16}/>
+    <Round y={7.05} r={0.04} h={0.55} c={steel} s={6}/>
+  </>;
+}
+
+function SolarFarm() {
+  const panel='#2e516b', frame='#bfc6c4';
+  return <>
+    <Block y={0.08} w={7.1} h={0.14} d={5.5} c="#b8b5a3"/>
+    {/* Three rows of tilted solar arrays */}
+    {[-1.65,0,1.65].map((z,row)=><group key={row} position={[-0.65,0,z]}>
+      {[-1.95,0,1.95].map((x,col)=><group key={col} position={[x,0,0]}>
+        <Block y={0.34} w={0.16} h={0.56} d={0.16} c={slate}/>
+        <Block y={0.68} w={1.68} h={0.08} d={1.08} rx={0.34} c={frame}/>
+        <Block y={0.72} w={1.54} h={0.06} d={0.94} rx={0.34} c={panel}/>
+      </group>)}
+    </group>)}
+    {/* Inverter / transformer substation shed */}
+    <Block x={2.65} y={0.68} z={-0.8} w={1.35} h={1.15} d={2.65} c="#cfd0c4"/>
+    <Block x={2.65} y={1.3} z={-0.8} w={1.48} h={0.14} d={2.78} c={slate}/>
+    <Round x={2.65} z={1.35} y={0.58} r={0.38} h={0.95} c="#7d8f8b" s={10}/>
+    <Round x={2.65} z={1.35} y={1.12} r={0.12} h={0.28} c={ivory} s={8}/>
+  </>;
+}
+
+function SportsComplex() {
+  const turf='#68945c', line='#ede9da';
+  return <>
+    <Block y={0.1} w={7.2} h={0.16} d={6.25} c={paving}/>
+    {/* Green pitch */}
+    <Block x={-0.45} y={0.2} w={5.45} h={0.06} d={4.95} c={turf}/>
+    {/* White court markings */}
+    <Block x={-0.45} z={-2.25} y={0.24} w={5.0} h={0.02} d={0.09} c={line} shadow={false}/>
+    <Block x={-0.45} z={2.25} y={0.24} w={5.0} h={0.02} d={0.09} c={line} shadow={false}/>
+    <Block x={-2.95} y={0.24} w={0.09} h={0.02} d={4.55} c={line} shadow={false}/>
+    <Block x={2.05} y={0.24} w={0.09} h={0.02} d={4.55} c={line} shadow={false}/>
+    <Block x={-0.45} y={0.24} w={0.09} h={0.02} d={4.5} c={line} shadow={false}/>
+    <Round x={-0.45} y={0.24} r={0.68} h={0.02} c={line} s={16}/>
+    <Round x={-0.45} y={0.25} r={0.58} h={0.02} c={turf} s={16}/>
+    {/* Bleachers on the east side */}
+    {[0,1,2].map(step=><Block key={step} x={2.68+step*0.28} y={0.32+step*0.24} w={0.26} h={0.22+step*0.24} d={4.4} c={step===1?'#a36b57':ivory}/>)}
+    {/* Corner floodlight masts */}
+    {[[-3.2,-2.65],[-3.2,2.65],[2.3,-2.65],[2.3,2.65]].map(([fx,fz],i)=><group key={i} position={[fx,0,fz]}>
+      <Round y={1.45} r={0.06} h={2.75} c={slate} s={6}/>
+      <Block y={2.86} w={0.42} h={0.18} d={0.22} c="#f0e6c8"/>
+    </group>)}
+  </>;
+}
+
+function Skyscraper({variant}:{variant:number}) {
+  const floors=variant%2===0?10:12;
+  const h=floors*0.74;
+  const glassTone=variant%2===0?'#55828c':'#4a7380';
+  const trim=variant%2===0?'#ddd4bc':'#c7c3b4';
+  return <>
+    <Block y={0.1} w={5.65} h={0.18} d={5.95} c={paving}/>
+    {/* Stone podium */}
+    <Block y={0.85} w={5.35} h={1.45} d={5.45} c={trim}/>
+    {[-1.5,0,1.5].map(x=><Block key={x} x={x} y={0.72} z={2.75} w={1.05} h={0.95} d={0.12} c={glass}/>)}
+    {/* Main tower shaft */}
+    <Block y={1.55+h/2} w={4.35} h={h} d={4.45} c={glassTone}/>
+    {/* Floor spandrel bands + lit office window accents */}
+    {Array.from({length:floors},(_,r)=><group key={r} position={[0,1.92+r*0.74,0]}>
+      <Block w={4.48} h={0.12} d={4.58} c={trim} shadow={r%3===0}/>
+      {[-1.3,0,1.3].map((x,i)=><group key={i}>
+        <Block x={x} y={0.34} z={2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant)%3===0?'#e3c688':glass} shadow={false}/>
+        <Block x={x} y={0.34} z={-2.24} w={0.86} h={0.42} d={0.06} c={(r+i+variant+1)%3===0?'#e3c688':glass} shadow={false}/>
+      </group>)}
+    </group>)}
+    {/* Corner vertical fins */}
+    {[-2.18,2.18].flatMap(x=>[-2.22,2.22].map(z=><Block key={x+':'+z} x={x} z={z} y={1.55+h/2} w={0.22} h={h+0.15} d={0.22} c={trim}/>))}
+    {/* Stepped crown + spire */}
+    <Block y={1.55+h+0.55} w={3.15} h={1.1} d={3.25} c={glassTone}/>
+    <Block y={1.55+h+1.16} w={3.3} h={0.14} d={3.4} c={trim}/>
+    <Block y={1.55+h+1.52} w={1.85} h={0.62} d={1.95} c={trim}/>
+    <Round y={1.55+h+2.65} r={0.055} r2={0.12} h={1.75} c={slate} s={8}/>
+  </>;
+}
+
+function Factory() {
+  const brick='#9e6b58', steel='#697577', roof='#79827e';
+  return <>
+    <Block y={0.1} w={6.75} h={0.16} d={5.45} c="#aba99a"/>
+    {/* Main industrial hall with 3 sawtooth roof bays */}
+    <Block x={-0.65} y={1.25} z={-0.25} w={4.8} h={2.15} d={4.15} c={brick}/>
+    {[-1.5,0,1.5].map((dx,i)=><group key={i} position={[-0.65+dx,2.55,-0.25]} rotation={[0,0,-0.32]}>
+      <Block w={1.62} h={0.16} d={4.25} c={roof}/>
+      <Block x={0.65} y={-0.16} w={0.12} h={0.34} d={4.1} c={glass} shadow={false}/>
+    </group>)}
+    {/* Loading bay doors + shipping crates */}
+    {[-1.85,-0.25].map(x=><Block key={x} x={x} y={0.78} z={1.85} w={1.22} h={1.18} d={0.1} c="#4e585a"/>)}
+    <Block x={1.85} y={0.55} z={1.45} w={1.2} h={0.78} d={0.75} c="#b88454"/>
+    <Block x={1.95} y={0.48} z={0.35} w={1.05} h={0.64} d={0.72} c="#5b7c86"/>
+    {/* Twin industrial smokestacks with red-and-white safety bands */}
+    {[-0.95,-2.05].map((z,i)=><group key={i} position={[2.25,0,z]}>
+      <Round y={0.35} r={0.55} h={0.55} c={steel} s={10}/>
+      <Round y={2.85} r={0.28} r2={0.44} h={4.65} c="#8c8a7d" s={12}/>
+      <Round y={4.35} r={0.31} h={0.36} c="#c45147" s={12}/>
+      <Round y={4.72} r={0.30} h={0.34} c="#ebe5d5" s={12}/>
+      <Round y={5.05} r={0.32} h={0.14} c={slate} s={12}/>
+    </group>)}
+  </>;
+}
+
+function PowerPlant() {
+  const concrete='#bdb9a8', turbine='#6f7e82', hazard='#d4a048';
+  return <>
+    <Block y={0.1} w={7.15} h={0.16} d={6.15} c="#a8a799"/>
+    {/* Main turbine generator hall */}
+    <Block x={-1.1} y={1.35} z={0.65} w={4.35} h={2.35} d={3.35} c={concrete}/>
+    <Block x={-1.1} y={2.6} z={0.65} w={4.55} h={0.18} d={3.55} c={turbine}/>
+    <Block x={-1.1} y={2.15} z={2.35} w={4.38} h={0.18} d={0.08} c={hazard} shadow={false}/>
+    {[-2.35,-1.1,0.15].map(x=><Block key={x} x={x} y={1.35} z={2.35} w={0.78} h={0.78} d={0.08} c={glass} shadow={false}/>)}
+    {/* Cooling tower (stepped hyperboloid silhouette) */}
+    <group position={[2.05,0,-1.05]}>
+      <Round y={1.05} r={1.05} r2={1.38} h={1.95} c={concrete} s={16}/>
+      <Round y={2.75} r={0.86} r2={1.05} h={1.55} c={concrete} s={16}/>
+      <Round y={3.95} r={0.96} r2={0.86} h={0.95} c={concrete} s={16}/>
+      <Round y={4.42} r={0.97} h={0.12} c={slate} s={16}/>
+      <Round y={4.44} r={0.82} h={0.1} c="#444e52" s={16}/>
+    </group>
+    {/* Outdoor high-voltage transformer substation + transmission pylon */}
+    {[-2.25,-1.05].map(x=><group key={x} position={[x,0,-1.85]}>
+      <Block y={0.65} w={0.88} h={1.05} d={0.95} c={turbine}/>
+      {[-0.25,0.25].map(dx=><Round key={dx} x={dx} y={1.35} r={0.09} h={0.42} c="#ded9c8" s={7}/>)}
+    </group>)}
+    <group position={[2.15,0,1.65]}>
+      <Round y={1.75} r={0.12} r2={0.28} h={3.3} c={slate} s={6}/>
+      <Block y={2.55} w={1.65} h={0.1} d={0.1} c={slate}/>
+      <Block y={3.15} w={1.15} h={0.1} d={0.1} c={slate}/>
+    </group>
+  </>;
+}
+
+function WindTurbine() {
+  const tower='#e9e5d8', hub='#d7d2c4';
+  return <>
+    <Block y={0.08} w={4.25} h={0.14} d={4.25} c="#95a578"/>
+    <Round y={0.18} r={1.05} h={0.16} c="#b8b4a4" s={12}/>
+    {/* Control cabinet */}
+    <Block x={1.25} z={1.05} y={0.46} w={0.75} h={0.68} d={0.65} c="#cfd0c6"/>
+    {/* Tall tapered white mast & nacelle (animated blades mounted by WindTurbineRotors) */}
+    <Round y={3.45} r={0.14} r2={0.34} h={6.4} c={tower} s={10}/>
+    <Block y={6.72} z={0.18} w={0.42} h={0.42} d={1.05} c={hub}/>
+  </>;
+}
+
+const windTurbineSites=[...support,...backgroundBuildings].filter(b=>b.kind==='windturbine');
+export function WindTurbineRotors({motion}:{motion:boolean}) {
+  const rotors=useRef<(Group|null)[]>([]);
+  useFrame(({clock})=>{
+    if(!motion)return;
+    const t=clock.elapsedTime;
+    rotors.current.forEach((rotor,i)=>{
+      if(rotor)rotor.rotation.z=-(t*(1.35+(i%3)*0.18)+i*1.1);
+    });
+  });
+  return <>
+    {windTurbineSites.map(({at,angle=0},i)=><group key={at.join(',')} position={[at[0],0.06,at[1]]} rotation={[0,angle,0]}>
+      <group ref={el=>{rotors.current[i]=el;}} position={[0,6.72,0.74]}>
+        <Round rx={Math.PI/2} r={0.2} h={0.26} c="#e9e5d8" s={10}/>
+        {[0,1,2].map(b=><group key={b} rotation={[0,0,b*Math.PI*2/3+0.35]}>
+          <Block y={1.38} w={0.18} h={2.55} d={0.06} c="#f3f0e6"/>
+          <Block y={2.55} w={0.13} h={0.32} d={0.065} c="#c6524b"/>
+        </group>)}
+      </group>
+    </group>)}
+  </>;
+}
+
+function WaterPlant() {
+  const basinWall='#cfc9b8', waterBlue='#4f99a8', house='#b8b09c', accent='#467d96';
+  return <>
+    <Block y={0.1} w={7.15} h={0.16} d={6.15} c="#b5b2a0"/>
+    {/* Two circular water clarifier / treatment basins */}
+    {[-1.75,1.65].map((x,i)=><group key={i} position={[x,0,-0.85]}>
+      <Round y={0.55} r={1.58} h={0.85} c={basinWall} s={20}/>
+      <Round y={0.92} r={1.38} h={0.16} c={waterBlue} s={20}/>
+      <Round y={1.02} r={0.26} h={0.22} c={basinWall} s={10}/>
+      <Block y={1.08} w={2.85} h={0.09} d={0.22} ry={i===0?0.45:-0.65} c={slate}/>
+    </group>)}
+    {/* Pumping station building + blue intake pipes */}
+    <Block x={-0.75} y={1.05} z={1.82} w={4.65} h={1.75} d={1.85} c={house}/>
+    <Block x={-0.75} y={1.98} z={1.82} w={4.82} h={0.16} d={2.02} c={accent}/>
+    <Block x={-0.75} y={2.08} z={1.82} w={4.35} h={0.08} d={1.55} c={slate}/>
+    {[-2.1,-0.75,0.6].map(x=><Block key={x} x={x} y={1.05} z={2.76} w={0.82} h={0.62} d={0.08} c={glass} shadow={false}/>)}
+    {/* Pressurized blue water storage tank */}
+    <Round x={2.45} z={1.82} y={0.82} r={0.62} h={1.35} c={accent} s={14}/>
+    <Round x={2.45} z={1.82} y={1.54} r={0.54} h={0.14} c={ivory} s={14}/>
+  </>;
+}
+
+function Highrise({variant}:{variant:number}) {
+  const floors=6+(variant%3);
+  const h=floors*0.76;
+  const isGlass=variant%2===0;
+  const body=isGlass?['#567f89','#4d727e','#61858d'][variant%3]:['#c6b79f','#b9a690','#aeb3a5'][variant%3];
+  const trim=isGlass?ivory:'#d9d0ba';
+  return <>
+    <Block y={0.09} w={4.6} h={0.16} d={4.52} c={paving}/>
+    {/* Ground floor retail podium */}
+    <Block y={0.76} w={4.32} h={1.25} d={4.2} c={trim}/>
+    {[-1.25,0,1.25].map(x=><Block key={x} x={x} y={0.68} z={2.12} w={0.92} h={0.84} d={0.1} c={glass} shadow={false}/>)}
+    {/* Tower shaft */}
+    <Block y={1.38+h/2} w={3.85} h={h} d={3.72} c={body}/>
+    {Array.from({length:floors},(_,r)=><group key={r} position={[0,1.72+r*0.76,0]}>
+      <Block y={-0.3} w={3.96} h={0.11} d={3.84} c={trim} shadow={r%2===0}/>
+      {[-1.15,0,1.15].map(x=><Block key={x} x={x} z={1.88} w={0.78} h={0.44} d={0.07} c={(x+r+variant)%4===0?'#e3c688':glass} shadow={false}/>)}
+      {[-1.15,0,1.15].map(x=><Block key={'b'+x} x={x} z={-1.88} w={0.78} h={0.44} d={0.07} c={glass} shadow={false}/>)}
+    </group>)}
+    {/* Rooftop terrace + mechanical penthouse */}
+    <Block y={1.42+h} w={4.02} h={0.14} d={3.9} c={trim}/>
+    <Block x={-0.45} z={-0.4} y={1.42+h+0.42} w={2.15} h={0.72} d={1.95} c={trim}/>
+    <Block x={0.75} z={0.75} y={1.42+h+0.12} w={1.35} h={0.09} d={1.15} c={garden}/>
+    {variant%2===1&&<Round x={-0.65} z={-0.5} y={1.42+h+1.35} r={0.04} h={1.25} c={slate} s={6}/>}
+  </>;
+}
+
 const parcelTone={residential:'#94a378',academic:'#a0a77c',commercial:'#bdaf96',technology:'#aeb19b',civic:'#bbad93',park:'#7f9968'};
 export function NeighborhoodSurfaces() {
   return parcels.map(({name,type,outline})=><PlanSurface key={name} polygons={name==='Lakeside Commons'?[[outline,lakeOutline]]:[[outline]]} color={parcelTone[type]} y={0.021}/>);
@@ -223,6 +566,10 @@ export function SurroundingBlocks() {
       return <group key={at.join(',')} position={[at[0],0.06,at[1]]} rotation={[0,angle,0]}>
         {kind==='cottage'?<Cottage variant={variant}/>:kind==='townhouse'?<RowHome variant={variant}/>:kind==='cafe'?<Cafe variant={variant}/>:
           kind==='mews'?<MewsHome variant={variant}/>:kind==='storefront'?<Storefront variant={variant}/>:
+          kind==='hospital'?<Hospital/>:kind==='firestation'?<FireStation/>:kind==='police'?<PoliceStation/>:
+          kind==='watertower'?<WaterTower/>:kind==='solar'?<SolarFarm/>:kind==='sports'?<SportsComplex/>:
+          kind==='skyscraper'?<Skyscraper variant={variant}/>:kind==='highrise'?<Highrise variant={variant}/>:
+          kind==='factory'?<Factory/>:kind==='powerplant'?<PowerPlant/>:kind==='windturbine'?<WindTurbine/>:kind==='waterplant'?<WaterPlant/>:
           kind==='tower'||kind==='mixed'||kind==='urban'?<CityBuilding kind={kind} variant={variant}/>:
           <Midrise variant={variant} kind={kind==='retail'?'shops':kind}/>}
         {kind==='cottage'&&<Block x={w*0.26} y={-0.006} z={d*0.29} w={0.73} h={0.03} d={d*0.45} c={paving} shadow={false}/>}

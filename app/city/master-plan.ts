@@ -61,32 +61,36 @@ export function sampleRoad(road:Road,count=road.via?25:1):Point[] {
 }
 
 export const landmarks = {
-  house:{at:[-54.4,-1.4],size:[8,7.25],angle:0,access:[-54.4,5.34]},
+  house:{at:[-52.0,-18.3],size:[8,7.25],angle:0,access:[-52.0,-12.55]},
   university:{at:[-16.6,-18.8],size:[10.4,7.9],angle:0,access:[-16.6,-12.55]},
   lab:{at:[53.1,-3.91],size:[10.4,8.7],angle:0,access:[53.1,3.74]},
   office:{at:[7.15,-4.35],size:[7.1,8.05],angle:0,access:[7.15,2.14]},
-  workshop:{at:[53.4,24.65],size:[8.8,7.5],angle:0,access:[53.4,30.69]},
+  workshop:{at:[53.5,-18.7],size:[8.8,7.5],angle:0,access:[53.5,-12.55]},
   library:{at:[-29.8,-0.44],size:[8.15,7.7],angle:0,access:[-29.8,5.34]},
   hall:{at:[-9.25,24.05],size:[9.4,7.6],angle:0,access:[-9.25,30.7]},
   innovation:{at:[52.4,11.05],size:[10.4,8.65],angle:0,access:[52.4,17.43]},
   museum:{at:[-32.5,24.0],size:[10,8.12],angle:0,access:[-32.5,30.71]},
-  post:{at:[29.05,25.05],size:[8.2,7.3],angle:0,access:[29.05,30.71]},
+  post:{at:[21.5,-18.7],size:[8.2,7.3],angle:0,access:[21.5,-12.55]},
   park:{at:[-9.5,2.38],size:[10,19],angle:0},
   kiosk:{at:[-5.9,36.91],size:[7.8,5.8],angle:0},
   construction:{at:[56.5,36.55],size:[7,4.75],angle:0},
 } satisfies Record<string,Site>;
 
-export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban';
+export type SupportKind='cottage'|'townhouse'|'apartments'|'retail'|'office'|'civic'|'utility'|'hotel'|'cafe'|'tower'|'mixed'|'mews'|'storefront'|'urban'|'hospital'|'firestation'|'police'|'watertower'|'solar'|'sports'|'skyscraper'|'factory'|'powerplant'|'windturbine'|'waterplant'|'highrise';
 type Support = { at:Point; kind:SupportKind; angle?:number; variant?:number };
 export const supportSizes:Record<SupportKind,Point> = {
   cottage:[4.05,4.35],townhouse:[2.75,4.9],apartments:[7.45,6.5],retail:[7.05,5.75],
   office:[7.5,6.7],civic:[7.6,6.8],utility:[6.9,6.55],hotel:[7.65,6.75],cafe:[5.7,4.1],
   tower:[5.85,6.25],mixed:[6.45,5.95],mews:[2.6,3.38],storefront:[3.75,3.45],urban:[4.72,4.65],
+  hospital:[7.45,6.5],firestation:[6.45,5.95],police:[7.45,6.5],watertower:[4.6,4.6],
+  solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
+  factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
+  highrise:[4.72,4.65],
 };
 
 export const support:Support[] = [
   {at:[-61.1,-3],kind:'cottage'},
-  {at:[-59.5,22],kind:'apartments',variant:2},
+  {at:[-59.5,22],kind:'sports',variant:0},
   {at:[-50.55,21.8],kind:'apartments',variant:4},
   {at:[-39.25,-5.7],kind:'townhouse',variant:3},
   {at:[-36.1,-5.8],kind:'townhouse',variant:2},
@@ -94,29 +98,30 @@ export const support:Support[] = [
   {at:[-24.3,23.1],kind:'cafe',variant:1},
   {at:[-39.1,20.7],kind:'townhouse',variant:4},
   {at:[-8,-19],kind:'mixed',variant:2},
-  {at:[4.4,-18.7],kind:'apartments',variant:1},
+  {at:[4.4,-18.7],kind:'hospital',variant:0},
   {at:[13.3,-18.65],kind:'apartments',variant:3},
-  {at:[22.5,-18.5],kind:'apartments',variant:4},
-  {at:[32,-19],kind:'mixed',variant:1},
+  {at:[29.05,24.8],kind:'police',variant:0},
+  {at:[32,-19],kind:'firestation',variant:0},
   {at:[44.75,-18.65],kind:'apartments'},
-  {at:[54.2,-18.55],kind:'apartments',variant:3},
+  {at:[53.4,24.65],kind:'solar',variant:0},
   {at:[63.65,-18.3],kind:'mixed',variant:2},
-  {at:[14.32,-4.75],kind:'tower',variant:1},
-  {at:[25.99,-4.75],kind:'tower',variant:2},
-  {at:[32.12,-4.75],kind:'tower',variant:4},
-  {at:[4,8.72],kind:'mixed',variant:4},
+  {at:[14.32,-4.75],kind:'skyscraper',variant:1},
+  {at:[25.99,-4.75],kind:'skyscraper',variant:2},
+  {at:[32.12,-4.75],kind:'skyscraper',variant:4},
+  {at:[4,8.72],kind:'tower',variant:4},
   {at:[12.2,8.55],kind:'hotel',variant:3},
-  {at:[44.05,-4.75],kind:'mixed',variant:2},
-  {at:[61.18,11.9],kind:'cottage',variant:1},
-  {at:[44.37,25.05],kind:'retail',variant:3},
-  {at:[61.35,24.5],kind:'cottage',variant:4},
+  {at:[44.05,-4.75],kind:'tower',variant:2},
+  {at:[61.18,11.9],kind:'highrise',variant:1},
+  {at:[44.37,25.05],kind:'factory',variant:0},
+  {at:[61.0,24.5],kind:'urban',variant:4},
   {at:[-36,36.2],kind:'cafe',variant:2},
   {at:[-50.9,36.4],kind:'cafe',variant:4},
   {at:[-59.2,36.25],kind:'cafe',variant:1},
   {at:[11.25,36.3],kind:'cafe',variant:2},
   {at:[-24,36.35],kind:'cafe',variant:3},
-  {at:[-53.6,-18.2],kind:'cottage',variant:3},
-  {at:[-48.1,-18.98],kind:'cottage',variant:4},
+  {at:[-56.2,-2.2],kind:'cottage',variant:3},
+  {at:[-51.6,-2.2],kind:'cottage',variant:4},
+  {at:[-54.4,1.9],kind:'mews',variant:1},
   {at:[-60.3,-18.1],kind:'cafe',variant:2},
   {at:[-38.75,-17.9],kind:'cafe',variant:1},
   {at:[-32.3,-17.1],kind:'cafe',variant:4},
@@ -138,10 +143,10 @@ export const support:Support[] = [
   {at:[-30,10.04],kind:'storefront',variant:2},
   {at:[-24.52,10.03],kind:'storefront',variant:3},
   {at:[-20.96,10.03],kind:'mews',variant:2},
-  {at:[25.2,8.71],kind:'urban',variant:1},
-  {at:[30.45,9.03],kind:'urban',variant:2},
-  {at:[43.2,10.8],kind:'urban',variant:4},
-  {at:[60.8,-3.8],kind:'urban',variant:1},
+  {at:[25.2,8.71],kind:'highrise',variant:1},
+  {at:[30.45,9.03],kind:'highrise',variant:2},
+  {at:[43.2,10.8],kind:'highrise',variant:4},
+  {at:[60.8,-3.8],kind:'highrise',variant:1},
   // West edge (inside city boundary, west of west road)
   {at:[-70.75,-46],kind:'cottage',variant:1,angle:Math.PI/2},
   {at:[-70.75,-39],kind:'mews',variant:2,angle:Math.PI/2},
@@ -212,11 +217,11 @@ export const lakeOutline:Point[]=lake.shore.flatMap((p,i,shoreline)=>{
 export const airport = {
   grounds:{west:-21.2,east:66.5,north:-52.3,south:-29.1},
   runway:{at:[23,-47] as Point,size:[81,5.55] as Point},
-  taxiway:[[[-13.3,-47],[-13.3,-40]],[[-13.3,-40],[60,-40]],[[60,-40],[60,-47]],[[43,-40],[43,-37]]] as [Point,Point][],
-  taxiLoop:[[-13.3,-40],[60,-40],[60,-47],[-13.3,-47]] as Point[],
-  apron:{at:[43,-37.4] as Point,size:[37,5.1] as Point},
-  terminal:{at:[5.5,-35.35],size:[26,6.8],angle:0,access:[5.5,-26.81]} satisfies Site,
-  tower:{at:[22.2,-35.85],size:[3.45,3.6],angle:0} satisfies Site,
+  taxiway:[[[-13.3,-47],[-13.3,-41.6]],[[-13.3,-41.6],[60,-41.6]],[[60,-41.6],[60,-47]],[[43,-41.6],[43,-37]]] as [Point,Point][],
+  taxiLoop:[[-13.3,-41.6],[60,-41.6],[60,-47],[-13.3,-47]] as Point[],
+  apron:{at:[43,-36.4] as Point,size:[37,4.8] as Point},
+  terminal:{at:[5.5,-33.95],size:[26,6.8],angle:0,access:[5.5,-26.81]} satisfies Site,
+  tower:{at:[22.2,-34.2],size:[3.45,3.6],angle:0} satisfies Site,
   hangars:[{at:[58.05,-34.7],size:[8.1,5.6],angle:0}] satisfies Site[],
   parking:{at:[-13.5,-31.2] as Point,size:[10.7,3.35] as Point},
   parkedPlane:[46,-37.65] as Point,
@@ -286,7 +291,7 @@ export const groves:{at:Point;span:Point;count:number}[] = [
   {at:[-31.8,19],span:[8.2,0.5],count:5},{at:[-14.1,28.35],span:[2.15,0.5],count:3},
   {at:[-43,36.6],span:[5.35,0.5],count:4},{at:[-19.3,37.85],span:[6.1,0.55],count:4},
   {at:[19.6,36.8],span:[6.7,0.85],count:5},{at:[9,-51.0],span:[43,0.85],count:12},
-  {at:[35.05,-31.18],span:[13.4,0.55],count:6},
+  {at:[35.05,-29.75],span:[13.4,0.45],count:6},
 ];
 
 
@@ -340,18 +345,22 @@ export const backgroundRoads:{points:[Point,Point];kind:RoadClass}[] = [
   ...[-56,12,48].map((x):{points:[Point,Point];kind:RoadClass}=>({points:[[x,-84],[x,-66]],kind:'local'})),
 ];
 
-const residentialBackdrop:SupportKind[]=['cottage','mews','cottage','apartments','townhouse','storefront'];
-const residentialCompact:SupportKind[]=['cottage','mews','townhouse','storefront','urban','cafe'];
-const commercialBackdrop:SupportKind[]=['urban','retail','mixed','cafe','office','apartments'];
-const commercialCompact:SupportKind[]=['cottage','storefront','cafe','mews','cottage','storefront'];
+const residentialBackdrop:SupportKind[]=['apartments','mixed','urban','apartments','highrise','hotel'];
+const residentialCompact:SupportKind[]=['urban','highrise','apartments','urban','cottage','storefront'];
+const commercialBackdrop:SupportKind[]=['skyscraper','office','hotel','tower','apartments','mixed'];
+const commercialCompact:SupportKind[]=['highrise','urban','storefront','highrise','urban','cafe'];
+const eastSouthCompact:SupportKind[]=['storefront','cottage','cafe','mews','storefront','cottage'];
+const northUrban:SupportKind[]=['highrise','urban','apartments','mixed','highrise','office'];
 const westRows=[-51.2,-41.5,-34.2,-26.5,-19.0,-5.2,0.8,9.96,21.2,26.4,36.5];
-const eastRows=[-51.2,-42.5,-34.5,-18.75,-5.4,-0.4,8.85,13.75,22.35,26.75,36.5];
+const eastRows=[-51.2,-42.5,-34.5,-18.75,-5.4,-0.4,8.85,13.68,22.35,26.75,36.5];
 export const backgroundBuildings:Support[] = [
   // West side columns (-77.3, -89.5, -95.5, -107.75)
   ...[-77.3,-107.75].flatMap((x,column)=>
     westRows.map((z,row):Support=>({
       at:[column===0?x+(row%2===0?0.35:-0.45):x,z],
-      kind:z>33?'cafe':Math.abs(z-9.96)<0.5?'mews':(row<5?residentialBackdrop:residentialCompact)[(column*3+row)%6],
+      kind:column===0&&row===1?'waterplant':column===0&&row===2?'watertower':column===0&&row===4?'sports':
+        column===1&&row===0?'windturbine':
+        z>33?'cafe':Math.abs(z-9.96)<0.5?'mews':(row<5?residentialBackdrop:commercialCompact)[(column*3+row)%6],
       variant:(column*2+row)%5,
       angle:column%2===0?0:Math.PI,
     })),
@@ -359,7 +368,7 @@ export const backgroundBuildings:Support[] = [
   ...[-89.5,-95.5].flatMap((x,column)=>
     westRows.map((z,row):Support=>({
       at:[x,z],
-      kind:z>33?'mews':Math.abs(z-9.96)<0.5?'mews':residentialCompact[(column*2+row+1)%6],
+      kind:z>33?'mews':Math.abs(z-9.96)<0.5?'mews':(row<5?commercialCompact:eastSouthCompact)[(column*2+row+1)%6],
       variant:(column*3+row)%5,
       angle:Math.abs(z-9.96)<0.5?0:column%2===0?Math.PI/2:-Math.PI/2,
     })),
@@ -368,14 +377,17 @@ export const backgroundBuildings:Support[] = [
   ...[77.3,107.75].flatMap((x,column)=>
     eastRows.map((z,row):Support=>({
       at:[column===0?x+(row%2===0?-0.35:0.45):x,z],
-      kind:z>33?'cafe':row<4?commercialBackdrop[(column*2+row)%6]:commercialCompact[(column*3+row)%6],
+      kind:column===0&&row===0?'powerplant':column===0&&row===1?'solar':column===0&&row===2?'watertower':
+        column===0&&row===3?'factory':column===0&&z>33?'windturbine':
+        column===1&&row===1?'powerplant':column===1&&(row===2||row===3)?'factory':
+        z>33?'cafe':row<4?commercialBackdrop[(column*2+row)%6]:row>=8?eastSouthCompact[(column*3+row)%6]:commercialCompact[(column*3+row)%6],
       variant:(column*2+row+1)%5,
       angle:column%2===0?Math.PI:0,
     })),
   ),
   ...[89.5,95.5].flatMap((x,column)=>
     eastRows.map((z,row):Support=>{
-      const kind=z>33?'storefront':commercialCompact[(column*2+row+2)%6];
+      const kind=z>33?'storefront':row>=8?eastSouthCompact[(column*2+row+2)%6]:commercialCompact[(column*2+row+2)%6];
       return {
         at:[x,z],
         kind,
@@ -384,11 +396,12 @@ export const backgroundBuildings:Support[] = [
       };
     }),
   ),
-  // North edge rows (dense fill across all northern blocks)
+  // North edge rows (dense urban fill across all northern blocks)
   ...[-107.75,-77.5,-70,-62.5,-49.5,-40.8,-32.2,-18.5,-10.5,-2.5,5.5,18,26,34,42,54,62,70,77.6,107.75].flatMap((x,column)=>
     [-58.9,-72.2,-78.2,-91].map((z,row):Support=>({
       at:[x,z+(row===0||row===3?(column%2===0?0.3:-0.3):0)],
-      kind:(x<-24?residentialCompact:commercialCompact)[(column+2*row)%6],
+      kind:row===0&&x===-40.8?'sports':row===0&&x===54?'watertower':row===0&&x===62?'waterplant':
+        (row===0||row===3?(x>-24?commercialBackdrop:northUrban):commercialCompact)[(column+2*row)%6],
       variant:(2*column+row)%5,
       angle:row%2===0?0:Math.PI,
     })),
@@ -396,7 +409,7 @@ export const backgroundBuildings:Support[] = [
   ...[-95.5,-89.5,89.5,95.5].flatMap((x,column)=>
     [-58.9,-72.2,-78.2,-91].map((z,row):Support=>({
       at:[x,z],
-      kind:(x<0?residentialCompact:commercialCompact)[(column+row+1)%6],
+      kind:row===0&&x>0?'windturbine':commercialCompact[(column+row+1)%6],
       variant:(column*3+row)%5,
       angle:0,
     })),

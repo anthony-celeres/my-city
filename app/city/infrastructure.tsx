@@ -1,7 +1,7 @@
 import clipping, { type Polygon } from 'polygon-clipping';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CanvasTexture, Group, MathUtils, SRGBColorSpace } from 'three';
+import { AdditiveBlending, CanvasTexture, Group, MathUtils, SRGBColorSpace } from 'three';
 import { Block, Gable, Round } from './architecture';
 import { airport, coast, lake, lakeOutline, limits, streetFurniture, publicSpaces, type Point } from './master-plan';
 import { distance, PlanSurface, rectangle, strip } from './plan-surface';
@@ -36,6 +36,33 @@ export function FlatTerrain() {
     <Block x={(limits.geometry.west+limits.geometry.east)/2} z={(coast.z-4+limits.geometry.south)/2} y={-0.73}
       w={limits.geometry.east-limits.geometry.west} d={limits.geometry.south-coast.z+4} h={0.22} c="#4b858f" shadow={false}/>
     <PlanSurface polygons={seawall} color="#a4a18e" y={-0.593} depth={0.693}/>
+    <StaticGeometry>
+      {/* Golden sandy beach terrace along the western/central waterfront */}
+      <Block x={-26} z={41.45} y={-0.58} w={88} d={3.4} h={0.14} c="#dfd0a7" shadow={false}/>
+      <Block x={-26} z={43.25} y={-0.615} w={86} d={1.4} h={0.08} c="#c7bc95" shadow={false}/>
+      {/* Beach umbrellas & coastal boulders */}
+      {[-62,-54,-45,-25,-16,-6,4,14].map((x,i)=><group key={x} position={[x,-0.48,41.6+(i%2)*0.45]}>
+        <Round y={0.55} r={0.035} h={1.05} c="#7a6852" s={6}/>
+        <Round y={1.08} r={0.1} r2={0.85} h={0.28} c={['#c65a4e','#4a8594','#d8a94e','#679678'][i%4]} s={8}/>
+        <Block x={0.72} y={0.1} w={0.45} h={0.09} d={0.95} c="#efe6cf"/>
+      </group>)}
+      {/* Wooden scenic waterfront pier */}
+      <Boardwalk x={-34} z={44.6} w={2.35} d={8.2} y={-0.24}/>
+      <Round x={-34} z={48.6} y={-0.05} r={1.85} h={0.18} c="#9e8061" s={10}/>
+      <Round x={-34} z={48.6} y={0.95} r={0.14} r2={1.65} h={0.72} c="#557985" s={8}/>
+      {[-0.95,0.95].flatMap(px=>[-0.95,0.95].map(pz=><Round key={px+':'+pz} x={-34+px} z={48.6+pz} y={0.35} r={0.07} h={1.1} c="#d9cfb8" s={6}/>))}
+      {/* Rolling terraced green hills along outer horizon edges */}
+      {[[-114,-96,9.5,2.8],[-102,-99,11,3.4],[-82,-100,12,3.1],[-46,-100,14,3.8],[0,-101,15,3.5],[42,-100,13,3.6],[86,-100,12,3.2],[113,-96,10,3.0],
+        [-115,-65,8,2.4],[-115,-22,7.5,2.2],[-115,18,8,2.5],[115,-65,8.5,2.6],[115,-20,7.5,2.3],[115,16,8,2.4]].map(([hx,hz,r,h],i)=><group key={i} position={[hx,0,hz]}>
+        <Round y={h*0.32} r={r*0.62} r2={r} h={h*0.65} c={i%2===0?'#7c9164':'#84996a'} s={10}/>
+        <Round x={r*0.18} z={-r*0.12} y={h*0.72} r={r*0.28} r2={r*0.58} h={h*0.48} c="#6d8458" s={9}/>
+      </group>)}
+      {/* Rocky lakeside outcrops */}
+      {[[-61.5,-44.5,1.2],[-56.5,-50.2,1.5],[-36.5,-48.8,1.3],[-32.5,-42.5,1.1]].map(([rx,rz,s],i)=><group key={'r'+i} position={[rx,0,rz]}>
+        <Round y={0.32*s} r={0.45*s} r2={0.92*s} h={0.68*s} c="#8e9185" s={7}/>
+        <Round x={0.55*s} z={0.3*s} y={0.22*s} r={0.3*s} r2={0.62*s} h={0.45*s} c="#a2a498" s={6}/>
+      </group>)}
+    </StaticGeometry>
   </>;
 }
 
@@ -112,7 +139,29 @@ export function InfrastructureSign({text,width,height,x=0,y,z,ground=false,angle
   </mesh>;
 }
 
-function Plane({color='#f3eddb'}:{color?:string}) {
+let sharedLandingBeam:CanvasTexture|null=null;
+function landingBeamTexture() {
+  if(sharedLandingBeam||typeof document==='undefined')return sharedLandingBeam;
+  const canvas=document.createElement('canvas');
+  canvas.width=64;canvas.height=128;
+  const ctx=canvas.getContext('2d');
+  if(ctx){
+    const grad=ctx.createLinearGradient(32,128,32,0);
+    grad.addColorStop(0,'rgba(255,244,200,0.85)');
+    grad.addColorStop(0.5,'rgba(255,232,165,0.28)');
+    grad.addColorStop(1,'rgba(255,220,130,0)');
+    ctx.fillStyle=grad;
+    ctx.beginPath();
+    ctx.moveTo(26,128);ctx.lineTo(38,128);ctx.lineTo(60,0);ctx.lineTo(4,0);ctx.closePath();
+    ctx.fill();
+  }
+  sharedLandingBeam=new CanvasTexture(canvas);
+  sharedLandingBeam.colorSpace=SRGBColorSpace;
+  return sharedLandingBeam;
+}
+
+function Plane({color='#f3eddb',tail='#668e91',night=false,taxiing=false}:{color?:string;tail?:string;night?:boolean;taxiing?:boolean}) {
+  const beam=useMemo(()=>night&&taxiing?landingBeamTexture():null,[night,taxiing]);
   return <>
     <Round y={0.65} r={0.41} r2={0.35} h={3.46} rx={Math.PI/2} s={10} c={color}/>
     <mesh position={[0,0.65,1.78]} rotation={[Math.PI/2,0,0]} castShadow><coneGeometry args={[0.419,0.68,10]}/><meshStandardMaterial color={color}/></mesh>
@@ -121,10 +170,22 @@ function Plane({color='#f3eddb'}:{color?:string}) {
       <Block x={side*1.26} z={-0.12} y={0.51} w={2.12} h={0.12} d={0.69} ry={side*0.43} c={color}/>
       <Block x={side*0.75} z={0.08} y={0.42} w={0.35} h={0.33} d={0.63} c="#bcc7c0"/>
       <Block x={side*0.53} z={-1.35} y={0.76} w={0.95} h={0.085} d={0.4} ry={side*0.35} c="#a7c4bf"/>
-      {Array.from({length:6},(_,i)=><Block key={i} x={side*0.39} y={0.72} z={1-i*0.34} w={0.05} h={0.13} d={0.13} c="#527382" shadow={false}/>)}
+      {Array.from({length:6},(_,i)=>night?<mesh key={i} position={[side*0.4,0.72,1-i*0.34]}><boxGeometry args={[0.05,0.12,0.12]}/><meshBasicMaterial color="#ffe49e"/></mesh>
+        :<Block key={i} x={side*0.39} y={0.72} z={1-i*0.34} w={0.05} h={0.13} d={0.13} c="#527382" shadow={false}/>)}
       <Round x={side*0.55} y={0.24} z={-0.16} r={0.12} h={0.14} rx={Math.PI/2} s={8} c="#485454"/>
     </group>)}
-    <Block y={1.04} z={-1.37} w={0.13} h={0.89} d={0.56} rx={-0.38} c="#668e91"/>
+    <Block y={1.04} z={-1.37} w={0.13} h={0.89} d={0.56} rx={-0.38} c={tail}/>
+    {night&&<>
+      {/* Subtle realistic wingtip nav lights (red port, green starboard), tail strobe & feathered landing beam */}
+      <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.08,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.08,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
+      <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
+      <mesh position={[0,0.42,2.08]}><sphereGeometry args={[0.085,8,8]}/><meshBasicMaterial color="#fff7d6"/></mesh>
+      {taxiing&&beam&&<mesh position={[0,0.08,4.35]} rotation={[-Math.PI/2,0,0]} raycast={()=>null}>
+        <planeGeometry args={[2.5,4.6]}/>
+        <meshBasicMaterial map={beam} transparent opacity={0.45} blending={AdditiveBlending} depthWrite={false}/>
+      </mesh>}
+    </>}
   </>;
 }
 
@@ -175,14 +236,35 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Block y={2.28} z={3.37} w={11.8} h={0.145} d={0.92} c="#f0e2c4"/>
         {Array.from({length:14},(_,i)=><Block key={i} x={(i-6.5)*1.77} y={1.05} z={3.091} w={1.39} h={0.86} d={0.072} c={i%5===1?'#cbb882':'#76a0a3'} shadow={false}/>)}
         {Array.from({length:9},(_,i)=><Block key={i} x={(i-4)*1.28} y={1.45} z={3.26} w={0.096} h={1.58} d={0.074} c="#d5ddcd"/>)}
-        {[-1,1].map(s=><Block key={s} x={s*8.65} y={1.74} z={-3.52} w={0.93} h={0.53} d={1.42} c="#aebbb1"/>)}
+        {[-8.8,-3.2,3.2,8.8].map(gx=><group key={gx} position={[gx,0,-3.55]}>
+          <Block y={1.55} w={1.1} h={0.68} d={1.35} c="#b8c4bc"/>
+          <Block y={1.6} z={-0.55} w={0.92} h={0.52} d={0.5} c="#5b848c"/>
+          <Round y={0.65} z={-0.45} r={0.11} h={1.25} c="#6d7876" s={6}/>
+        </group>)}
       </group>
       <group position={[airport.tower.at[0],0,airport.tower.at[1]]}>
-        <Block y={1.9} w={1.1} h={3.62} d={1.12} c="#c8c4ab"/>
-        <Round y={3.84} r={0.89} r2={0.55} h={0.39} c="#b4b9aa" s={8}/>
-        <Round y={4.29} r={0.84} h={0.57} c="#4c7484" s={8}/>
-        <Round y={4.64} r={0.93} h={0.16} c="#e4dbc2" s={8}/>
-        <Round y={4.98} r={0.04} h={0.63} c="#6d7772" s={6}/>
+        <Block y={2.55} w={1.28} h={4.95} d={1.28} c="#c8c4ab"/>
+        <Round y={5.18} r={1.12} r2={0.68} h={0.45} c="#b4b9aa" s={8}/>
+        <Round y={5.7} r={1.06} h={0.68} c="#4c7484" s={8}/>
+        <Round y={6.12} r={1.18} h={0.18} c="#e4dbc2" s={8}/>
+        <Round y={6.58} r={0.05} h={0.85} c="#6d7772" s={6}/>
+        {/* Adjacent white radar dome */}
+        <Block x={2.65} z={0.35} y={0.65} w={1.45} h={1.2} d={1.45} c="#b6baa9"/>
+        <Round x={2.65} z={0.35} y={1.85} r={0.88} h={1.15} c="#eeeae0" s={12}/>
+      </group>
+      {/* Second cargo hangar & aviation fuel depot (clear of apron, taxiway & fence trees) */}
+      <group position={[28.5,0,-32.2]}>
+        <Block y={0.92} w={5.6} h={1.75} d={3.1} c="#aeb3a5"/>
+        <Gable y={1.82} w={5.7} d={3.2} h={0.68} c="#5f7e86" ends="#aeb3a5"/>
+        <Block z={-1.55} y={0.78} w={3.4} h={1.25} d={0.11} c="#4f5f61"/>
+      </group>
+      <group position={[50.5,0,-31.2]}>
+        <Block y={0.08} w={6.2} h={0.14} d={2.8} c="#9e9f91"/>
+        {[-1.9,0,1.9].map(fx=><group key={fx} position={[fx,0,0]}>
+          <Round y={0.78} r={0.72} h={1.38} c="#e7e3d4" s={14}/>
+          <Round y={1.08} r={0.74} h={0.14} c="#c45147" s={14}/>
+          <Round y={1.5} r={0.7} h={0.1} c="#c4c7bc" s={14}/>
+        </group>)}
       </group>
       {airport.hangars.map(({at,size})=><group key={at[0]} position={[at[0],0,at[1]]}>
         <Block y={0.98} w={size[0]-0.3} h={1.9} d={size[1]-0.3} c="#aeb3a5"/>
@@ -194,19 +276,29 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Block y={0.25} w={0.71} h={0.31} d={1.36} c={['#537980','#d5b679','#a47458','#b9c2b2'][i]}/>
         <Block y={0.45} w={0.62} h={0.19} d={0.7} c="#587780"/>
       </group>)}
-      <group position={[airport.parkedPlane[0],0.14,airport.parkedPlane[1]]} rotation={[0,Math.PI/8,0]}><Plane/></group>
+      {/* Paved parking apron extension + well-spaced commercial airliners clear of taxiway */}
+      <Block x={42.0} z={-34.4} y={0.072} w={20.5} h={0.03} d={3.6} c="#a4a89b" shadow={false}/>
+      <group position={[36.8,0.14,-35.2]} rotation={[0,0,0]}><Plane color="#f0efe6" tail="#3b5e7c"/></group>
+      <group position={[45.6,0.14,-35.2]} rotation={[0,0,0]}><Plane color="#f4efe2" tail="#b84c42"/></group>
       <Block x={airport.apron.at[0]+7.7} z={airport.apron.at[1]-0.43} y={0.3} w={1.21} h={0.48} d={0.67} c="#e4bd71"/>
       <Block x={airport.apron.at[0]+8.12} z={airport.apron.at[1]-0.43} y={0.61} w={0.41} h={0.27} d={0.61} c="#759494"/>
     </StaticGeometry>
     <group position={[airport.terminal.at[0],0,airport.terminal.at[1]]}>
-      <Block y={2.65} z={2.64} w={9.1} h={0.51} d={0.13} c="#4d7580"/>
-      <InfrastructureSign text="CELERES REGIONAL" y={2.67} z={2.73} width={8.65} height={0.61}/>
+      <Block y={2.65} z={2.64} w={10.2} h={0.51} d={0.13} c="#4d7580"/>
+      <InfrastructureSign text="CELERES INTERNATIONAL" y={2.67} z={2.73} width={9.6} height={0.61}/>
     </group>
-    <group ref={plane}><Plane color="#e7ebdf"/></group>
+    <group ref={plane}><Plane color="#e7ebdf" night={night} taxiing/></group>
     {night&&<group>
-      <pointLight position={[runway.at[0],2,runway.at[1]]} color="#d4d3ae" intensity={12} distance={12} decay={2}/>
-      <pointLight position={[airport.terminal.at[0],3,airport.terminal.at[1]+4]} color="#f6d893" intensity={16} distance={11} decay={2}/>
-      <pointLight position={[airport.apron.at[0],1,airport.apron.at[1]]} color="#6db9e2" intensity={10} distance={8} decay={2}/>
+      {/* Control tower red aviation beacon & parked aircraft wingtip markers */}
+      <mesh position={[airport.tower.at[0],7.05,airport.tower.at[1]]}><sphereGeometry args={[0.12,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      {[36.8,45.6].map(px=><group key={px} position={[px,0.14,-35.2]}>
+        <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+        <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
+        <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
+      </group>)}
+      <pointLight position={[runway.at[0],3,runway.at[1]]} color="#ffe09e" intensity={16} distance={22} decay={2}/>
+      <pointLight position={[airport.terminal.at[0],4,airport.terminal.at[1]+4]} color="#ffd98a" intensity={24} distance={18} decay={2}/>
+      <pointLight position={[airport.apron.at[0],2.5,airport.apron.at[1]]} color="#8cd0f2" intensity={18} distance={16} decay={2}/>
     </group>}
   </>;
 }

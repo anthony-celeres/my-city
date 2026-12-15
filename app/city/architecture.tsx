@@ -48,8 +48,8 @@ function Window({x,y,z,w=0.68,h=1.05,c=warm}:{x:number;y:number;z:number;w?:numb
   return <group position={[x,y,z]}>
     <Block w={w+0.16} h={h+0.16} d={0.13} c={trim} shadow={false}/>
     <Block z={0.075} w={w} h={h} d={0.08} c={c} shadow={false}/>
-    <Block z={0.133} w={0.043} h={h} d={0.035} c={dark} shadow={false}/>
-    <Block z={0.133} w={w} h={0.045} d={0.035} c={dark} shadow={false}/>
+    <Block y={h*0.14} z={0.125} w={w} h={0.045} d={0.03} c={trim} shadow={false}/>
+    <Block y={h/2+0.08} z={0.08} w={w+0.2} h={0.075} d={0.18} c={trim} shadow={false}/>
     <Block y={-h/2-0.06} z={0.07} w={w+0.22} h={0.09} d={0.25} c={trim} shadow={false}/>
   </group>;
 }

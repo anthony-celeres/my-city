@@ -83,12 +83,16 @@ export function ShoppingMall() {
 
 const navigationY=-0.52;
 const waterline=-0.62;
-const route=harbor.berths[1];
-const voyage:Point[]=[route.at,route.turn,[route.turn[0],harbor.fairway[1]],harbor.fairway,harbor.entrance,harbor.sea];
-const legs=voyage.slice(1).map((p,i)=>distance(voyage[i],p));
-const voyageLength=legs.reduce((a,b)=>a+b,0);
+const berthRoutes=harbor.berths.map(berth=>{
+  const path:Point[]=[berth.at,berth.turn,[berth.turn[0],harbor.fairway[1]],harbor.fairway,harbor.entrance,harbor.sea];
+  const segs=path.slice(1).map((p,i)=>distance(path[i],p));
+  return {berth,path,segs,total:segs.reduce((a,b)=>a+b,0)};
+});
+const harborSpeed=1.75;
+const slotDuration=38;
+const fullCycle=slotDuration*berthRoutes.length;
 
-function Boat({beam,length,kind}:{beam:number;length:number;kind:string}) {
+function Boat({beam,length,kind,night=false}:{beam:number;length:number;kind:string;night?:boolean}) {
   const large=kind==='yacht', sail=kind==='sail';
   const hull=useMemo(()=>{
     const shape=new Shape();
@@ -124,24 +128,38 @@ function Boat({beam,length,kind}:{beam:number;length:number;kind:string}) {
         {[-1,1].map(s=><Block key={s} x={s*beam*0.44} y={0.56} z={-length*.24} w={0.045} h={0.045} d={length*.41} c={cream}/>)}
       </>}
     </>}
+    {night&&<>
+      <mesh position={[beam*0.44,0.48,length*0.24]}><sphereGeometry args={[0.055,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      <mesh position={[-beam*0.44,0.48,length*0.24]}><sphereGeometry args={[0.055,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
+      <mesh position={[0,sail?2.15:large?1.46:0.85,sail?0:0.25]}><sphereGeometry args={[0.065,8,8]}/><meshBasicMaterial color="#fff6d1"/></mesh>
+    </>}
   </>;
 }
 
-function MovingBoat({motion}:{motion:boolean}) {
+function MovingHarborBoat({index,motion,night}:{index:number;motion:boolean;night:boolean}) {
+  const {berth,path,segs,total}=berthRoutes[index];
   const model=useRef<Group>(null);
   useFrame(({clock})=>{
     if(!model.current)return;
-    const cycle=motion?(clock.elapsedTime*0.62)%(2*voyageLength+13.5):0;
-    let d=Math.min(voyageLength,Math.max(0,cycle-8));
+    const t=clock.elapsedTime;
+    const bob=motion?Math.sin(t*1.25+index*1.7)*0.025:0;
+    const localTime=motion?((t+fullCycle-index*slotDuration)%fullCycle):0;
+    const tripTime=(2*total)/harborSpeed;
+    if(!motion||localTime>=tripTime){
+      model.current.position.set(berth.at[0],navigationY+bob,berth.at[1]);
+      model.current.rotation.y=berth.heading;
+      return;
+    }
+    let dist=localTime*harborSpeed;
     let reverse=false;
-    if(cycle>voyageLength+11){reverse=true;d=Math.max(0,2*voyageLength+11-cycle);}
+    if(dist>total){reverse=true;dist=Math.max(0,2*total-dist);}
     let leg=0;
-    while(leg<legs.length-1&&d>legs[leg]){d-=legs[leg];leg++;}
-    const a=voyage[leg],b=voyage[leg+1],t=d/legs[leg];
-    model.current.position.set(a[0]+(b[0]-a[0])*t,navigationY,b[1]===a[1]?a[1]:a[1]+(b[1]-a[1])*t);
+    while(leg<segs.length-1&&dist>segs[leg]){dist-=segs[leg];leg++;}
+    const a=path[leg],b=path[leg+1],u=segs[leg]>0?dist/segs[leg]:0;
+    model.current.position.set(a[0]+(b[0]-a[0])*u,navigationY+bob,a[1]+(b[1]-a[1])*u);
     model.current.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1])+(reverse?Math.PI:0);
   });
-  return <group ref={model} position={[route.at[0],navigationY,route.at[1]]}><Boat {...route}/></group>;
+  return <group ref={model} position={[berth.at[0],navigationY,berth.at[1]]} rotation={[0,berth.heading,0]}><Boat {...berth} night={night}/></group>;
 }
 
 function QuayFence({points}:{points:Point[]}) {
@@ -171,7 +189,177 @@ function ServiceBuilding({warehouse=false}:{warehouse?:boolean}) {
   </>;
 }
 
-export function DockPort({motion}:{motion:boolean}) {
+function laneX(startX:number,speed:number,t:number,minX=-118,maxX=118) {
+  const span=maxX-minX;
+  return minX+((((startX-minX+t*speed)%span)+span)%span);
+}
+
+function LuxuryCruiseShip({startX,z,speed,motion,night}:{startX:number;z:number;speed:number;motion:boolean;night:boolean}) {
+  const ship=useRef<Group>(null);
+  const heading=speed>=0?Math.PI/2:-Math.PI/2;
+  useFrame(({clock})=>{
+    if(!ship.current||!motion)return;
+    const t=clock.elapsedTime;
+    ship.current.position.set(laneX(startX,speed,t),navigationY+Math.sin(t*0.75)*0.045,z);
+    ship.current.rotation.y=heading;
+  });
+  const hull=useMemo(()=>{
+    const s=new Shape(), b=3.85, l=19.2;
+    s.moveTo(-0.42*b,-0.5*l);s.lineTo(0.42*b,-0.5*l);s.lineTo(0.5*b,0.22*l);
+    s.quadraticCurveTo(0.47*b,0.41*l,0,0.5*l);
+    s.quadraticCurveTo(-0.47*b,0.41*l,-0.5*b,0.22*l);
+    s.closePath();
+    return new ExtrudeGeometry(s,{depth:0.86,bevelEnabled:false,curveSegments:14}).scale(1,-1,1).rotateX(-Math.PI/2);
+  },[]);
+  const upperHull=useMemo(()=>{
+    const s=new Shape(), b=3.95, l=19.5;
+    s.moveTo(-0.43*b,-0.5*l);s.lineTo(0.43*b,-0.5*l);s.lineTo(0.5*b,0.22*l);
+    s.quadraticCurveTo(0.47*b,0.41*l,0,0.5*l);
+    s.quadraticCurveTo(-0.47*b,0.41*l,-0.5*b,0.22*l);
+    s.closePath();
+    return new ExtrudeGeometry(s,{depth:0.34,bevelEnabled:false,curveSegments:14}).scale(1,-1,1).rotateX(-Math.PI/2);
+  },[]);
+  useEffect(()=>()=>{hull.dispose();upperHull.dispose();},[hull,upperHull]);
+  const white='#faf7f0', navy='#1d3549', gold='#e0be72', teak='#d4b886', pool='#46c6d4', glassDark='#23485c';
+  return <group ref={ship} position={[startX,navigationY,z]} rotation={[0,heading,0]}>
+    {/* Soft trailing wake foam */}
+    <Block y={0.04} z={-10.9} w={2.45} h={0.03} d={3.2} c="#9cc9d1" shadow={false}/>
+    <Block y={0.03} z={-12.6} w={1.65} h={0.02} d={2.2} c="#84b8c2" shadow={false}/>
+    {/* Sculpted royal-navy hull + crisp white upper sheer + gold stripe */}
+    <mesh geometry={hull} material={material(navy)} castShadow receiveShadow/>
+    <mesh geometry={upperHull} material={material(white)} position={[0,0.86,0]} castShadow receiveShadow/>
+    <Block y={0.86} z={-0.3} w={3.96} h={0.11} d={14.8} c={gold} shadow={false}/>
+    {/* Foredeck teak promenade & bow hot tub */}
+    <Block y={1.23} z={5.85} w={2.35} h={0.07} d={3.2} c={teak}/>
+    <Round y={1.3} z={6.45} r={0.52} h={0.14} c={white} s={12}/>
+    <Round y={1.36} z={6.45} r={0.39} h={0.06} c={pool} s={12}/>
+    {/* Terraced aft stern decks */}
+    <Block y={1.45} z={-7.8} w={3.15} h={0.5} d={2.2} c={white}/>
+    <Block y={1.73} z={-8.1} w={2.85} h={0.08} d={1.6} c={teak}/>
+    {/* 4 tiered passenger cabin decks with recessed balcony bays */}
+    <Block y={1.62} z={-0.65} w={3.58} h={0.85} d={13.8} c={white}/>
+    <Block y={2.35} z={-0.75} w={3.38} h={0.72} d={12.6} c="#fdfbf5"/>
+    <Block y={3.02} z={-0.95} w={3.08} h={0.64} d={11.2} c={white}/>
+    <Block y={3.56} z={-1.15} w={2.68} h={0.48} d={9.4} c="#fdfbf5"/>
+    {/* Port & starboard balcony window rows with warm suite accents */}
+    {[-1,1].flatMap(side=>[1.64,2.35,3.02].map((y,ri)=>Array.from({length:10-ri},(_,i)=>{
+      const z=-6.2+ri*0.6+i*1.25;
+      const lit=(i+ri)%4===1;
+      return <Block key={side+':'+ri+':'+i} x={side*(1.81-ri*0.12)} y={y} z={z} w={0.08} h={0.34} d={0.92} c={lit?'#f0cf82':glassDark} shadow={false}/>;
+    })))}
+    {/* Lifeboats tucked along lower promenade */}
+    {[-1,1].flatMap(side=>[-4.2,-2.2,-0.2,1.8,3.8].map((z,i)=><Block key={'lb'+side+':'+i} x={side*1.86} y={1.24} z={z} w={0.28} h={0.24} d={1.15} c="#e68a4e"/>))}
+    {/* Projecting wrap-around navigation bridge wings */}
+    <Block y={2.96} z={4.85} w={4.45} h={0.46} d={1.15} c={white}/>
+    <Block y={3.02} z={5.36} w={4.15} h={0.24} d={0.14} c={glassDark} shadow={false}/>
+    <Block y={3.22} z={4.85} w={4.52} h={0.09} d={1.22} c={gold}/>
+    {/* Lido Resort Top Deck: teak deck, main pool, whirlpool, cabanas & glass sky-dome */}
+    <Block y={3.83} z={-1.15} w={2.52} h={0.08} d={9.1} c={teak}/>
+    <Block y={3.9} z={0.85} w={1.48} h={0.08} d={2.85} c={white}/>
+    <Block y={3.93} z={0.85} w={1.28} h={0.05} d={2.55} c={pool} shadow={false}/>
+    {/* Poolside umbrellas */}
+    {[-0.95,0.95].flatMap(ux=>[0.15,1.55].map((uz,i)=><group key={ux+':'+uz} position={[ux,3.92,uz]}>
+      <Round y={0.22} r={0.03} h={0.42} c={navy} s={6}/>
+      <Round y={0.44} r={0.06} r2={0.36} h={0.14} c={i===0?'#d96254':'#e6bd64'} s={8}/>
+    </group>))}
+    {/* Circular glass sky-atrium dome at the stern */}
+    <Round y={4.06} z={-4.65} r={1.02} h={0.42} c="#5da0ad" s={14}/>
+    <Round y={4.28} z={-4.65} r={0.68} h={0.14} c={white} s={14}/>
+    {/* Swept luxury cruise funnels with gold & crimson wings */}
+    {[-1.55,-2.95].map((fz,i)=><group key={i} position={[0,4.35,fz]}>
+      <Block y={0} w={1.08} h={1.05} d={1.05} rx={-0.22} c={navy}/>
+      <Block y={0.45} z={-0.12} w={1.75} h={0.24} d={0.55} rx={-0.22} c="#c94b41"/>
+      <Block y={0.6} z={-0.16} w={1.15} h={0.14} d={0.95} rx={-0.22} c={gold}/>
+    </group>)}
+    {/* Forward radar mast & twin satellite domes */}
+    <Round y={4.42} z={3.45} r={0.08} h={1.35} c={white} s={6}/>
+    <Block y={4.55} z={3.45} w={1.25} h={0.08} d={0.14} c={white}/>
+    {[-0.55,0.55].map(dx=><Round key={dx} x={dx} z={3.45} y={4.72} r={0.22} h={0.36} c="#fdfbf5" s={10}/>)}
+    {night&&<>
+      {/* Subtle realistic maritime navigation lights + softly illuminated pool & sky-atrium */}
+      <mesh position={[2.26,3.22,4.85]}><sphereGeometry args={[0.095,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      <mesh position={[-2.26,3.22,4.85]}><sphereGeometry args={[0.095,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
+      <mesh position={[0,5.16,3.45]}><sphereGeometry args={[0.11,8,8]}/><meshBasicMaterial color="#fff8d6"/></mesh>
+      <mesh position={[0,3.96,0.85]}><boxGeometry args={[1.28,0.05,2.55]}/><meshBasicMaterial color="#58dbe8"/></mesh>
+      <mesh position={[0,4.18,-4.65]}><cylinderGeometry args={[0.88,0.94,0.28,14]}/><meshBasicMaterial color="#f5d996" transparent opacity={0.55}/></mesh>
+    </>}
+  </group>;
+}
+
+function Superyacht({startX,z,speed,motion,night,withHeli=false}:{
+  startX:number;z:number;speed:number;motion:boolean;night:boolean;withHeli?:boolean;
+}) {
+  const yacht=useRef<Group>(null);
+  const heading=speed>=0?Math.PI/2:-Math.PI/2;
+  useFrame(({clock})=>{
+    if(!yacht.current||!motion)return;
+    const t=clock.elapsedTime;
+    yacht.current.position.set(laneX(startX,speed,t),navigationY+Math.sin(t*0.95+startX)*0.038,z);
+    yacht.current.rotation.y=heading;
+  });
+  const hull=useMemo(()=>{
+    const s=new Shape(), b=2.65, l=11.4;
+    s.moveTo(-0.43*b,-0.5*l);s.lineTo(0.43*b,-0.5*l);s.lineTo(0.5*b,0.16*l);
+    s.quadraticCurveTo(0.46*b,0.37*l,0,0.5*l);
+    s.quadraticCurveTo(-0.46*b,0.37*l,-0.5*b,0.16*l);
+    s.closePath();
+    return new ExtrudeGeometry(s,{depth:0.56,bevelEnabled:false,curveSegments:12}).scale(1,-1,1).rotateX(-Math.PI/2);
+  },[]);
+  useEffect(()=>()=>hull.dispose(),[hull]);
+  const white='#faf8f2', teak='#cfb284', glassDark='#1f4354', gold='#dfc076', pool='#48c7d4';
+  return <group ref={yacht} position={[startX,navigationY,z]} rotation={[0,heading,0]}>
+    {/* Subtle stern wake */}
+    <Block y={0.03} z={-6.45} w={1.65} h={0.025} d={1.8} c="#99c7cf" shadow={false}/>
+    {/* Sleek glacier-white hull with dark hull window band & gold sheer line */}
+    <mesh geometry={hull} material={material(white)} castShadow receiveShadow/>
+    {[-1,1].map(s=><group key={s}>
+      <Block x={s*1.29} y={0.32} z={-0.35} w={0.06} h={0.16} d={6.8} c={glassDark} shadow={false}/>
+      <Block x={s*1.31} y={0.54} z={-0.25} w={0.05} h={0.06} d={7.6} c={gold} shadow={false}/>
+    </group>)}
+    {/* Teak full-length deck + stepped aft beach club swim platform */}
+    <Block y={0.58} z={-0.45} w={2.25} h={0.07} d={8.6} c={teak}/>
+    <Block y={0.28} z={-5.85} w={2.15} h={0.14} d={0.95} c={teak}/>
+    {/* Glowing aft infinity pool on main deck */}
+    <Block y={0.64} z={-4.45} w={1.45} h={0.1} d={1.35} c={white}/>
+    <Block y={0.68} z={-4.45} w={1.25} h={0.05} d={1.15} c={pool} shadow={false}/>
+    {/* Cascading 3-tier sculpted superstructure */}
+    <Block y={0.96} z={-0.15} w={2.05} h={0.68} d={5.85} c={white}/>
+    <Block y={1.02} z={0.05} w={2.12} h={0.28} d={5.15} c={glassDark} shadow={false}/>
+    <Block y={1.52} z={-0.45} w={1.74} h={0.54} d={4.35} c="#fdfbf5"/>
+    <Block y={1.56} z={-0.15} w={1.8} h={0.22} d={3.55} c={glassDark} shadow={false}/>
+    <Block y={1.98} z={-0.65} w={1.42} h={0.42} d={2.95} c={white}/>
+    <Block y={2.02} z={-0.35} w={1.46} h={0.16} d={2.15} c={glassDark} shadow={false}/>
+    {/* Sky sundeck with circular jacuzzi & white sun loungers */}
+    <Block y={2.22} z={-0.65} w={1.3} h={0.07} d={2.75} c={teak}/>
+    <Round y={2.3} z={0.15} r={0.38} h={0.12} c={white} s={12}/>
+    <Round y={2.35} z={0.15} r={0.28} h={0.05} c={pool} s={12}/>
+    {/* Signature swept-back radar arch & dual white VSAT satellite domes */}
+    <Block y={2.62} z={-1.05} w={1.45} h={0.14} d={0.34} c={white}/>
+    {[-0.64,0.64].map(dx=><Block key={dx} x={dx} y={2.42} z={-1.02} w={0.14} h={0.44} d={0.32} rx={-0.25} c={white}/>)}
+    {[-0.45,0.45].map(dx=><Round key={'d'+dx} x={dx} z={-1.05} y={2.86} r={0.22} h={0.34} c="#fdfbf5" s={10}/>)}
+    <Round y={3.1} z={-1.05} r={0.038} h={0.95} c={slate} s={6}/>
+    {/* Foredeck helipad (+ optional private helicopter!) */}
+    <Round y={0.64} z={3.65} r={0.86} h={0.06} c="#6d787a" s={16}/>
+    <Round y={0.68} z={3.65} r={0.68} h={0.03} c={gold} s={16}/>
+    <Round y={0.695} z={3.65} r={0.58} h={0.03} c="#6d787a" s={16}/>
+    {withHeli&&<group position={[0,0.78,3.65]} rotation={[0,0.45,0]}>
+      <Block y={0.18} w={0.42} h={0.3} d={0.78} c="#1d3549"/>
+      <Block y={0.22} z={0.18} w={0.38} h={0.18} d={0.34} c="#66b0bd" shadow={false}/>
+      <Block y={0.18} z={-0.55} w={0.1} h={0.12} d={0.58} c="#f4f0e4"/>
+      <Block y={0.38} w={1.25} h={0.03} d={0.08} c={slate}/>
+      <Block y={0.38} w={0.08} h={0.03} d={1.25} c={slate}/>
+    </group>}
+    {night&&<>
+      {/* Subtle maritime nav lights + softly illuminated aft pool */}
+      <mesh position={[1.34,1.02,1.65]}><sphereGeometry args={[0.08,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
+      <mesh position={[-1.34,1.02,1.65]}><sphereGeometry args={[0.08,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
+      <mesh position={[0,3.6,-1.05]}><sphereGeometry args={[0.09,8,8]}/><meshBasicMaterial color="#fff8d6"/></mesh>
+      <mesh position={[0,0.71,-4.45]}><boxGeometry args={[1.25,0.04,1.15]}/><meshBasicMaterial color="#58dbe8"/></mesh>
+    </>}
+  </group>;
+}
+
+export function DockPort({motion,night=false}:{motion:boolean;night?:boolean}) {
   const office=harbor.office;
   return <>
     <PlanSurface polygons={portGround} color="#a8a895" y={0.033}/>
@@ -209,12 +397,13 @@ export function DockPort({motion}:{motion:boolean}) {
         <Block x={-0.54} z={-0.96} y={0.44} w={1.84} h={0.77} d={0.65} c="#7f9b8f"/>
         <Block x={-0.34} z={-0.97} y={0.94} w={1.5} h={0.44} d={0.62} c="#b78364"/>
       </group>
-      {harbor.berths.filter(b=>b!==route).map(berth=><group key={berth.at[0]+':'+berth.at[1]} position={[berth.at[0],navigationY,berth.at[1]]} rotation={[0,berth.heading,0]}>
-        <Boat {...berth}/>
-      </group>)}
       {[29.96,36.36,50.48,64.23].map(x=><Hedge key={x} x={x} z={38.79} w={1.61}/>)}
     </StaticGeometry>
     <InfrastructureSign text="HARBOR OFFICE" x={office.at[0]} y={1.35} z={office.at[1]+1.12} width={3.63} height={0.35}/>
-    <MovingBoat motion={motion}/>
+    {berthRoutes.map((_,i)=><MovingHarborBoat key={i} index={i} motion={motion} night={night}/>)}
+    {/* Well-separated offshore sea lanes (south of harbor mouth & buoys, zero overlap) */}
+    <Superyacht startX={-48} z={65.5} speed={2.2} motion={motion} night={night} withHeli/>
+    <LuxuryCruiseShip startX={8} z={71.8} speed={-1.5} motion={motion} night={night}/>
+    <Superyacht startX={46} z={78.0} speed={2.0} motion={motion} night={night}/>
   </>;
 }

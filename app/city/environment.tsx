@@ -1,12 +1,12 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CanvasTexture, Group, Object3D, Color, SRGBColorSpace } from 'three';
+import { AdditiveBlending, CanvasTexture, Group, Object3D, Color, SRGBColorSpace } from 'three';
 import { Block, Round, material } from './architecture';
 import { StaticGeometry } from './static-geometry';
 import { Car, Traffic } from './traffic';
-import { airport, backgroundGroves, groves, landmarks, nodes, roads, roadWidths, shorelineZ, streetFurniture } from './master-plan';
+import { airport, backgroundGroves, backgroundRoads, groves, landmarks, nodes, roads, roadWidths, shorelineZ, streetFurniture } from './master-plan';
 import { clearsRoadway, Streets } from './streets';
-import { Coast, NeighborhoodSurfaces, SurroundingBlocks } from './urban-district';
+import { Coast, NeighborhoodSurfaces, SurroundingBlocks, WindTurbineRotors } from './urban-district';
 import { FlatTerrain, InlandLake, RegionalAirport } from './infrastructure';
 import { DockPort, ShoppingMall } from './commercial-port';
 
@@ -35,12 +35,45 @@ function Grove({motion}:{motion:boolean}) {
   </>;
 }
 
+let sharedLampGlow:CanvasTexture|null=null;
+function lampGlowTexture() {
+  if(sharedLampGlow||typeof document==='undefined')return sharedLampGlow;
+  const canvas=document.createElement('canvas');
+  canvas.width=128;canvas.height=128;
+  const ctx=canvas.getContext('2d');
+  if(ctx){
+    const grad=ctx.createRadialGradient(64,64,2,64,64,62);
+    grad.addColorStop(0,'rgba(255,222,145,0.95)');
+    grad.addColorStop(0.38,'rgba(255,184,82,0.48)');
+    grad.addColorStop(0.75,'rgba(255,148,48,0.12)');
+    grad.addColorStop(1,'rgba(255,148,48,0)');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+  }
+  sharedLampGlow=new CanvasTexture(canvas);
+  sharedLampGlow.colorSpace=SRGBColorSpace;
+  return sharedLampGlow;
+}
+
 export function Lamp({x,z,night}:{x:number;z:number;night:boolean}) {
+  const glow=useMemo(()=>night?lampGlowTexture():null,[night]);
   return <group position={[x,0,z]}>
     <Round y={0.165} r={0.15} h={0.24} c="#445558"/>
     <Round y={0.88} r={0.053} h={1.52} c="#394f51" s={7}/>
     <Block y={1.58} z={0.16} w={0.095} h={0.071} d={0.35} c="#394f51"/>
-    <mesh position={[0,1.58,0.36]}><boxGeometry args={[0.23,0.115,0.29]}/><meshStandardMaterial color="#fbda9b" emissive="#ffbc61" emissiveIntensity={night?2.4:0.08}/></mesh>
+    <mesh position={[0,1.58,0.36]}>
+      <boxGeometry args={[0.25,0.13,0.31]}/>
+      <meshStandardMaterial color="#ffdf9e" emissive="#ffbe5c" emissiveIntensity={night?3.4:0.08}/>
+    </mesh>
+    {night&&glow&&<>
+      <mesh position={[0,1.58,0.36]} raycast={()=>null}>
+        <sphereGeometry args={[0.38,8,8]}/>
+        <meshBasicMaterial color="#ffd584" transparent opacity={0.35} blending={AdditiveBlending} depthWrite={false}/>
+      </mesh>
+      <mesh position={[0,0.145,0.36]} rotation={[-Math.PI/2,0,0]} raycast={()=>null}>
+        <planeGeometry args={[6.4,6.4]}/>
+        <meshBasicMaterial map={glow} transparent opacity={0.44} blending={AdditiveBlending} depthWrite={false}/>
+      </mesh>
+    </>}
   </group>;
 }
 
@@ -137,15 +170,25 @@ export function Construction() {
 }
 
 
-const lamps=roads.filter(r=>!r.via).flatMap(road=>{
-  const a=nodes[road.from],b=nodes[road.to];
-  const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
-  const count=Math.floor(length/8),width=roadWidths[road.kind].surface/2+roadWidths[road.kind].walk*0.68;
-  return Array.from({length:count},(_,i)=>{
-    const t=(i+0.5)/count,side=i%2===0?1:-1;
-    return [a[0]+dx*t-dz/length*width*side,a[1]+dz*t+dx/length*width*side] as const;
-  });
-});
+const lamps=[
+  ...roads.filter(r=>!r.via).flatMap(road=>{
+    const a=nodes[road.from],b=nodes[road.to];
+    const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+    const count=Math.floor(length/8),width=roadWidths[road.kind].surface/2+roadWidths[road.kind].walk*0.68;
+    return Array.from({length:count},(_,i)=>{
+      const t=(i+0.5)/count,side=i%2===0?1:-1;
+      return [a[0]+dx*t-dz/length*width*side,a[1]+dz*t+dx/length*width*side] as const;
+    });
+  }),
+  ...backgroundRoads.filter(r=>r.kind!=='local').flatMap(({points:[a,b],kind})=>{
+    const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+    const count=Math.floor(length/18),width=roadWidths[kind].surface/2+roadWidths[kind].walk*0.65;
+    return Array.from({length:count},(_,i)=>{
+      const t=(i+0.5)/count,side=i%2===0?1:-1;
+      return [a[0]+dx*t-dz/length*width*side,a[1]+dz*t+dx/length*width*side] as const;
+    });
+  }),
+];
 
 function StreetFurniture() {
   return <>
@@ -178,13 +221,14 @@ function StreetFurniture() {
 export const Environment=memo(function Environment({night,motion}:{night:boolean;motion:boolean}) {
   useEffect(()=>{
     const lights=[['#e8d29c','#fee0a0'],['#6ca6b5','#6db9e2']];
-    for(const [color,glow] of lights){const instance=material(color);instance.emissive.set(glow);instance.emissiveIntensity=night?1.5:0.035;}
+    for(const [color,glow] of lights){const instance=material(color);instance.emissive.set(glow);instance.emissiveIntensity=night?2.6:0.035;}
   },[night]);
   return <>
     <FlatTerrain/><NeighborhoodSurfaces/><Streets/><InlandLake motion={motion}/><RegionalAirport motion={motion} night={night}/>
-    <ShoppingMall/><DockPort motion={motion}/>
+    <ShoppingMall/><DockPort motion={motion} night={night}/>
     <StaticGeometry><Coast/><SurroundingBlocks/><StreetFurniture/></StaticGeometry>
-    <Grove motion={motion}/><Traffic motion={motion}/>
+    <WindTurbineRotors motion={motion}/>
+    <Grove motion={motion}/><Traffic motion={motion} night={night}/>
     {lamps.map(([x,z])=><Lamp key={x+':'+z} x={x} z={z} night={night}/>)}
     {[-60,-43,-20,2,23,48,63].map(x=><Lamp key={x} x={x} z={shorelineZ(x)-1.37} night={night}/>)}
     <Lamp x={airport.terminal.at[0]-8} z={airport.terminal.at[1]+4.1} night={night}/><Lamp x={landmarks.park.at[0]+4.4} z={landmarks.park.at[1]+4.6} night={night}/>
