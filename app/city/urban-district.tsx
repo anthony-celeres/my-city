@@ -631,60 +631,82 @@ function Billboard({variant}:{variant:number}) {
 }
 
 function Stadium() {
-  // Grand Oval Athletic & Football Stadium (25.2 x 16.8 footprint)
-  const turf='#4c8e4b', stripe='#579a55', track='#b6624d', line='#f2efe4', bowl='#dcd5c4', tier1='#b55348', tier2='#355875', canopy='#f0f2ec';
-  const segments=24;
+  // Open-Air Big-House Style Oval Bowl Stadium (modeled after Michigan Stadium, 25.4 x 16.8 footprint)
+  const navy='#1c3550', maize='#e5bd4b', brick='#a15548', turf='#448248', stripe='#4f9053',
+    apron='#a85241', line='#f4f1e6', rim='#233c56';
+  const tiers:[number,number,string][]=[
+    [7.75,2.75,'#4b6880'],
+    [7.15,2.32,'#5e7b93'],
+    [6.55,1.88,'#49657d'],
+    [5.95,1.46,'#5b7890'],
+    [5.35,1.06,'#466178'],
+    [4.75,0.68,'#58758d'],
+  ];
   return <>
-    {/* Oval concourse plaza */}
-    <group scale={[1.5,1,1]}>
-      <Round y={0.1} r={8.4} h={0.18} c="#c2bdb0" s={36}/>
-      {/* Outer sculpted oval concrete stadium bowl */}
-      <Round y={1.55} r={8.05} r2={7.55} h={2.85} c={bowl} s={36}/>
-      {/* Stepped oval seating tiers (navy + crimson + inner concrete rim) */}
-      <Round y={2.55} r={7.35} h={1.05} c={tier2} s={32}/>
-      <Round y={1.85} r={6.65} h={1.15} c={tier1} s={32}/>
-      <Round y={1.15} r={5.95} h={1.1} c={tier2} s={32}/>
-      {/* Terracotta oval running track */}
-      <Round y={0.58} r={5.35} h={0.22} c={track} s={32}/>
-      <Round y={0.7} r={4.95} h={0.04} c={line} s={32}/>
-      <Round y={0.71} r={4.86} h={0.04} c={track} s={32}/>
-      {/* Inner emerald stadium field */}
-      <Round y={0.73} r={4.35} h={0.06} c={turf} s={32}/>
+    {/* Expansive concrete stadium concourse apron */}
+    <group scale={[1.48,1,1]}>
+      <Round y={0.09} r={8.55} h={0.16} c="#c9c4b6" s={40}/>
+      {/* Outer deep-navy stadium retaining bowl wall */}
+      <Round y={1.55} r={8.15} r2={7.9} h={2.95} c={rim} s={40}/>
+      {/* 6 Stepped Open-Air Aluminum Seating Tiers */}
+      {tiers.map(([r,h,c],i)=><Round key={i} y={h/2+0.15} r={r} h={h} c={c} s={36}/>)}
+      {/* Terracotta field perimeter track/apron */}
+      <Round y={0.34} r={4.25} h={0.18} c={apron} s={32}/>
     </group>
-    {/* Crisp striped pitch & white football markings inside the oval track */}
-    <Block y={0.77} w={10.2} h={0.03} d={6.2} c={turf} shadow={false}/>
-    {[-3.6,-1.2,1.2,3.6].map(x=><Block key={x} x={x} y={0.78} w={1.2} h={0.025} d={6.0} c={stripe} shadow={false}/>)}
-    <Block z={-2.85} y={0.8} w={9.6} h={0.02} d={0.1} c={line} shadow={false}/>
-    <Block z={2.85} y={0.8} w={9.6} h={0.02} d={0.1} c={line} shadow={false}/>
-    <Block x={-4.8} y={0.8} w={0.1} h={0.02} d={5.8} c={line} shadow={false}/>
-    <Block x={4.8} y={0.8} w={0.1} h={0.02} d={5.8} c={line} shadow={false}/>
-    <Block y={0.8} w={0.1} h={0.02} d={5.7} c={line} shadow={false}/>
-    <Round y={0.8} r={1.05} h={0.02} c={line} s={20}/>
-    <Round y={0.81} r={0.94} h={0.02} c={turf} s={20}/>
-    {[-1,1].map(s=><group key={s} position={[s*4.1,0.8,0]}>
-      <Block x={-s*0.7} w={0.09} h={0.02} d={2.8} c={line} shadow={false}/>
-      <Block z={-1.4} w={1.4} h={0.02} d={0.09} c={line} shadow={false}/>
-      <Block z={1.4} w={1.4} h={0.02} d={0.09} c={line} shadow={false}/>
-      <Block x={s*0.78} y={0.36} w={0.18} h={0.72} d={1.35} c="#f4f2eb"/>
-    </group>)}
-    {/* Sculpted 360-degree Oval Stadium Canopy Roof Ring */}
-    {Array.from({length:segments},(_,i)=>{
-      const a=(i/segments)*Math.PI*2;
-      const rx=10.6, rz=7.05;
-      const cx=Math.cos(a)*rx, cz=Math.sin(a)*rz;
-      const tx=-Math.sin(a)*rx, tz=Math.cos(a)*rz;
-      const yaw=Math.atan2(tx,tz);
-      return <group key={i} position={[cx,3.55,cz]} rotation={[0,yaw,0]}>
-        <Block w={2.45} h={0.22} d={2.85} c={canopy}/>
-        <Block y={0.12} w={2.15} h={0.08} d={2.5} c="#7ca3ae"/>
-      </group>;
+    {/* Radial concrete aisle stairs radiating up the oval seating bowl */}
+    {Array.from({length:16},(_,i)=>{
+      const a=(i/16)*Math.PI*2;
+      const rx=9.1, rz=6.15;
+      return <Block key={'aisle'+i} x={Math.cos(a)*rx} z={Math.sin(a)*rz} y={1.85}
+        w={0.16} h={0.08} d={4.6} ry={Math.atan2(Math.cos(a)*rx,Math.sin(a)*rz)} rx={0.44} c="#d6d2c6" shadow={false}/>;
     })}
-    {/* Four Towering Corner Stadium Floodlight Masts */}
-    {[-10.4,10.4].flatMap(fx=>[-6.4,6.4].map(fz=><group key={fx+':'+fz} position={[fx,0,fz]}>
-      <Round y={3.75} r={0.16} r2={0.26} h={7.3} c={slate} s={8}/>
-      <Block y={7.55} w={1.5} h={0.78} d={0.35} ry={Math.atan2(-fx,-fz)} c="#2b383d"/>
-      <Block y={7.55} w={1.28} h={0.54} d={0.39} ry={Math.atan2(-fx,-fz)} c="#f7cf88" shadow={false}/>
-    </group>))}
+    {/* Championship Gridiron Field with Navy & Maize-Gold End Zones */}
+    <Block y={0.45} w={11.8} h={0.05} d={6.4} c={apron} shadow={false}/>
+    <Block y={0.48} w={11.1} h={0.05} d={5.6} c={turf} shadow={false}/>
+    {[-3.6,-2.4,-1.2,0,1.2,2.4,3.6].map((x,i)=>i%2===0&&<Block key={x} x={x} y={0.495} w={1.15} h={0.03} d={5.45} c={stripe} shadow={false}/>)}
+    {/* Navy End Zones with Maize-Gold lettering bars */}
+    {[-4.85,4.85].map(ex=><group key={ex} position={[ex,0.505,0]}>
+      <Block w={1.35} h={0.03} d={5.5} c={navy} shadow={false}/>
+      <Block w={0.48} h={0.035} d={3.9} c={maize} shadow={false}/>
+    </group>)}
+    {/* Crisp White Sidelines & 10-Yard Lines */}
+    <Block z={-2.75} y={0.515} w={11.1} h={0.02} d={0.09} c={line} shadow={false}/>
+    <Block z={2.75} y={0.515} w={11.1} h={0.02} d={0.09} c={line} shadow={false}/>
+    {[-4.15,-3.32,-2.49,-1.66,-0.83,0,0.83,1.66,2.49,3.32,4.15].map(x=><Block key={x} x={x} y={0.515} w={0.08} h={0.02} d={5.52} c={line} shadow={false}/>)}
+    {/* Bold Maize-Gold Centerfield 'C' Emblem */}
+    <Block y={0.525} w={1.25} h={0.025} d={1.35} c={maize} shadow={false}/>
+    <Block x={0.22} y={0.532} w={0.85} h={0.025} d={0.72} c={turf} shadow={false}/>
+    {/* Maize-Gold Goalposts */}
+    {[-5.52,5.52].map(gx=><group key={gx} position={[gx,0.52,0]}>
+      <Round y={0.42} r={0.04} h={0.84} c={maize} s={6}/>
+      <Block y={0.82} w={0.07} h={0.07} d={1.15} c={maize}/>
+      {[-0.56,0.56].map(gz=><Round key={gz} z={gz} y={1.25} r={0.035} h={0.88} c={maize} s={6}/>)}
+    </group>)}
+    {/* North & South Sideline Luxury Suite Pavilions with Red-Brick Corner Towers (Big House signature!) */}
+    {[-1,1].map(side=><group key={'box'+side} position={[0,0,side*7.75]}>
+      {/* Main dark-navy glass luxury press box structure */}
+      <Block y={2.45} w={15.2} h={4.65} d={2.15} c={navy}/>
+      <Block y={2.85} z={-side*1.09} w={14.6} h={2.4} d={0.08} c="#5a8ca0" shadow={false}/>
+      <Block y={4.86} w={15.5} h={0.18} d={2.35} c="#e6e2d5"/>
+      <Block y={4.22} z={side*1.09} w={14.6} h={0.22} d={0.08} c={maize} shadow={false}/>
+      {/* Twin red-brick architectural corner towers flanking each sideline pavilion */}
+      {[-8.25,8.25].map(tx=><group key={tx} position={[tx,0,0]}>
+        <Block y={2.75} w={2.15} h={5.25} d={2.45} c={brick}/>
+        <Block y={5.45} w={2.32} h={0.2} d={2.62} c="#e6e2d5"/>
+        <Block y={3.4} z={side*1.24} w={0.95} h={1.85} d={0.08} c="#f7cf88" shadow={false}/>
+      </group>)}
+    </group>)}
+    {/* West & East Giant Freestanding End-Zone Jumbotron Scoreboards on Columns */}
+    {[-1,1].map(side=><group key={'jb'+side} position={[side*11.95,0,0]}>
+      {[-2.1,-0.7,0.7,2.1].map(pz=><Round key={pz} z={pz} y={1.65} r={0.18} h={3.25} c="#cfd5d8" s={8}/>)}
+      <Block y={4.25} w={0.75} h={2.55} d={5.6} c={navy}/>
+      {/* Field-facing glowing jumbotron screen */}
+      <Block x={-side*0.4} y={4.28} w={0.08} h={1.95} d={4.85} c="#8de9d8" shadow={false}/>
+      <Block x={-side*0.44} y={4.55} w={0.05} h={0.42} d={3.4} c={maize} shadow={false}/>
+      {/* Outer-facing iconic Maize-Gold crest banner */}
+      <Block x={side*0.4} y={4.25} w={0.08} h={1.45} d={1.65} c={maize} shadow={false}/>
+      <Block x={side*0.44} y={4.25} z={0.25} w={0.05} h={0.75} d={1.05} c={navy} shadow={false}/>
+    </group>)}
   </>;
 }
 
