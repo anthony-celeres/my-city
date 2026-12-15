@@ -490,7 +490,7 @@ function MalacanangHall() {
   // Inspired by Malacañang Palace (Manila, Philippines): grand wide Spanish Colonial Revival / Neoclassical palace
   // Footprint: ~29.2w x 10.6d, facing South (+Z)
   const palaceWall='#f2ece0', palaceStone='#dfd5c3', palaceTrim='#faf6ee';
-  const mahogany='#4d3528', roofBronze='#5a4337', roofTrim='#3d2c24', gold='#d9b057';
+  const mahogany='#3a464d', roofBronze='#4b636e', roofTrim='#33464f', gold='#d9b057';
   const lawn='#6d9452', driveway='#d5ccb8', hedge='#4c763e';
   return <>
     {/* Grand Palace Stone Grounds Plinth */}

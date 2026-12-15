@@ -263,7 +263,7 @@ const mapLabels:readonly MapLabel[] = [
   // Non-functional city POIs (Google Maps style)
   {id:'airport',name:'Celeres Int’l Airport',x:28,y:3.6,z:-84.0,kind:'poi',tone:'#8fc6d6'},
   {id:'stadium',name:'Celeres Stadium',x:-52.0,y:6.5,z:-80.0,kind:'poi',tone:'#9ad489'},
-  {id:'monument',name:'Celeres Sky Tower',x:18,y:19.2,z:-18.7,kind:'poi',tone:'#e0b960'},
+  {id:'monument',name:'Celeres Sky Tower',x:18,y:2.8,z:-15.2,kind:'poi',tone:'#e0b960'},
   {id:'mall',name:'Celeres Mall',x:8.95,y:3.6,z:22.25,kind:'poi',tone:'#e6bd76'},
   {id:'harbor',name:'Harbor & Marina',x:46.5,y:1.5,z:45.5,kind:'poi',tone:'#7bc4d4'},
   {id:'lake',name:'Lakeside Commons',x:-47,y:0.8,z:-39.5,kind:'poi',tone:'#8ed4c4'},
@@ -277,8 +277,8 @@ const mapLabels:readonly MapLabel[] = [
   {id:'pier',name:'Waterfront Pier',x:-34,y:1.4,z:46.8,kind:'poi',tone:'#e0cb9e'},
   // Street names
   {id:'st-north',name:'North Pkwy',x:14,y:0.25,z:-65,kind:'street'},
-  {id:'st-uptown',name:'Uptown Blvd',x:14,y:0.25,z:-45,kind:'street'},
-  {id:'st-airport',name:'Midtown Ave',x:14,y:0.25,z:-26,kind:'street'},
+  {id:'st-uptown',name:'Uptown Blvd',x:53,y:0.25,z:-45,kind:'street'},
+  {id:'st-airport',name:'Midtown Ave',x:-13,y:0.25,z:-26,kind:'street'},
   {id:'st-lakeside',name:'Lakeside Dr',x:-46,y:0.25,z:-24,kind:'street'},
   {id:'st-main',name:'Main Blvd',x:9,y:0.25,z:-11.5,kind:'street'},
   {id:'st-west-main',name:'Maple Ave',x:-44,y:0.25,z:-11.5,kind:'street'},
