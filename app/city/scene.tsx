@@ -261,7 +261,7 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
 type MapLabel = { id:string; name:string; x:number; y:number; z:number; kind:'poi'|'street'; tone?:string };
 const mapLabels:readonly MapLabel[] = [
   // Non-functional city POIs (Google Maps style)
-  {id:'airport',name:'Celeres Int’l Airport',x:16,y:3.6,z:-80.5,kind:'poi',tone:'#8fc6d6'},
+  {id:'airport',name:'Celeres Int’l Airport',x:28,y:3.6,z:-84.0,kind:'poi',tone:'#8fc6d6'},
   {id:'stadium',name:'Celeres Stadium',x:-52.0,y:6.5,z:-80.0,kind:'poi',tone:'#9ad489'},
   {id:'monument',name:'Celeres Sky Tower',x:18,y:19.2,z:-35.5,kind:'poi',tone:'#e0b960'},
   {id:'mall',name:'Celeres Mall',x:8.95,y:3.6,z:22.25,kind:'poi',tone:'#e6bd76'},
@@ -273,7 +273,7 @@ const mapLabels:readonly MapLabel[] = [
   {id:'sports',name:'University Dormitories',x:-63.0,y:4.2,z:23.5,kind:'poi',tone:'#d6a77a'},
   {id:'solar',name:'Solar Station',x:53.4,y:2.2,z:24.65,kind:'poi',tone:'#82c8e8'},
   {id:'factory',name:'Industrial Works',x:44.37,y:4.2,z:25.05,kind:'poi',tone:'#d6a77a'},
-  {id:'power',name:'Power Plant',x:77.3,y:4.6,z:-89,kind:'poi',tone:'#e5be74'},
+  {id:'power',name:'Power Plant',x:77.3,y:4.6,z:-55,kind:'poi',tone:'#e5be74'},
   {id:'pier',name:'Waterfront Pier',x:-34,y:1.4,z:46.8,kind:'poi',tone:'#e0cb9e'},
   // Street names
   {id:'st-north',name:'North Pkwy',x:14,y:0.25,z:-65,kind:'street'},

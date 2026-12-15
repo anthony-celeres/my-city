@@ -227,16 +227,16 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
           y={0.122} w={0.074} h={0.066} d={0.075} c="#6ca6b5" shadow={false}/>;
       }))}
       <group position={[airport.terminal.at[0],0,airport.terminal.at[1]]}>
-        <Block y={1.04} w={25.3} h={1.91} d={6.12} c="#c4c8b9"/>
-        <Block y={2.06} w={25.65} h={0.21} d={6.45} c="#ebe1c8"/>
-        <Block y={2.07} w={12.1} h={2.04} d={5.14} c="#61898f"/>
-        <Block y={3.17} w={13.28} h={0.24} d={5.8} c="#e4ddcb"/>
-        <Gable y={3.27} w={12.5} d={5.37} h={0.56} c="#8ba6a1" ends="#9eb0a4"/>
-        <Block y={1.34} z={3.14} w={11.25} h={1.54} d={0.16} c="#477883"/>
-        <Block y={2.28} z={3.37} w={11.8} h={0.145} d={0.92} c="#f0e2c4"/>
-        {Array.from({length:14},(_,i)=><Block key={i} x={(i-6.5)*1.77} y={1.05} z={3.091} w={1.39} h={0.86} d={0.072} c={i%5===1?'#cbb882':'#76a0a3'} shadow={false}/>)}
-        {Array.from({length:9},(_,i)=><Block key={i} x={(i-4)*1.28} y={1.45} z={3.26} w={0.096} h={1.58} d={0.074} c="#d5ddcd"/>)}
-        {[-8.8,-3.2,3.2,8.8].map(gx=><group key={gx} position={[gx,0,-3.55]}>
+        <Block y={1.04} w={29.4} h={1.91} d={6.12} c="#c4c8b9"/>
+        <Block y={2.06} w={29.75} h={0.21} d={6.45} c="#ebe1c8"/>
+        <Block y={2.07} w={14.8} h={2.04} d={5.14} c="#61898f"/>
+        <Block y={3.17} w={15.9} h={0.24} d={5.8} c="#e4ddcb"/>
+        <Gable y={3.27} w={15.1} d={5.37} h={0.62} c="#8ba6a1" ends="#9eb0a4"/>
+        <Block y={1.34} z={3.14} w={13.5} h={1.54} d={0.16} c="#477883"/>
+        <Block y={2.28} z={3.37} w={14.0} h={0.145} d={0.92} c="#f0e2c4"/>
+        {Array.from({length:16},(_,i)=><Block key={i} x={(i-7.5)*1.77} y={1.05} z={3.091} w={1.39} h={0.86} d={0.072} c={i%5===1?'#cbb882':'#76a0a3'} shadow={false}/>)}
+        {Array.from({length:11},(_,i)=><Block key={i} x={(i-5)*1.28} y={1.45} z={3.26} w={0.096} h={1.58} d={0.074} c="#d5ddcd"/>)}
+        {[-11.8,-7.0,-2.4,2.4,7.0,11.8].map(gx=><group key={gx} position={[gx,0,-3.55]}>
           <Block y={1.55} w={1.1} h={0.68} d={1.35} c="#b8c4bc"/>
           <Block y={1.6} z={-0.55} w={0.92} h={0.52} d={0.5} c="#5b848c"/>
           <Round y={0.65} z={-0.45} r={0.11} h={1.25} c="#6d7876" s={6}/>
@@ -253,17 +253,17 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Round x={2.65} z={0.35} y={1.85} r={0.88} h={1.15} c="#eeeae0" s={12}/>
       </group>
       {/* Second cargo hangar & aviation fuel depot (clear of apron, taxiway & fence trees) */}
-      <group position={[28.5,0,-71.4]}>
-        <Block y={0.92} w={5.6} h={1.75} d={3.1} c="#aeb3a5"/>
-        <Gable y={1.82} w={5.7} d={3.2} h={0.68} c="#5f7e86" ends="#aeb3a5"/>
-        <Block z={-1.55} y={0.78} w={3.4} h={1.25} d={0.11} c="#4f5f61"/>
+      <group position={[31.8,0,-71.2]}>
+        <Block y={0.92} w={6.2} h={1.75} d={3.2} c="#aeb3a5"/>
+        <Gable y={1.82} w={6.3} d={3.3} h={0.68} c="#5f7e86" ends="#aeb3a5"/>
+        <Block z={-1.6} y={0.78} w={3.6} h={1.25} d={0.11} c="#4f5f61"/>
       </group>
-      <group position={[50.5,0,-70.4]}>
-        <Block y={0.08} w={6.2} h={0.14} d={2.8} c="#9e9f91"/>
-        {[-1.9,0,1.9].map(fx=><group key={fx} position={[fx,0,0]}>
-          <Round y={0.78} r={0.72} h={1.38} c="#e7e3d4" s={14}/>
-          <Round y={1.08} r={0.74} h={0.14} c="#c45147" s={14}/>
-          <Round y={1.5} r={0.7} h={0.1} c="#c4c7bc" s={14}/>
+      <group position={[63.5,0,-70.4]}>
+        <Block y={0.08} w={7.6} h={0.14} d={2.8} c="#9e9f91"/>
+        {[-2.4,-0.8,0.8,2.4].map(fx=><group key={fx} position={[fx,0,0]}>
+          <Round y={0.78} r={0.68} h={1.38} c="#e7e3d4" s={14}/>
+          <Round y={1.08} r={0.7} h={0.14} c="#c45147" s={14}/>
+          <Round y={1.5} r={0.66} h={0.1} c="#c4c7bc" s={14}/>
         </group>)}
       </group>
       {airport.hangars.map(({at,size})=><group key={at[0]} position={[at[0],0,at[1]]}>
@@ -276,10 +276,12 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <Block y={0.25} w={0.71} h={0.31} d={1.36} c={['#537980','#d5b679','#a47458','#b9c2b2'][i]}/>
         <Block y={0.45} w={0.62} h={0.19} d={0.7} c="#587780"/>
       </group>)}
-      {/* Paved parking apron extension + well-spaced commercial airliners clear of taxiway */}
-      <Block x={42.0} z={-73.6} y={0.072} w={20.5} h={0.03} d={3.6} c="#a4a89b" shadow={false}/>
-      <group position={[36.8,0.14,-74.4]} rotation={[0,0,0]}><Plane color="#f0efe6" tail="#3b5e7c"/></group>
-      <group position={[45.6,0.14,-74.4]} rotation={[0,0,0]}><Plane color="#f4efe2" tail="#b84c42"/></group>
+      {/* Paved parking apron extension + 4 well-spaced commercial airliners clear of taxiway */}
+      <Block x={51.5} z={-74.2} y={0.072} w={34.5} h={0.03} d={3.6} c="#a4a89b" shadow={false}/>
+      <group position={[38.5,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f0efe6" tail="#3b5e7c"/></group>
+      <group position={[46.8,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f4efe2" tail="#b84c42"/></group>
+      <group position={[55.1,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#eef1e8" tail="#4b8387"/></group>
+      <group position={[63.4,0.14,-74.8]} rotation={[0,0,0]}><Plane color="#f2ede2" tail="#d4a048"/></group>
       <Block x={airport.apron.at[0]+7.7} z={airport.apron.at[1]-0.43} y={0.3} w={1.21} h={0.48} d={0.67} c="#e4bd71"/>
       <Block x={airport.apron.at[0]+8.12} z={airport.apron.at[1]-0.43} y={0.61} w={0.41} h={0.27} d={0.61} c="#759494"/>
     </StaticGeometry>
@@ -291,7 +293,7 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
     {night&&<group>
       {/* Control tower red aviation beacon & parked aircraft wingtip markers */}
       <mesh position={[airport.tower.at[0],7.05,airport.tower.at[1]]}><sphereGeometry args={[0.12,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
-      {[36.8,45.6].map(px=><group key={px} position={[px,0.14,-74.4]}>
+      {[38.5,46.8,55.1,63.4].map(px=><group key={px} position={[px,0.14,-74.8]}>
         <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
         <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.075,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
         <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
