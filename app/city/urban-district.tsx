@@ -574,12 +574,12 @@ function Monument() {
   const marble='#eae3d0', gold='#e0b960', cyan='#8de9d8', pool='#4cc5d4';
   return <>
     {/* Grand stepped circular marble plaza & turquoise reflecting pool */}
-    <Block y={0.12} w={11.0} h={0.22} d={9.0} c="#cfc4aa"/>
-    <Round y={0.28} r={4.2} h={0.22} c={marble} s={28}/>
-    <Round y={0.42} r={3.55} h={0.12} c={pool} s={28}/>
-    <Round y={0.48} r={2.35} h={0.28} c={marble} s={24}/>
+    <Block y={0.12} w={11.0} h={0.22} d={7.8} c="#cfc4aa"/>
+    <Round y={0.28} r={3.65} h={0.22} c={marble} s={28}/>
+    <Round y={0.42} r={3.1} h={0.12} c={pool} s={28}/>
+    <Round y={0.48} r={2.15} h={0.28} c={marble} s={24}/>
     {/* Four corner architectural gardens */}
-    {[-4.2,4.2].flatMap(x=>[-3.2,3.2].map(z=><group key={x+':'+z} position={[x,0,z]}>
+    {[-4.2,4.2].flatMap(x=>[-2.75,2.75].map(z=><group key={x+':'+z} position={[x,0,z]}>
       <Block y={0.32} w={1.6} h={0.24} d={1.6} c={marble}/>
       <Round y={0.62} r={0.55} h={0.45} c="#6d9358" s={8}/>
     </group>))}

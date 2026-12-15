@@ -75,7 +75,7 @@ export const landmarks = {
   hall:{at:[-9.25,24.05],size:[9.4,7.6],angle:0,access:[-9.25,30.7]},
   innovation:{at:[52.4,11.05],size:[10.4,8.65],angle:0,access:[52.4,17.43]},
   museum:{at:[-32.5,24.0],size:[10,8.12],angle:0,access:[-32.5,30.71]},
-  post:{at:[21.5,-18.7],size:[8.2,7.3],angle:0,access:[21.5,-12.55]},
+  post:{at:[21.5,-35.5],size:[8.2,7.3],angle:0,access:[21.5,-28.0]},
   park:{at:[18.0,1.8],size:[33.5,19.5],angle:0},
   kiosk:{at:[-5.9,36.91],size:[7.8,5.8],angle:0},
   construction:{at:[56.5,36.55],size:[7,4.75],angle:0},
@@ -90,7 +90,7 @@ export const supportSizes:Record<SupportKind,Point> = {
   hospital:[7.45,6.5],firestation:[6.45,5.95],police:[7.45,6.5],watertower:[4.6,4.6],
   solar:[7.4,5.8],sports:[7.45,6.5],skyscraper:[5.85,6.25],
   factory:[7.0,5.75],powerplant:[7.45,6.5],windturbine:[4.6,4.6],waterplant:[7.45,6.5],
-  highrise:[4.72,4.65],monument:[11.5,9.5],billboard:[4.6,2.2],stadium:[36.0,19.0],
+  highrise:[4.72,4.65],monument:[11.5,8.0],billboard:[4.6,2.2],stadium:[36.0,19.0],
 };
 
 export const support:Support[] = [
@@ -106,10 +106,10 @@ export const support:Support[] = [
   {at:[-24.3,23.1],kind:'cafe',variant:1},
   {at:[-39.1,20.7],kind:'townhouse',variant:4},
   {at:[-8,-19],kind:'mixed',variant:2},
-  {at:[4.4,-18.7],kind:'hospital',variant:0},
-  {at:[13.3,-18.65],kind:'apartments',variant:3},
+  {at:[4.4,-35.5],kind:'hospital',variant:0},
+  {at:[13.3,-35.5],kind:'apartments',variant:3},
   {at:[29.05,24.8],kind:'police',variant:0},
-  {at:[32,-19],kind:'firestation',variant:0},
+  {at:[32,-35.5],kind:'firestation',variant:0},
   {at:[44.75,-18.65],kind:'apartments'},
   {at:[53.4,24.65],kind:'solar',variant:0},
   {at:[63.65,-18.3],kind:'mixed',variant:2},
@@ -154,15 +154,15 @@ export const support:Support[] = [
   // Former House lot on West Avenue
   {at:[-52.0,-18.3],kind:'apartments',variant:2},
   // New Uptown Skyline District (former Airport area, z = -62..-29, south of North Pkwy)
-  // Notable Landmark: Celeres Sky Tower & Plaza
-  {at:[18.0,-35.5],kind:'monument',variant:0},
+  // Notable Landmark: Celeres Sky Tower & Plaza (swapped to z = -18.7 right above Central Park)
+  {at:[18.0,-18.7],kind:'monument',variant:0},
   // Uptown West block (-22..-5; south half now hosts the wide Office Tower)
   {at:[-17.5,-54.5],kind:'skyscraper',variant:3},
   {at:[-9.5,-54.5],kind:'hotel',variant:1},
   {at:[-13.5,-60.2],kind:'billboard',variant:0},
-  // Uptown Center block (1..35)
-  {at:[6.0,-35.5],kind:'skyscraper',variant:1},
-  {at:[30.0,-35.5],kind:'skyscraper',variant:4},
+  // Uptown Center block (1..35; flanking Sky Tower at z = -18.7)
+  {at:[6.0,-18.7],kind:'skyscraper',variant:1},
+  {at:[30.0,-18.7],kind:'skyscraper',variant:4},
   {at:[5.5,-54.5],kind:'skyscraper',variant:2},
   {at:[14.0,-54.5],kind:'office',variant:0},
   {at:[22.5,-54.5],kind:'hotel',variant:2},
