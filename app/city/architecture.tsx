@@ -342,30 +342,101 @@ function Library() {
 }
 
 function Workshop() {
+  // Active Skills Workshop Under Construction — symbolizing continuous learning & building new skills
+  // Footprint: ~10.0w x 8.2d, facing South (+Z)
+  const slab='#b9b3a4', concrete='#8e928f', steel='#42545e', primer='#c75b39', craneYellow='#e8b339';
+  const scaffold='#7c8a90', plank='#c99d66', cone='#e06535', hazardDark='#2b3236';
   return <>
-    <Block y={0.19} w={8.55} h={0.32} d={5.45} c={stone}/>
-    <Block x={-0.98} y={1.85} w={6.15} h={3.18} d={4.98} c="#8d918e"/>
-    <Gable x={-0.98} y={3.46} w={6.45} d={5.32} h={1.62} c="#3e6275" ends="#a39b8c"/>
-    {/* Iconic Rooftop Maker-Space Gantry Crane & Giant Golden Gear Crest */}
-    <group position={[-0.98,5.45,0]}>
-      <Round rx={Math.PI/2} r={0.88} h={0.24} c="#e0b152" s={12}/>
-      <Round rx={Math.PI/2} r={0.42} h={0.28} c="#3e6275" s={10}/>
+    {/* Construction Site Concrete Slab & Perimeter Staging Yard */}
+    <Block y={0.16} w={10.0} h={0.32} d={8.2} c={slab}/>
+    {/* Front Caution Hazard Barriers (Yellow/Black Stripes) & Safety Cones */}
+    {[-3.6,3.4].map(bx=><group key={'bar'+bx} position={[bx,0,3.72]}>
+      <Block y={0.56} w={1.9} h={0.34} d={0.14} c={craneYellow}/>
+      {[-0.6,0,0.6].map(sx=><Block key={sx} x={sx} y={0.56} z={0.08} w={0.22} h={0.34} d={0.04} c={hazardDark} shadow={false}/>)}
+      {[-0.75,0.75].map(lx=><Block key={lx} x={lx} y={0.36} w={0.12} h={0.44} d={0.24} c={hazardDark}/>)}
+    </group>)}
+    {[-2.2,-1.1,1.1,2.2].map(cx=><group key={'cone'+cx} position={[cx,0,3.72]}>
+      <Block y={0.35} w={0.26} h={0.06} d={0.26} c={hazardDark}/>
+      <Round y={0.54} r={0.04} r2={0.11} h={0.34} c={cone} s={8}/>
+    </group>)}
+
+    {/* === COMPLETED GROUND-FLOOR WORKSHOP CORE === */}
+    <Block x={-0.65} y={1.55} z={-0.55} w={6.9} h={2.5} d={5.1} c={concrete}/>
+    <Block x={-0.65} y={2.86} z={-0.55} w={7.15} h={0.24} d={5.35} c="#a8a498"/>
+    {/* Two Industrial Workshop Bays (Left glowing active open bay, Right half-closed shutter) */}
+    {[-2.2,0.55].map((x,idx)=><group key={'bay'+x} position={[x,0,2.04]}>
+      <Block y={1.36} w={2.25} h={2.05} d={0.18} c={dark}/>
+      {idx===0 ? <>
+        <Block y={1.15} z={0.06} w={1.95} h={1.55} d={0.08} c="#f7cf88" shadow={false}/>
+        <Block y={2.05} z={0.1} w={2.0} h={0.42} d={0.08} c="#6d7c80"/>
+      </> : indices(6).map(i=><Block key={i} y={0.54+i*0.26} z={0.11} w={2.0} h={0.19} d={0.07} c={i===4?'#f7cf88':'#6d7c80'}/>)}
+      <Block y={2.56} z={0.15} w={1.35} h={0.14} d={0.14} c="#f7cf88"/>
+    </group>)}
+    {/* Side & Rear Ground-Floor Workshop Windows */}
+    {[-2.2,-0.65,0.9].map(rx=><Window key={'rw'+rx} x={rx} y={1.55} z={-3.12} w={0.92} h={1.08} c="#f7cf88"/>)}
+    <Door x={2.28} z={2.04} y={1.18} w={0.95} c="#456b7d"/>
+    {/* Workshop Golden Gear Emblem over Ground-Floor Entry */}
+    <Round x={-0.82} z={2.06} y={2.58} r={0.34} h={0.1} c={craneYellow} rx={Math.PI/2} s={10}/>
+    <Round x={-0.82} z={2.12} y={2.58} r={0.15} h={0.1} c={steel} rx={Math.PI/2} s={8}/>
+
+    {/* === UPPER FLOORS UNDER CONSTRUCTION (Exposed Steel Frame + Partial Walls + Scaffolding) === */}
+    {/* Partial concrete core wall on rear-west */}
+    <Block x={-2.25} y={4.02} z={-1.85} w={3.4} h={2.15} d={2.3} c="#9e9b90"/>
+    {/* Half-installed teal glass curtain wall panels on Level 2 */}
+    <Block x={-2.25} y={4.02} z={-0.66} w={2.8} h={1.75} d={0.1} c="#477883"/>
+    <Block x={0.45} y={4.02} z={-2.95} w={2.6} h={1.75} d={0.1} c="#477883"/>
+    {/* Structural Primer-Orange & Steel Columns (Level 2 & Level 3 framing) */}
+    {[-3.9,-1.7,0.5,2.6].flatMap(cx=>[-2.95,-0.55,1.85].map(cz=><Block key={cx+':'+cz} x={cx} y={4.35} z={cz} w={0.2} h={2.8} d={0.2} c={primer}/>))}
+    {/* Horizontal Steel Girders at Level 3 Deck */}
+    {[-2.95,-0.55,1.85].map(gz=><Block key={'gx'+gz} x={-0.65} y={5.18} z={gz} w={6.75} h={0.18} d={0.2} c={steel}/>)}
+    {[-3.9,-1.7,0.5,2.6].map(gx=><Block key={'gz'+gx} x={gx} y={5.18} z={-0.55} w={0.2} h={0.18} d={5.0} c={steel}/>)}
+    {/* Partial Floor-3 Concrete Pour Slab */}
+    <Block x={-2.1} y={5.32} z={-1.65} w={3.65} h={0.16} d={2.65} c="#b3aea2"/>
+    {/* Exposed Rebar / Rising Top Columns */}
+    {[-3.9,-1.7,0.5,2.6].map(rx=><Block key={'top'+rx} x={rx} y={5.95} z={-2.95} w={0.16} h={1.2} d={0.16} c={primer}/>)}
+
+    {/* Exterior Scaffolding & Wooden Work Planks along Front Facade */}
+    {[-3.9,-2.2,-0.5,1.2,2.6].map(sx=><Block key={'sp'+sx} x={sx} y={3.15} z={2.38} w={0.075} h={4.8} d={0.075} c={scaffold}/>)}
+    {[3.15,4.55].map(sy=><group key={'pl'+sy}>
+      <Block x={-0.65} y={sy} z={2.22} w={6.7} h={0.09} d={0.44} c={plank}/>
+      <Block x={-0.65} y={sy+0.48} z={2.42} w={6.7} h={0.06} d={0.06} c={scaffold}/>
+    </group>)}
+    {/* Portable Construction Work-Floodlights (Glow brightly in Night Mode) */}
+    {[-2.2,1.2].map(lx=><group key={'fl'+lx} position={[lx,5.25,2.38]}>
+      <Block y={0.18} w={0.48} h={0.28} d={0.16} c={hazardDark}/>
+      <Block y={0.18} z={0.09} w={0.38} h={0.2} d={0.05} c="#f7cf88" shadow={false}/>
+    </group>)}
+
+    {/* === TOWERING YELLOW CONSTRUCTION CRANE === */}
+    <group position={[3.65,0,-1.55]}>
+      {/* Concrete Crane Base Pedestal */}
+      <Block y={0.52} w={1.35} h={0.55} d={1.35} c="#8d897e"/>
+      {/* Lattice Mast (4 vertical yellow corner posts + cross braces) */}
+      {[-0.24,0.24].flatMap(mx=>[-0.24,0.24].map(mz=><Block key={mx+':'+mz} x={mx} y={4.4} z={mz} w={0.09} h={7.6} d={0.09} c={craneYellow}/>))}
+      {[1.5,2.7,3.9,5.1,6.3,7.5].map(my=><Block key={'mb'+my} y={my} w={0.56} h={0.08} d={0.56} c={craneYellow}/>)}
+      {/* Operator Cab with Glowing Window */}
+      <Block x={-0.38} y={7.65} z={0.35} w={0.68} h={0.78} d={0.78} c={craneYellow}/>
+      <Block x={-0.65} y={7.7} z={0.35} w={0.18} h={0.46} d={0.58} c="#f7cf88" shadow={false}/>
+      {/* Crane Apex Peak */}
+      <Round y={8.65} r={0.08} r2={0.34} h={0.95} c={craneYellow} s={4}/>
+      {/* Horizontal Jib Boom reaching West over the building + Counterweight Tail */}
+      <Block x={-2.2} y={8.22} w={7.6} h={0.32} d={0.36} c={craneYellow}/>
+      <Block x={1.2} y={8.18} w={1.15} h={0.48} d={0.54} c="#7d7a72"/>
+      {/* Hoist Trolley, Steel Cable & Suspended Steel I-Beam */}
+      <Block x={-3.6} y={8.02} w={0.42} h={0.18} d={0.42} c={hazardDark}/>
+      <Block x={-3.6} y={6.95} w={0.045} h={2.05} d={0.045} c={hazardDark}/>
+      <Block x={-3.6} y={5.92} w={2.15} h={0.22} d={0.24} c={primer} ry={0.18}/>
     </group>
-    <Block x={2.78} y={1.48} z={0.02} w={2.65} h={2.62} d={4.98} c="#b8a68e"/>
-    <Block x={2.75} y={2.88} w={2.88} h={0.28} d={5.25} c="#456b7d"/>
-    {[-1.65,-0.03,1.59].map(z=><group key={z} position={[2.78,0,z]}>
-      <Block y={3.3} w={2.1} h={0.44} d={0.88} c="#f7cf88"/>
-      <Block y={3.52} w={2.2} h={0.12} d={1.05} c="#789095" rx={0.27}/>
-    </group>)}
-    {[-2.37,0.32].map(x=><group key={x} position={[x,0,2.53]}>
-      <Block y={1.36} w={2.3} h={2.12} d={0.19} c={dark}/>
-      {indices(7).map(i=><Block key={i} y={0.48+i*0.26} z={0.12} w={2.04} h={0.19} d={0.07} c={i===5?'#f7cf88':'#6d7c80'}/>)}
-      <Block y={2.66} z={0.16} w={1.35} h={0.15} d={0.14} c="#f7cf88"/>
-    </group>)}
-    <Door x={3} z={2.54} c="#527985"/>
-    <Rooftop x={2.78} y={3.06} z={2.21}/>
-    <Round x={-0.98} z={2.74} y={3.85} r={0.48} h={0.11} c="#e0b152" rx={Math.PI/2} s={10}/>
-    <Round x={-0.98} z={2.81} y={3.85} r={0.22} h={0.11} c="#3e6275" rx={Math.PI/2} s={10}/>
+
+    {/* Staging Yard Materials: Stacked Timber & Steel Beams + Site Utility Cart */}
+    <group position={[-3.65,0,2.75]}>
+      <Block y={0.42} w={1.45} h={0.22} d={0.72} c={plank}/>
+      <Block y={0.66} w={1.35} h={0.2} d={0.62} c="#b88852"/>
+    </group>
+    <group position={[3.65,0,1.65]}>
+      <Block y={0.44} w={1.15} h={0.22} d={1.65} c={primer}/>
+      <Block y={0.66} w={0.95} h={0.18} d={1.55} c={steel}/>
+    </group>
   </>;
 }
 

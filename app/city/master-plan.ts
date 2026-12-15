@@ -69,7 +69,7 @@ export const landmarks = {
   house:{at:[-73.8,-56.4],size:[13.2,9.8],angle:Math.PI,access:[-73.8,-63.0]},
   university:{at:[-63.8,1.8],size:[30.0,17.5],angle:0,access:[-63.8,13.0]},
   office:{at:[-13.5,-35.5],size:[14.5,10.5],angle:0,access:[-13.5,-28.0]},
-  workshop:{at:[53.5,-18.7],size:[8.8,7.5],angle:0,access:[53.5,-12.55]},
+  workshop:{at:[53.1,-3.91],size:[10.4,8.7],angle:0,access:[53.1,3.74]},
   library:{at:[-29.8,-0.44],size:[8.15,7.7],angle:0,access:[-29.8,5.34]},
   hall:{at:[18.0,-35.7],size:[30.0,11.0],angle:0,access:[18.0,-28.0]},
   innovation:{at:[29.05,23.6],size:[10.4,8.65],angle:0,access:[29.05,30.71]},
@@ -94,7 +94,7 @@ export const supportSizes:Record<SupportKind,Point> = {
 
 export const support:Support[] = [
   {at:[-17.2,-18.8],kind:'apartments',variant:2},
-  {at:[53.1,-3.91],kind:'researchlab',variant:0},
+  {at:[52.4,11.15],kind:'researchlab',variant:0},
   // University Dormitories mega-plot (south of University, x = -80..-47, z = 18..29)
   {at:[-75.5,23.5],kind:'apartments',variant:0},
   {at:[-67.2,23.5],kind:'apartments',variant:1},

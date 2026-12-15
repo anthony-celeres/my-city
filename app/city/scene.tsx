@@ -270,7 +270,7 @@ const mapLabels:readonly MapLabel[] = [
   {id:'hospital',name:'City Hospital',x:58.0,y:4.6,z:-35.5,kind:'poi',tone:'#f08882'},
   {id:'fire',name:'Fire Station',x:66.5,y:4.8,z:-35.5,kind:'poi',tone:'#ef9576'},
   {id:'police',name:'Police Precinct',x:75.4,y:4.2,z:-35.5,kind:'poi',tone:'#8cb5eb'},
-  {id:'researchlab',name:'Research Lab',x:53.1,y:6.5,z:-3.91,kind:'poi',tone:'#64d2ba'},
+  {id:'researchlab',name:'Research Lab',x:52.4,y:6.5,z:11.15,kind:'poi',tone:'#64d2ba'},
   {id:'sports',name:'University Dormitories',x:-63.0,y:4.2,z:23.5,kind:'poi',tone:'#d6a77a'},
   {id:'solar',name:'Solar Station',x:53.4,y:2.2,z:24.65,kind:'poi',tone:'#82c8e8'},
   {id:'factory',name:'Industrial Works',x:44.37,y:4.2,z:25.05,kind:'poi',tone:'#d6a77a'},

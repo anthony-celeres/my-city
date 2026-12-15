@@ -13,7 +13,7 @@ const portfolio = [
   { id:'house', name:'Villa', section:'About Me', district:'Residential', height:6.6, topics:['Background','Interests','Career aspirations'], description:'I’m Anthony L. Celeres, a computer science student, developer, and researcher.' },
   { id:'university', name:'University', section:'Education', district:'Academic', height:11.8, topics:['Academic background','Degree and coursework','Milestones'] },
   { id:'office', name:'Office Tower', section:'Experience', district:'Business', height:20.2, topics:['Internships and employment','Freelance and client projects','Professional responsibilities'] },
-  { id:'workshop', name:'Workshop', section:'Skills', district:'Technology', height:6.3, topics:['Programming languages','Frameworks','Development tools'] },
+  { id:'workshop', name:'Workshop', section:'Skills', district:'Technology', height:9.2, topics:['Programming languages','Frameworks','Development tools'] },
   { id:'library', name:'Library', section:'Publications', district:'Academic', height:6.8, topics:['Articles and tutorials','Documentation','Learning resources'] },
   { id:'hall', name:'City Hall', section:'Leadership', district:'Civic', height:9.8, topics:['Leadership roles','Organizations and student governance','Community involvement'] },
   { id:'innovation', name:'Innovation Center', section:'Projects', district:'Technology', height:7.8, topics:['Web and mobile applications','Open source','Demos and technical implementations'] },
