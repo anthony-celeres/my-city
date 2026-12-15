@@ -2,8 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { ArrowDownToLine, ArrowUpRight, ChevronRight, Compass, Crosshair, Eye, EyeOff, Grid2X2, Info, Map, Minus, Moon, Mouse, Plus, RotateCw, Sun, X } from 'lucide-react';
-import { districts, places, resumePath, type Place } from './city/content';
+import { ArrowUpRight, ChevronRight, Compass, Crosshair, Eye, EyeOff, Grid2X2, Info, Map, Minus, Moon, Mouse, Plus, RotateCw, Sun, X } from 'lucide-react';
+import { districts, places, type Place } from './city/content';
 import { placeIcons } from './city/icons';
 import type { CameraCommand } from './city/scene';
 import { Contact } from './contact';
@@ -130,7 +130,6 @@ export default function Portfolio() {
       <nav className="navigation" aria-label="Portfolio">
         {available&&<button type="button" aria-pressed={city} onClick={()=>{setSelected(null);setOverview('city');}}><Map size={17}/> <span>The City</span></button>}
         <button ref={directoryButton} type="button" aria-pressed={!city} onClick={()=>{setSelected(null);setOverview('directory');}}><Grid2X2 size={16}/> <span>Directory</span></button>
-        <a href={resumePath} download><ArrowDownToLine size={17}/> <span>Résumé</span></a>
       </nav>
       {city&&<div className="theme" aria-label="Time of day">
         <button aria-label="Day mode" aria-pressed={!night} onClick={()=>setNight(false)}><Sun size={17}/></button>
@@ -177,7 +176,7 @@ export default function Portfolio() {
         <p className="panel-building">{panelPlace.name}</p>
         {'description' in panelPlace&&<p className="panel-intro">{panelPlace.description}</p>}
         {panelPlace.id!=='post'&&panelPlace.topics.length>0&&<ul className="topics">{panelPlace.topics.map(topic=><li key={topic}><ChevronRight size={15}/>{topic}</li>)}</ul>}
-        {panelPlace.id==='kiosk'?<><p className="placeholder">A full résumé is pending. The downloadable profile contains the name and professional title supplied for this portfolio.</p><a className="download-button" href={resumePath} download><ArrowDownToLine size={17}/> Download profile PDF</a></>:panelPlace.id==='post'?<Contact/>:<p className="placeholder">Details for this section are pending.</p>}
+        {panelPlace.id==='post'?<Contact/>:<p className="placeholder">Details for this section are pending.</p>}
       </section>
     </div>}
   </main>;

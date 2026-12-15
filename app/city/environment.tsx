@@ -329,7 +329,7 @@ function WelcomeSign() {
   </mesh>;
 }
 
-export function Kiosk() {
+function Kiosk() {
   return <>
     <Block y={0.08} w={7.65} h={0.14} d={6.2} c="#c5b495"/>
     <Block y={1.22} z={-0.45} w={3.65} h={2.27} d={1.92} c="#547c72"/>
@@ -414,7 +414,12 @@ export const Environment=memo(function Environment({night,motion}:{night:boolean
   return <>
     <FlatTerrain/><NeighborhoodSurfaces/><Streets/><InlandLake motion={motion}/><RegionalAirport motion={motion} night={night}/>
     <ShoppingMall/><DockPort motion={motion} night={night}/>
-    <StaticGeometry><Coast/><SurroundingBlocks/><StreetFurniture/></StaticGeometry>
+    <StaticGeometry>
+      <Coast/><SurroundingBlocks/><StreetFurniture/>
+      <group position={[landmarks.kiosk.at[0],0.085,landmarks.kiosk.at[1]]} rotation={[0,landmarks.kiosk.angle,0]}>
+        <Kiosk/>
+      </group>
+    </StaticGeometry>
     <WindTurbineRotors motion={motion}/>
     <Grove motion={motion}/><Traffic motion={motion} night={night}/>
     {lamps.map(([x,z])=><Lamp key={x+':'+z} x={x} z={z} night={night}/>)}

@@ -29,12 +29,12 @@ button { color: inherit; cursor: pointer; }
 .identity p { margin: 4px 0 0; font-size: clamp(10px, 1vw, 13px); color: #b2c3b8; }
 .identity b { color: #9ccd9d; padding: 0 3px; }
 .navigation, .theme { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 22, 20, .43); flex: 0 0 auto; }
-.navigation button, .navigation a, .theme button {
+.navigation button, .theme button {
   border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center;
   gap: 8px; padding: 0 14px; height: 35px; border-radius: 8px; color: #d0dbce; font-size: 13px; font-weight: 660;
   transition: background .18s, color .18s;
 }
-.navigation button:hover, .navigation a:hover, .theme button:hover { background: rgba(168, 210, 166, .12); color: #fff9e9; }
+.navigation button:hover, .theme button:hover { background: rgba(168, 210, 166, .12); color: #fff9e9; }
 .navigation button[aria-pressed="true"] { background: #b4d5af; color: #233c30; }
 .theme button { width: 34px; padding: 0; }
 .theme button[aria-pressed="true"] { background: #e9e4c9; color: #2f4537; }
@@ -141,7 +141,7 @@ button { color: inherit; cursor: pointer; }
 @keyframes panel-in { from { transform: translateX(18px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 @media (max-width: 850px) {
   .topbar { gap: 10px; padding-inline: 15px; }
-  .navigation button, .navigation a { padding-inline: 10px; }
+  .navigation button { padding-inline: 10px; }
   .city-title { left: 17px; }
   .map-tools { left: 14px; bottom: 14px; }
   .help { right: 14px; bottom: 14px; }
@@ -155,7 +155,7 @@ button { color: inherit; cursor: pointer; }
   .identity h1 { font-size: 17px; }
   .identity p { margin-top: 2px; font-size: 10px; }
   .navigation { margin-right: auto; }
-  .navigation button, .navigation a, .theme button { height: 28px; font-size: 11px; gap: 6px; }
+  .navigation button, .theme button { height: 28px; font-size: 11px; gap: 6px; }
   .theme button { width: 27px; }
   .navigation svg, .theme svg { width: 14px; }
   .city-view { top: 103px; }

@@ -20,7 +20,6 @@ const portfolio = [
   { id:'museum', name:'Museum', section:'Achievements', district:'Civic', height:9.6, topics:['Awards and recognition','Certifications','Competitions'] },
   { id:'post', name:'Post Office', section:'Contact', district:'Civic', height:8.2, topics:['Email','GitHub','LinkedIn','Collaborations'] },
   { id:'park', name:'Central Park', section:'Interests', district:'Public', height:4.8, topics:['Hobbies','Personal interests'] },
-  { id:'kiosk', name:'Information Kiosk', section:'Résumé', district:'Public', height:3.2, topics:[] },
   { id:'construction', name:'Construction Site', section:'In Development', district:'Technology', height:3.4, topics:['Work in progress'] },
 ] as const;
 
@@ -31,4 +30,3 @@ export const places = portfolio.map(place=>{
 
 export type Place = typeof places[number];
 export type PlaceId = Place['id'];
-export const resumePath = '/anthony-celeres-profile.pdf';
