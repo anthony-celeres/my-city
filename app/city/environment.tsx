@@ -345,7 +345,7 @@ function Kiosk() {
   </>;
 }
 
-export function Construction() {
+function Construction() {
   return <>
     <Block y={0.045} w={6.5} h={0.1} d={4.7} c="#a18967"/>
     <Block x={-0.85} y={0.25} w={3.6} h={0.3} d={3.05} c="#9a9990"/>
@@ -418,6 +418,9 @@ export const Environment=memo(function Environment({night,motion}:{night:boolean
       <Coast/><SurroundingBlocks/><StreetFurniture/>
       <group position={[landmarks.kiosk.at[0],0.085,landmarks.kiosk.at[1]]} rotation={[0,landmarks.kiosk.angle,0]}>
         <Kiosk/>
+      </group>
+      <group position={[landmarks.construction.at[0],0.085,landmarks.construction.at[1]]} rotation={[0,landmarks.construction.angle,0]}>
+        <Construction/>
       </group>
     </StaticGeometry>
     <WindTurbineRotors motion={motion}/>

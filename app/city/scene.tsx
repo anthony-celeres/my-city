@@ -7,7 +7,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { AdditiveBlending, MOUSE, TOUCH, OrthographicCamera as Ortho, Vector3, type Group, type Mesh } from 'three';
 import { Building, material } from './architecture';
 import { districts, places, type Place } from './content';
-import { Construction, Environment, Park } from './environment';
+import { Environment, Park } from './environment';
 import { placeIcons } from './icons';
 import { CameraBoundary } from './camera-bounds';
 import type { Point } from './master-plan';
@@ -196,7 +196,7 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
   const active=selected?.id===place.id;
   const focused=hover||active;
   const color=districts[place.district];
-  const extra=place.id==='park'||place.id==='construction';
+  const extra=place.id==='park';
   const [fw,fd]=place.footprint;
   const circular=place.id==='innovation';
   const radius=fw/2;
@@ -258,7 +258,7 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
     </mesh>}
     <group ref={lift}>
       {place.id==='park'?<Park motion={motion} night={night}/>:<StaticGeometry>
-        {place.id==='construction'?<Construction/>:<Building id={place.id}/>}
+        <Building id={place.id}/>
       </StaticGeometry>}
     </group>
   </group>;
@@ -384,7 +384,7 @@ export default function Scene(props:SceneProps) {
       {places.map(place=>{
         const active=props.selected?.id===place.id;
         const hover=hovered?.id===place.id;
-        const extra=place.id==='park'||place.id==='construction';
+        const extra=place.id==='park';
         if(!active&&!hover&&(!props.labels||extra))return null;
         const Icon=placeIcons[place.id];
         return <button key={place.id} ref={element=>{if(element)pins.current.set(place.id,element);else pins.current.delete(place.id);}}
