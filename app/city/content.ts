@@ -19,7 +19,7 @@ const portfolio = [
   { id:'hall', name:'City Hall', section:'Leadership', district:'Civic', height:9.8, topics:['Leadership roles','Organizations and student governance','Community involvement'] },
   { id:'innovation', name:'Innovation Center', section:'Projects', district:'Technology', height:7.8, topics:['Web and mobile applications','Open source','Demos and technical implementations'] },
   { id:'museum', name:'Museum', section:'Achievements', district:'Civic', height:7.8, topics:['Awards and recognition','Certifications','Competitions'] },
-  { id:'post', name:'Post Office', section:'Contact', district:'Civic', height:6.5, topics:['Email','GitHub','LinkedIn','Collaborations'] },
+  { id:'post', name:'Post Office', section:'Contact', district:'Civic', height:8.2, topics:['Email','GitHub','LinkedIn','Collaborations'] },
   { id:'park', name:'Central Park', section:'Interests', district:'Public', height:3.4, topics:['Hobbies','Personal interests'] },
   { id:'kiosk', name:'Information Kiosk', section:'Résumé', district:'Public', height:3.2, topics:[] },
   { id:'construction', name:'Construction Site', section:'In Development', district:'Technology', height:3.4, topics:['Work in progress'] },

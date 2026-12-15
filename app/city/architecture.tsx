@@ -370,31 +370,91 @@ function Workshop() {
 }
 
 function Post() {
+  // Grand Neoclassical Central Post Office (inspired by Manila Central Post Office)
+  // Footprint: ~11.0w x 8.8d, facing South (+Z)
+  const limestone='#eee6d4', ivory='#faf4e6', plinth='#cfc5b2', slateRoof='#3e5466', roofDark='#2c3e4d';
+  const crimson='#b84a40', postalBlue='#3b6e94', gold='#d9b057';
   return <>
-    <Block y={0.2} w={6.4} h={0.34} d={4.85} c={stone}/>
-    <Block y={1.58} w={5.9} h={2.45} d={4.35} c="#f2d7a4"/>
-    <Gable y={2.82} w={6.32} d={4.72} h={1.72} c="#b85447" ends="#e8b482"/>
-    {/* Iconic Red-and-Gold Postal Lantern Cupola */}
-    <Block y={4.78} w={1.45} h={0.95} d={1.45} c="#f2d7a4"/>
-    <Block y={4.82} w={1.52} h={0.48} d={1.52} c="#f7cf88"/>
-    <Round y={5.62} r={0.16} r2={1.08} h={0.85} c="#b85447" s={4}/>
-    <Round y={6.22} r={0.06} h={0.45} c="#e0b152" s={6}/>
-    <Door z={2.22} c="#b85447"/>
-    {[-1.78,1.78].map(x=><Window key={x} x={x} y={1.42} z={2.2} w={0.82} c="#f7cf88"/>)}
-    {indices(11).map(i=><Block key={i} x={(i-5)*0.24} y={2.22} z={2.62} w={0.24} h={0.13} d={0.98} c={i%2?'#f8dcb5':'#b85447'} rx={0.22}/>)}
-    {/* Oversized Golden-Trimmed Envelope Crest */}
-    <Block y={3.25} z={2.35} w={1.42} h={0.68} d={0.14} c="#b85447"/>
-    <Block y={3.25} z={2.44} w={1.02} h={0.45} d={0.06} c="#f7cf88"/>
-    {[-1,1].map(s=><Block key={s} x={s*0.23} y={3.29} z={2.49} w={0.52} h={0.05} d={0.035} c="#b85447" rz={s*0.47}/>)}
-    <Steps z={3.58} w={2.8}/>
-    {/* Classic Blue Postal Drop-Box + Red-White Mail Delivery Van */}
-    <Block x={3.65} y={0.68} z={2.25} w={0.62} h={1.02} d={0.62} c="#457896"/>
-    <Block x={3.65} y={0.92} z={2.58} w={0.36} h={0.08} d={0.05} c={dark}/>
-    <group position={[-3.35,0.22,2.45]} rotation={[0,Math.PI/2,0]}>
-      <Block y={0.32} w={0.82} h={0.62} d={1.48} c="#f2ede0"/>
-      <Block y={0.32} w={0.85} h={0.14} d={1.42} c="#c44e43"/>
+    {/* Grand Limestone Terrace Plinth */}
+    <Block y={0.21} w={11.0} h={0.42} d={8.6} c={plinth}/>
+    <Block y={0.45} w={10.5} h={0.14} d={6.8} c={ivory}/>
+
+    {/* Main Symmetrical Two-Story Neoclassical Postal Hall */}
+    <Block y={2.55} z={-0.65} w={10.1} h={4.1} d={5.3} c={limestone}/>
+    {/* Horizontal Stringcourses & Rooftop Cornice Parapet */}
+    <Block y={2.45} z={-0.65} w={10.4} h={0.18} d={5.55} c={ivory}/>
+    <Block y={4.65} z={-0.65} w={10.55} h={0.24} d={5.7} c={ivory}/>
+    <Block y={4.9} z={-0.65} w={10.2} h={0.28} d={5.35} c={limestone}/>
+
+    {/* Corner Classical Pilasters */}
+    {[-4.85,4.85].flatMap(px=>[-3.2,1.9].map(pz=><Block key={px+':'+pz} x={px} y={2.55} z={pz} w={0.42} h={4.1} d={0.42} c={ivory}/>))}
+
+    {/* Signature 6-Column Ionic Portico & Grand Ceremonial Steps */}
+    <Block y={0.58} z={2.65} w={7.6} h={0.34} d={1.95} c={ivory}/>
+    <Steps z={4.12} w={5.6} y={0.14}/>
+    {/* Cheek Walls with Glowing Globe Lamp Pedestals */}
+    {[-3.1,3.1].map(sx=><group key={'cw'+sx} position={[sx,0,3.65]}>
+      <Block y={0.62} w={0.56} h={0.86} d={1.15} c={ivory}/>
+      <Round y={1.2} r={0.2} h={0.28} c="#f7cf88" s={10}/>
+    </group>)}
+    {[-3.0,-1.8,-0.6,0.6,1.8,3.0].map(cx=><group key={'col'+cx} position={[cx,0,2.85]}>
+      <Block y={0.88} w={0.42} h={0.26} d={0.42} c={ivory}/>
+      <Round y={2.48} r={0.15} r2={0.18} h={3.05} c={ivory} s={12}/>
+      <Block y={4.06} w={0.44} h={0.2} d={0.44} c={ivory}/>
+    </group>)}
+    {/* Portico Entablature, Triangular Pediment & Golden Envelope Crest */}
+    <Block y={4.34} z={2.55} w={7.55} h={0.38} d={1.55} c={ivory}/>
+    <Gable y={4.52} z={2.55} w={7.7} d={1.65} h={1.25} c={slateRoof} ends={limestone}/>
+    <Block y={5.04} z={3.38} w={1.55} h={0.76} d={0.14} c={crimson}/>
+    <Block y={5.04} z={3.46} w={1.15} h={0.52} d={0.07} c="#f7cf88"/>
+    {[-1,1].map(s=><Block key={'env'+s} x={s*0.26} y={5.09} z={3.51} w={0.58} h={0.055} d={0.04} c={crimson} rz={s*0.46}/>)}
+
+    {/* Grand Crimson Postal Entrance & Glowing Arched Lobby Windows */}
+    <Door x={0} z={2.02} y={1.55} w={1.85} c={crimson}/>
+    {[-1.9,1.9].map(wx=><Window key={'fl'+wx} x={wx} y={1.55} z={2.02} w={0.82} h={1.32} c="#f7cf88"/>)}
+    {[-2.2,0,2.2].map(wx=><Window key={'fu'+wx} x={wx} y={3.48} z={2.02} w={0.88} h={1.35} c="#f7cf88"/>)}
+    {/* Flanking Wing Windows (Front & Rear) */}
+    {[-4.1,4.1].map(wx=><group key={'wf'+wx}>
+      <Window x={wx} y={1.55} z={2.02} w={0.76} h={1.25} c={warm}/>
+      <Window x={wx} y={3.48} z={2.02} w={0.76} h={1.32} c="#f7cf88"/>
+      <Block x={wx} y={2.58} z={2.18} w={0.98} h={0.28} d={0.22} c={ivory}/>
+    </group>)}
+    {[-3.8,-1.9,0,1.9,3.8].map(rx=><group key={'rf'+rx}>
+      <Window x={rx} y={1.55} z={-3.32} w={0.78} h={1.22} c={warm}/>
+      <Window x={rx} y={3.48} z={-3.32} w={0.82} h={1.32} c="#f7cf88"/>
+    </group>)}
+    {/* Side Facade Windows */}
+    {[-1,1].map(side=><group key={'sw'+side} position={[side*5.06,0,-0.65]} rotation={[0,side*Math.PI/2,0]}>
+      {[-1.5,0,1.5].map((sz,i)=><group key={i}>
+        <Window x={sz} y={1.55} z={0} w={0.75} h={1.2} c={warm}/>
+        <Window x={sz} y={3.48} z={0} w={0.75} h={1.3} c="#f7cf88"/>
+      </group>)}
+    </group>)}
+
+    {/* Royal Slate-Blue Hipped Roof, Raised Attic & Illuminated Postal Clock Cupola */}
+    <Block y={5.18} z={-0.65} w={10.45} h={0.28} d={5.65} c={roofDark}/>
+    <Block y={5.62} z={-0.65} w={9.2} h={0.65} d={4.5} c={slateRoof}/>
+    <Block y={6.02} z={-0.65} w={6.6} h={0.42} d={3.2} c={limestone}/>
+    <Block y={6.26} z={-0.65} w={6.85} h={0.14} d={3.45} c={ivory}/>
+    {/* Central Glowing Clock Lantern & Copper-Gold Dome */}
+    <Block y={6.68} z={-0.65} w={1.95} h={0.72} d={1.95} c={ivory}/>
+    <Block y={6.68} z={-0.65} w={2.02} h={0.44} d={2.02} c="#f7cf88"/>
+    <Round y={7.12} z={-0.65} r={1.15} h={0.16} c={ivory} s={12}/>
+    <mesh position={[0,7.2,-0.65]} scale={[1,0.75,1]} material={material(gold)} castShadow>
+      <sphereGeometry args={[1.05,14,10,0,Math.PI*2,0,Math.PI/2]}/>
+    </mesh>
+    <Round y={8.05} z={-0.65} r={0.07} h={0.55} c="#f0cc75" s={8}/>
+
+    {/* Iconic Blue Postal Drop-Boxes & Dual Red-White Mail Delivery Vans */}
+    {[-4.35,4.35].map(bx=><group key={'box'+bx} position={[bx,0,2.55]}>
+      <Block y={0.86} w={0.52} h={0.88} d={0.52} c={postalBlue}/>
+      <Block y={1.08} z={0.28} w={0.32} h={0.07} d={0.04} c={dark}/>
+    </group>)}
+    {[-4.65,4.65].map((vx,i)=><group key={'van'+i} position={[vx,0.42,3.45]} rotation={[0,i?Math.PI/2:-Math.PI/2,0]}>
+      <Block y={0.32} w={0.82} h={0.62} d={1.48} c="#f4f0e4"/>
+      <Block y={0.32} w={0.85} h={0.14} d={1.42} c={crimson}/>
       <Block y={0.44} z={0.42} w={0.76} h={0.28} d={0.46} c="#3e6a7a"/>
-    </group>
+    </group>)}
   </>;
 }
 
