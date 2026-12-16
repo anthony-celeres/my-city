@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Celeres City — Anthony L. Celeres',
+  title: 'anthonyceleres',
   description: 'Explore the interactive 3D portfolio of Anthony L. Celeres.',
 };
 

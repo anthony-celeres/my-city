@@ -31,11 +31,21 @@ export function StaticGeometry({children}:{children:ReactNode}) {
       if(!geometry)continue;
       const mesh=new Mesh(geometry,material);
       mesh.castShadow=castShadow;mesh.receiveShadow=receiveShadow;
+      mesh.matrixAutoUpdate=false;mesh.updateMatrix();
       batch.add(mesh);
-      meshes.forEach(original=>{original.layers.disable(0);replaced.push(original);});
+      meshes.forEach(original=>{
+        original.layers.disable(0);
+        original.visible=false;
+        original.matrixAutoUpdate=false;
+        replaced.push(original);
+      });
     }
     return ()=>{
-      replaced.forEach(mesh=>mesh.layers.enable(0));
+      replaced.forEach(mesh=>{
+        mesh.layers.enable(0);
+        mesh.visible=true;
+        mesh.matrixAutoUpdate=true;
+      });
       for(const child of [...batch.children]){
         (child as Mesh).geometry.dispose();
         batch.remove(child);

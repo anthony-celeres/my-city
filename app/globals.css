@@ -56,7 +56,7 @@ button { color: inherit; cursor: pointer; }
 .map-pin {
   display: flex; align-items: center; gap: 8px; pointer-events: auto; position: relative; white-space: nowrap;
   padding: 5px 11px 5px 6px; border: 1.5px solid color-mix(in srgb,var(--pin-color) 78%,#ffffff);
-  border-radius: 999px; background: rgba(11, 23, 27, 0.92); backdrop-filter: blur(8px);
+  border-radius: 999px; background: rgba(11, 23, 27, 0.94);
   color: #ffffff; box-shadow: 0 6px 18px rgba(4, 12, 16, 0.52), 0 0 10px color-mix(in srgb,var(--pin-color) 28%,transparent);
   text-align: left; transition: background .17s, border-color .17s, box-shadow .17s;
 }
@@ -290,6 +290,7 @@ button { color: inherit; cursor: pointer; }
   .touch-gestures { display: flex; }
 }
 @media (pointer: coarse), (max-width: 640px) {
+  .minimap, .controls, .help, .mobile-hud-toggles { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(21, 41, 39, .95); }
   .contact-form input, .contact-form textarea { font-size: 16px; padding: 10px 12px; min-height: 44px; }
   .contact-form .download-button { width: 100%; justify-content: center; min-height: 44px; font-size: 14px; }
 }

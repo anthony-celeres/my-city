@@ -1,6 +1,7 @@
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, CanvasTexture, Group, Object3D, Color, SRGBColorSpace } from 'three';
+import { AdditiveBlending, BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, MeshStandardMaterial, Object3D, PlaneGeometry, SphereGeometry, SRGBColorSpace } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Block, Round, material } from './architecture';
 import { StaticGeometry } from './static-geometry';
 import { Car, Traffic } from './traffic';
@@ -62,22 +63,54 @@ const trees=[...groves,...backgroundGroves].flatMap(({at,span,count},group)=>Arr
   s:0.75+(i*11+group*7)%9*0.071,type:(i+group)%3,
 }))).concat(museumTrees,workshopTrees,innovationTrees,culturalCenterTrees,bayfrontMallTrees).filter(({x,z,s})=>clearsRoadway(x,z,s*1.12+0.06));
 
-function Grove({motion}:{motion:boolean}) {
+const groveShades = ['#527e52','#809b55','#a5ad5c'].map(c=>new Color(c));
+const groveCanopy=trees.flatMap(t=>[
+  {x:t.x,y:t.s*1.69,z:t.z,s:t.s,shade:t.type},
+  {x:t.x-0.33*t.s,y:t.s*1.33,z:t.z+0.25*t.s,s:t.s*0.64,shade:(t.type+1)%3},
+  {x:t.x+0.39*t.s,y:t.s*1.51,z:t.z-0.16*t.s,s:t.s*0.7,shade:(t.type+2)%3},
+]);
+
+function Grove({motion,mobile=false}:{motion:boolean;mobile?:boolean}) {
   const grove=useRef<Group>(null);
+  const trunksRef=useRef<InstancedMesh>(null);
+  const canopyRef=useRef<InstancedMesh>(null);
   useFrame(({clock})=>{if(grove.current&&motion)grove.current.rotation.z=Math.sin(clock.elapsedTime*0.76)*0.002;});
-  const object=useMemo(()=>new Object3D(),[]);
-  const canopy=trees.flatMap(t=>[
-    {x:t.x,y:t.s*1.69,z:t.z,s:t.s,shade:t.type},
-    {x:t.x-0.33*t.s,y:t.s*1.33,z:t.z+0.25*t.s,s:t.s*0.64,shade:(t.type+1)%3},
-    {x:t.x+0.39*t.s,y:t.s*1.51,z:t.z-0.16*t.s,s:t.s*0.7,shade:(t.type+2)%3},
-  ]);
+  useLayoutEffect(()=>{
+    const object=new Object3D();
+    const trunks=trunksRef.current;
+    if(trunks){
+      trees.forEach((t,i)=>{
+        object.position.set(t.x,t.s*0.52,t.z);
+        object.scale.set(t.s,t.s,t.s);
+        object.rotation.set(0,0,0);
+        object.updateMatrix();
+        trunks.setMatrixAt(i,object.matrix);
+      });
+      trunks.instanceMatrix.needsUpdate=true;
+    }
+    const canopies=canopyRef.current;
+    if(canopies){
+      groveCanopy.forEach((t,i)=>{
+        object.position.set(t.x,t.y,t.z);
+        object.scale.set(t.s,t.s*1.22,t.s);
+        object.rotation.set(i*0.12,i*1.7,i*0.26);
+        object.updateMatrix();
+        canopies.setMatrixAt(i,object.matrix);
+        canopies.setColorAt(i,groveShades[t.shade]);
+      });
+      canopies.instanceMatrix.needsUpdate=true;
+      if(canopies.instanceColor)canopies.instanceColor.needsUpdate=true;
+    }
+  },[mobile]);
   return <>
-    <instancedMesh args={[undefined,material('#765a40'),trees.length]} castShadow receiveShadow onUpdate={mesh=>{
-      trees.forEach((t,i)=>{object.position.set(t.x,t.s*0.52,t.z);object.scale.set(t.s,t.s,t.s);object.rotation.set(0,0,0);object.updateMatrix();mesh.setMatrixAt(i,object.matrix);});mesh.instanceMatrix.needsUpdate=true;
-    }}><cylinderGeometry args={[0.1,0.175,1.03,6]}/></instancedMesh>
-    <group ref={grove}><instancedMesh args={[undefined,material('#ffffff'),canopy.length]} castShadow receiveShadow onUpdate={mesh=>{
-      canopy.forEach((t,i)=>{object.position.set(t.x,t.y,t.z);object.scale.set(t.s,t.s*1.22,t.s);object.rotation.set(i*0.12,i*1.7,i*0.26);object.updateMatrix();mesh.setMatrixAt(i,object.matrix);mesh.setColorAt(i,new Color(['#527e52','#809b55','#a5ad5c'][t.shade]));});mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-    }}><icosahedronGeometry args={[0.79,1]}/></instancedMesh></group>
+    <instancedMesh ref={trunksRef} args={[undefined,material('#765a40'),trees.length]} castShadow receiveShadow frustumCulled={false}>
+      <cylinderGeometry args={[0.1,0.175,1.03,6]}/>
+    </instancedMesh>
+    <group ref={grove}>
+      <instancedMesh ref={canopyRef} args={[undefined,material('#ffffff'),groveCanopy.length]} castShadow receiveShadow frustumCulled={false}>
+        <icosahedronGeometry args={[0.79,mobile?0:1]}/>
+      </instancedMesh>
+    </group>
   </>;
 }
 
@@ -100,27 +133,71 @@ function lampGlowTexture() {
   return sharedLampGlow;
 }
 
-export function Lamp({x,z,night}:{x:number;z:number;night:boolean}) {
+const lampBulbMaterial = new MeshStandardMaterial({ color: '#ffdf9e', emissive: '#ffbe5c', emissiveIntensity: 0.08, roughness: 0.78 });
+
+export function StreetLamps({positions,night}:{positions:readonly (readonly [number,number])[];night:boolean}) {
+  const baseRef=useRef<InstancedMesh>(null);
+  const poleRef=useRef<InstancedMesh>(null);
+  const bulbRef=useRef<InstancedMesh>(null);
+  const haloRef=useRef<InstancedMesh>(null);
+  const glowRef=useRef<InstancedMesh>(null);
   const glow=useMemo(()=>night?lampGlowTexture():null,[night]);
-  return <group position={[x,0,z]}>
-    <Round y={0.165} r={0.15} h={0.24} c="#445558"/>
-    <Round y={0.88} r={0.053} h={1.52} c="#394f51" s={7}/>
-    <Block y={1.58} z={0.16} w={0.095} h={0.071} d={0.35} c="#394f51"/>
-    <mesh position={[0,1.58,0.36]}>
-      <boxGeometry args={[0.25,0.13,0.31]}/>
-      <meshStandardMaterial color="#ffdf9e" emissive="#ffbe5c" emissiveIntensity={night?3.4:0.08}/>
-    </mesh>
+
+  const geos=useMemo(()=>{
+    const base=new CylinderGeometry(0.15,0.15,0.24,10);
+    base.translate(0,0.165,0);
+    const pole=new CylinderGeometry(0.053,0.053,1.52,7).toNonIndexed();
+    pole.translate(0,0.88,0);
+    const arm=new BoxGeometry(0.095,0.071,0.35).toNonIndexed();
+    arm.translate(0,1.58,0.16);
+    const poleArm=mergeGeometries([pole,arm])!;
+    pole.dispose();arm.dispose();
+    const bulb=new BoxGeometry(0.25,0.13,0.31);
+    bulb.translate(0,1.58,0.36);
+    const halo=new SphereGeometry(0.38,8,8);
+    halo.translate(0,1.58,0.36);
+    const groundGlow=new PlaneGeometry(6.4,6.4);
+    groundGlow.rotateX(-Math.PI/2);
+    groundGlow.translate(0,0.145,0.36);
+    return {base,poleArm,bulb,halo,groundGlow};
+  },[]);
+
+  useEffect(()=>()=>{
+    geos.base.dispose();
+    geos.poleArm.dispose();
+    geos.bulb.dispose();
+    geos.halo.dispose();
+    geos.groundGlow.dispose();
+  },[geos]);
+
+  useEffect(()=>{
+    lampBulbMaterial.emissiveIntensity=night?3.4:0.08;
+  },[night]);
+
+  useLayoutEffect(()=>{
+    const dummy=new Object3D();
+    const targets=[baseRef.current,poleRef.current,bulbRef.current,haloRef.current,glowRef.current];
+    positions.forEach(([x,z],i)=>{
+      dummy.position.set(x,0,z);
+      dummy.updateMatrix();
+      for(const mesh of targets)mesh?.setMatrixAt(i,dummy.matrix);
+    });
+    for(const mesh of targets)if(mesh)mesh.instanceMatrix.needsUpdate=true;
+  },[positions,night]);
+
+  return <>
+    <instancedMesh ref={baseRef} args={[geos.base,material('#445558'),positions.length]} frustumCulled={false}/>
+    <instancedMesh ref={poleRef} args={[geos.poleArm,material('#394f51'),positions.length]} frustumCulled={false}/>
+    <instancedMesh ref={bulbRef} args={[geos.bulb,lampBulbMaterial,positions.length]} frustumCulled={false}/>
     {night&&glow&&<>
-      <mesh position={[0,1.58,0.36]} raycast={()=>null}>
-        <sphereGeometry args={[0.38,8,8]}/>
+      <instancedMesh ref={haloRef} args={[geos.halo,undefined,positions.length]} frustumCulled={false} raycast={()=>null}>
         <meshBasicMaterial color="#ffd584" transparent opacity={0.35} blending={AdditiveBlending} depthWrite={false}/>
-      </mesh>
-      <mesh position={[0,0.145,0.36]} rotation={[-Math.PI/2,0,0]} raycast={()=>null}>
-        <planeGeometry args={[6.4,6.4]}/>
+      </instancedMesh>
+      <instancedMesh ref={glowRef} args={[geos.groundGlow,undefined,positions.length]} frustumCulled={false} raycast={()=>null}>
         <meshBasicMaterial map={glow} transparent opacity={0.44} blending={AdditiveBlending} depthWrite={false}/>
-      </mesh>
+      </instancedMesh>
     </>}
-  </group>;
+  </>;
 }
 
 export function Bench({x=0,z=0,angle=0}:{x?:number;z?:number;angle?:number}) {
@@ -131,6 +208,10 @@ export function Bench({x=0,z=0,angle=0}:{x?:number;z?:number;angle?:number}) {
   </group>;
 }
 
+const parkLampPositions:readonly (readonly [number,number])[]=[
+  [-12.2,-3.2],[-12.2,3.2],[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6],[12.2,-3.2],[12.2,3.2],[0,-8.0],[0,8.0]
+];
+
 export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   const jets=useRef<Group>(null);
   useFrame(({clock})=>{if(jets.current&&motion){jets.current.rotation.y=clock.elapsedTime*0.65;jets.current.scale.y=1+Math.sin(clock.elapsedTime*2.6)*0.15;}});
@@ -140,6 +221,7 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   const flowerColors=['#e38ca0','#f2c15a','#a98bd4','#ea8c68'];
 
   return <>
+    <StaticGeometry>
     {/* === GRAND OVAL CENTRAL PARK TURF, TRAVERTINE PROMENADE & INNER LAWN === */}
     <group scale={[1.63,1,1]}>
       <Round y={0.015} r={10.45} h={0.05} c="#84a162" s={56}/>
@@ -177,16 +259,6 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
     <mesh position={[0,2.86,0]} material={material(gold)} castShadow>
       <icosahedronGeometry args={[0.36,1]}/>
     </mesh>
-    <group ref={jets} position={[0,0.8,0]}>
-      {Array.from({length:8},(_,i)=>{
-        const a=i*Math.PI/4;
-        return <group key={i} rotation={[0,a,0]}>
-          <Block z={1.52} y={0.66} w={0.055} h={1.15} d={0.055} c="#a8e6e2" rx={0.54} shadow={false}/>
-          <Round z={1.08} y={1.22} r={0.09} h={0.18} c="#d6f2e8"/>
-        </group>;
-      })}
-      <Round y={1.68} r={0.09} h={1.12} c="#c5ece6"/>
-    </group>
 
     {/* Four Classical Limestone & Cedar Pergola Arches framing the Cardinal Approaches */}
     {[-6.5,6.5].map(pz=><group key={'np'+pz} position={[0,0,pz]}>
@@ -300,9 +372,21 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
       </group>;
     })}
 
-    {/* Ornamental Park Lamps & Promenade Benches */}
-    {[[-12.2,-3.2],[-12.2,3.2],[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6],[12.2,-3.2],[12.2,3.2],[0,-8.0],[0,8.0]].map(([lx,lz],i)=><Lamp key={i} x={lx} z={lz} night={night}/>)}
+    {/* Promenade Benches */}
     {[-1,1].flatMap(x=>[-1,1].map(z=><Bench key={x+':'+z} x={x*3.35} z={z*2.95} angle={z===1?Math.PI:0}/>))}
+    </StaticGeometry>
+    <group ref={jets} position={[0,0.8,0]}>
+      {Array.from({length:8},(_,i)=>{
+        const a=i*Math.PI/4;
+        return <group key={i} rotation={[0,a,0]}>
+          <Block z={1.52} y={0.66} w={0.055} h={1.15} d={0.055} c="#a8e6e2" rx={0.54} shadow={false}/>
+          <Round z={1.08} y={1.22} r={0.09} h={0.18} c="#d6f2e8"/>
+        </group>;
+      })}
+      <Round y={1.68} r={0.09} h={1.12} c="#c5ece6"/>
+    </group>
+    {/* Ornamental Park Lamps */}
+    <StreetLamps positions={parkLampPositions} night={night}/>
   </>;
 }
 
@@ -406,13 +490,20 @@ function StreetFurniture() {
   </>;
 }
 
-export const Environment=memo(function Environment({night,motion}:{night:boolean;motion:boolean}) {
+const allStreetLamps:readonly (readonly [number,number])[]=[
+  ...lamps,
+  ...[-110,-94,-77,-60,-43,-20,2,23,48,63,78,94,110].map(x=>[x,shorelineZ(x)-1.37] as const),
+  [airport.terminal.at[0]-6.5,airport.terminal.at[1]+9.8] as const,
+  [landmarks.park.at[0]+4.4,landmarks.park.at[1]+4.6] as const,
+];
+
+export const Environment=memo(function Environment({night,motion,mobile=false}:{night:boolean;motion:boolean;mobile?:boolean}) {
   useEffect(()=>{
     const lights=[['#e8d29c','#fee0a0'],['#6ca6b5','#6db9e2']];
     for(const [color,glow] of lights){const instance=material(color);instance.emissive.set(glow);instance.emissiveIntensity=night?2.6:0.035;}
   },[night]);
   return <>
-    <FlatTerrain/><NeighborhoodSurfaces/><Streets/><InlandLake motion={motion}/><RegionalAirport motion={motion} night={night}/>
+    <FlatTerrain/><NeighborhoodSurfaces/><Streets/><InlandLake motion={motion}/><RegionalAirport motion={motion} night={night} mobile={mobile}/>
     <ShoppingMall/><DockPort motion={motion} night={night}/>
     <StaticGeometry>
       <Coast/><SurroundingBlocks/><StreetFurniture/>
@@ -424,9 +515,7 @@ export const Environment=memo(function Environment({night,motion}:{night:boolean
       </group>
     </StaticGeometry>
     <WindTurbineRotors motion={motion}/>
-    <Grove motion={motion}/><Traffic motion={motion} night={night}/>
-    {lamps.map(([x,z])=><Lamp key={x+':'+z} x={x} z={z} night={night}/>)}
-    {[-110,-94,-77,-60,-43,-20,2,23,48,63,78,94,110].map(x=><Lamp key={x} x={x} z={shorelineZ(x)-1.37} night={night}/>)}
-    <Lamp x={airport.terminal.at[0]-6.5} z={airport.terminal.at[1]+9.8} night={night}/><Lamp x={landmarks.park.at[0]+4.4} z={landmarks.park.at[1]+4.6} night={night}/>
+    <Grove motion={motion} mobile={mobile}/><Traffic motion={motion} night={night} mobile={mobile}/>
+    <StreetLamps positions={allStreetLamps} night={night}/>
   </>;
 });

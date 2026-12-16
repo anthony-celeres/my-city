@@ -1,8 +1,9 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, CanvasTexture, CurvePath, Group, LineCurve3, QuadraticBezierCurve3, SRGBColorSpace, Vector3 } from 'three';
+import { AdditiveBlending, BoxGeometry, CanvasTexture, Color, CurvePath, CylinderGeometry, Group, InstancedMesh, LineCurve3, MeshStandardMaterial, Object3D, PlaneGeometry, QuadraticBezierCurve3, SRGBColorSpace, Vector3 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { coast, lake, nodes, roads, roadWidths, sampleRoad, trafficLoops, walks, type Point } from './master-plan';
-import { Block, Round } from './architecture';
+import { Block, material } from './architecture';
 
 function lane(from:string,to:string) {
   const road=roads.find(r=>r.from===from&&r.to===to||r.to===from&&r.from===to)!;
@@ -118,39 +119,168 @@ export function Car({color,night=false}:{color:string;night?:boolean}) {
   </>;
 }
 
-export function Traffic({motion,night=false}:{motion:boolean;night?:boolean}) {
-  const cars=useRef<Group>(null);
-  const walkers=useRef<Group>(null);
+const walkerColors = ['#ae765b','#517a88','#c2a366'].map(c=>new Color(c));
+const busColor = new Color('#b69368');
+const carColorObjects = carColors.map(c=>new Color(c));
+
+export function Traffic({motion,night=false,mobile=false}:{motion:boolean;night?:boolean;mobile?:boolean}) {
+  const carCount=mobile?22:carColors.length;
+  const walkerCount=mobile?10:18;
+  const carBodyRef=useRef<InstancedMesh>(null);
+  const carCabinRef=useRef<InstancedMesh>(null);
+  const carWheelsRef=useRef<InstancedMesh>(null);
+  const carLightsRef=useRef<InstancedMesh>(null);
+  const carTailsRef=useRef<InstancedMesh>(null);
+  const carBeamsRef=useRef<InstancedMesh>(null);
+  const walkerBodyRef=useRef<InstancedMesh>(null);
+  const walkerHeadRef=useRef<InstancedMesh>(null);
   const birds=useRef<Group>(null);
+  const initialized=useRef(false);
+
   const paths=useMemo(()=>[...trafficLoops.map(circuit),...outerTrafficLoops.map(loop=>pointCircuit(loop))],[]);
+  const pathLengths=useMemo(()=>paths.map(p=>p.getLength()),[paths]);
   const pedestrianPaths=useMemo(()=>[pedestrianPath(lake.path,true),pedestrianPath(coast.promenade),...walks.map(path=>pedestrianPath(path))],[]);
-  const next=useMemo(()=>new Vector3(),[]);
+  const pedestrianLengths=useMemo(()=>pedestrianPaths.map(p=>p.getLength()),[pedestrianPaths]);
+  const beam=useMemo(()=>night?headlightBeamTexture():null,[night]);
+
+  const geos=useMemo(()=>{
+    const lower=new BoxGeometry(0.73,0.29,1.46).toNonIndexed();
+    lower.translate(0,0.22,0);
+    const roof=new BoxGeometry(0.58,0.064,0.58).toNonIndexed();
+    roof.translate(0,0.57,-0.08);
+    const bodyGeo=mergeGeometries([lower,roof])!;
+    lower.dispose();roof.dispose();
+
+    const cabinGeo=new BoxGeometry(0.62,0.31,0.74);
+    cabinGeo.translate(0,0.43,-0.08);
+
+    const wheelParts=[-1,1].flatMap(s=>[-1,1].map(a=>{
+      const w=new BoxGeometry(0.115,0.21,0.24).toNonIndexed();
+      w.translate(s*0.37,0.12,a*0.46);
+      return w;
+    }));
+    const wheelsGeo=mergeGeometries(wheelParts)!;
+    wheelParts.forEach(p=>p.dispose());
+
+    const headParts=[-1,1].map(s=>{
+      const h=new BoxGeometry(0.16,0.1,0.06).toNonIndexed();
+      h.translate(s*0.23,0.27,0.75);
+      return h;
+    });
+    const headlightsGeo=mergeGeometries(headParts)!;
+    headParts.forEach(p=>p.dispose());
+
+    const tailParts=[-1,1].map(s=>{
+      const t=new BoxGeometry(0.16,0.09,0.06).toNonIndexed();
+      t.translate(s*0.23,0.26,-0.75);
+      return t;
+    });
+    const taillightsGeo=mergeGeometries(tailParts)!;
+    tailParts.forEach(p=>p.dispose());
+
+    const beamGeo=new PlaneGeometry(1.65,2.75);
+    beamGeo.rotateX(-Math.PI/2);
+    beamGeo.translate(0,0.09,2.15);
+
+    const walkerBodyGeo=new CylinderGeometry(0.12,0.12,0.41,6);
+    walkerBodyGeo.translate(0,0.26,0);
+    const walkerHeadGeo=new CylinderGeometry(0.095,0.095,0.15,6);
+    walkerHeadGeo.translate(0,0.52,0);
+
+    return {bodyGeo,cabinGeo,wheelsGeo,headlightsGeo,taillightsGeo,beamGeo,walkerBodyGeo,walkerHeadGeo};
+  },[]);
+
+  const mats=useMemo(()=>({
+    carBody:new MeshStandardMaterial({color:'#ffffff',roughness:0.78}),
+    walkerBody:new MeshStandardMaterial({color:'#ffffff',roughness:0.78}),
+  }),[]);
+
+  useEffect(()=>()=>{
+    Object.values(geos).forEach(g=>g.dispose());
+    mats.carBody.dispose();
+    mats.walkerBody.dispose();
+  },[geos,mats]);
+
+  useLayoutEffect(()=>{
+    const bodies=carBodyRef.current;
+    if(bodies){
+      for(let i=0;i<carCount;i++){
+        bodies.setColorAt(i,i===0||i===17?busColor:carColorObjects[i]);
+      }
+      if(bodies.instanceColor)bodies.instanceColor.needsUpdate=true;
+    }
+    const walkers=walkerBodyRef.current;
+    if(walkers){
+      for(let i=0;i<walkerCount;i++){
+        walkers.setColorAt(i,walkerColors[i%walkerColors.length]);
+      }
+      if(walkers.instanceColor)walkers.instanceColor.needsUpdate=true;
+    }
+    initialized.current=false;
+  },[carCount,walkerCount,night,motion]);
+
+  const scratch=useMemo(()=>({dummy:new Object3D(),pos:new Vector3(),next:new Vector3()}),[]);
+
   useFrame(({clock})=>{
+    if(!motion&&initialized.current)return;
     const time=motion?clock.elapsedTime:0;
-    cars.current?.children.forEach((car,i)=>{
-      const path=paths[i%paths.length];
-      const progress=(time*(2.05+i%3*0.22)/path.getLength()+i*0.141)%1;
-      path.getPoint(progress,car.position);
+    const {dummy,pos,next}=scratch;
+
+    const carMeshes=[carBodyRef.current,carCabinRef.current,carWheelsRef.current,carLightsRef.current,carTailsRef.current,carBeamsRef.current];
+    for(let i=0;i<carCount;i++){
+      const pathIndex=i%paths.length;
+      const path=paths[pathIndex];
+      const progress=(time*(2.05+i%3*0.22)/pathLengths[pathIndex]+i*0.141)%1;
+      path.getPoint(progress,pos);
       path.getPoint((progress+0.001)%1,next);
-      car.rotation.y=Math.atan2(next.x-car.position.x,next.z-car.position.z);
-    });
-    walkers.current?.children.forEach((person,i)=>{
-      const path=pedestrianPaths[i%pedestrianPaths.length];
-      const t=(time*0.65/path.getLength()+i*0.137)%2;
-      path.getPoint(t<1?t:2-t,person.position);
-      person.position.y+=motion?Math.sin(time*8+i)*0.022:0;
-    });
+      dummy.position.copy(pos);
+      dummy.rotation.set(0,Math.atan2(next.x-pos.x,next.z-pos.z),0);
+      if(i===0||i===17)dummy.scale.set(1.24,1.38,1.72);
+      else dummy.scale.set(1,1,1);
+      dummy.updateMatrix();
+      for(const mesh of carMeshes)mesh?.setMatrixAt(i,dummy.matrix);
+    }
+    for(const mesh of carMeshes)if(mesh)mesh.instanceMatrix.needsUpdate=true;
+
+    const walkerMeshes=[walkerBodyRef.current,walkerHeadRef.current];
+    dummy.rotation.set(0,0,0);
+    dummy.scale.set(1,1,1);
+    for(let i=0;i<walkerCount;i++){
+      const pathIndex=i%pedestrianPaths.length;
+      const path=pedestrianPaths[pathIndex];
+      const t=(time*0.65/pedestrianLengths[pathIndex]+i*0.137)%2;
+      path.getPoint(t<1?t:2-t,pos);
+      if(motion)pos.y+=Math.sin(time*8+i)*0.022;
+      dummy.position.copy(pos);
+      dummy.updateMatrix();
+      for(const mesh of walkerMeshes)mesh?.setMatrixAt(i,dummy.matrix);
+    }
+    for(const mesh of walkerMeshes)if(mesh)mesh.instanceMatrix.needsUpdate=true;
+
     if(birds.current){
       birds.current.position.set(Math.sin(time*0.1)*24,9+Math.sin(time*0.55)*0.4,-21+Math.cos(time*0.1)*4);
       birds.current.visible=motion&&time%32<16;
     }
+    initialized.current=true;
   });
+
   return <>
-    <group ref={cars}>{carColors.map((color,i)=><group key={i}>
-      {i===0||i===17?<group scale={[1.24,1.38,1.72]}><Car color="#b69368" night={night}/><Block y={0.52} z={-0.2} w={0.71} h={0.48} d={0.95} c="#648483"/>
-        {[-1,1].map(side=><Block key={side} x={side*0.361} y={0.635} z={-0.18} w={0.034} h={0.19} d={0.83} c={night?'#ffdf9e':'#b8c5b9'}/>)}</group>:<Car color={color} night={night}/>}
-    </group>)}</group>
-    <group ref={walkers}>{Array.from({length:18},(_,i)=><group key={i}><Round y={0.26} r={0.12} h={0.41} c={['#ae765b','#517a88','#c2a366'][i%3]} s={6}/><Round y={0.52} r={0.095} h={0.15} c="#d9b289" s={6}/></group>)}</group>
+    <instancedMesh ref={carBodyRef} args={[geos.bodyGeo,mats.carBody,carCount]} frustumCulled={false}/>
+    <instancedMesh ref={carCabinRef} args={[geos.cabinGeo,material('#395863'),carCount]} frustumCulled={false}/>
+    <instancedMesh ref={carWheelsRef} args={[geos.wheelsGeo,material('#303b3c'),carCount]} frustumCulled={false}/>
+    <instancedMesh ref={carLightsRef} args={[geos.headlightsGeo,undefined,carCount]} frustumCulled={false}>
+      <meshBasicMaterial color={night?'#fff8d6':'#f2ddaf'}/>
+    </instancedMesh>
+    {night&&<>
+      <instancedMesh ref={carTailsRef} args={[geos.taillightsGeo,undefined,carCount]} frustumCulled={false}>
+        <meshBasicMaterial color="#ff3b30"/>
+      </instancedMesh>
+      {beam&&<instancedMesh ref={carBeamsRef} args={[geos.beamGeo,undefined,carCount]} frustumCulled={false} raycast={()=>null}>
+        <meshBasicMaterial map={beam} transparent opacity={0.42} blending={AdditiveBlending} depthWrite={false}/>
+      </instancedMesh>}
+    </>}
+    <instancedMesh ref={walkerBodyRef} args={[geos.walkerBodyGeo,mats.walkerBody,walkerCount]} frustumCulled={false}/>
+    <instancedMesh ref={walkerHeadRef} args={[geos.walkerHeadGeo,material('#d9b289'),walkerCount]} frustumCulled={false}/>
     <group ref={birds}>{[0,1,2].map(i=><group key={i} position={[i*1.19,i*0.2,i*0.7]}>{[-1,1].map(s=><Block key={s} x={s*0.16} w={0.36} h={0.035} d={0.08} c="#e0e8ce" rz={s*0.32}/>)}</group>)}</group>
   </>;
 }

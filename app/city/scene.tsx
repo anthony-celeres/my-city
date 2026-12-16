@@ -135,7 +135,9 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
     touches={{ONE:TOUCH.PAN,TWO:TOUCH.DOLLY_ROTATE}} />;
 }
 
-function Lighting({night,motion}:{night:boolean;motion:boolean}) {
+function Lighting({night,motion,mobile}:{night:boolean;motion:boolean;mobile:boolean}) {
+  const gl=useThree(s=>s.gl);
+  const shadowFrame=useRef(0);
   useEffect(()=>{
     const warmWindows=['#edba72','#f7cf88','#cbb882','#e3c688','#f0cf82'].map(color=>{
       const pane=material(color);
@@ -167,6 +169,9 @@ function Lighting({night,motion}:{night:boolean;motion:boolean}) {
       screen.emissiveIntensity=night?1.15:0.08;
       return screen;
     });
+    const sign=material('#8de9d8');
+    sign.emissive.set('#53decb');
+    sign.emissiveIntensity=night?1.1:0.065;
     return ()=>{
       warmWindows.forEach(pane=>{pane.emissiveIntensity=0;});
       mallWindows.forEach(pane=>{pane.emissiveIntensity=0;});
@@ -175,18 +180,31 @@ function Lighting({night,motion}:{night:boolean;motion:boolean}) {
       billboardScreens.forEach(screen=>{screen.emissiveIntensity=0;});
     };
   },[night]);
+  useEffect(()=>{
+    if(!mobile)return;
+    gl.shadowMap.autoUpdate=false;
+    gl.shadowMap.needsUpdate=true;
+    shadowFrame.current=0;
+    return ()=>{gl.shadowMap.autoUpdate=true;};
+  },[gl,mobile,night]);
   useFrame(({clock})=>{
-    const sign=material('#8de9d8');
-    sign.emissive.set('#53decb');
-    sign.emissiveIntensity=night?(motion?1.1+Math.sin(clock.elapsedTime*1.45)*0.14:1.1):0.065;
+    if(mobile){
+      shadowFrame.current++;
+      if(shadowFrame.current<=3||shadowFrame.current%12===0)gl.shadowMap.needsUpdate=true;
+    }
+    if(night&&motion){
+      const sign=material('#8de9d8');
+      sign.emissive.set('#53decb');
+      sign.emissiveIntensity=1.1+Math.sin(clock.elapsedTime*1.45)*0.14;
+    }
   });
   return <>
     <color attach="background" args={[night?'#172e3b':'#729e99']}/>
     <hemisphereLight args={[night?'#93acce':'#fff4dc',night?'#3d5257':'#879269',night?1.18:1.92]}/>
     <directionalLight position={[-43,67,32]} color={night?'#9ab9ea':'#fff0c8'} intensity={night?1.04:2.5}
-      castShadow shadow-mapSize={[2048,2048]} shadow-camera-left={-81} shadow-camera-right={81}
+      castShadow shadow-mapSize={mobile?[1024,1024]:[2048,2048]} shadow-camera-left={-81} shadow-camera-right={81}
       shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={180}
-      shadow-normalBias={0.035} shadow-bias={-0.0002} shadow-radius={2.5}/>
+      shadow-normalBias={0.035} shadow-bias={-0.0002} shadow-radius={mobile?1:2.5}/>
     <directionalLight position={[29,12,-21]} color={night?'#7ca9ca':'#cce7de'} intensity={night?0.72:0.63}/>
   </>;
 }
@@ -285,11 +303,27 @@ const mapLabels = [
 type PinRefs = RefObject<Map<Place['id'], HTMLButtonElement>>;
 type LabelRefs = RefObject<Map<string, HTMLSpanElement>>;
 
-function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) {
+function ProjectPins({pins,mapLabelRefs,labels,selectedId,hoveredId}:{
+  pins:PinRefs;mapLabelRefs:LabelRefs;labels:boolean;selectedId?:string;hoveredId?:string;
+}) {
   const point=useRef(new Vector3());
+  const metrics=useRef(new WeakMap<HTMLElement,{width:number;height:number;titleWidth:number;compact:boolean}>());
+  const applied=useRef(new WeakMap<HTMLElement,{visible:boolean;compact:boolean;transform:string}>());
+  const lastView=useRef('');
+  const lastSize=useRef('');
+
   useFrame(({camera,size})=>{
     if(!(camera as Ortho).isOrthographicCamera||size.width<1||size.height<1)return;
-    // Measure before writing styles so moving the camera only needs one layout pass.
+    const sizeKey=`${size.width}x${size.height}`;
+    if(lastSize.current!==sizeKey){
+      lastSize.current=sizeKey;
+      metrics.current=new WeakMap();
+    }
+    const p=camera.position, q=camera.quaternion;
+    const viewKey=`${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)},${q.x.toFixed(4)},${q.y.toFixed(4)},${q.z.toFixed(4)},${q.w.toFixed(4)},${camera.zoom.toFixed(4)},${sizeKey},${labels?1:0},${selectedId??''},${hoveredId??''},${pins.current.size},${mapLabelRefs.current.size}`;
+    if(lastView.current===viewKey)return;
+    lastView.current=viewKey;
+
     const candidates=[];
     for(const item of [...places,...mapLabels]){
       const pin='height' in item;
@@ -298,11 +332,14 @@ function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) 
       point.current.set(item.x,pin?item.height+0.45:item.y,item.z).project(camera);
       const x=(point.current.x+1)*size.width/2;
       const y=(1-point.current.y)*size.height/2;
-      const title=element.querySelector<HTMLElement>('.pin-title');
       const compact=element.classList.contains('is-compact');
-      const width=element.offsetWidth;
-      const height=element.offsetHeight;
-      const titleWidth=title?.offsetWidth||0;
+      let cached=metrics.current.get(element);
+      if(!cached||cached.compact!==compact){
+        const title=element.querySelector<HTMLElement>('.pin-title');
+        cached={width:element.offsetWidth,height:element.offsetHeight,titleWidth:title?.offsetWidth||0,compact};
+        metrics.current.set(element,cached);
+      }
+      const {width,height,titleWidth}=cached;
       const baseWidth=pin?(compact?width:height):width;
       const fullWidth=pin?(compact?height+(titleWidth?titleWidth+14:0):width):width;
       const priority=element.classList.contains('is-selected')?3:
@@ -325,9 +362,19 @@ function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) 
       }
       const full=eligible&&reserve(fullWidth);
       const compact=eligible&&!full&&pin&&baseWidth<fullWidth&&reserve(baseWidth);
-      element.classList.toggle('is-compact',compact);
-      element.style.visibility=full||compact?'visible':'hidden';
-      element.style.transform=`translate3d(${x}px,${top}px,0) translateX(-50%)`;
+      const visible=full||compact;
+      const transform=`translate3d(${Math.round(x)}px,${Math.round(top)}px,0) translateX(-50%)`;
+      const prev=applied.current.get(element);
+      if(!prev||prev.compact!==compact){
+        element.classList.toggle('is-compact',compact);
+      }
+      if(!prev||prev.visible!==visible){
+        element.style.visibility=visible?'visible':'hidden';
+      }
+      if(!prev||prev.transform!==transform){
+        element.style.transform=transform;
+      }
+      applied.current.set(element,{visible,compact,transform});
     }
   });
   return null;
@@ -352,6 +399,7 @@ class SceneBoundary extends Component<{children:ReactNode;onUnavailable:()=>void
 
 export default function Scene(props:SceneProps) {
   const [ready,setReady]=useState(false);
+  const [mobile]=useState(()=>typeof window!=='undefined'&&(window.matchMedia('(pointer: coarse)').matches||window.innerWidth<=768));
   const [hovered,setHovered]=useState<Place|null>(null);
   const pins=useRef(new Map<Place['id'],HTMLButtonElement>());
   const mapLabelRefs=useRef(new Map<string,HTMLSpanElement>());
@@ -368,14 +416,14 @@ export default function Scene(props:SceneProps) {
   return <SceneBoundary onUnavailable={props.onUnavailable}>
     {!ready&&<div className="map-loading" role="status"><i/> Loading Celeres City</div>}
     <div className={'scene-canvas'+(hovered?' over-building':'')}>
-      <Canvas shadows dpr={[1,1.5]} gl={{antialias:true,alpha:false,powerPreference:'high-performance'}} onCreated={({gl})=>{gl.domElement.tabIndex=0;gl.domElement.setAttribute('aria-label','Interactive city map. Use arrow keys to pan.');setReady(true);}}>
+      <Canvas shadows={mobile?'percentage':true} dpr={mobile?[0.75,1.15]:[1,1.5]} performance={{min:0.55}} gl={{antialias:true,alpha:false,powerPreference:'high-performance'}} onCreated={({gl})=>{gl.domElement.tabIndex=0;gl.domElement.setAttribute('aria-label','Interactive city map. Use arrow keys to pan.');setReady(true);}}>
         <CityProjection/>
         <Camera {...props}/>
         <AdaptiveDpr/>
-        <Lighting night={props.night} motion={props.motion}/>
-        <Environment night={props.night} motion={props.motion}/>
+        <Lighting night={props.night} motion={props.motion} mobile={mobile}/>
+        <Environment night={props.night} motion={props.motion} mobile={mobile}/>
         {places.map(place=><Model key={place.id} place={place} selected={props.selected} hovered={hovered} motion={props.motion} night={props.night} onSelect={props.onSelect} onHover={onHover}/>)}
-        <ProjectPins pins={pins} mapLabelRefs={mapLabelRefs}/>
+        <ProjectPins pins={pins} mapLabelRefs={mapLabelRefs} labels={props.labels} selectedId={props.selected?.id} hoveredId={hovered?.id}/>
         <CanvasStatus onUnavailable={props.onUnavailable}/>
       </Canvas>
     </div>

@@ -570,7 +570,7 @@ const parkedPlanes:{x:number;z:number;angle:number;tail:string;body:string;bridg
 })();
 const planeScale=1.22;
 
-export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
+export function RegionalAirport({night,motion,mobile=false}:{night:boolean;motion:boolean;mobile?:boolean}) {
   const taxiA=useRef<Group>(null),taxiB=useRef<Group>(null);
   useFrame(({clock})=>{
     const t=motion?clock.elapsedTime*1.02:0;
@@ -668,12 +668,14 @@ export function RegionalAirport({night,motion}:{night:boolean;motion:boolean}) {
         <mesh position={[-2.22,0.56,-0.55]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#32d74b"/></mesh>
         <mesh position={[0,1.5,-1.58]}><sphereGeometry args={[0.065,8,8]}/><meshBasicMaterial color="#fffbe6"/></mesh>
       </group>)}
-      {runways.map((r,i)=><pointLight key={i} position={[r.at[0],3,r.at[1]]} color="#ffe09e" intensity={18} distance={26} decay={2}/>)}
-      {/* 5 balanced warm lights illuminating the entire 56-unit terminal & drop-off forecourt */}
-      {[-22,-11,0,11,22].map(dx=><pointLight key={'tl'+dx} position={[tx+dx,5.5,tz+4.5]} color="#ffdf96" intensity={28} distance={22} decay={2}/>)}
-      <pointLight position={[ax-22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
-      <pointLight position={[ax,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
-      <pointLight position={[ax+22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+      {!mobile&&<>
+        {runways.map((r,i)=><pointLight key={i} position={[r.at[0],3,r.at[1]]} color="#ffe09e" intensity={18} distance={26} decay={2}/>)}
+        {/* 5 balanced warm lights illuminating the entire 56-unit terminal & drop-off forecourt */}
+        {[-22,-11,0,11,22].map(dx=><pointLight key={'tl'+dx} position={[tx+dx,5.5,tz+4.5]} color="#ffdf96" intensity={28} distance={22} decay={2}/>)}
+        <pointLight position={[ax-22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+        <pointLight position={[ax,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+        <pointLight position={[ax+22,4.5,az]} color="#cfe8f5" intensity={24} distance={22} decay={2}/>
+      </>}
     </group>}
   </>;
 }
