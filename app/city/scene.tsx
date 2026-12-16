@@ -46,9 +46,12 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
         const right=new Vector3().setFromMatrixColumn(camera.matrixWorld,0);
         target.addScaledVector(right,Math.min(8,span*size.width/size.height*0.085));
       }else{
-        const above=new Vector3().setFromMatrixColumn(camera.matrixWorld,1);
-        target.addScaledVector(above,-span*0.12/zoom);
-        target.y=0;
+        const forward=new Vector3();
+        camera.getWorldDirection(forward);
+        forward.y=0;
+        if(forward.lengthSq()>0.0001)forward.normalize();
+        const portrait=size.width<=640&&size.height>size.width;
+        target.addScaledVector(forward,-span*(portrait?0.22:0.14)/zoom);
       }
       destination.current={target,offset:saved.current.offset.clone(),zoom};
     }else if(saved.current){
@@ -129,7 +132,7 @@ function Camera({selected,command,motion,onView}:Pick<SceneProps,'selected'|'com
     minZoom={minZoom} maxZoom={maxZoom} minPolarAngle={0.35} maxPolarAngle={1.05}
     screenSpacePanning={false} enableDamping={motion} dampingFactor={0.13} rotateSpeed={0.75} zoomSpeed={0.85}
     onStart={()=>{destination.current=null;}} mouseButtons={{LEFT:MOUSE.PAN,MIDDLE:MOUSE.DOLLY,RIGHT:MOUSE.ROTATE}}
-    touches={{ONE:TOUCH.ROTATE,TWO:TOUCH.DOLLY_PAN}} />;
+    touches={{ONE:TOUCH.PAN,TWO:TOUCH.DOLLY_ROTATE}} />;
 }
 
 function Lighting({night,motion}:{night:boolean;motion:boolean}) {
@@ -221,9 +224,9 @@ function Model({place,selected,hovered,motion,night,onSelect,onHover}:{
   return <group position={[place.x,0.085,place.z]} rotation={[0,place.angle,0]}>
     {/* Stationary invisible hitbox prevents pointer-out flicker while the visual building lifts */}
     <mesh position={[0,(place.height+0.8)/2,0]}
-      onPointerOver={e=>{e.stopPropagation();onHover(place);}}
-      onPointerOut={e=>{e.stopPropagation();onHover(null);}}
-      onClick={e=>{e.stopPropagation();if(e.delta<=5)onSelect(place);}}>
+      onPointerOver={e=>{if(e.pointerType==='touch')return;e.stopPropagation();onHover(place);}}
+      onPointerOut={e=>{if(e.pointerType==='touch')return;e.stopPropagation();onHover(null);}}
+      onClick={e=>{e.stopPropagation();const maxDelta=(e.nativeEvent as {pointerType?:string}).pointerType==='touch'?12:5;if(e.delta<=maxDelta)onSelect(place);}}>
       {circular?<cylinderGeometry args={[radius,radius,place.height+0.8,64]}/>:<boxGeometry args={[fw+0.4,place.height+0.8,fd+0.4]}/>}
       <meshBasicMaterial transparent opacity={0} depthWrite={false}/>
     </mesh>
@@ -298,12 +301,13 @@ function ProjectPins({pins,mapLabelRefs}:{pins:PinRefs;mapLabelRefs:LabelRefs}) 
       const title=element.querySelector<HTMLElement>('.pin-title');
       const compact=element.classList.contains('is-compact');
       const width=element.offsetWidth;
+      const height=element.offsetHeight;
       const titleWidth=title?.offsetWidth||0;
-      const baseWidth=width-(!compact&&titleWidth?titleWidth+8:0);
+      const baseWidth=pin?(compact?width:height):width;
+      const fullWidth=pin?(compact?height+(titleWidth?titleWidth+14:0):width):width;
       const priority=element.classList.contains('is-selected')?3:
         element.classList.contains('is-hovered')?2:pin?1:0;
-      candidates.push({element,x,y,pin,priority,baseWidth,height:element.offsetHeight,
-        fullWidth:baseWidth+(titleWidth?titleWidth+8:0),
+      candidates.push({element,x,y,pin,priority,baseWidth,height,fullWidth,
         eligible:Math.abs(point.current.z)<=1&&(pin||camera.zoom>=item.minZoom)});
     }
 
@@ -390,7 +394,7 @@ export default function Scene(props:SceneProps) {
         return <button key={place.id} ref={element=>{if(element)pins.current.set(place.id,element);else pins.current.delete(place.id);}}
           type="button" tabIndex={-1} aria-label={place.name+', '+place.section}
           className={'map-pin'+(active?' is-selected':'')+(hover?' is-hovered':'')+(extra&&!active?' is-passive':'')} style={{'--pin-color':districts[place.district]} as CSSProperties}
-          onPointerEnter={()=>onHover(place)} onPointerMove={()=>onHover(place)} onPointerLeave={()=>onHover(null)} onClick={()=>props.onSelect(place)}>
+          onPointerEnter={e=>{if(e.pointerType==='touch')return;onHover(place);}} onPointerMove={e=>{if(e.pointerType==='touch')return;onHover(place);}} onPointerLeave={e=>{if(e.pointerType==='touch')return;onHover(null);}} onClick={()=>props.onSelect(place)}>
           <span className="pin-icon"><Icon size={15} strokeWidth={1.85}/></span>
           <span className="pin-title">{place.name}<small>{place.section}</small></span>
         </button>;
