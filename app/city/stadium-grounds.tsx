@@ -1,15 +1,15 @@
-import { Block, Round, material } from './architecture';
+import { Block, PH, Round, material } from './architecture';
 
-const limestone = '#e6dec9';
-const paving = '#d5ccb8';
-const stone = '#c8bfa9';
-const navy = '#2d465e';
-const maize = '#e2b852';
-const brick = '#a8654e';
-const slate = '#33464f';
+const limestone = PH.limestone;
+const paving = PH.plinth;
+const stone = PH.coral;
+const navy = PH.roofDark;
+const maize = PH.gold;
+const brick = PH.teja;
+const slate = PH.kamagong;
 const asphalt = '#556065';
-const lawn = '#74985a';
-const warmGlow = '#fff0c4';
+const lawn = PH.lawn;
+const warmGlow = PH.capiz;
 
 function PlazaTree({ x, z, s = 0.82 }: { x: number; z: number; s?: number }) {
   return (
@@ -51,7 +51,7 @@ function TicketPavilion({ x, z }: { x: number; z: number }) {
     <group position={[x, 0.16, z]}>
       <Block y={0.78} w={2.2} h={1.45} d={3.2} c={limestone} />
       <Block y={0.78} w={2.28} h={0.95} d={2.55} c="#457582" shadow={false} />
-      <Block y={0.78} x={x < 0 ? -1.16 : 1.16} w={0.06} h={0.78} d={2.15} c="#f7d288" shadow={false} />
+      <Block y={0.78} x={x < 0 ? -1.16 : 1.16} w={0.06} h={0.78} d={2.15} c={PH.capiz} shadow={false} />
       <Block y={1.58} w={2.65} h={0.18} d={3.65} c={navy} />
       <Block y={1.71} w={2.55} h={0.08} d={3.55} c={maize} />
     </group>

@@ -1,15 +1,15 @@
-import { Block, Round, material } from './architecture';
+import { Block, PH, Round, material } from './architecture';
 
-const limestone = '#ece5d4';
-const stone = '#dfd6c3';
-const trimLight = '#faf5e8';
-const brick = '#c08768';
-const slateRoof = '#435c67';
-const slateDark = '#31444d';
-const glassWall = '#477783';
-const warmGlow = '#f7cf88';
-const lawn = '#769a5a';
-const cedar = '#8e6b4f';
+const limestone = PH.limestone;
+const stone = PH.coral;
+const trimLight = PH.ivory;
+const brick = PH.adobe;
+const slateRoof = PH.roofBronze;
+const slateDark = PH.kamagong;
+const glassWall = PH.mallGlass;
+const warmGlow = PH.capiz;
+const lawn = PH.lawn;
+const cedar = PH.narra;
 
 function OrnamentalTree({ x, z, s = 0.82 }: { x: number; z: number; s?: number }) {
   return (
@@ -97,14 +97,14 @@ export function AthleticComplex() {
         {/* Flat dark-slate eaves trim */}
         <Block y={4.16} w={8.95} h={0.12} d={10.35} c={slateDark} />
 
-        {/* 7 Exposed Cream-Limestone Structural Arch Ribs crowning the barrel vault */}
+        {/* 7 Exposed Warm Molave Timber Arch Ribs crowning the tropical arena vault */}
         {[-4.65, -3.1, -1.55, 0, 1.55, 3.1, 4.65].map((rz) => (
           <mesh
             key={'rib' + rz}
             position={[0, 4.14, rz]}
             rotation={[-Math.PI / 2, 0, 0]}
             scale={[1.0, 1.0, 0.375]}
-            material={material(trimLight)}
+            material={material(PH.bamboo)}
             castShadow
           >
             <cylinderGeometry args={[4.52, 4.52, 0.24, 24, 1, false, -Math.PI / 2, Math.PI]} />
@@ -348,7 +348,7 @@ export function AthleticComplex() {
           <group key={'fl' + i} position={[fx, 0.3, fz]}>
             <Round y={1.85} r={0.065} h={3.65} c={slateDark} s={7} />
             <Block y={3.72} w={0.54} h={0.22} d={0.28} c={slateRoof} />
-            <Block y={3.72} x={fx < 0 ? 0.16 : -0.16} w={0.28} h={0.16} d={0.22} c="#fff0c4" shadow={false} />
+            <Block y={3.72} x={fx < 0 ? 0.16 : -0.16} w={0.28} h={0.16} d={0.22} c={PH.capiz} shadow={false} />
           </group>
         ))}
 

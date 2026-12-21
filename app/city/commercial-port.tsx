@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { ExtrudeGeometry, Group, Shape } from 'three';
-import { Block, Gable, material, Round } from './architecture';
+import { Block, BriseSoleil, Gable, HipRoof, material, PH, Round } from './architecture';
 import { BayBridge } from './bay-bridge';
 import { InfrastructureSign } from './infrastructure';
 import { harbor, mall, type Point } from './master-plan';
@@ -43,8 +43,8 @@ function MallAtrium() {
   },[]);
   useEffect(()=>()=>{vaultOuter.dispose();vaultGlass.dispose();},[vaultOuter,vaultGlass]);
 
-  const limestone='#ece5d4', trimLight='#faf5e8', slateDark='#33464f', slateRoof='#435c67';
-  const warmGlow='#f7cf88', gold='#e0b960', water='#52b6c4';
+  const limestone=PH.limestone, trimLight=PH.ivory, slateDark=PH.kamagong, slateRoof=PH.roofBronze;
+  const warmGlow=PH.capiz, gold=PH.gold, water=PH.water;
 
   return <group>
     {/* Central 3-story Grand Glass Atrium Core */}
@@ -60,11 +60,11 @@ function MallAtrium() {
     {[-1.0,0,1.0].map(mx=><Block key={'am'+mx} x={mx} y={2.35} z={3.54} w={0.09} h={4.15} d={0.1} c={slateDark} shadow={false}/>)}
     <Block y={4.6} z={0.1} w={8.65} h={0.24} d={7.15} c={trimLight}/>
 
-    {/* Soaring Curved Glass Barrel-Vault "Bayfront Wave" Roof */}
-    <mesh geometry={vaultOuter} material={material(slateRoof)} position={[0,4.68,-3.3]} castShadow receiveShadow/>
-    <mesh geometry={vaultGlass} material={material('#79a0a4')} position={[0,4.78,-3.42]} />
-    {/* Sculptural Curved Vault Ribs & Illuminated Ridge Crown */}
-    {[-3.2,-1.6,0,1.6,3.2].map(rz=><Block key={'vr'+rz} y={6.72} z={rz} w={2.45} h={0.14} d={0.16} c={trimLight}/>)}
+    {/* Soaring Curved Glass & Narra Barrel-Vault "Ayala Tropical Atrium" Roof */}
+    <mesh geometry={vaultOuter} material={material(PH.narra)} position={[0,4.68,-3.3]} castShadow receiveShadow/>
+    <mesh geometry={vaultGlass} material={material(PH.mallGlassLight)} position={[0,4.78,-3.42]} />
+    {/* Sculptural Curved Vault Ribs & Illuminated Gold Crown */}
+    {[-3.2,-1.6,0,1.6,3.2].map(rz=><Block key={'vr'+rz} y={6.72} z={rz} w={2.45} h={0.14} d={0.16} c={gold}/>)}
     <Block y={6.78} z={0.1} w={1.35} h={0.16} d={6.75} c={warmGlow} shadow={false}/>
     <Block y={6.9} z={0.1} w={1.48} h={0.07} d={6.88} c={gold}/>
 
@@ -86,8 +86,8 @@ function MallAtrium() {
 
 export function ShoppingMall() {
   const center=mall.building.at;
-  const limestone='#ece5d4', stone='#d9d0bc', trimLight='#faf5e8';
-  const slateRoof='#435c67', slateDark='#33464f', warmGlow='#f7cf88', cedar='#8c6d52', lawn='#7c9d5e';
+  const limestone=PH.limestone, stone=PH.coral, trimLight=PH.ivory;
+  const slateRoof=PH.roofBronze, slateDark=PH.kamagong, warmGlow=PH.capiz, cedar=PH.narra, lawn=PH.lawn;
 
   return <>
     <PlanSurface polygons={mallGround} color="#bfb69d" y={0.035}/>
@@ -98,10 +98,12 @@ export function ShoppingMall() {
 
         {/* === 2-STORY TERRACED GLASS & LIMESTONE RETAIL GALLERIES (West & East Wings) === */}
         <Block y={2.05} w={29.6} h={3.65} d={6.1} c={stone}/>
-        {/* Sweeping Cantilevered Horizontal Limestone Wave Slabs (1st, 2nd & Roof Cornices) */}
-        <Block y={1.96} w={30.3} h={0.2} d={6.65} c={trimLight}/>
-        <Block y={3.92} w={30.5} h={0.24} d={6.8} c={trimLight}/>
-        <Block y={4.14} w={29.8} h={0.2} d={6.25} c={slateDark}/>
+        {/* Sweeping Cantilevered Narra-Soffit Tropical Wave Slabs */}
+        <Block y={1.86} w={30.1} h={0.07} d={6.5} c={cedar} shadow={false}/>
+        <Block y={1.96} w={30.3} h={0.18} d={6.65} c={trimLight}/>
+        <Block y={3.82} w={30.3} h={0.07} d={6.65} c={cedar} shadow={false}/>
+        <Block y={3.92} w={30.5} h={0.22} d={6.8} c={trimLight}/>
+        <Block y={4.14} w={29.8} h={0.2} d={6.25} c={PH.molave}/>
 
         {/* Upper Clerestory Skylight Gallery running along both wings */}
         <Block y={4.44} z={-0.35} w={21.4} h={0.44} d={3.25} c={slateRoof}/>
@@ -142,8 +144,8 @@ export function ShoppingMall() {
           <Block x={s*2.72} y={2.55} w={0.12} h={4.1} d={4.65} c="#467b85" shadow={false}/>
           <Block x={s*2.78} y={2.55} w={0.06} h={3.35} d={3.65} c={warmGlow} shadow={false}/>
 
-          {/* Warm Cedar & Slate Vertical Brise-Soleil Architectural Louvers */}
-          {[-1.55,-0.52,0.52,1.55].map(lx=><Block key={'al'+lx} x={lx} y={2.55} z={3.49} w={0.11} h={4.25} d={0.16} c={slateDark}/>)}
+          {/* Warm Molave Vertical Brise-Soleil Architectural Louvers */}
+          <BriseSoleil y={2.55} z={3.49} w={3.9} h={4.2} d={0.18} count={7} c={PH.molave}/>
           {/* Glowing Waterfront Digital Lifestyle Media Screen on Outer Corner */}
           <Block x={s*1.25} y={3.1} z={3.58} w={2.1} h={1.25} d={0.12} c={slateDark}/>
           <Block x={s*1.25} y={3.1} z={3.65} w={1.82} h={0.98} d={0.05} c={s<0?'#8de9d8':warmGlow} shadow={false}/>
@@ -282,49 +284,40 @@ function QuayFence({points}:{points:Point[]}) {
 }
 
 function ServiceBuilding({warehouse=false}:{warehouse?:boolean}) {
-  // Modern International Yacht Club Terminal (warehouse=true, 9.15×4.25) & Marina Concierge Pavilion (5.5×4.05)
+  // Tropical Coastal Port Terminal / Warehouse (warehouse=true, 9.15×4.25) & Marina Concierge Pavilion
   const w=warehouse?8.8:5.2;
-  const pearl='#f5efe2', glassWall='#376775', bronze='#c89b5d', warmGlow='#fae0a2', cedar='#9a7250', navy='#2b4657';
+  const pearl=PH.plaster, glassWall=PH.glassTeal, bronze=PH.gold, warmGlow=PH.capiz, cedar=PH.narra, navy=PH.roofDark;
   return <>
-    {/* Raised travertine waterfront terrace */}
-    <Block y={0.14} w={w+0.35} h={0.24} d={3.85} c="#dfd6c3"/>
+    {/* Raised coral-stone waterfront terrace */}
+    <Block y={0.14} w={w+0.35} h={0.24} d={3.85} c={PH.coral}/>
     {/* Ground floor glazed maritime lounge & terminal hall */}
     <Block y={1.08} w={w} h={1.68} d={3.45} c={pearl}/>
     <Block y={1.08} w={w+0.08} h={1.32} d={2.85} c={glassWall} shadow={false}/>
     <Block y={1.08} z={1.74} w={w-0.6} h={1.24} d={0.08} c={glassWall} shadow={false}/>
     <Block y={1.08} z={-1.74} w={w-0.6} h={1.24} d={0.08} c={glassWall} shadow={false}/>
-    {/* Warm illuminated waterfront interiors */}
     <Block y={1.05} z={-1.77} w={w-1.2} h={1.02} d={0.05} c={warmGlow} shadow={false}/>
     <Block y={1.05} z={1.77} w={w-1.4} h={1.02} d={0.05} c={warmGlow} shadow={false}/>
-    {/* Vertical champagne-bronze facade mullions */}
+    {/* Warm narra veranda posts */}
     {(warehouse?[-3.6,-1.8,0,1.8,3.6]:[-1.8,0,1.8]).map(fx=><group key={'mf'+fx}>
-      <Block x={fx} y={1.08} z={-1.78} w={0.12} h={1.68} d={0.16} c={bronze}/>
-      <Block x={fx} y={1.08} z={1.78} w={0.12} h={1.68} d={0.16} c={bronze}/>
+      <Block x={fx} y={1.08} z={-1.78} w={0.14} h={1.68} d={0.16} c={cedar}/>
+      <Block x={fx} y={1.08} z={1.78} w={0.14} h={1.68} d={0.16} c={cedar}/>
     </group>)}
-    {/* Sweeping cantilevered architectural roof canopy with cedar soffit */}
-    <Block y={1.96} w={w+0.62} h={0.16} d={4.15} c={pearl}/>
     <Block y={1.86} w={w+0.48} h={0.08} d={3.98} c={cedar}/>
-    <Block y={2.08} w={w+0.68} h={0.09} d={4.22} c={bronze}/>
+    <Block y={1.96} w={w+0.62} h={0.16} d={4.15} c={PH.ivory}/>
     {warehouse?<>
-      {/* 2nd-Story Yacht Club Sky-Lounge & Panoramic Observation Pavilion */}
+      {/* 2nd-Story Coastal Port Terminal with Deep Terracotta/Bronze Hip Roof */}
       <Block y={2.78} z={0.15} w={5.6} h={1.32} d={2.65} c={pearl}/>
       <Block y={2.78} z={0.15} w={5.7} h={0.96} d={2.15} c={glassWall} shadow={false}/>
       <Block y={2.78} z={-1.2} w={4.6} h={0.86} d={0.06} c={warmGlow} shadow={false}/>
       <Block y={2.78} z={1.5} w={4.6} h={0.86} d={0.06} c={warmGlow} shadow={false}/>
-      {/* Sculptural curved-feel maritime wing roof & glowing clerestory crown */}
-      <Block y={3.52} z={0.15} w={6.45} h={0.18} d={3.25} c={pearl}/>
-      <Block y={3.64} z={0.15} w={6.25} h={0.1} d={3.05} c={navy}/>
-      <Block y={3.72} z={0.15} w={3.6} h={0.1} d={1.15} c={warmGlow} shadow={false}/>
-      {/* Open-air east & west observation decks with glass-and-bronze railings */}
+      <HipRoof y={3.48} z={0.15} w={5.7} d={2.8} h={1.05} c={PH.teja} eave={0.72} trim={PH.tejaDark} ridge={bronze} soffit={cedar} rafters={false}/>
       {[-3.65,3.65].map(dx=><group key={'od'+dx} position={[dx,2.14,0]}>
         <Block y={0.04} w={1.45} h={0.06} d={3.45} c={cedar} shadow={false}/>
         <Block y={0.28} z={-1.68} w={1.45} h={0.05} d={0.06} c={bronze}/>
       </group>)}
     </>:<>
-      {/* Waterfront Concierge & Marina Café Rooftop Terrace with Pergola */}
-      <Block y={2.18} w={4.6} h={0.07} d={3.2} c={cedar} shadow={false}/>
-      {[-1.4,-0.45,0.45,1.4].map(px=><Block key={'pg'+px} x={px} y={2.92} w={0.1} h={0.08} d={2.5} c={cedar}/>)}
-      {[-1.4,1.4].flatMap(px=>[-1.1,1.1].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={2.54} r={0.045} h={0.76} c={navy} s={6}/>))}
+      {/* Tropical Corrugated Bronze Hip Roof over Marina Concierge Pavilion */}
+      <HipRoof y={2.06} w={w+0.1} d={3.5} h={1.02} c={PH.roofBronze} eave={0.68} trim={navy} ridge={bronze} soffit={cedar} rafters={false}/>
     </>}
   </>;
 }
@@ -512,16 +505,16 @@ export function DockPort({motion,night=false}:{motion:boolean;night?:boolean}) {
       <group position={[office.at[0],0.16,office.at[1]]}>
         <Block y={0.82} x={0.45} w={5.05} h={1.58} d={2.02} c="#f4efe2"/>
         <Block y={0.86} x={0.45} w={5.14} h={1.06} d={1.62} c="#336270" shadow={false}/>
-        <Block y={0.86} x={0.45} z={1.04} w={4.1} h={0.96} d={0.06} c="#fae0a2" shadow={false}/>
-        <Block y={0.86} x={0.45} z={-1.04} w={4.1} h={0.96} d={0.06} c="#fae0a2" shadow={false}/>
-        <Block y={1.68} x={0.45} w={5.45} h={0.16} d={2.38} c="#faf7f0"/>
-        <Block y={1.8} x={0.45} w={5.3} h={0.09} d={2.24} c="#c89b5d"/>
+        <Block y={0.86} x={0.45} z={1.04} w={4.1} h={0.96} d={0.06} c={PH.capiz} shadow={false}/>
+        <Block y={0.86} x={0.45} z={-1.04} w={4.1} h={0.96} d={0.06} c={PH.capiz} shadow={false}/>
+        <Block y={1.68} x={0.45} w={5.45} h={0.16} d={2.38} c={PH.ivory}/>
+        <HipRoof x={0.45} y={1.78} w={5.1} d={2.1} h={0.78} c={PH.teja} eave={0.48} trim={PH.tejaDark} ridge={PH.gold} soffit={PH.narra} rafters={false}/>
         {/* Sculptural Coastal Beacon Lighthouse on West End facing Harbor Entrance */}
         <group position={[-2.35,0,0]}>
           <Round y={1.85} r={0.46} r2={0.62} h={3.65} c="#faf7f0" s={16}/>
           <Round y={2.85} r={0.52} h={0.28} c="#2b4657" s={16}/>
           <Round y={3.72} r={0.64} h={0.12} c="#c89b5d" s={16}/>
-          <Round y={4.08} r={0.42} h={0.62} c="#fff1be" s={14}/>
+          <Round y={4.08} r={0.42} h={0.62} c={PH.capiz} s={14}/>
           <Round y={4.52} r={0.1} r2={0.54} h={0.34} c="#2b4657" s={14}/>
           <Round y={4.86} r={0.04} h={0.45} c="#c89b5d" s={6}/>
         </group>

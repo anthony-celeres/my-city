@@ -1,24 +1,24 @@
-import { Block, Gable, Round, material } from './architecture';
+import { Block, CapizWindow, Gable, HipRoof, PH, Round, material } from './architecture';
 
-const cream = '#f5f0e4';
-const warmWhite = '#faf6ec';
-const limestone = '#e4dcc9';
-const stone = '#d4cbb8';
-const stoneDark = '#b4ab9a';
-const brick = '#a85742';
-const brickDark = '#8c4635';
-const slateRoof = '#3a5461';
-const slateDark = '#2a3d47';
-const glass = '#477684';
-const warmGlow = '#f7d894';
-const skylight = '#82c5d0';
-const lawn = '#749a58';
+const cream = PH.plaster;
+const warmWhite = PH.ivory;
+const limestone = PH.limestone;
+const stone = PH.coral;
+const stoneDark = PH.adobe;
+const brick = PH.viganClay;
+const brickDark = PH.adobe;
+const slateRoof = PH.teja;
+const slateDark = PH.tejaDark;
+const glass = PH.glassTeal;
+const warmGlow = PH.capiz;
+const skylight = PH.mallGlassLight;
+const lawn = PH.lawn;
 const turf = '#5f8b4e';
 const turfStripe = '#6d9959';
 const trackClay = '#b96b50';
-const gold = '#e3b84c';
+const gold = PH.gold;
 const busYellow = '#e6b83e';
-const cedar = '#8b6446';
+const cedar = PH.narra;
 
 /** Multi-cluster collegiate oak or cherry-blossom campus tree. */
 function CampusTree({
@@ -161,13 +161,10 @@ export function SchoolCampus() {
           </group>
         </group>
 
-        {/* Pitched Dark-Slate Roof running West–East + Dormers */}
-        <group rotation={[0, Math.PI / 2, 0]}>
-          <Gable y={3.66} w={6.65} d={9.55} h={1.5} c={slateRoof} ends={cream} />
-        </group>
-        {[-2.8, 2.8].map((dx) => (
-          <RoofDormer key={'nd' + dx} x={dx} y={4.32} z={1.85} ry={0} />
-        ))}
+        {/* Gabaldon Heritage Terracotta Hip Roof + Raised Clerestory Vent Monitor */}
+        <HipRoof y={3.62} w={9.1} d={6.2} h={1.55} c={PH.teja} eave={0.78} trim={PH.tejaDark} ridge={PH.kamagong} soffit={PH.narra} />
+        <Block y={4.88} w={4.8} h={0.38} d={1.45} c={PH.capiz} shadow={false} />
+        <HipRoof y={5.1} w={4.8} d={1.45} h={0.42} c={PH.tejaDark} eave={0.36} trim={PH.kamagong} soffit={PH.narra} rafters={false} />
 
         {/* Iconic Central Academy Clock & Bell Tower */}
         <group position={[0, 4.95, 0]}>
@@ -237,11 +234,10 @@ export function SchoolCampus() {
           )),
         )}
 
-        {/* Pitched Dark-Slate Roof running North–South + Dormers */}
-        <Gable y={3.18} w={5.85} d={13.35} h={1.38} c={slateRoof} ends={cream} />
-        {[-3.0, 1.8].map((dz) => (
-          <RoofDormer key={'cd' + dz} x={1.65} y={3.8} z={dz} ry={Math.PI / 2} />
-        ))}
+        {/* Gabaldon Heritage Terracotta Hip Roof running North–South */}
+        <HipRoof y={3.16} w={5.4} d={12.9} h={1.42} c={PH.teja} eave={0.72} trim={PH.tejaDark} ridge={PH.kamagong} soffit={PH.narra} />
+        <Block y={4.3} w={1.35} h={0.34} d={6.4} c={PH.capiz} shadow={false} />
+        <HipRoof y={4.5} w={1.35} d={6.4} h={0.38} c={PH.tejaDark} eave={0.36} trim={PH.kamagong} soffit={PH.narra} rafters={false} />
       </group>
 
       {/* ===================================================================== */}
@@ -251,11 +247,11 @@ export function SchoolCampus() {
         <Round y={0.3} r={3.45} h={0.6} c={limestone} s={12} />
         <Round y={2.05} r={3.25} h={3.1} c={brick} s={12} />
         <Round y={2.05} r={3.32} h={1.45} c={glass} s={12} />
-        <Round y={3.62} r={3.52} h={0.22} c={cream} s={12} />
-        {/* Octagonal Slate & Glass Skylight Dome */}
-        <Round y={4.42} r={1.35} r2={3.38} h={1.42} c={slateRoof} s={12} />
-        <Round y={5.32} r={1.15} h={0.42} c={warmWhite} s={12} />
-        <Round y={5.66} r={0.08} r2={1.18} h={0.44} c={skylight} s={12} />
+        <Round y={3.62} r={3.52} h={0.22} c={PH.narra} s={12} />
+        {/* Octagonal Terracotta & Capiz Library Dome */}
+        <Round y={4.42} r={1.35} r2={3.48} h={1.45} c={PH.teja} s={12} />
+        <Round y={5.32} r={1.15} h={0.42} c={PH.capiz} s={12} />
+        <Round y={5.66} r={0.08} r2={1.24} h={0.46} c={PH.tejaDark} s={12} />
         <Round y={6.05} r={0.05} h={0.35} c={gold} s={8} />
       </group>
 
@@ -300,19 +296,14 @@ export function SchoolCampus() {
           </group>
         </group>
 
-        {/* Pitched Dark-Slate Roof running West–East + Glass Ridge Skylight */}
-        <group rotation={[0, Math.PI / 2, 0]}>
-          <Gable y={3.18} w={5.85} d={19.75} h={1.42} c={slateRoof} ends={cream} />
+        {/* Gabaldon Heritage Terracotta Hip Roof + Raised Clerestory Ventilation Monitor */}
+        <HipRoof y={3.16} w={19.3} d={5.4} h={1.48} c={PH.teja} eave={0.75} trim={PH.tejaDark} ridge={PH.kamagong} soffit={PH.narra} />
+        <group position={[0, 4.38, 0]}>
+          <Block y={0.2} w={8.8} h={0.34} d={1.35} c={PH.kamagong} />
+          <Block y={0.2} z={0.69} w={8.1} h={0.22} d={0.05} c={PH.capiz} shadow={false} />
+          <Block y={0.2} z={-0.69} w={8.1} h={0.22} d={0.05} c={PH.capiz} shadow={false} />
+          <HipRoof y={0.38} w={8.9} d={1.4} h={0.4} c={PH.tejaDark} eave={0.34} trim={PH.kamagong} soffit={PH.narra} rafters={false} />
         </group>
-        <group position={[0, 4.4, 0]}>
-          <Block y={0.22} w={6.6} h={0.38} d={1.35} c={warmWhite} />
-          <Block y={0.22} z={0.69} w={6.0} h={0.24} d={0.05} c={skylight} shadow={false} />
-          <Block y={0.22} z={-0.69} w={6.0} h={0.24} d={0.05} c={skylight} shadow={false} />
-          <Block y={0.44} w={6.85} h={0.1} d={1.55} c={slateRoof} />
-        </group>
-        {[-5.2, 5.2].map((dx) => (
-          <RoofDormer key={'sed' + dx} x={dx} y={3.8} z={-1.68} ry={Math.PI} />
-        ))}
       </group>
 
       {/* ===================================================================== */}

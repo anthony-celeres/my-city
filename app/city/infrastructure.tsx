@@ -2,7 +2,7 @@ import clipping, { type Polygon } from 'polygon-clipping';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, CanvasTexture, Group, MathUtils, SRGBColorSpace } from 'three';
-import { Block, Gable, material, Round } from './architecture';
+import { Block, Gable, HipRoof, material, PH, Round } from './architecture';
 import { airport, coast, lake, lakeOutline, limits, streetFurniture, publicSpaces, type Point } from './master-plan';
 import { distance, PlanSurface, rectangle, strip } from './plan-surface';
 import { StaticGeometry } from './static-geometry';
@@ -101,8 +101,8 @@ export function InlandLake({motion}:{motion:boolean}) {
       fountain.current.scale.y=1+Math.sin(clock.elapsedTime*2.4)*0.16;
     }
   });
-  const limestone='#ece5d4', trimLight='#faf5e8', slateRoof='#435c67', cedar='#8c6d52';
-  const glassWall='#477783', warmGlow='#f7cf88', gold='#e0b960', waterLight='#a8e6e2';
+  const limestone=PH.limestone, trimLight=PH.ivory, slateRoof=PH.teja, cedar=PH.narra;
+  const glassWall=PH.glassTeal, warmGlow=PH.capiz, gold=PH.gold, waterLight='#a8e6e2';
 
   return <>
     <PlanSurface polygons={lakeBank} color="#a7aa7b" y={0.023}/>
@@ -413,77 +413,96 @@ function RunwayMarkings({runway}:{runway:RunwaySite}) {
   </>;
 }
 
-/** Modern International Terminal: soaring glass-and-steel central atrium, ribbed slate-teal concourse wings,
- *  illuminated rooftop skylights, central concourse pier, and clean ground-level departures drop-off plaza. */
+/** Mactan-Cebu Airport (MCIA)-inspired Tropical Wave Terminal:
+ *  Sweeping bamboo/glulam-ribbed timber arch roofs, warm glazed concourse, deep tropical canopies,
+ *  and glowing capiz-warm skylights — keeping runway, apron, pier & aircraft clearances untouched. */
 function Terminal() {
   const [w,d]=airport.terminal.size;
-  const glass='#477783', white='#ece6d6', stone='#d8d1be', roofSlate='#55707a', roofDark='#3e5660', warm='#f7cf88';
+  const glass=PH.mallGlass, white=PH.ivory, stone=PH.coral, roofBronze=PH.roofBronze, roofDark=PH.roofDark, warm=PH.capiz;
+  const bamboo=PH.bamboo, molave=PH.molave, narra=PH.narra;
   return <>
-    {/* Terminal Stone Terrace Plinth */}
-    <Block y={0.12} w={w+0.8} h={0.24} d={d+0.8} c="#cfc8b6"/>
+    {/* Coral-Stone Terminal Terrace Plinth */}
+    <Block y={0.12} w={w+0.8} h={0.24} d={d+0.8} c={PH.plinth}/>
 
-    {/* === FLANKING EAST & WEST CONCOURSE WINGS (stepped lower than central atrium) === */}
+    {/* === FLANKING EAST & WEST CONCOURSE WINGS (Bamboo-Ribbed Tropical Wave Roof) === */}
     {[-1,1].map(side=><group key={'wing'+side} position={[side*19.2,0,0]}>
-      {/* Two-story glass & limestone concourse wing */}
       <Block y={1.38} w={17.4} h={2.35} d={d-0.5} c={stone}/>
-      {/* Full-length glowing departures curtain wall (front & apron-side) */}
       <Block y={1.35} z={(d-0.5)/2+0.04} w={16.2} h={1.82} d={0.1} c={glass} shadow={false}/>
       <Block y={1.35} z={-(d-0.5)/2-0.04} w={16.2} h={1.82} d={0.1} c={glass} shadow={false}/>
       {Array.from({length:8},(_,i)=><group key={i}>
-        <Block x={-7.0+i*2.0} y={1.35} z={(d-0.5)/2+0.09} w={1.15} h={1.45} d={0.05} c={i%2===0?warm:'#63929c'} shadow={false}/>
-        <Block x={-7.0+i*2.0} y={1.35} z={-(d-0.5)/2-0.09} w={1.15} h={1.45} d={0.05} c={i%2===1?warm:'#63929c'} shadow={false}/>
+        <Block x={-7.0+i*2.0} y={1.35} z={(d-0.5)/2+0.09} w={1.15} h={1.45} d={0.05} c={i%2===0?warm:PH.mallGlassLight} shadow={false}/>
+        <Block x={-7.0+i*2.0} y={1.35} z={-(d-0.5)/2-0.09} w={1.15} h={1.45} d={0.05} c={i%2===1?warm:PH.mallGlassLight} shadow={false}/>
       </group>)}
-      {/* Crisp overhanging white cornice & slate-teal ribbed roof deck */}
-      <Block y={2.66} w={18.0} h={0.24} d={d+0.35} c={white}/>
-      <Block y={2.86} w={17.2} h={0.18} d={d-0.2} c={roofSlate}/>
-      {/* Architectural roof structural ribs */}
-      {[-7.2,-4.8,-2.4,0,2.4,4.8,7.2].map(rx=><Block key={rx} x={rx} y={2.99} w={0.18} h={0.1} d={d-0.1} c={white}/>)}
-      {/* Long illuminated linear skylight gallery down the center of each wing */}
-      <Block y={3.02} w={14.6} h={0.18} d={1.65} c={roofDark}/>
-      <Block y={3.13} w={14.2} h={0.08} d={1.35} c={warm} shadow={false}/>
-      {/* Curbside departures canopy along each wing */}
-      <Block y={2.2} z={(d-0.5)/2+0.95} w={16.8} h={0.14} d={1.65} c={white}/>
-      {[-6.5,0,6.5].map(cx=><Round key={cx} x={cx} y={1.12} z={(d-0.5)/2+1.55} r={0.1} h={2.05} c="#b8beb8" s={8}/>)}
+      {/* Deep overhanging narra soffit & sculpted bamboo-ribbed curved roof waves */}
+      <Block y={2.56} w={18.0} h={0.12} d={d+0.4} c={narra} shadow={false}/>
+      <Block y={2.7} w={18.2} h={0.18} d={d+0.55} c={white}/>
+      {/* 3 Gentle Mactan-Cebu Wave Arches along each concourse wing */}
+      {[-5.6,0,5.6].map((wx,wi)=><group key={'wv'+wi} position={[wx,2.82,0]}>
+        <mesh rotation={[Math.PI/2,0,0]} scale={[1.15,0.42,1]} material={material(roofBronze)} castShadow receiveShadow>
+          <cylinderGeometry args={[2.75,2.75,d+0.25,18,1,false,Math.PI/2,Math.PI]}/>
+        </mesh>
+        {/* Warm Bamboo Glulam Arch Ribs framing each wave bay */}
+        {[-2.8,0,2.8].map(rz=>(
+          <mesh key={'br'+rz} position={[0,0.03,rz]} rotation={[0,0,0]} scale={[1.17,0.44,1]} material={material(bamboo)} castShadow>
+            <torusGeometry args={[2.76,0.12,6,18,Math.PI]}/>
+          </mesh>
+        ))}
+      </group>)}
+      {/* Warm Skylight Spine down each concourse wing */}
+      <Block y={3.85} w={14.6} h={0.12} d={1.4} c={warm} shadow={false}/>
+      <Block y={3.96} w={14.8} h={0.07} d={1.55} c={roofDark}/>
+      {/* Curbside tropical departures canopy */}
+      <Block y={2.12} z={(d-0.5)/2+0.95} w={16.6} h={0.08} d={1.55} c={narra} shadow={false}/>
+      <Block y={2.22} z={(d-0.5)/2+0.95} w={16.8} h={0.12} d={1.65} c={white}/>
+      {[-6.5,0,6.5].map(cx=><Round key={cx} x={cx} y={1.12} z={(d-0.5)/2+1.55} r={0.1} h={2.05} c={molave} s={8}/>)}
     </group>)}
 
-    {/* === GRAND CENTRAL INTERNATIONAL ATRIUM PAVILION === */}
+    {/* === GRAND CENTRAL MCIA-INSPIRED BAMBOO TIMBER ARCH ATRIUM === */}
     <Block y={1.95} w={21.6} h={3.55} d={d+0.55} c={white}/>
-    {/* Monumental floor-to-ceiling glass curtain wall (front & rear) */}
     <Block y={1.92} z={(d+0.55)/2+0.04} w={20.2} h={3.1} d={0.12} c={glass} shadow={false}/>
     <Block y={1.92} z={-(d+0.55)/2-0.04} w={20.2} h={3.1} d={0.12} c={glass} shadow={false}/>
     {Array.from({length:10},(_,i)=><group key={'cg'+i}>
-      <Block x={-9.0+i*2.0} y={1.85} z={(d+0.55)/2+0.1} w={1.35} h={2.45} d={0.06} c={i%3===1?'#63929c':warm} shadow={false}/>
-      <Block x={-9.0+i*2.0} y={1.85} z={-(d+0.55)/2-0.1} w={1.35} h={2.45} d={0.06} c={i%3===0?'#63929c':warm} shadow={false}/>
-      <Block x={-10.0+i*2.0} y={1.92} z={(d+0.55)/2+0.12} w={0.11} h={3.1} d={0.08} c={white}/>
+      <Block x={-9.0+i*2.0} y={1.85} z={(d+0.55)/2+0.1} w={1.35} h={2.45} d={0.06} c={i%3===1?PH.mallGlassLight:warm} shadow={false}/>
+      <Block x={-9.0+i*2.0} y={1.85} z={-(d+0.55)/2-0.1} w={1.35} h={2.45} d={0.06} c={i%3===0?PH.mallGlassLight:warm} shadow={false}/>
+      <Block x={-10.0+i*2.0} y={1.92} z={(d+0.55)/2+0.12} w={0.12} h={3.1} d={0.1} c={molave}/>
     </group>)}
-    {/* Soaring Stepped Steel-and-Glass Atrium Vault Roof */}
-    <Block y={3.85} w={22.6} h={0.28} d={d+1.3} c={white}/>
-    <Block y={4.16} w={21.0} h={0.38} d={d+0.35} c={roofSlate}/>
-    {/* Central Glowing Glass Barrel Skylight Spine */}
-    <Block y={4.52} w={17.8} h={0.42} d={3.25} c={roofDark}/>
-    <Block y={4.76} w={17.2} h={0.14} d={2.75} c={warm} shadow={false}/>
-    {/* Transverse architectural steel ribs arching across the central skylight */}
-    {[-8.0,-5.35,-2.65,0,2.65,5.35,8.0].map(rx=><Block key={'cr'+rx} x={rx} y={4.58} w={0.22} h={0.58} d={d+0.5} c={white}/>)}
-    {/* Grand Glass Entry Canopy Portico */}
-    <Block y={2.65} z={(d+0.55)/2+1.35} w={13.5} h={0.18} d={2.45} c={white}/>
-    <Block y={2.76} z={(d+0.55)/2+1.35} w={11.8} h={0.06} d={1.6} c="#76a0a3" shadow={false}/>
-    {[-5.6,-2.2,2.2,5.6].map(cx=><Round key={'cp'+cx} x={cx} y={1.35} z={(d+0.55)/2+2.3} r={0.13} h={2.5} c={white} s={8}/>)}
+    {/* Grand Narra Soffit & 3 Sweeping Soaring Bamboo-Glulam Arches */}
+    <Block y={3.76} w={22.4} h={0.14} d={d+1.2} c={narra} shadow={false}/>
+    <Block y={3.9} w={22.8} h={0.22} d={d+1.35} c={white}/>
+    {[-7.0,0,7.0].map((ax,ai)=><group key={'ma'+ai} position={[ax,4.0,0]}>
+      <mesh rotation={[Math.PI/2,0,0]} scale={[1.08,0.62,1]} material={material(ai===1?narra:roofBronze)} castShadow receiveShadow>
+        <cylinderGeometry args={[3.55,3.55,d+1.15,22,1,false,Math.PI/2,Math.PI]}/>
+      </mesh>
+      {[-3.4,-1.7,0,1.7,3.4].map(rz=>(
+        <mesh key={'gr'+rz} position={[0,0.03,rz]} scale={[1.1,0.64,1]} material={material(bamboo)} castShadow>
+          <torusGeometry args={[3.58,0.14,6,22,Math.PI]}/>
+        </mesh>
+      ))}
+    </group>)}
+    {/* Warm Glowing Atrium Ridge Skylight */}
+    <Block y={4.82} w={17.4} h={0.16} d={2.55} c={warm} shadow={false}/>
+    <Block y={4.96} w={17.8} h={0.08} d={2.75} c={PH.gold}/>
 
-    {/* Clean Ground-Level Departures Drop-Off Boulevard (replaces floating ramps) */}
+    {/* Grand Tropical Timber & White Entry Canopy Portico */}
+    <Block y={2.55} z={(d+0.55)/2+1.35} w={13.4} h={0.1} d={2.35} c={narra} shadow={false}/>
+    <Block y={2.66} z={(d+0.55)/2+1.35} w={13.6} h={0.16} d={2.45} c={white}/>
+    <Block y={2.76} z={(d+0.55)/2+1.35} w={11.8} h={0.06} d={1.6} c={PH.mallGlassLight} shadow={false}/>
+    {[-5.6,-2.2,2.2,5.6].map(cx=><Round key={'cp'+cx} x={cx} y={1.35} z={(d+0.55)/2+2.3} r={0.14} h={2.5} c={molave} s={8}/>)}
+
+    {/* Clean Ground-Level Departures Drop-Off Boulevard */}
     <Block y={0.08} z={d/2+2.75} w={54} h={0.06} d={2.45} c="#6d7573" shadow={false}/>
     {Array.from({length:14},(_,i)=><Block key={'dash'+i} x={-23.5+i*3.6} y={0.115} z={d/2+2.75} w={1.35} h={0.015} d={0.08} c="#e6dfc4" shadow={false}/>)}
-    {/* Crosswalk connecting drop-off lane to the central plaza */}
-    {[-1.5,-0.9,-0.3,0.3,0.9,1.5].map(cx=><Block key={'cw'+cx} x={cx} y={0.118} z={d/2+2.75} w={0.28} h={0.015} d={2.1} c="#ece6d6" shadow={false}/>)}
+    {[-1.5,-0.9,-0.3,0.3,0.9,1.5].map(cx=><Block key={'cw'+cx} x={cx} y={0.118} z={d/2+2.75} w={0.28} h={0.015} d={2.1} c={white} shadow={false}/>)}
 
-    {/* Central Concourse Pier with Illuminated Glass Gate Lounges & Rotunda */}
+    {/* Central Concourse Pier */}
     <Block y={1.25} z={-d/2-3.6} w={3.2} h={1.95} d={7.4} c={glass}/>
     <Block y={1.3} z={-d/2-3.6} w={3.3} h={0.75} d={6.4} c={warm} shadow={false}/>
     <Block y={2.32} z={-d/2-3.6} w={3.55} h={0.2} d={7.7} c={white}/>
-    <Block y={2.46} z={-d/2-3.6} w={1.55} h={0.1} d={6.2} c={roofSlate}/>
+    <Block y={2.46} z={-d/2-3.6} w={1.55} h={0.1} d={6.2} c={roofBronze}/>
     <Round y={1.25} z={-d/2-7.2} r={1.8} h={1.95} c={glass} s={20}/>
     <Round y={1.3} z={-d/2-7.2} r={1.85} h={0.75} c={warm} s={20}/>
     <Round y={2.34} z={-d/2-7.2} r={2.0} h={0.2} c={white} s={20}/>
-    <Round y={2.62} z={-d/2-7.2} r={0.55} r2={1.45} h={0.42} c={roofSlate} s={16}/>
+    <Round y={2.62} z={-d/2-7.2} r={0.55} r2={1.45} h={0.42} c={roofBronze} s={16}/>
   </>;
 }
 
@@ -498,13 +517,13 @@ function JetBridge({length,angle=0}:{length:number;angle?:number}) {
 
 function ControlTower() {
   return <>
-    <Block y={0.6} w={3.2} h={1.2} d={3.2} c="#c9c6b6"/>
-    <Round y={6.6} r={0.62} r2={0.86} h={11} c="#e4e0d2" s={14}/>
-    {[3,5.5,8].map(y=><Round key={y} y={y} r={0.8} h={0.08} c="#9fb4b6" s={14}/>)}
-    <Round y={12.35} r={1.55} r2={0.8} h={0.6} c="#d8d5c8" s={12}/>
-    <Round y={13.1} r={1.6} r2={1.45} h={0.9} c="#4c7484" s={12}/>
-    <Round y={13.65} r={1.78} h={0.2} c="#ece8dc" s={12}/>
-    <Round y={13.95} r={0.9} r2={1.3} h={0.4} c="#d8d5c8" s={12}/>
+    <Block y={0.6} w={3.2} h={1.2} d={3.2} c={PH.coral}/>
+    <Round y={6.6} r={0.62} r2={0.86} h={11} c={PH.plaster} s={14}/>
+    {[3,5.5,8].map(y=><Round key={y} y={y} r={0.8} h={0.08} c={PH.molave} s={14}/>)}
+    <Round y={12.35} r={1.55} r2={0.8} h={0.6} c={PH.narra} s={12}/>
+    <Round y={13.1} r={1.6} r2={1.45} h={0.9} c={PH.glassTeal} s={12}/>
+    <Round y={13.65} r={1.78} h={0.2} c={PH.ivory} s={12}/>
+    <Round y={13.95} r={0.9} r2={1.3} h={0.4} c={PH.roofBronze} s={12}/>
     <Round y={14.75} r={0.05} h={1.2} c="#6d7772" s={6}/>
     {/* Rotating-radar bar */}
     <Block x={-1.0} y={14.3} w={0.9} h={0.08} d={0.22} c="#6d7772"/>
@@ -660,8 +679,8 @@ export function RegionalAirport({night,motion,mobile=false}:{night:boolean;motio
       <mesh position={[airport.tower.at[0],15.4,airport.tower.at[1]]}><sphereGeometry args={[0.14,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>
       <mesh position={[airport.tower.at[0],13.1,airport.tower.at[1]]}><cylinderGeometry args={[1.64,1.5,0.72,12]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.55}/></mesh>
       {/* Full-length illuminated terminal skylight strips & architectural night uplighting */}
-      <mesh position={[tx,4.86,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[17.2,2.7]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.82}/></mesh>
-      {[-19.2,19.2].map(wx=><mesh key={'ws'+wx} position={[tx+wx,3.2,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[14.2,1.35]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.75}/></mesh>)}
+      <mesh position={[tx,4.96,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[17.2,2.4]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.8}/></mesh>
+      {[-19.2,19.2].map(wx=><mesh key={'ws'+wx} position={[tx+wx,4.02,tz]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[14.2,1.25]}/><meshBasicMaterial color="#ffe4a3" transparent opacity={0.72}/></mesh>)}
       <mesh position={[tx,2.81,tz+airport.terminal.size[1]/2+1.62]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[11.8,1.55]}/><meshBasicMaterial color="#9ee3dc" transparent opacity={0.45}/></mesh>
       {parkedPlanes.map((p,i)=><group key={'nl'+i} position={[p.x,0.14,p.z]} rotation={[0,p.angle,0]} scale={planeScale}>
         <mesh position={[2.22,0.56,-0.55]}><sphereGeometry args={[0.07,8,8]}/><meshBasicMaterial color="#ff453a"/></mesh>

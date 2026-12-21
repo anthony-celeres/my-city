@@ -1,17 +1,17 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, PH, Round, material } from './architecture';
 
-const white = '#f4f6f3';
-const stucco = '#e7eae5';
-const concrete = '#d3d8d2';
-const slate = '#32454e';
-const glass = '#477c8a';
-const skylight = '#79c0cc';
+const white = PH.ivory;
+const stucco = PH.plaster;
+const concrete = PH.coral;
+const slate = PH.roofDark;
+const glass = PH.glassTeal;
+const skylight = PH.capiz;
 const solar = '#294c60';
 const ecoGreen = '#4ca672';
 const livingWall = '#5c8c50';
-const lawn = '#749a5a';
-const timber = '#947052';
-const water = '#48bdd0';
+const lawn = PH.lawn;
+const timber = PH.molave;
+const water = PH.water;
 
 function EcoTree({ x, y = 0.24, z, s = 0.78 }: { x: number; y?: number; z: number; s?: number }) {
   return (
@@ -117,10 +117,7 @@ export function EcoFactory() {
         <Block y={1.55} w={9.2} h={2.55} d={5.6} c={white} />
         <Block y={1.55} w={9.3} h={1.95} d={4.8} c={glass} shadow={false} />
         <Block y={1.55} z={2.84} w={7.8} h={1.85} d={0.08} c={glass} shadow={false} />
-        {/* Vertical timber sun-shading fins */}
-        {[-3.4, -1.7, 0, 1.7, 3.4].map((fx) => (
-          <Block key={'af' + fx} x={fx} y={1.55} z={2.88} w={0.14} h={2.5} d={0.18} c={timber} />
-        ))}
+        <BriseSoleil y={1.55} z={2.9} w={7.8} h={2.4} d={0.18} count={9} c={timber} />
         {/* Crisp cantilevered roof fascia with eco-green trim */}
         <Block y={2.92} w={9.65} h={0.18} d={6.05} c={white} />
         <Block y={3.04} w={9.75} h={0.08} d={6.15} c={ecoGreen} />

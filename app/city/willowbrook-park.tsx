@@ -1,18 +1,18 @@
-import { Block, Gable, Round, material } from './architecture';
+import { Block, Gable, HipRoof, PH, Round, material } from './architecture';
 
-const stone = '#d8d0be';
-const stoneLight = '#e7e0cf';
-const stoneDark = '#b8afa0';
-const warmWhite = '#faf6ec';
-const lawn = '#749a58';
-const hedge = '#4c7542';
-const cedar = '#8d6546';
-const timberDark = '#5c4331';
-const slate = '#2f424b';
-const waterDeep = '#2e8ea6';
-const waterLight = '#5ac4d4';
-const glass = '#5b929c';
-const warmGlow = '#f7d894';
+const stone = PH.coral;
+const stoneLight = PH.limestone;
+const stoneDark = PH.adobe;
+const warmWhite = PH.ivory;
+const lawn = PH.lawn;
+const hedge = PH.hedge;
+const cedar = PH.narra;
+const timberDark = PH.kamagong;
+const slate = PH.roofDark;
+const waterDeep = PH.waterDeep;
+const waterLight = PH.water;
+const glass = PH.mallGlassLight;
+const warmGlow = PH.capiz;
 
 /** Multi-cluster organic park tree (lush green, golden autumn, or cherry blossom). */
 function ParkTree({
@@ -223,12 +223,9 @@ export function WillowbrookPark() {
               <Block x={mx} y={1.04} z={-1.26} w={0.09} h={1.52} d={0.09} c={warmWhite} />
             </group>
           ))}
-          <Block y={1.84} w={3.72} h={0.12} d={2.72} c={warmWhite} />
-          <group rotation={[0, Math.PI / 2, 0]}>
-            <Gable y={1.9} w={2.68} d={3.68} h={0.94} c="#6da8b2" ends={warmWhite} />
-          </group>
-          <Block y={2.9} w={0.98} h={0.24} d={0.82} c={warmWhite} />
-          <Round y={3.12} r={0.05} r2={0.42} h={0.3} c="#42616e" s={8} />
+          <HipRoof y={1.84} w={3.6} d={2.6} h={1.0} c={PH.teja} eave={0.55} trim={PH.tejaDark} soffit={cedar} rafters={false} />
+          <Block y={2.86} w={0.98} h={0.22} d={0.82} c={PH.capiz} />
+          <Round y={3.1} r={0.05} r2={0.42} h={0.3} c={PH.tejaDark} s={8} />
         </group>
       </group>
 

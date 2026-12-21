@@ -1,15 +1,15 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, PH, Round, material } from './architecture';
 
-const white = '#f4f6f8';
-const stone = '#d8dce0';
-const slate = '#2d3f4a';
-const slateMid = '#435a68';
-const glass = '#366b7d';
-const cyan = '#64d2ba';
-const screenGlow = '#6ce2eb';
+const white = PH.ivory;
+const stone = PH.limestone;
+const slate = PH.roofDark;
+const slateMid = PH.roofBronze;
+const glass = PH.glassTeal;
+const cyan = PH.cyan;
+const screenGlow = PH.cyan;
 const red = '#d9443c';
-const lawn = '#72975a';
-const cedar = '#8a684c';
+const lawn = PH.lawn;
+const cedar = PH.narra;
 
 function CampusTree({ x, y = 0.24, z, s = 0.78 }: { x: number; y?: number; z: number; s?: number }) {
   return (
@@ -67,8 +67,9 @@ export function BroadcastCenter() {
       {/* WEST WING: ACOUSTIC TV SOUNDSTAGE STUDIO & SATELLITE FARM (x = -4.2)  */}
       {/* ===================================================================== */}
       <group position={[-4.1, 0, -0.6]}>
-        {/* Acoustic dark-slate soundstage hall */}
-        <Block y={1.95} w={6.6} h={3.4} d={8.6} c={slate} />
+        {/* Acoustic Locsin-inspired soundstage hall with narra soffit */}
+        <Block y={1.95} w={6.6} h={3.4} d={8.6} c={PH.coral} />
+        <Block y={3.62} w={6.85} h={0.12} d={8.85} c={cedar} shadow={false} />
         {/* Crisp vertical architectural acoustic ribs along West & North facades */}
         {[-3.4, -2.0, -0.6, 0.8, 2.2, 3.4].map((rz) => (
           <Block key={'sr' + rz} x={-3.34} y={1.95} z={rz} w={0.12} h={3.1} d={0.24} c={white} />
@@ -109,6 +110,8 @@ export function BroadcastCenter() {
         {/* 5 Upper Media Executive & Broadcast Control Floors (y = 2.72..8.65) */}
         <Block y={5.68} w={6.2} h={5.92} d={7.8} c={white} />
         <Block y={5.68} w={6.3} h={5.55} d={7.1} c={glass} shadow={false} />
+        <BriseSoleil x={3.22} y={5.68} w={6.8} h={5.4} d={0.16} ry={Math.PI/2} count={9} c={PH.molave} />
+        <BriseSoleil y={5.68} z={3.96} w={5.6} h={5.4} d={0.16} count={8} c={PH.molave} />
         {[3.75, 4.95, 6.15, 7.35, 8.62].map((fy) => (
           <Block key={'bf' + fy} y={fy} w={6.55} h={0.15} d={8.15} c={white} />
         ))}
@@ -171,7 +174,8 @@ export function ITCompanyHQ() {
         {/* Main glass & titanium engineering tower */}
         <Block y={4.4} w={5.6} h={8.2} d={10.2} c={white} />
         <Block y={4.4} w={5.72} h={7.7} d={9.4} c={glass} shadow={false} />
-        {/* Rhythmic cantilevered white floor plates */}
+        <BriseSoleil x={-2.92} y={4.4} w={9.0} h={7.6} d={0.16} ry={Math.PI/2} count={11} c={PH.molave} />
+        {/* Rhythmic cantilevered white floor plates with warm narra soffits */}
         {[1.45, 2.65, 3.85, 5.05, 6.25, 7.45, 8.58].map((fy) => (
           <Block key={'ef' + fy} y={fy} w={5.96} h={0.14} d={10.52} c={white} />
         ))}
@@ -204,10 +208,8 @@ export function ITCompanyHQ() {
       <group position={[3.9, 0, -0.1]}>
         <Block y={2.65} w={4.6} h={4.75} d={10.2} c={slate} />
         <Block y={2.65} w={4.7} h={4.1} d={9.2} c={glass} shadow={false} />
-        {/* Crisp Vertical Anodized Titanium Cooling-Fin Louvers (East Facade) */}
-        {[-4.0, -3.0, -2.0, -1.0, 0, 1.0, 2.0, 3.0, 4.0].map((fz) => (
-          <Block key={'df' + fz} x={2.38} y={2.65} z={fz} w={0.18} h={4.55} d={0.16} c={white} />
-        ))}
+        {/* Molave Brise-Soleil Cooling-Fin Louvers (East Facade) */}
+        <BriseSoleil x={2.38} y={2.65} w={8.8} h={4.55} d={0.18} ry={Math.PI/2} count={11} c={PH.molave} />
         {/* Glowing Cyan Server-Core Accent Strips */}
         <Block y={4.45} z={5.14} w={3.6} h={0.18} d={0.08} c={cyan} shadow={false} />
         <Block y={4.45} z={-5.14} w={3.6} h={0.18} d={0.08} c={cyan} shadow={false} />
@@ -227,6 +229,7 @@ export function ITCompanyHQ() {
       {/* ELEVATED 3RD-FLOOR GLASS SKYBRIDGE CONNECTING BOTH TECH WINGS         */}
       {/* ===================================================================== */}
       <group position={[0.4, 3.85, 0]}>
+        <Block y={-0.62} w={3.1} h={0.08} d={2.7} c={cedar} shadow={false} />
         <Block y={-0.55} w={3.2} h={0.22} d={2.8} c={white} />
         <Block y={0.15} w={3.0} h={1.25} d={2.55} c={glass} shadow={false} />
         <Block y={0.15} z={1.3} w={2.8} h={0.22} d={0.06} c={cyan} shadow={false} />

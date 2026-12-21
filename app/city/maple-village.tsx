@@ -1,23 +1,23 @@
-import { Block, Gable, Round, material } from './architecture';
+import { Block, BriseSoleil, CapizWindow, Gable, HipRoof, PH, Round, material } from './architecture';
 
-const cream = '#f5f0e4';
-const warmWhite = '#faf6ec';
-const stone = '#d8d0be';
-const stoneDark = '#b8afa0';
+const cream = PH.plaster;
+const warmWhite = PH.ivory;
+const stone = PH.coral;
+const stoneDark = PH.adobe;
 const laneStone = '#c8bfa9';
-const brickAccent = '#a9624a';
-const lawn = '#769b5a';
+const brickAccent = PH.teja;
+const lawn = PH.lawn;
 const lawnLight = '#84a866';
-const hedge = '#4d7543';
-const slate = '#2f424b';
-const glass = '#477682';
-const warmGlow = '#f7d894';
-const cedar = '#8d6546';
-const timberDark = '#5c4331';
+const hedge = PH.hedge;
+const slate = PH.kamagong;
+const glass = PH.glassTeal;
+const warmGlow = PH.capiz;
+const cedar = PH.molave;
+const timberDark = PH.kamagong;
 
-const houseWalls = ['#f4efe2', '#ebe2d0', '#e8e0d2', '#f1e8d6', '#e4ddd0', '#efe7d8'];
-const houseRoofs = ['#b56146', '#42616e', '#7e5f4b', '#4d6f5f', '#9f5742', '#52626d'];
-const shutterTones = ['#42616e', '#4d6f5f', '#7e5f4b', '#9f5742', '#3a515c', '#6a5344'];
+const houseWalls = [PH.plaster, PH.limestone, PH.viganOchre, PH.ivory, PH.viganSage, PH.viganClay];
+const houseRoofs = [PH.teja, PH.roofBronze, PH.manilaGreen, PH.nipa, PH.tejaDark, PH.roofBronze];
+const shutterTones = [PH.narra, PH.manilaGreenDark, PH.kamagong, PH.tejaDark, PH.roofDark, PH.molave];
 
 /** Multi-cluster organic village tree with layered foliage and soil ring. */
 function VillageTree({
@@ -31,8 +31,8 @@ function VillageTree({
   s?: number;
   blossom?: boolean;
 }) {
-  const mainLeaf = blossom ? '#df99aa' : '#58864b';
-  const altLeaf = blossom ? '#ebb5c2' : '#6b9a58';
+  const mainLeaf = blossom ? PH.bougainvillea : '#58864b';
+  const altLeaf = blossom ? '#de98aa' : '#6b9a58';
   return (
     <group position={[x, 0.25, z]}>
       <Round y={0.03} r={0.28 * s} h={0.05} c={stoneDark} s={10} />
@@ -203,42 +203,48 @@ function VillageHome({
       <Block y={0.06} z={d / 2 + 0.24} w={1.35} h={0.08} d={0.34} c={cream} shadow={false} />
 
       {/* Main house body */}
-      <Block y={h / 2 + 0.18} w={w} h={h} d={d} c={wall} />
+      <Block y={h / 2 + 0.18} w={w} h={h} d={d} c={archetype === 0 ? PH.adobe : wall} />
 
-      {/* Ground-level masonry wainscot / belt course */}
-      {archetype === 2 ? (
-        <Block y={0.56} w={w + 0.08} h={0.72} d={d + 0.08} c={brickAccent} />
+      {/* Ground-level coral-stone / adobe masonry wainscot & cantilevered upper volada */}
+      {archetype === 0 ? (
+        <>
+          <Block y={h * 0.72 + 0.18} w={w + 0.18} h={h * 0.56} d={d + 0.18} c={PH.narra} />
+          <Block y={1.18} w={w + 0.24} h={0.09} d={d + 0.24} c={PH.kamagong} />
+        </>
+      ) : archetype === 2 ? (
+        <Block y={0.56} w={w + 0.08} h={0.72} d={d + 0.08} c={PH.coral} />
       ) : (
-        <Block y={0.34} w={w + 0.06} h={0.3} d={d + 0.06} c={stone} />
+        <Block y={0.38} w={w + 0.06} h={0.38} d={d + 0.06} c={PH.coral} />
       )}
 
       {/* Horizontal fascia / timber belt course for 2-story homes */}
-      {h > 2.0 && <Block y={1.26} w={w + 0.1} h={0.08} d={d + 0.1} c={archetype === 2 ? timberDark : warmWhite} />}
+      {h > 2.0 && <Block y={1.26} w={w + 0.12} h={0.08} d={d + 0.12} c={PH.kamagong} />}
 
-      {/* Crisp eaves cornice */}
-      <Block y={h + 0.2} w={w + 0.28} h={0.12} d={d + 0.28} c={warmWhite} />
-
-      {/* Main Pitched Gabled Roof */}
-      <Gable y={h + 0.26} w={w + 0.28} d={d + 0.3} h={archetype === 2 ? 1.08 : 0.94} c={roof} ends={wall} />
+      {/* Deep overhanging Filipino HipRoof with timber rafters */}
+      <HipRoof
+        y={h + 0.2}
+        w={w + 0.12}
+        d={d + 0.14}
+        h={archetype === 2 ? 1.15 : 1.02}
+        c={roof}
+        eave={0.62}
+        trim={archetype === 2 ? PH.manilaGreenDark : PH.tejaDark}
+        ridge={PH.kamagong}
+        soffit={PH.narra}
+        rafters={false}
+      />
 
       {/* Archetype-specific architectural massing & roof details */}
       {archetype === 0 && (
         <>
-          {/* Front Roof Dormer Window */}
-          <group position={[0.45, h + 0.56, d / 2 - 0.58]}>
-            <Block w={0.86} h={0.62} d={0.78} c={wall} />
-            <Gable y={0.3} w={0.98} d={0.88} h={0.34} c={roof} ends={warmWhite} />
-            <Block z={0.4} w={0.48} h={0.38} d={0.04} c={warmGlow} shadow={false} />
-            <Block z={0.42} w={0.56} h={0.05} d={0.06} c={warmWhite} shadow={false} />
-          </group>
-          {/* Full-width Craftsman Front Porch with stone-base piers */}
-          <Block y={0.12} z={d / 2 + 0.38} w={w - 0.15} h={0.18} d={0.78} c={stone} />
-          <Block y={1.18} z={d / 2 + 0.38} w={w + 0.06} h={0.11} d={0.86} c={roof} />
-          <Block y={1.12} z={d / 2 + 0.78} w={w + 0.04} h={0.07} d={0.08} c={warmWhite} />
+          {/* Shaded Bahay na Bato Silong Front Porch with narra posts */}
+          <Block y={0.12} z={d / 2 + 0.36} w={w - 0.15} h={0.18} d={0.74} c={PH.coral} />
+          <Block y={1.16} z={d / 2 + 0.38} w={w + 0.18} h={0.1} d={0.86} c={roof} />
+          <Block y={1.08} z={d / 2 + 0.38} w={w + 0.08} h={0.06} d={0.76} c={PH.narra} shadow={false} />
           {[-1.25, -0.45, 0.45, 1.25].map((px) => (
-            <group key={px} position={[px, 0, d / 2 + 0.68]}>
-              <Block y={0.4} w={0.22} h={0.42} d={0.22} c={stoneDark} />
-              <Block y={0.86} w={0.11} h={0.56} d={0.11} c={warmWhite} />
+            <group key={px} position={[px, 0, d / 2 + 0.66]}>
+              <Block y={0.36} w={0.22} h={0.38} d={0.22} c={PH.adobe} />
+              <Block y={0.82} w={0.11} h={0.56} d={0.11} c={PH.kamagong} />
             </group>
           ))}
         </>
@@ -246,34 +252,32 @@ function VillageHome({
 
       {archetype === 1 && (
         <>
-          {/* Projecting Cross-Gable Wing on Left Front */}
-          <group position={[-0.78, 0, 0.55]}>
-            <Block y={h / 2 + 0.18} w={1.58} h={h} d={2.5} c={wall} />
-            <Block y={h + 0.2} w={1.74} h={0.11} d={2.66} c={warmWhite} />
-            <Gable y={h + 0.25} w={1.76} d={2.68} h={0.78} c={roof} ends={wall} />
+          {/* Modern Tropical Molave Cantilevered Box Wing on Left Front */}
+          <group position={[-0.76, 0, 0.5]}>
+            <Block y={0.72} w={1.52} h={1.1} d={2.35} c={PH.coral} />
+            <Block y={1.74} w={1.68} h={1.08} d={2.56} c={PH.molave} />
+            <BriseSoleil y={1.74} z={1.32} w={1.45} h={0.92} d={0.1} count={6} c={PH.kamagong} />
+            <HipRoof y={2.3} w={1.66} d={2.52} h={0.72} c={roof} eave={0.44} trim={PH.roofDark} soffit={PH.narra} rafters={false} />
           </group>
-          {/* Recessed Entry Pergola Canopy on Right Front */}
-          <Block x={0.78} y={1.22} z={d / 2 + 0.32} w={1.36} h={0.1} d={0.68} c={cedar} />
-          <Round x={1.32} z={d / 2 + 0.56} y={0.66} r={0.055} h={1.08} c={warmWhite} s={6} />
-          {/* Roof Skylight on Rear Slope */}
-          <Block x={0.75} y={h + 0.78} z={-0.35} w={0.68} h={0.08} d={0.82} rz={-0.52} c={glass} shadow={false} />
+          {/* Shaded Entry Lanai Pergola Canopy */}
+          <Block x={0.78} y={1.22} z={d / 2 + 0.3} w={1.36} h={0.1} d={0.64} c={PH.narra} />
+          <Round x={1.32} z={d / 2 + 0.54} y={0.66} r={0.055} h={1.08} c={PH.kamagong} s={6} />
         </>
       )}
 
       {archetype === 2 && (
         <>
-          {/* Projecting Gable Entry Portico */}
-          <group position={[0, 0, d / 2 + 0.36]}>
-            <Block y={0.12} w={1.55} h={0.18} d={0.72} c={stone} />
-            <Block y={1.28} w={1.65} h={0.1} d={0.82} c={warmWhite} />
-            <Gable y={1.32} w={1.72} d={0.86} h={0.54} c={roof} ends={warmWhite} />
+          {/* Projecting Filipino Villa Entry Porch with Narra Posts & Bougainvillea Planter */}
+          <group position={[0, 0, d / 2 + 0.34]}>
+            <Block y={0.12} w={1.55} h={0.18} d={0.68} c={PH.coral} />
+            <Block y={1.28} w={1.65} h={0.1} d={0.78} c={PH.ivory} />
+            <HipRoof y={1.34} w={1.6} d={0.76} h={0.5} c={roof} eave={0.38} trim={PH.tejaDark} soffit={PH.narra} rafters={false} />
             {[-0.68, 0.68].map((px) => (
-              <Block key={px} x={px} y={0.74} z={0.28} w={0.12} h={1.08} d={0.12} c={timberDark} />
+              <Block key={px} x={px} y={0.74} z={0.28} w={0.12} h={1.08} d={0.12} c={PH.kamagong} />
             ))}
           </group>
-          {/* Decorative Tudor Timber Corner Trim */}
           {[-w / 2 + 0.06, w / 2 - 0.06].map((tx) => (
-            <Block key={tx} x={tx} y={1.78} z={d / 2 + 0.02} w={0.09} h={0.96} d={0.05} c={timberDark} shadow={false} />
+            <Block key={tx} x={tx} y={1.78} z={d / 2 + 0.02} w={0.09} h={0.96} d={0.05} c={PH.kamagong} shadow={false} />
           ))}
         </>
       )}
@@ -292,12 +296,16 @@ function VillageHome({
         <Block x={0.42} y={0.96} z={0.06} w={0.09} h={0.14} d={0.08} c={warmGlow} shadow={false} />
       </group>
 
-      {/* Framed Front Windows */}
+      {/* Capiz Front Windows */}
       {archetype === 1 ? (
         <>
-          <FramedWindow x={-0.78} y={0.82} z={1.82} w={0.74} h={0.58} c={warmGlow} />
-          <FramedWindow x={-0.78} y={1.78} z={1.82} w={0.64} h={0.52} c={glass} />
-          <FramedWindow x={0.78} y={1.78} z={d / 2 + 0.02} w={0.58} h={0.48} c={warmGlow} />
+          <FramedWindow x={-0.78} y={0.82} z={1.72} w={0.72} h={0.56} c={warmGlow} />
+          <CapizWindow x={0.78} y={1.78} z={d / 2 + 0.04} w={0.6} h={0.5} pane={warmGlow} ventanilla={false} />
+        </>
+      ) : archetype === 0 ? (
+        <>
+          <CapizWindow x={-0.96} y={1.62} z={d / 2 + 0.12} w={0.58} h={0.58} pane={warmGlow} ventanilla />
+          <CapizWindow x={0.96} y={1.62} z={d / 2 + 0.12} w={0.58} h={0.58} pane={variant % 2 === 0 ? warmGlow : PH.capizAmber} ventanilla />
         </>
       ) : (
         <>
@@ -305,8 +313,8 @@ function VillageHome({
           <FramedWindow x={0.96} y={0.8} z={d / 2 + 0.02} w={0.54} h={0.56} c={variant % 2 === 0 ? warmGlow : glass} shutter={shutter} />
           {h > 2.0 && (
             <>
-              <FramedWindow x={-0.92} y={1.78} z={d / 2 + 0.02} w={0.54} h={0.48} c={glass} />
-              <FramedWindow x={0.92} y={1.78} z={d / 2 + 0.02} w={0.54} h={0.48} c={warmGlow} />
+              <CapizWindow x={-0.92} y={1.78} z={d / 2 + 0.04} w={0.56} h={0.48} pane={PH.capizAmber} ventanilla={false} />
+              <CapizWindow x={0.92} y={1.78} z={d / 2 + 0.04} w={0.56} h={0.48} pane={warmGlow} ventanilla={false} />
             </>
           )}
         </>
@@ -406,8 +414,8 @@ export function VillageWest() {
       ))}
 
       {/* Pocket Flowerbeds flanking the Central Roundabout */}
-      <FlowerBed x={-3.65} z={0} w={1.85} d={0.95} />
-      <FlowerBed x={3.65} z={0} w={1.85} d={0.95} palette={['#9d8ec4', '#df8a9a', '#f2cf78']} />
+      <FlowerBed x={-3.65} z={0} w={1.85} d={0.95} palette={[PH.bougainvillea, PH.capiz, '#e8b95b']} />
+      <FlowerBed x={3.65} z={0} w={1.85} d={0.95} palette={[PH.bougainvillea, '#df8a9a', PH.gold]} />
 
       {/* Ornamental Multi-Cluster Village Trees */}
       {[
@@ -460,11 +468,10 @@ export function VillageEast() {
         <Round x={-2.85} y={0.06} r={2.45} h={0.05} c="#e4dcc8" s={24} />
         <Round x={2.85} y={0.06} r={2.25} h={0.05} c="#e4dcc8" s={24} />
 
-        {/* Tiered Octagonal Community Gazebo (West Green) */}
+        {/* Filipino Kubo-Inspired Octagonal Community Pavilion (West Green) */}
         <group position={[-2.85, 0.08, 0]}>
-          <Round y={0.08} r={1.88} h={0.14} c={stone} s={8} />
-          <Round y={0.2} r={1.68} h={0.16} c={warmWhite} s={8} />
-          {/* Decorative Corner Columns & Low Railing */}
+          <Round y={0.08} r={1.88} h={0.14} c={PH.coral} s={8} />
+          <Round y={0.2} r={1.68} h={0.16} c={PH.limestone} s={8} />
           {Array.from({ length: 8 }, (_, i) => {
             const a = (i * Math.PI) / 4;
             return (
@@ -473,21 +480,21 @@ export function VillageEast() {
                 x={Math.cos(a) * 1.4}
                 z={Math.sin(a) * 1.4}
                 y={1.04}
-                r={0.06}
+                r={0.065}
                 h={1.56}
-                c={warmWhite}
+                c={PH.narra}
                 s={6}
               />
             );
           })}
-          {/* Warm Interior Pendant Lantern */}
-          <Round y={1.58} r={0.16} h={0.22} c={warmGlow} s={8} />
-          {/* Layered Eaves Fascia, Slate Octagonal Roof & Cupola Finial */}
-          <Round y={1.84} r={1.88} h={0.14} c={warmWhite} s={8} />
-          <Round y={1.96} r={1.94} h={0.08} c={slate} s={8} />
-          <Round y={2.44} r={0.24} r2={1.92} h={0.9} c="#42616e" s={8} />
-          <Round y={2.96} r={0.34} h={0.22} c={warmWhite} s={8} />
-          <Round y={3.18} r={0.05} r2={0.38} h={0.24} c="#42616e" s={8} />
+          {/* Warm Capiz Pendant Lantern */}
+          <Round y={1.58} r={0.18} h={0.24} c={PH.capiz} s={8} />
+          {/* Layered Eaves Fascia, Nipa/Teja Octagonal Roof & Gold Finial */}
+          <Round y={1.84} r={1.96} h={0.12} c={PH.narra} s={8} />
+          <Round y={1.96} r={2.02} h={0.08} c={PH.kamagong} s={8} />
+          <Round y={2.48} r={0.24} r2={2.0} h={0.98} c={PH.nipa} s={8} />
+          <Round y={3.02} r={0.34} h={0.22} c={PH.capiz} s={8} />
+          <Round y={3.26} r={0.05} r2={0.4} h={0.26} c={PH.teja} s={8} />
         </group>
 
         {/* Two-Tier Sculpted Village Fountain (East Green) */}
@@ -519,10 +526,10 @@ export function VillageEast() {
         ))}
 
         {/* Village Green Flowerbeds */}
-        <FlowerBed x={-2.85} z={-3.0} w={2.2} d={0.62} />
-        <FlowerBed x={2.85} z={-3.0} w={2.2} d={0.62} palette={['#9d8ec4', '#f2cf78', '#df8a9a']} />
-        <FlowerBed x={-2.85} z={3.0} w={2.2} d={0.62} palette={['#e8b95b', '#df8a9a', '#9d8ec4']} />
-        <FlowerBed x={2.85} z={3.0} w={2.2} d={0.62} />
+        <FlowerBed x={-2.85} z={-3.0} w={2.2} d={0.62} palette={[PH.bougainvillea, '#e8b95b', '#df8a9a']} />
+        <FlowerBed x={2.85} z={-3.0} w={2.2} d={0.62} palette={[PH.gold, PH.bougainvillea, '#df8a9a']} />
+        <FlowerBed x={-2.85} z={3.0} w={2.2} d={0.62} palette={['#e8b95b', PH.bougainvillea, '#df8a9a']} />
+        <FlowerBed x={2.85} z={3.0} w={2.2} d={0.62} palette={[PH.bougainvillea, '#df8a9a', PH.gold]} />
       </group>
 
       {/* === VARIED ARCHITECTURAL VILLAGE HOMES === */}

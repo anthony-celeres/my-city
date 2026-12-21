@@ -1,17 +1,17 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, HipRoof, PH, Round, material } from './architecture';
 
-const pearl = '#faf7f0';
-const alabaster = '#f1ece0';
-const stone = '#dfd7c5';
-const trim = '#e7e0cf';
+const pearl = PH.ivory;
+const alabaster = PH.plaster;
+const stone = PH.coral;
+const trim = PH.limestone;
 const roofLight = '#d6dbd6';
-const glass = '#477883';
-const tealDark = '#2f5660';
-const bronze = '#cca368';
-const warmGlow = '#f7d594';
+const glass = PH.glassTeal;
+const tealDark = PH.roofDark;
+const bronze = PH.gold;
+const warmGlow = PH.capiz;
 const red = '#c94c45';
-const lawn = '#6e965b';
-const cedar = '#967052';
+const lawn = PH.lawn;
+const cedar = PH.narra;
 
 function HealingTree({ x, y = 0.25, z, s = 0.78 }: { x: number; y?: number; z: number; s?: number }) {
   return (
@@ -58,13 +58,9 @@ export function PrivateHospital() {
         <Block y={2.3} w={9.95} h={0.2} d={9.15} c={pearl} />
         <Block y={2.43} w={9.4} h={0.09} d={8.6} c={roofLight} />
 
-        {/* Vertical champagne-bronze architectural fins */}
-        {[-3.8, -1.9, 0, 1.9, 3.8].map((fx) => (
-          <group key={'pf' + fx}>
-            <Block x={fx} y={1.25} z={4.48} w={0.14} h={2.02} d={0.18} c={bronze} />
-            <Block x={fx} y={1.25} z={-4.48} w={0.14} h={2.02} d={0.18} c={bronze} />
-          </group>
-        ))}
+        {/* Vertical molave tropical brise-soleil fins */}
+        <BriseSoleil y={1.25} z={4.5} w={8.4} h={1.95} d={0.18} count={9} c={PH.molave} />
+        <BriseSoleil y={1.25} z={-4.5} w={8.4} h={1.95} d={0.18} count={9} c={PH.molave} />
 
         {/* === ROOFTOP HEALING SKY-GARDEN TERRACE (East Podium Setback, x = +3.35) === */}
         <group position={[3.35, 2.48, 0.2]}>
@@ -90,9 +86,12 @@ export function PrivateHospital() {
       <group position={[-1.1, 0, -1.45]}>
         {/* Main sleek pearl-white tower volume (4 upper floors above 2-story podium → 6 stories total) */}
         <Block y={4.82} w={6.9} h={4.82} d={7.4} c={pearl} />
-        {/* Clean horizontal cantilevered floor slabs */}
+        {/* Clean horizontal cantilevered tropical eaves & sun-shading fins */}
         {[3.55, 4.75, 5.95, 7.18].map((fy) => (
-          <Block key={fy} y={fy} w={7.22} h={0.15} d={7.72} c={trim} />
+          <group key={fy}>
+            <Block y={fy - 0.08} w={7.1} h={0.05} d={7.6} c={cedar} shadow={false} />
+            <Block y={fy} w={7.42} h={0.14} d={7.92} c={trim} />
+          </group>
         ))}
         {/* Crown parapet & clean light-grey mechanical roof */}
         <Block y={7.36} w={7.05} h={0.22} d={7.55} c={pearl} />
@@ -186,7 +185,8 @@ export function PrivateHospital() {
         {/* Glazed entry vestibule */}
         <Block y={1.15} z={-0.95} w={3.8} h={1.65} d={1.2} c={glass} shadow={false} />
         <Block y={1.15} z={-0.32} w={2.9} h={1.38} d={0.06} c={warmGlow} shadow={false} />
-        {/* Sweeping bronze-trimmed porte-cochère canopy */}
+        {/* Sweeping narra-soffit porte-cochère canopy */}
+        <Block y={1.98} z={0.35} w={4.65} h={0.07} d={2.3} c={cedar} shadow={false} />
         <Block y={2.08} z={0.35} w={4.8} h={0.18} d={2.45} c={pearl} />
         <Block y={2.19} z={0.35} w={4.92} h={0.08} d={2.55} c={bronze} />
         {[-2.05, 0, 2.05].map((cx) => (

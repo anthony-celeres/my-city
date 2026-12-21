@@ -1,16 +1,16 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, HipRoof, PH, Round, material } from './architecture';
 
-const white = '#f7f5ee';
-const stucco = '#ece7da';
-const stone = '#d8d0be';
+const white = PH.ivory;
+const stucco = PH.plaster;
+const stone = PH.coral;
 const asphalt = '#566166';
-const slate = '#334850';
-const glass = '#54848e';
-const warmGlow = '#ffebb8';
+const slate = PH.kamagong;
+const glass = PH.glassTeal;
+const warmGlow = PH.capiz;
 const teal = '#1d7a7c';
-const amber = '#e8ad3f';
+const amber = PH.brass;
 const mint = '#63c4a4';
-const lawn = '#74985b';
+const lawn = PH.lawn;
 
 /** Original geometric FreshStop 24/7 starburst-sun emblem (teal, amber & mint). */
 function FreshStopBadge({ x = 0, y = 0, z = 0, s = 1, ry = 0 }: { x?: number; y?: number; z?: number; s?: number; ry?: number }) {
@@ -119,13 +119,14 @@ export function FreshStopMart() {
           </group>
         ))}
 
-        {/* === MODERN CANTILEVERED TEAL & AMBER ROOF CANOPY === */}
+        {/* === CONTEMPORARY FILIPINO TINDAHAN RAIN CANOPY & TIMBER SOFFIT === */}
+        <Block y={2.68} z={-0.25} w={9.65} h={0.08} d={5.45} c={PH.narra} shadow={false} />
         <Block y={2.76} z={-0.25} w={9.8} h={0.14} d={5.6} c={white} />
-        {/* Deep Coastal Teal main fascia */}
         <Block y={3.14} z={-0.25} w={9.74} h={0.52} d={5.54} c={teal} />
-        {/* Warm Sunflower Amber & Fresh Mint accent trim bands */}
         <Block y={3.46} z={-0.25} w={9.88} h={0.14} d={5.68} c={amber} />
         <Block y={2.87} z={-0.25} w={9.8} h={0.1} d={5.6} c={mint} />
+        <BriseSoleil x={-3.6} y={1.58} z={-2.42} w={1.4} h={1.8} d={0.12} count={5} c={PH.molave} />
+        <BriseSoleil x={3.6} y={1.58} z={-2.42} w={1.4} h={1.8} d={0.12} count={5} c={PH.molave} />
 
         {/* Original FreshStop 24/7 Emblem facing North & South */}
         <FreshStopBadge x={0} y={3.42} z={-3.08} s={1.08} ry={Math.PI} />

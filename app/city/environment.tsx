@@ -2,7 +2,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, MeshStandardMaterial, Object3D, PlaneGeometry, SphereGeometry, SRGBColorSpace } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Block, Round, material } from './architecture';
+import { Block, HipRoof, PH, Round, material } from './architecture';
 import { StaticGeometry } from './static-geometry';
 import { Car, Traffic } from './traffic';
 import { airport, backgroundGroves, backgroundRoads, groves, landmarks, nodes, roads, roadWidths, shorelineZ, streetFurniture } from './master-plan';
@@ -215,10 +215,10 @@ const parkLampPositions:readonly (readonly [number,number])[]=[
 export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
   const jets=useRef<Group>(null);
   useFrame(({clock})=>{if(jets.current&&motion){jets.current.rotation.y=clock.elapsedTime*0.65;jets.current.scale.y=1+Math.sin(clock.elapsedTime*2.6)*0.15;}});
-  const limestone='#ece5d4', trimLight='#faf5e8', stone='#dcd0b6', water='#4cb8c7', waterLight='#65cddb';
-  const slateRoof='#435c67', domeTeal='#527c84', glassWall='#477783', warmGlow='#f7cf88', gold='#e0b960';
-  const cedar='#8c6d52', hedge='#4f763f';
-  const flowerColors=['#e38ca0','#f2c15a','#a98bd4','#ea8c68'];
+  const limestone=PH.limestone, trimLight=PH.ivory, stone=PH.coral, water=PH.water, waterLight='#65cddb';
+  const slateRoof=PH.teja, domeTeal='#4b7a74', glassWall=PH.mallGlass, warmGlow=PH.capiz, gold=PH.gold;
+  const cedar=PH.narra, hedge=PH.hedge;
+  const flowerColors=[PH.bougainvillea,'#f2c15a','#de98aa',PH.gold];
 
   return <>
     <StaticGeometry>
@@ -327,10 +327,10 @@ export function Park({motion,night=false}:{motion:boolean;night?:boolean}) {
         <Block y={0.86} z={bz} w={2.6} h={0.09} d={0.09} c="#6d4e34"/>
         {[-1.2,0,1.2].map(bx=><Block key={bx} x={bx} z={bz} y={0.68} w={0.09} h={0.38} d={0.09} c={trimLight}/>)}
       </group>)}
-      {/* Waterside Cedar Viewing Pavilion Deck (South-West edge of Lagoon) */}
+      {/* Waterside Filipino Kubo Viewing Pavilion Deck */}
       <Block x={-3.55} y={0.22} z={1.35} w={1.9} h={0.16} d={1.8} c={cedar}/>
-      <Block x={-3.55} y={1.52} z={1.35} w={2.05} h={0.12} d={1.95} c={slateRoof}/>
-      {[-0.78,0.78].flatMap(dx=>[-0.75,0.75].map(dz=><Round key={dx+':'+dz} x={-3.55+dx} y={0.88} z={1.35+dz} r={0.07} h={1.22} c={trimLight} s={8}/>))}
+      <HipRoof x={-3.55} y={1.52} z={1.35} w={1.9} d={1.8} h={0.82} c={PH.nipa} eave={0.55} trim={PH.nipaDark} soffit={cedar} rafters={false}/>
+      {[-0.78,0.78].flatMap(dx=>[-0.75,0.75].map(dz=><Round key={dx+':'+dz} x={-3.55+dx} y={0.88} z={1.35+dz} r={0.07} h={1.22} c={PH.kamagong} s={8}/>))}
     </group>
 
     {/* === SOUTHWEST QUADRANT: EUROPEAN FORMAL PARTERRE & GOLDEN SCULPTURE GARDEN === */}
@@ -414,18 +414,22 @@ function WelcomeSign() {
 }
 
 function Kiosk() {
+  // Modern Filipino Kubo / Silong Park Pavilion with overhanging nipa roof & capiz lantern frieze
   return <>
-    <Block y={0.08} w={7.65} h={0.14} d={6.2} c="#c5b495"/>
-    <Block y={1.22} z={-0.45} w={3.65} h={2.27} d={1.92} c="#547c72"/>
-    <Block y={2.46} z={-0.34} w={4.23} h={0.27} d={2.53} c="#e7d4a4"/>
-    <Block y={1.6} z={0.53} w={2.7} h={0.86} d={0.11} c="#b4d9c4"/>
-    <Block y={1.14} z={0.68} w={2.9} h={0.11} d={0.42} c="#dec292"/>
+    <Block y={0.08} w={7.65} h={0.14} d={6.2} c={PH.coral}/>
+    <Block y={1.22} z={-0.45} w={3.65} h={2.2} d={1.92} c={PH.adobe}/>
+    <Block y={1.6} z={0.53} w={2.7} h={0.86} d={0.11} c={PH.capiz} shadow={false}/>
+    <Block y={1.14} z={0.68} w={2.9} h={0.12} d={0.44} c={PH.bamboo}/>
+    {/* Narra timber posts framing the shaded pavilion */}
+    {[-1.95,1.95].flatMap(px=>[-1.55,0.7].map(pz=><Round key={px+':'+pz} x={px} z={pz} y={1.18} r={0.09} h={2.2} c={PH.kamagong} s={8}/>))}
+    {/* Steep overhanging nipa-thatch HipRoof with warm capiz skylight band */}
+    <HipRoof y={2.36} z={-0.4} w={4.0} d={2.3} h={1.22} c={PH.nipa} eave={0.95} trim={PH.nipaDark} ridge={PH.kamagong} soffit={PH.narra} rafters={false}/>
     <Bench x={0.1} z={1.84}/>
-    <Block x={2.42} z={0.39} y={0.78} w={0.84} h={1.47} d={0.16} c="#3b5757"/>
-    <Block x={2.42} z={0.49} y={0.91} w={0.66} h={0.92} d={0.06} c="#e9d8a9"/>
-    <Block z={3.98} y={1.64} w={5.54} h={1.01} d={0.22} c="#49695f"/>
+    <Block x={2.42} z={0.39} y={0.78} w={0.84} h={1.47} d={0.16} c={PH.kamagong}/>
+    <Block x={2.42} z={0.49} y={0.91} w={0.66} h={0.92} d={0.06} c={PH.capiz} shadow={false}/>
+    <Block z={3.98} y={1.64} w={5.54} h={1.01} d={0.22} c={PH.narra}/>
     <WelcomeSign/>
-    {[-2.59,2.59].map(x=><Block key={x} x={x} z={3.98} y={0.86} w={0.14} h={1.58} d={0.18} c="#e1c497"/>)}
+    {[-2.59,2.59].map(x=><Block key={x} x={x} z={3.98} y={0.86} w={0.14} h={1.58} d={0.18} c={PH.gold}/>)}
   </>;
 }
 

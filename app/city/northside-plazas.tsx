@@ -1,18 +1,18 @@
-import { Block, Gable, Round, material } from './architecture';
+import { Block, BriseSoleil, Gable, HipRoof, PH, Round, material } from './architecture';
 
-const limestone = '#ece5d4';
-const trimLight = '#faf5e8';
-const stone = '#d8d0be';
-const stoneDark = '#b8afa0';
-const slateDark = '#2e414a';
-const slateRoof = '#3e5661';
+const limestone = PH.limestone;
+const trimLight = PH.ivory;
+const stone = PH.coral;
+const stoneDark = PH.adobe;
+const slateDark = PH.roofDark;
+const slateRoof = PH.roofBronze;
 const asphalt = '#5b6360';
-const warmGlow = '#f7d38c';
-const glassWall = '#477783';
-const cedar = '#8c694c';
-const timberDark = '#5d4432';
-const cyan = '#86e8d7';
-const lawn = '#74985b';
+const warmGlow = PH.capiz;
+const glassWall = PH.mallGlass;
+const cedar = PH.molave;
+const timberDark = PH.kamagong;
+const cyan = PH.cyan;
+const lawn = PH.lawn;
 const solarBlue = '#2e4f62';
 
 /** Detailed parked or drive-thru vehicle with wheels, glass cabin, and roof. */
@@ -453,10 +453,9 @@ export function FastFoodPlaza({ variant }: { variant: number }) {
           {/* Vertical Cedar Timber Cladding Upper Band */}
           <Block y={2.64} w={9.15} h={0.32} d={5.4} c={cedar} />
 
-          {/* Architectural Pitched Standing-Seam Emerald Gable Roof */}
-          <group rotation={[0, Math.PI / 2, 0]}>
-            <Gable y={2.8} w={5.6} d={9.35} h={1.58} c={emerald} ends={cedar} />
-          </group>
+          {/* Architectural Pitched Terracotta Kapehan Hip Roof */}
+          <HipRoof y={2.8} w={8.9} d={5.1} h={1.55} c={PH.teja} eave={0.78} trim={PH.tejaDark} ridge={timberDark} soffit={PH.narra} />
+          <BriseSoleil x={-2.8} y={1.55} z={2.64} w={1.8} h={1.8} d={0.14} count={6} c={cedar} />
 
           {/* Glass Rooftop Ridge Monitor / Clerestory Skylight */}
           <group position={[-0.4, 4.18, 0]}>
@@ -569,17 +568,17 @@ export function FastFoodPlaza({ variant }: { variant: number }) {
           ))}
         </group>
 
-        {/* Warm Hanging Chochin Paper Lanterns along Courtyard Eaves */}
+        {/* Warm Hanging Capiz Lanterns along Courtyard Eaves */}
         {[-1.55, -0.55, 0.55, 1.55].map((lz) => (
-          <Round key={'ln' + lz} x={2.88} z={lz} y={2.02} r={0.15} h={0.28} c="#f2c46d" s={8} />
+          <Round key={'ln' + lz} x={2.88} z={lz} y={2.02} r={0.15} h={0.28} c={PH.capiz} s={8} />
         ))}
 
         {/* Wooden Restaurant Fascia Board */}
         <Block y={2.48} z={3.22} w={3.6} h={0.36} d={0.12} c={timberDark} />
         <Block y={2.48} z={3.3} w={2.8} h={0.16} d={0.04} c={warmGlow} shadow={false} />
 
-        {/* Pitched Slate Gable Roof + Brick Wood-Fired Pizza Oven Chimney */}
-        <Gable y={2.66} w={5.6} d={6.55} h={1.42} c={slateRoof} ends={brick} />
+        {/* Filipino Kusina Terracotta Hip Roof + Oven Chimney */}
+        <HipRoof y={2.66} w={5.2} d={6.2} h={1.42} c={PH.teja} eave={0.62} trim={PH.tejaDark} ridge={timberDark} soffit={PH.narra} rafters={false} />
         <group position={[-1.45, 3.62, -1.45]}>
           <Block y={0.32} w={0.72} h={1.15} d={0.72} c={brick} />
           <Block y={0.92} w={0.84} h={0.12} d={0.84} c={stone} />

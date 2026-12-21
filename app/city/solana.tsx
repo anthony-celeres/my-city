@@ -1,8 +1,8 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, HipRoof, PH, Round, material } from './architecture';
 import { supportSizes } from './master-plan';
 
-const stone='#f3e9d5', leaf='#668961', amber='#f4c989', bronze='#ca9c63', ink='#233e50';
-const pool='#75bdc7', cedar='#a9704b', teal='#39797c';
+const stone=PH.plaster, leaf=PH.lawn, amber=PH.capiz, bronze=PH.gold, ink=PH.kamagong;
+const pool=PH.water, cedar=PH.molave, teal=PH.glassTeal;
 const sides=[-1,1];
 const range=(n:number)=>Array.from({length:n},(_,i)=>i);
 
@@ -48,12 +48,12 @@ function OvalHotel() {
         <Block x={fx} y={3.15} z={-2.44} w={0.14} h={6.25} d={0.22} c={cedar}/>
       </group>)}
 
-      {/* Cantilevered Penthouse Sky-Lounge & Rooftop Infinity Pool */}
+      {/* Cantilevered Penthouse Sky-Lounge, Tropical Nipa-Bronze Hip Roof & Rooftop Infinity Pool */}
       <Block y={6.96} z={-0.35} w={4.9} h={1.22} d={3.35} c={ink}/>
       <Block y={6.96} z={1.34} w={4.2} h={0.92} d={0.08} c={amber} shadow={false}/>
       <Block y={6.96} z={-2.04} w={4.2} h={0.92} d={0.08} c={amber} shadow={false}/>
       <Block y={7.68} z={-0.25} w={5.85} h={0.18} d={4.15} c={stone}/>
-      <Block y={7.8} z={-0.25} w={5.95} h={0.07} d={4.25} c={bronze}/>
+      <HipRoof y={7.78} z={-0.25} w={5.5} d={3.8} h={1.05} c={PH.nipa} eave={0.72} trim={PH.nipaDark} ridge={bronze} soffit={PH.narra} rafters={false}/>
       {/* South Edge Rooftop Infinity Pool */}
       <Block y={6.42} z={1.82} w={5.2} h={0.16} d={0.92} c={stone}/>
       <Block y={6.52} z={1.82} w={4.86} h={0.06} d={0.68} c={pool} shadow={false}/>
@@ -102,6 +102,7 @@ function WedgeOffices() {
     <Block x={3.14} y={2.29} w={3.1} h={4.58} d={4.4} c="#d6c6a9"/>
     {range(4).map(i=><Block key={i} x={3.14} y={0.89+i} w={3.14} h={0.58} d={4.46} c={teal}/>)}
     <Block x={3.14} y={4.64} w={3} h={0.16} d={4.26} c={leaf}/>
+    <HipRoof x={3.14} y={4.74} w={2.7} d={3.9} h={0.85} c={PH.nipa} eave={0.55} trim={PH.nipaDark} soffit={PH.narra} rafters={false}/>
   </>;
 }
 
@@ -127,6 +128,7 @@ function CourtyardHouse() {
         </group>)}
       </group>)}
       <Block y={7.99} w={2.68} h={0.12} d={5.57} c={leaf}/>
+      <HipRoof y={8.05} w={2.6} d={5.3} h={0.85} c={PH.nipa} eave={0.62} trim={PH.nipaDark} ridge={bronze} soffit={PH.narra} rafters={false}/>
     </group>)}
   </>;
 }
@@ -158,8 +160,9 @@ function OctagonTower() {
         <Round y={h} r={r+0.1} h={0.15} c={stone} s={8}/>
       </group>)}
     <group rotation={[0,Math.PI/8,0]}>
-      <Round y={12.98} r={1.2} r2={1.8} h={0.6} c={ink} s={8}/>
-      <Round y={13.32} r={1.24} h={0.12} c={bronze} s={8}/>
+      <Round y={12.98} r={1.05} r2={2.15} h={0.95} c={PH.nipa} s={8}/>
+      <Round y={13.52} r={0.22} r2={1.1} h={0.48} c={PH.nipaDark} s={8}/>
+      <Round y={13.92} r={0.06} h={0.55} c={bronze} s={8}/>
     </group>
     <Portico z={3.01} w={1.76}/>
   </group>;
@@ -167,8 +170,9 @@ function OctagonTower() {
 
 function LightwellGallery() {
   return <>
-    <Block y={1.04} w={8.38} h={2.08} d={4.65} c="#36515c"/>
-    <Block y={3.68} w={9.58} h={3.34} d={5.74} c="#e1d5bf"/>
+    <Block y={1.04} w={8.38} h={2.08} d={4.65} c={PH.coral}/>
+    <Block y={3.68} w={9.58} h={3.34} d={5.74} c={PH.plaster}/>
+    <BriseSoleil y={3.45} z={2.94} w={8.6} h={2.1} d={0.16} count={11} c={PH.molave}/>
     <Block y={3.42} x={4.8} w={0.08} h={1.9} d={4.55} c="#506881"/>
     <Block y={3.45} z={2.89} w={8.68} h={1.98} d={0.08} c="#506881"/>
     {range(4).map(i=><group key={i} position={[(i-1.5)*2.3,0,0]}>
@@ -197,6 +201,7 @@ function SkyCourt() {
     <Block y={10.38} w={9.4} h={0.13} d={5.1} c={leaf}/>
     <Block y={10.47} w={6.72} h={0.16} d={2.41} c={stone}/>
     <Block y={10.57} w={6.43} h={0.08} d={2.12} c={pool}/>
+    <HipRoof y={10.5} z={-1.85} w={5.2} d={1.6} h={0.72} c={PH.nipa} eave={0.55} trim={PH.nipaDark} soffit={PH.narra} rafters={false}/>
   </>;
 }
 
@@ -208,10 +213,11 @@ function PavilionSuites() {
         {range(9-i*2).map(j=><Block key={j} x={j-4+i} y={1.09} w={0.14} h={2.18} d={0.24} c={cedar}/>)}
         <Block y={0.52} w={8.82-i*1.8} h={0.17} d={0.23} c={stone}/>
       </group>)}
-      <Block y={2.09} w={9.62-i*1.8} h={0.18} d={5.83-i*0.62} c={bronze}/>
+      <BriseSoleil y={1.09} z={2.52} w={8.4-i*1.8} h={1.9} d={0.16} count={Math.max(4,8-i*2)} c={PH.molave}/>
+      <Block y={2.09} w={9.62-i*1.8} h={0.18} d={5.83-i*0.62} c={PH.narra}/>
       <group position={[0,2.28,0]} scale={[9.72-i*1.8,1,6.06-i*0.62]}>
         <group rotation={[0,Math.PI/4,0]}>
-          <Round r={i===2?0.29:0.55} r2={Math.SQRT1_2} h={i===2?0.96:0.48} y={i===2?0.36:0.12} c="#364e50" s={4}/>
+          <Round r={i===2?0.24:0.52} r2={Math.SQRT1_2} h={i===2?1.08:0.54} y={i===2?0.42:0.15} c={PH.nipa} s={4}/>
         </group>
       </group>
     </group>)}
@@ -232,8 +238,7 @@ function BayResidences() {
     </group>)}
     <Block y={floors*0.88+0.06} w={3.1} h={0.15} d={4.12} c={stone}/>
     <Block y={floors*0.88+0.22} w={2.52} h={0.19} d={3.5} c={leaf}/>
-    <Block y={floors*0.88+0.41} w={1.64} h={0.21} d={2.43} c={ink}/>
-    <Block y={floors*0.88+0.55} w={1.39} h={0.09} d={2.16} c="#7fa9ad"/>
+    <HipRoof y={floors*0.88+0.34} w={2.45} d={3.2} h={0.78} c={i===1?PH.roofBronze:PH.nipa} eave={0.48} trim={PH.roofDark} soffit={PH.narra} rafters={false}/>
     {i===1&&<Portico z={3.22} w={2.14}/>}
   </group>)}</>;
 }

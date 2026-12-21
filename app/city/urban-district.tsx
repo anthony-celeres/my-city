@@ -13,17 +13,17 @@ import { FastFoodPlaza } from './northside-plazas';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
-import { Block, Gable, material, ResearchLab, Round } from './architecture';
+import { Block, BriseSoleil, CapizWindow, Gable, HipRoof, material, PH, ResearchLab, Round } from './architecture';
 import { backgroundBuildings, coast, lakeOutline, parcels, publicSpaces, shorelineZ, support, supportSizes } from './master-plan';
 import { PlanSurface, strip } from './plan-surface';
 
-const paving = '#c4bdab';
-const slate = '#55696b';
-const glass = '#57777b';
-const ivory = '#ddd4bc';
-const garden = '#87986b';
-const walls = ['#b69c80', '#c4b196', '#a89b8c', '#b48d7c', '#a4a99a'];
-const roofs = ['#986b59', '#657271', '#806c60', '#a27963', '#66757b'];
+const paving = PH.plinth;
+const slate = PH.kamagong;
+const glass = PH.glassSlate;
+const ivory = PH.ivory;
+const garden = PH.lawn;
+const walls = [PH.plaster, PH.viganOchre, PH.limestone, PH.viganClay, PH.viganSage];
+const roofs = [PH.teja, PH.roofBronze, PH.manilaGreen, PH.tejaDark, PH.nipa];
 
 function RowHome({x=0,z=0,variant}:{x?:number;z?:number;variant:number}) {
   const brick=walls[variant%walls.length];
@@ -386,16 +386,14 @@ function HorizonPlanetarium() {
 }
 
 function Aurelia() {
-  const brass='#d6ad6e', timber='#613d32', champagne='#ffda93', jade='#224d4b', wine='#843e49';
+  const brass=PH.gold, timber=PH.kamagong, champagne=PH.capiz, jade='#224d4b', wine=PH.teja;
   return <group scale={[1.35,1,0.91]}>
     <Block y={0.14} z={-0.2} w={15.9} h={0.26} d={8.7} c="#baa789"/>
     <Block y={0.29} z={-0.2} w={15.78} h={0.08} d={8.7} c={ivory}/>
     {[-1,1].map(side=><group key={side} position={[side*5.86,0,-0.95]}>
       <Block y={1.43} w={3.64} h={2.2} d={5.98} c="#f1dfbc"/>
-      <Block y={2.55} w={3.98} h={0.2} d={6.35} c={ivory}/>
-      <Block y={2.69} w={3.52} h={0.1} d={5.86} c={garden}/>
-      <Block y={2.8} w={1.82} h={0.18} d={3.48} c={ivory}/>
-      <Block y={2.91} w={1.54} h={0.08} d={3.2} c={jade}/>
+    <Block y={2.55} w={3.98} h={0.2} d={6.35} c={ivory}/>
+    <HipRoof y={2.66} w={3.65} d={5.95} h={0.92} c={PH.teja} eave={0.48} trim={PH.tejaDark} ridge={brass} soffit={PH.narra} rafters={false}/>
       {[-1,0,1].map(x=><group key={x}>
         {[-3,3].map(z=><Block key={z} x={x} y={1.39} z={z} w={0.81} h={1.55} d={0.08} c={jade}/>)}
       </group>)}
@@ -493,23 +491,24 @@ function Cottage({variant}:{variant:number}) {
   const h=variant%2===0?1.49:2.21;
   const wall=walls[(variant+1)%walls.length],roof=roofs[variant%roofs.length];
   return <>
-    <Block y={h/2+0.1} w={3.05} h={h} d={3.1} c={wall}/>
-    <Gable y={h+0.08} w={3.27} d={3.25} h={0.67+variant%2*0.22} c={roof} ends={wall}/>
+    <Block y={h/2+0.1} w={3.05} h={h} d={3.1} c={variant%2===0?wall:PH.adobe}/>
+    {variant%2===1&&<Block y={h*0.72+0.1} w={3.22} h={h*0.52} d={3.26} c={PH.narra}/>}
+    <HipRoof y={h+0.1} w={3.1} d={3.12} h={0.85+variant%2*0.2} c={roof} eave={0.58} trim={PH.tejaDark} ridge={PH.kamagong} soffit={PH.narra} rafters={false}/>
     <Block x={0.66} y={0.58} z={1.58} w={0.51} h={0.99} d={0.108} c={slate}/>
-    <Block x={-0.57} y={0.83} z={1.59} w={0.91} h={0.63} d={0.11} c="#edba72"/>
-    {[-1,1].map(s=><Block key={s} x={s*1.55} y={0.85} z={0.15} w={0.09} h={0.58} d={0.78} c="#edba72" shadow={false}/>)}
-    <Block y={0.85} z={-1.57} w={0.85} h={0.58} d={0.09} c="#edba72" shadow={false}/>
+    <CapizWindow x={-0.57} y={0.83} z={1.58} w={0.82} h={0.62} pane={PH.capizAmber} ventanilla={false}/>
+    {[-1,1].map(s=><Block key={s} x={s*1.55} y={0.85} z={0.15} w={0.09} h={0.58} d={0.78} c={PH.capizAmber} shadow={false}/>)}
+    <Block y={0.85} z={-1.57} w={0.85} h={0.58} d={0.09} c={PH.capizAmber} shadow={false}/>
     <Block x={0.57} z={1.82} y={0.17} w={1.06} h={0.24} d={0.63} c={paving}/>
     <Block x={0.57} z={1.66} y={1.19} w={1.14} h={0.12} d={0.76} c={roof}/>
     <Planter x={-1.03} z={1.83} w={0.79} d={0.39}/>
-    {variant%2===1&&<Block y={1.7} z={1.58} w={0.64} h={0.56} d={0.11} c="#e3c688"/>}
+    {variant%2===1&&<CapizWindow y={1.7} z={1.66} w={0.66} h={0.54} pane={PH.capizSoft} ventanilla={false}/>}
   </>;
 }
 
 function Cafe({variant}:{variant:number}) {
   return <>
     <Block x={-0.62} y={0.9} w={3.92} h={1.57} d={2.86} c={walls[variant%walls.length]}/>
-    <Gable x={-0.62} y={1.68} w={4.09} d={3} h={0.64} c={roofs[variant%roofs.length]}/>
+    <HipRoof x={-0.62} y={1.68} w={3.92} d={2.86} h={0.78} c={roofs[variant%roofs.length]} eave={0.5} trim={PH.tejaDark} soffit={PH.narra} rafters={false}/>
     <Block x={-0.62} y={0.91} z={1.44} w={3.28} h={0.83} d={0.09} c="#edba72" shadow={false}/>
     <Block x={-0.62} y={0.95} z={-1.44} w={2.4} h={0.62} d={0.09} c="#e3c688" shadow={false}/>
     {[-2.59,1.35].map(x=><Block key={x} x={x} y={0.92} z={0} w={0.09} h={0.68} d={1.45} c="#edba72" shadow={false}/>)}
@@ -525,8 +524,8 @@ function MewsHome({variant}:{variant:number}) {
   const height=1.85+(variant%3)*0.36;
   return <>
     <Block y={height/2+0.11} w={2.38} h={height} d={2.53} c={face}/>
-    {variant%3===0?<Block y={height+0.17} w={2.55} h={0.16} d={2.74} c={roof}/>:
-      <Gable y={height+0.1} w={2.42} d={2.61} h={0.52} c={roof} ends={face}/>}
+    <Block y={0.52} w={2.44} h={0.72} d={2.59} c={PH.coral}/>
+    <HipRoof y={height+0.11} w={2.38} d={2.53} h={0.66} c={roof} eave={0.44} trim={PH.roofDark} soffit={PH.narra} rafters={false}/>
     <Block x={0.6} y={0.53} z={1.28} w={0.48} h={0.93} d={0.13} c={slate}/>
     <Block x={-0.58} y={0.8} z={1.29} w={0.59} h={0.52} d={0.11} c="#edba72"/>
     {[-0.58,0.58].map((x,i)=><Block key={x} x={x} y={height-0.29} z={1.31} w={0.63} h={0.4} d={0.1} c={i===0?'#e3c688':glass}/>)}
@@ -565,6 +564,7 @@ function CityBuilding({variant,kind}:{variant:number;kind:'tower'|'mixed'|'urban
     {[-1,0,1].map(i=><Block key={i} x={i*w*0.258} y={0.62} z={d/2-0.12} w={w*.22} h={0.77} d={0.1} c={i===0?'#486e76':'#729197'}/>)}
     <Block z={d/2-0.084} y={1.13} w={w-0.41} h={0.145} d={0.22} c={mixed?roofs[variant%roofs.length]:facade}/>
     <Block x={sweep} z={-0.13} y={base+h/2} w={coreW} d={coreD} h={h} c={face}/>
+    <BriseSoleil x={sweep} y={base+h/2} z={coreD/2-0.05} w={coreW-0.25} h={h-0.2} d={0.12} count={Math.max(5,Math.round(coreW*1.4))} c={PH.molave}/>
     {Array.from({length:floors},(_,row)=><group key={row} position={[sweep,base+row*floor,-0.13]}>
       <Block y={0.125} w={coreW+0.1+(mixed&&row%2===1?.2:0)} h={mixed&&row%2===1?.15:.082} d={coreD+0.12+(mixed&&row%2===1?.24:0)} c={facade} shadow={row%2===0}/>
       {[-1,1].flatMap(s=>[-1,0,1].map(i=><group key={s+':'+i}>
@@ -574,8 +574,8 @@ function CityBuilding({variant,kind}:{variant:number;kind:'tower'|'mixed'|'urban
     </group>)}
     <Block x={sweep} y={base+h+0.065} z={-0.13} w={coreW+0.18} h={0.14} d={coreD+0.18} c={facade}/>
     <Block x={sweep-0.18} y={base+h+0.39} z={-0.54} w={coreW*setback} h={0.59} d={coreD*.56} c={isTower?'#819c99':facade}/>
-    <Block x={sweep-0.18} y={base+h+0.72} z={-0.54} w={coreW*setback+0.15} h={0.13} d={coreD*.56+0.13} c={ivory}/>
-    <Block x={sweep+0.64} z={coreD*0.33} y={base+h+0.16} w={coreW*.4} h={0.093} d={coreD*.21} c="#91a377"/>
+    <Block x={sweep-0.18} y={base+h+0.72} z={-0.54} w={coreW*setback+0.15} h={0.13} d={coreD*.56+0.13} c={PH.capiz}/>
+    <Block x={sweep+0.64} z={coreD*0.33} y={base+h+0.16} w={coreW*.4} h={0.093} d={coreD*.21} c={garden}/>
     {isTower&&variant%2===0&&<Round x={sweep-0.31} z={-0.69} y={base+h+1.11} r={0.037} h={0.75} c={slate} s={6}/>}
   </>;
 }
@@ -633,8 +633,8 @@ function Hospital() {
 
 function FireStation() {
   // Plot-Maximizing 4-Bay City Fire Station Headquarters (11.6w x 7.8d)
-  const brick='#b3594a', brickDark='#9c483b', trim='#ece5d4', door='#7d3026';
-  const slateDark='#33464f', warmGlow='#f7cf88', gold='#e0b960';
+  const brick=PH.teja, brickDark=PH.tejaDark, trim=PH.ivory, door=PH.kamagong;
+  const slateDark=PH.roofDark, warmGlow=PH.capiz, gold=PH.gold;
   return <>
     {/* Full-Plot Reinforced Concrete Apron & Response Drive */}
     <Block y={0.14} w={11.6} h={0.26} d={7.8} c={paving}/>
@@ -654,7 +654,7 @@ function FireStation() {
     <Block x={4.45} y={5.25} z={-0.14} w={1.35} h={0.95} d={0.08} c={warmGlow} shadow={false}/>
     <Block x={4.45} y={5.25} z={-2.56} w={1.35} h={0.95} d={0.08} c={warmGlow} shadow={false}/>
     <Block x={5.56} y={5.25} z={-1.35} w={0.08} h={0.95} d={1.35} c={warmGlow} shadow={false}/>
-    <Gable x={4.45} y={6.3} z={-1.35} w={2.32} d={2.5} h={0.95} c={slateDark} ends={brick}/>
+    <HipRoof x={4.45} y={6.3} z={-1.35} w={2.25} d={2.45} h={1.0} c={PH.teja} eave={0.48} trim={PH.tejaDark} ridge={gold} soffit={PH.narra} rafters={false}/>
     <Round x={4.45} y={7.48} z={-1.35} r={0.07} h={0.48} c={gold} s={8}/>
     {/* Four Wide Fire Engine Garage Bay Doors */}
     {[-4.2,-2.1,0.0,2.1].map(x=><group key={x} position={[x,0,1.34]}>
@@ -794,7 +794,7 @@ function SportsComplex() {
     {/* Corner floodlight masts */}
     {[[-3.2,-2.65],[-3.2,2.65],[2.3,-2.65],[2.3,2.65]].map(([fx,fz],i)=><group key={i} position={[fx,0,fz]}>
       <Round y={1.45} r={0.06} h={2.75} c={slate} s={6}/>
-      <Block y={2.86} w={0.42} h={0.18} d={0.22} c="#f0e6c8"/>
+      <Block y={2.86} w={0.42} h={0.18} d={0.22} c={PH.capiz}/>
     </group>)}
   </>;
 }
@@ -821,13 +821,15 @@ function Skyscraper({variant}:{variant:number}) {
         <Block x={-2.19} y={0.34} z={pos} w={0.06} h={0.42} d={0.86} c={(r+i+variant)%3===0?'#e3c688':glass} shadow={false}/>
       </group>)}
     </group>)}
-    {/* Corner vertical fins */}
+    {/* Corner vertical molave brise-soleil fins & glowing lantern crown */}
+    <BriseSoleil y={1.55+h/2} z={2.26} w={4.0} h={h-0.2} d={0.14} count={7} c={PH.molave}/>
     {[-2.18,2.18].flatMap(x=>[-2.22,2.22].map(z=><Block key={x+':'+z} x={x} z={z} y={1.55+h/2} w={0.22} h={h+0.15} d={0.22} c={trim}/>))}
-    {/* Stepped crown + spire */}
+    {/* Stepped tropical lantern crown + spire */}
     <Block y={1.55+h+0.55} w={3.15} h={1.1} d={3.25} c={glassTone}/>
+    <Block y={1.55+h+0.55} w={3.22} h={0.52} d={3.32} c={PH.capiz} shadow={false}/>
     <Block y={1.55+h+1.16} w={3.3} h={0.14} d={3.4} c={trim}/>
-    <Block y={1.55+h+1.52} w={1.85} h={0.62} d={1.95} c={trim}/>
-    <Round y={1.55+h+2.65} r={0.055} r2={0.12} h={1.75} c={slate} s={8}/>
+    <HipRoof y={1.55+h+1.24} w={3.1} d={3.2} h={0.62} c={PH.roofBronze} eave={0.42} trim={PH.gold} ridge={PH.goldBright} soffit={PH.narra} rafters={false}/>
+    <Round y={1.55+h+2.65} r={0.055} r2={0.12} h={1.75} c={PH.gold} s={8}/>
   </>;
 }
 
@@ -837,9 +839,10 @@ function Factory() {
     <Block y={0.1} w={6.75} h={0.16} d={5.45} c="#aba99a"/>
     {/* Main industrial hall with 3 sawtooth roof bays */}
     <Block x={-0.65} y={1.25} z={-0.25} w={4.8} h={2.15} d={4.15} c={brick}/>
-    {[-1.5,0,1.5].map((dx,i)=><group key={i} position={[-0.65+dx,2.55,-0.25]} rotation={[0,0,-0.32]}>
-      <Block w={1.62} h={0.16} d={4.25} c={roof}/>
-      <Block x={0.65} y={-0.16} w={0.12} h={0.34} d={4.1} c={glass} shadow={false}/>
+    <Block x={-0.65} y={2.6} z={-0.25} w={5.0} h={0.12} d={4.3} c={PH.narra} shadow={false}/>
+    {[-1.5,0,1.5].map((dx,i)=><group key={i} position={[-0.65+dx,2.7,-0.25]} rotation={[0,0,-0.32]}>
+      <Block w={1.62} h={0.16} d={4.25} c={PH.teja}/>
+      <Block x={0.65} y={-0.16} w={0.12} h={0.34} d={4.1} c={PH.capiz} shadow={false}/>
     </group>)}
     {/* Loading bay doors + lit upper clerestory windows + shipping crates */}
     {[-1.85,-0.25].map(x=><group key={x}>
@@ -939,7 +942,7 @@ function WaterPlant() {
     {/* Pumping station building + blue intake pipes */}
     <Block x={-0.75} y={1.05} z={1.82} w={4.65} h={1.75} d={1.85} c={house}/>
     <Block x={-0.75} y={1.98} z={1.82} w={4.82} h={0.16} d={2.02} c={accent}/>
-    <Block x={-0.75} y={2.08} z={1.82} w={4.35} h={0.08} d={1.55} c={slate}/>
+    <HipRoof x={-0.75} y={2.06} z={1.82} w={4.65} d={1.85} h={0.62} c={PH.teja} eave={0.42} trim={PH.tejaDark} soffit={PH.narra} rafters={false}/>
     {[-2.1,-0.75,0.6].map((x,i)=><Block key={x} x={x} y={1.05} z={2.76} w={0.82} h={0.62} d={0.08} c={i===1?glass:'#e3c688'} shadow={false}/>)}
     {/* Pressurized blue water storage tank */}
     <Round x={2.45} z={1.82} y={0.82} r={0.62} h={1.35} c={accent} s={14}/>
@@ -969,9 +972,11 @@ function Highrise({variant}:{variant:number}) {
         <Block x={-1.94} z={pos} w={0.07} h={0.44} d={0.74} c={(i+r+variant)%3===0?'#e3c688':glass} shadow={false}/>
       </group>)}
     </group>)}
-    {/* Rooftop terrace + mechanical penthouse */}
+    {/* Rooftop terrace + molave brise-soleil + glowing lantern penthouse */}
+    <BriseSoleil y={1.38+h/2} z={1.9} w={3.5} h={h-0.2} d={0.12} count={6} c={PH.molave}/>
     <Block y={1.42+h} w={4.02} h={0.14} d={3.9} c={trim}/>
-    <Block x={-0.45} z={-0.4} y={1.42+h+0.42} w={2.15} h={0.72} d={1.95} c={trim}/>
+    <Block x={-0.45} z={-0.4} y={1.42+h+0.42} w={2.15} h={0.72} d={1.95} c={PH.capiz}/>
+    <HipRoof x={-0.45} z={-0.4} y={1.42+h+0.78} w={2.2} d={2.0} h={0.55} c={variant%2===0?PH.teja:PH.roofBronze} eave={0.36} trim={PH.roofDark} soffit={PH.narra} rafters={false}/>
     <Block x={0.75} z={0.75} y={1.42+h+0.12} w={1.35} h={0.09} d={1.15} c={garden}/>
     {variant%2===1&&<Round x={-0.65} z={-0.5} y={1.42+h+1.35} r={0.04} h={1.25} c={slate} s={6}/>}
   </>;
@@ -1093,7 +1098,7 @@ function Billboard({variant}:{variant:number}) {
     {/* Top lighting rig */}
     {[-1.2,0,1.2].map(x=><group key={x} position={[x,5.2,0.38]}>
       <Block w={0.24} h={0.12} d={0.45} c="#455558"/>
-      <Block y={-0.06} z={0.18} w={0.2} h={0.08} d={0.12} c="#fff4cf" shadow={false}/>
+      <Block y={-0.06} z={0.18} w={0.2} h={0.08} d={0.12} c={PH.capiz} shadow={false}/>
     </group>)}
   </>;
 }
@@ -1154,7 +1159,7 @@ function MegaBillboard() {
       {/* Top Cinema-Grade Floodlight Rigs */}
       {[-9.6,-6.4,-3.2,0,3.2,6.4,9.6].map(lx=><group key={'fl'+lx} position={[lx,10.34,side*0.78]}>
         <Block w={0.36} h={0.14} d={0.72} c={steel}/>
-        <Block y={-0.08} z={side*0.3} w={0.3} h={0.1} d={0.16} c="#fff4cf" shadow={false}/>
+        <Block y={-0.08} z={side*0.3} w={0.3} h={0.1} d={0.16} c={PH.capiz} shadow={false}/>
       </group>)}
     </group>)}
   </>;
@@ -1244,7 +1249,7 @@ function Stadium() {
   </>;
 }
 
-const meridian={glass:'#1e5062',shell:'#f0e6d1',light:'#ffda98',bronze:'#bf8656'};
+const meridian={glass:'#1e5062',shell:PH.plaster,light:PH.capiz,bronze:PH.gold};
 
 function MeridianWing() {
   const {glass,shell,light,bronze}=meridian;
@@ -1301,8 +1306,8 @@ function MeridianBridge() {
 function UptownGalleria() {
   // Modern Luxury Lifestyle Mall (~36.4w x 11.0d): circular glass rotunda dome, stepped sky-garden rooftop wings,
   // slate & limestone cantilevered galleries, digital media screens, and landscaped valet plaza.
-  const limestone='#ebe4d2', stone='#d8d0be', slateRoof='#49636d', slateDark='#364b54';
-  const glass='#477783', warm='#f7cf88', cedar='#8c6d52', gardenGreen='#7a9a5e', gold='#d6b468';
+  const limestone=PH.limestone, stone=PH.coral, slateRoof=PH.teja, slateDark=PH.kamagong;
+  const glass=PH.mallGlass, warm=PH.capiz, cedar=PH.narra, gardenGreen=PH.lawn, gold=PH.gold;
   return <>
     {/* Grand Full-Plot Limestone Promenade Plinth */}
     <Block y={0.14} w={36.4} h={0.26} d={11.0} c="#cfc7b4"/>
@@ -1388,9 +1393,9 @@ function UniversityDormitories() {
   // World-Class Collegiate Residential Halls Complex (~36.0 x 10.6 when rotated on merged west mega-plot)
   // Four stepped limestone, heritage-brick & sea-glass residence halls linked by elevated glass
   // study skybridges, a central glazed Student Commons pavilion, rooftop terraces & social courtyards.
-  const limestone='#ece5d4', stone='#dfd6c3', trimLight='#faf5e8', brick='#c28d6e';
-  const slateRoof='#435c67', slateDark='#33464f', glassWall='#477783';
-  const warmGlow='#f7cf88', cedar='#8c6d52', lawn='#7c9d5e', hedge='#527841', solar='#375464';
+  const limestone=PH.limestone, stone=PH.coral, trimLight=PH.ivory, brick=PH.viganClay;
+  const slateRoof=PH.teja, slateDark=PH.tejaDark, glassWall=PH.mallGlass;
+  const warmGlow=PH.capiz, cedar=PH.narra, lawn=PH.lawn, hedge=PH.hedge, solar='#375464';
 
   return <group scale={[1.15,1,1.14]}>
     {/* === UNIFIED LANDSCAPED CAMPUS RESIDENCE PLINTH & COURTYARDS === */}
@@ -1541,9 +1546,9 @@ function UniversityLowerCampus() {
   // University Lower Campus (~33.2w x 10.0d mega-plot, directly south of Upper University across Scholar Ave)
   // Twin 3-story limestone, slate & sea-glass academic halls linked by a grand elevated glass skybridge
   // spanning over a ceremonial amphitheater plaza aligned with the Upper University's main axis.
-  const limestone='#ece5d4', stone='#dfd6c3', trimLight='#faf5e8', brick='#c28d6e';
-  const slateRoof='#435c67', slateDark='#33464f', domeTeal='#527c84', glassWall='#477783';
-  const warmGlow='#f7cf88', cedar='#8c6d52', gold='#e0b960', lawn='#7c9d5e', water='#52b6c4';
+  const limestone=PH.limestone, stone=PH.coral, trimLight=PH.ivory, brick=PH.viganClay;
+  const slateRoof=PH.teja, slateDark=PH.tejaDark, domeTeal='#4b7a74', glassWall=PH.mallGlass;
+  const warmGlow=PH.capiz, cedar=PH.narra, gold=PH.gold, lawn=PH.lawn, water=PH.water;
 
   return <>
     {/* === FULL-PLOT LIMESTONE ACADEMIC PLINTH & CEREMONIAL PROMENADE === */}
@@ -1745,8 +1750,9 @@ function TrainStation() {
       {/* Central Station Clock & Cantilevered Glass-Slate Arrival Canopy */}
       <Round y={3.58} z={2.84} r={0.76} h={0.14} c={slateDark} s={18} rx={Math.PI/2}/>
       <Round y={3.58} z={2.92} r={0.58} h={0.1} c={trimLight} s={16} rx={Math.PI/2}/>
-      <Block y={2.05} z={3.45} w={10.8} h={0.24} d={1.65} c={trimLight}/>
-      <Block y={2.22} z={3.45} w={11.0} h={0.1} d={1.75} c={slateDark}/>
+    <Block y={2.05} z={3.45} w={10.8} h={0.2} d={1.65} c={trimLight}/>
+    <Block y={1.95} z={3.45} w={10.6} h={0.08} d={1.5} c={PH.narra} shadow={false}/>
+    <Block y={2.2} z={3.45} w={11.0} h={0.09} d={1.75} c={PH.teja}/>
       <Block y={1.9} z={3.38} w={9.6} h={0.06} d={1.15} c={cyan} shadow={false}/>
       {[-4.8,-1.8,1.8,4.8].map(cx=><Round key={'ec'+cx} x={cx} y={1.05} z={4.05} r={0.13} h={1.85} c={trimLight} s={8}/>)}
 
@@ -1894,9 +1900,9 @@ function UniversityNorthCampus() {
   // University North Campus Extension (~33.4w x 6.6d, along Lakeside Dr & Maple Ave behind University)
   // Linear lakeside graduate & research complex with a central Campanile Clock Tower Atrium
   // and symmetrical 3-story limestone, heritage-brick & sea-glass academic wings.
-  const limestone='#ece5d4', stone='#dfd6c3', trimLight='#faf5e8', brick='#c28d6e';
-  const slateRoof='#435c67', slateDark='#33464f', domeTeal='#527c84', glassWall='#477783';
-  const warmGlow='#f7cf88', cedar='#8c6d52', gold='#e0b960';
+  const limestone=PH.limestone, stone=PH.coral, trimLight=PH.ivory, brick=PH.viganClay;
+  const slateRoof=PH.teja, slateDark=PH.tejaDark, domeTeal=PH.teja, glassWall=PH.mallGlass;
+  const warmGlow=PH.capiz, cedar=PH.narra, gold=PH.gold;
 
   return <>
     {/* === UNIFIED LIMESTONE LAKESIDE TERRACE PLINTH === */}
@@ -1982,9 +1988,9 @@ function CulturalCenter() {
   // Iconic Modernist Travertine & Glass Cultural Center (~21.2w x 8.4d footprint, facing South +Z)
   // Inspired by monumental cantilevered performing arts centers (CCP / Lincoln Center),
   // harmonized with the city's limestone, slate, sea-glass, gold, and warm glowing lighting.
-  const travertine='#f0e8d5', limestone='#e3dac6', trimLight='#faf5e8', stone='#cfc6b2';
-  const slateRoof='#435c67', slateDark='#33464f', glassWall='#477783';
-  const warmGlow='#f7cf88', gold='#e0b960', water='#52b6c4', cedar='#8c6d52';
+  const travertine=PH.plaster, limestone=PH.limestone, trimLight=PH.ivory, stone=PH.plinth;
+  const slateRoof=PH.roofBronze, slateDark=PH.roofDark, glassWall=PH.mallGlass;
+  const warmGlow=PH.capiz, gold=PH.gold, water=PH.water, cedar=PH.narra;
 
   return <>
     {/* === MONUMENTAL TRAVERTINE PLAZA PLINTH & ARRIVAL FORECOURT === */}
@@ -2036,12 +2042,12 @@ function CulturalCenter() {
       <Block y={2.9} w={13.6} h={0.16} d={5.3} c={slateDark}/>
       <Block y={2.84} z={2.55} w={12.8} h={0.08} d={0.35} c={warmGlow} shadow={false}/>
 
-      {/* === ICONIC CANTILEVERED FLOATING TRAVERTINE MAIN THEATER BLOCK === */}
-      <Block y={4.68} w={14.0} h={3.38} d={5.45} c={travertine}/>
-      {/* Crisp Top & Bottom Architectural Cornice Bands */}
-      <Block y={3.02} w={14.25} h={0.18} d={5.68} c={trimLight}/>
-      <Block y={6.42} w={14.35} h={0.22} d={5.75} c={trimLight}/>
-      <Block y={6.6} w={13.8} h={0.18} d={5.25} c={slateRoof}/>
+    {/* Signature CCP-Inspired Cantilevered Floating Travertine Monolith */}
+    <Block y={4.68} w={14.0} h={3.38} d={5.45} c={travertine}/>
+    <Block y={2.96} w={13.85} h={0.1} d={5.32} c={cedar} shadow={false}/>
+    <Block y={3.06} w={14.25} h={0.16} d={5.68} c={trimLight}/>
+    <Block y={6.42} w={14.35} h={0.22} d={5.75} c={trimLight}/>
+    <Block y={6.6} w={13.8} h={0.18} d={5.25} c={slateRoof}/>
 
       {/* Sculptural Fluted Vertical Travertine Ribs (South & North Facades) */}
       {[-6.2,-5.0,-3.8,-2.6,2.6,3.8,5.0,6.2].map(rx=><group key={'rib'+rx}>
@@ -2086,63 +2092,60 @@ function CulturalCenter() {
 }
 
 function WaterfrontPavilion({variant}:{variant:number}) {
-  // Bright Mediterranean & Seaside Boardwalk Pavilions (14.6w x 4.4d) — 4 distinct coastal styles, zero negative scale.
-  const white='#f7f4ec', cream='#ece4d2', teak='#b89066', slate='#38505a', glassWall='#4b7e8c';
-  const lawn='#72965a', warmInterior='#f6dfb0';
+  // Over-water / Stilt-Inspired Filipino Coastal Bahay Pavilions (14.6w x 4.4d)
+  const white=PH.ivory, cream=PH.plaster, teak=PH.narra, slate=PH.kamagong, glassWall=PH.glassTeal;
+  const lawn=PH.lawn, warmInterior=PH.capiz;
   const themes=[
-    {roof:'#b56b52', awning:'#c7684e', umbrella:'#c4634f', rightDeck:true},   // 0: Mediterranean Terracotta Bistro
-    {roof:'#4c7a8a', awning:'#3f6c7d', umbrella:'#2f5b78', rightDeck:false},  // 1: Coastal Blue Oyster Bar
-    {roof:'#5c8478', awning:'#4d7c72', umbrella:'#4d8278', rightDeck:true},   // 2: Sage Seaside Coffee House
-    {roof:'#a67458', awning:'#5b838e', umbrella:'#4b7e8c', rightDeck:false},  // 3: Boardwalk Gelateria & Lounge
+    {roof:PH.nipa, trim:PH.nipaDark, awning:PH.teja, umbrella:PH.teja, rightDeck:true},
+    {roof:PH.teja, trim:PH.tejaDark, awning:PH.roofBronze, umbrella:PH.roofBronze, rightDeck:false},
+    {roof:PH.manilaGreen, trim:PH.manilaGreenDark, awning:PH.manilaGreen, umbrella:PH.manilaGreen, rightDeck:true},
+    {roof:PH.nipa, trim:PH.nipaDark, awning:PH.molave, umbrella:PH.glassTeal, rightDeck:false},
   ];
   const theme=themes[variant%themes.length];
   const bldgX=theme.rightDeck?-2.25:2.25;
   const deckX=theme.rightDeck?3.95:-3.95;
 
   return <>
-    {/* Sunlit Limestone & Warm Teak Boardwalk Base */}
-    <Block y={0.11} w={14.6} h={0.22} d={4.4} c="#dfd7c4"/>
-    <Block y={0.24} w={14.1} h={0.05} d={3.9} c={teak} shadow={false}/>
+    {/* Coral-Stone Footing & Raised Molave Timber Stilt Deck */}
+    <Block y={0.08} w={14.6} h={0.14} d={4.4} c={PH.coral}/>
+    {[-6.2,-3.1,0,3.1,6.2].flatMap(sx=>[-1.7,1.7].map(sz=>(
+      <Round key={'st'+sx+':'+sz} x={sx} z={sz} y={0.18} r={0.09} h={0.28} c={PH.kamagong} s={6}/>
+    )))}
+    <Block y={0.32} w={14.1} h={0.08} d={3.9} c={teak} shadow={false}/>
 
-    {/* === MAIN SEASIDE BISTRO / PAVILION BUILDING === */}
-    <group position={[bldgX,0.26,-0.1]}>
-      {/* Crisp whitewashed coastal walls */}
+    {/* === MAIN FILIPINO COASTAL BAHAY PAVILION === */}
+    <group position={[bldgX,0.34,-0.1]}>
       <Block y={1.08} w={7.6} h={2.05} d={3.1} c={white}/>
-      {/* Panoramic oceanfront & promenade storefront windows */}
       <Block y={1.05} z={1.58} w={6.4} h={1.45} d={0.08} c={glassWall} shadow={false}/>
       <Block y={1.02} z={1.61} w={5.8} h={1.15} d={0.04} c={warmInterior} shadow={false}/>
       <Block y={1.05} z={-1.58} w={6.4} h={1.45} d={0.08} c={glassWall} shadow={false}/>
-      {/* Crisp white facade columns */}
-      {[-3.4,-1.15,1.15,3.4].map(px=><Block key={'wc'+px} x={px} y={1.08} z={1.62} w={0.18} h={2.05} d={0.16} c={white}/>)}
-      {/* Breezy Striped Coastal Café Awning along Oceanfront (+Z) */}
-      <Block y={1.86} z={1.96} w={6.8} h={0.1} d={0.78} rx={0.26} c={theme.awning}/>
-      {[-2.4,-0.8,0.8,2.4].map(ax=><Block key={'aw'+ax} x={ax} y={1.88} z={1.96} w={0.75} h={0.11} d={0.78} rx={0.26} c={white} shadow={false}/>)}
-      {/* Crisp Architectural Cornice & Bright Coastal Pitched Roof */}
-      <Block y={2.16} w={8.1} h={0.16} d={3.55} c={white}/>
-      <Gable y={2.24} w={8.0} d={3.5} h={0.96} c={theme.roof} ends={cream}/>
+      {[-3.4,-1.15,1.15,3.4].map(px=><Block key={'wc'+px} x={px} y={1.08} z={1.62} w={0.18} h={2.05} d={0.16} c={PH.kamagong}/>)}
+      {/* Woven Bamboo Sun Awning along Oceanfront */}
+      <Block y={1.86} z={1.96} w={6.8} h={0.1} d={0.78} rx={0.26} c={PH.bamboo}/>
+      {[-2.4,-0.8,0.8,2.4].map(ax=><Block key={'aw'+ax} x={ax} y={1.88} z={1.96} w={0.75} h={0.11} d={0.78} rx={0.26} c={theme.awning} shadow={false}/>)}
+      {/* Deep Overhanging Nipa / Terracotta / Manila-Green HipRoof */}
+      <HipRoof y={2.12} w={7.6} d={3.2} h={1.32} c={theme.roof} eave={0.78} trim={theme.trim} ridge={PH.kamagong} soffit={teak} rafters={false}/>
     </group>
 
     {/* === OPEN-AIR SEASIDE UMBRELLA DINING DECK === */}
-    <group position={[deckX,0.26,0]}>
-      {/* Low white coastal deck balustrade */}
-      <Block y={0.22} z={1.78} w={4.4} h={0.34} d={0.1} c={white}/>
-      <Block y={0.22} z={-1.78} w={4.4} h={0.34} d={0.1} c={white}/>
-      {/* Open-Air Café Tables & Colorful Coastal Umbrellas (no heavy dark roof blocking them!) */}
+    <group position={[deckX,0.34,0]}>
+      <Block y={0.22} z={1.78} w={4.4} h={0.34} d={0.1} c={PH.molave}/>
+      <Block y={0.22} z={-1.78} w={4.4} h={0.34} d={0.1} c={PH.molave}/>
       {[-1.55,0,1.55].map((ux,ui)=><group key={'um'+ui} position={[ux,0,0.32*(ui%2===0?1:-1)]}>
         <Round y={0.32} r={0.05} h={0.62} c={slate} s={6}/>
         <Round y={0.65} r={0.44} h={0.07} c={white} s={12}/>
         <Round y={1.12} r={0.035} h={0.96} c={slate} s={6}/>
-        <Round y={1.64} r={0.1} r2={0.82} h={0.28} c={ui===1?white:theme.umbrella} s={8}/>
+        <Round y={1.64} r={0.1} r2={0.82} h={0.28} c={ui===1?PH.nipa:theme.umbrella} s={8}/>
       </group>)}
     </group>
 
-    {/* === FLANKING COASTAL LIMESTONE PLANTERS & SHADE TREES === */}
-    {[-6.6,6.6].map((px,pi)=><group key={'wp'+pi} position={[px,0.26,0]}>
-      <Block y={0.16} w={1.1} h={0.3} d={3.3} c={white}/>
+    {/* === FLANKING CORAL-STONE PLANTERS & TROPICAL TREES === */}
+    {[-6.6,6.6].map((px,pi)=><group key={'wp'+pi} position={[px,0.32,0]}>
+      <Block y={0.16} w={1.1} h={0.3} d={3.3} c={PH.coral}/>
       <Block y={0.33} w={0.88} h={0.06} d={3.05} c={lawn} shadow={false}/>
       {[-0.95,0.95].map((tz,ti)=><group key={'wt'+ti} position={[0,0.35,tz]}>
-        <Round y={0.34} r={0.055} h={0.62} c="#6d5440" s={6}/>
-        <mesh position={[0,0.82,0]} material={material(ti===0?'#669254':'#7ba562')} castShadow>
+        <Round y={0.34} r={0.055} h={0.62} c={PH.narra} s={6}/>
+        <mesh position={[0,0.82,0]} material={material(ti===0?'#669254':PH.bougainvillea)} castShadow>
           <icosahedronGeometry args={[0.38,1]}/>
         </mesh>
       </group>)}
@@ -2208,18 +2211,16 @@ function UptownHotel({variant}:{variant:number}) {
       <Block key={'hf'+fx+':'+fz} x={fx} z={fz} y={2.42+h/2} w={0.24} h={h+0.3} d={0.24} c={trimLight}/>
     )))}
 
-    {/* === ROOFTOP SKY-POOL, CEDAR SUN DECK & PENTHOUSE SKY-BAR === */}
+    {/* === ROOFTOP SKY-POOL, NARRA SUN DECK & TROPICAL PENTHOUSE CROWN === */}
+    <BriseSoleil y={2.42+h/2} z={5.66} w={5.6} h={h-0.3} d={0.14} count={8} c={PH.molave}/>
     <Block y={2.58+h} w={6.15} h={0.22} d={11.45} c={slateDark}/>
     <Block y={2.72+h} w={5.65} h={0.08} d={10.85} c="#cfc7b4" shadow={false}/>
-    {/* Rooftop Infinity Pool (South half) */}
     <Block y={2.8+h} z={2.65} w={4.2} h={0.14} d={4.4} c={trimLight}/>
     <Block y={2.88+h} z={2.65} w={3.75} h={0.05} d={3.95} c={water} shadow={false}/>
-    {/* Cedar Lounge Deck & Illuminated Penthouse Sky-Bar Crown (North half) */}
     <Block y={2.78+h} z={-2.55} w={4.8} h={0.08} d={4.6} c={cedar} shadow={false}/>
     <Block y={3.42+h} z={-2.75} w={4.2} h={1.25} d={3.6} c={glassWall}/>
     <Block y={3.42+h} z={-0.92} w={3.4} h={0.88} d={0.06} c={warmGlow} shadow={false}/>
-    <Block y={4.12+h} z={-2.75} w={4.65} h={0.18} d={4.05} c={trimLight}/>
-    <Block y={4.25+h} z={-2.75} w={4.4} h={0.1} d={3.8} c={tall?gold:slateRoof}/>
+    <HipRoof y={4.06+h} z={-2.75} w={4.2} d={3.6} h={0.95} c={tall?PH.manilaGreen:PH.teja} eave={0.55} trim={PH.roofDark} ridge={gold} soffit={cedar} rafters={false}/>
   </>;
 }
 

@@ -1,17 +1,17 @@
-import { Block, Round, material } from './architecture';
+import { Block, BriseSoleil, CapizWindow, HipRoof, PH, Round, material } from './architecture';
 
-const ivory = '#f5efe2';
-const travertine = '#e9e0cd';
-const stone = '#d8ceb8';
-const bronze = '#c89b5d';
-const darkBronze = '#7a5c3a';
-const glass = '#366573';
-const slate = '#2d434c';
-const warmGlow = '#fad68f';
-const cedar = '#966c4e';
-const lawn = '#6f9659';
-const water = '#44bdd2';
-const waterDeep = '#2795b0';
+const ivory = PH.ivory;
+const travertine = PH.plaster;
+const stone = PH.coral;
+const bronze = PH.gold;
+const darkBronze = PH.kamagong;
+const glass = PH.glassTeal;
+const slate = PH.manilaGreenDark;
+const warmGlow = PH.capiz;
+const cedar = PH.narra;
+const lawn = PH.lawn;
+const water = PH.water;
+const waterDeep = PH.waterDeep;
 
 function PalmTree({ x, y = 0.25, z, s = 0.85 }: { x: number; y?: number; z: number; s?: number }) {
   return (
@@ -53,14 +53,14 @@ export function GrandHotel() {
           <Round y={1.08} r={0.12} h={0.48} c="#b8ecec" s={10} />
         </group>
 
-        {/* Sweeping Bronze-Trimmed Porte-Cochère Arrival Canopy */}
+        {/* Grand Manila Hotel Porte-Cochère with Green Hipped Canopy */}
         <group position={[0, 0, 0.55]}>
+          <Block y={2.05} w={6.4} h={0.08} d={2.45} c={cedar} />
           <Block y={2.15} w={6.6} h={0.2} d={2.6} c={ivory} />
-          <Block y={2.28} w={6.76} h={0.1} d={2.74} c={bronze} />
+          <HipRoof y={2.26} w={6.4} d={2.5} h={0.68} c={PH.manilaGreen} eave={0.55} trim={PH.manilaGreenDark} ridge={bronze} soffit={cedar} rafters={false} />
           {[-2.8, 0, 2.8].map((cx) => (
             <Round key={cx} x={cx} z={-1.05} y={1.15} r={0.11} h={1.88} c={ivory} s={8} />
           ))}
-          {/* Warm under-canopy arrival glow */}
           <Block y={2.02} w={5.2} h={0.05} d={1.6} c={warmGlow} shadow={false} />
         </group>
 
@@ -75,9 +75,10 @@ export function GrandHotel() {
             <Block key={'bf' + bx} x={bx} y={1.45} z={-2.25} w={0.16} h={2.38} d={0.18} c={bronze} />
           ))}
           <Block y={2.72} w={9.55} h={0.2} d={4.75} c={ivory} />
-          {/* Landscaped Ballroom Roof Terrace */}
-          <Block y={2.86} w={8.8} h={0.08} d={4.0} c={lawn} shadow={false} />
-          <Block y={2.89} w={5.4} h={0.08} d={2.2} c={cedar} shadow={false} />
+          {/* Iconic Manila Hotel Heritage Green Hipped Ballroom Roof */}
+          <HipRoof y={2.84} w={9.1} d={4.3} h={1.15} c={PH.manilaGreen} eave={0.72} trim={PH.manilaGreenDark} ridge={bronze} soffit={cedar} />
+          <Block y={3.8} w={4.4} h={0.32} d={1.6} c={warmGlow} shadow={false} />
+          <HipRoof y={3.96} w={4.4} d={1.6} h={0.42} c={PH.manilaGreenDark} eave={0.4} trim={bronze} soffit={cedar} rafters={false} />
         </group>
 
         <PalmTree x={-4.6} z={-4.35} s={0.82} />
@@ -119,7 +120,7 @@ export function GrandHotel() {
                       w={0.07}
                       h={0.68}
                       d={1.18}
-                      c={(fi + wi + (side > 0 ? 1 : 0)) % 3 === 0 ? warmGlow : '#4e8390'}
+                      c={(fi + wi + (side > 0 ? 1 : 0)) % 3 === 0 ? warmGlow : PH.mallGlassLight}
                       shadow={false}
                     />
                   ))}
@@ -137,7 +138,7 @@ export function GrandHotel() {
                       w={1.45}
                       h={0.68}
                       d={0.07}
-                      c={(fi + wi) % 2 === 0 ? warmGlow : '#4e8390'}
+                      c={(fi + wi) % 2 === 0 ? warmGlow : PH.mallGlassLight}
                       shadow={false}
                     />
                   ))}
@@ -164,11 +165,11 @@ export function GrandHotel() {
         <Block y={10.35} x={2.98} w={0.05} h={0.86} d={5.6} c={warmGlow} shadow={false} />
         <Block y={10.35} z={-3.62} w={4.6} h={0.86} d={0.05} c={warmGlow} shadow={false} />
         <Block y={10.35} z={3.62} w={4.6} h={0.86} d={0.05} c={warmGlow} shadow={false} />
-        {/* Sculptural Bronze & Ivory Crown Canopy + Illuminated Finial */}
+        {/* Iconic Manila Hotel Heritage Green Pitched Roof Crown & Gold Finials */}
         <Block y={11.18} w={6.35} h={0.22} d={7.75} c={ivory} />
-        <Block y={11.34} w={6.15} h={0.14} d={7.55} c={bronze} />
-        <Block y={11.55} w={3.6} h={0.3} d={4.4} c={slate} />
-        <Round y={12.05} r={0.08} h={0.95} c={bronze} s={8} />
+        <HipRoof y={11.3} w={6.2} d={7.5} h={1.65} c={PH.manilaGreen} eave={0.78} trim={PH.manilaGreenDark} ridge={bronze} soffit={cedar} />
+        <Round y={13.15} z={-1.8} r={0.1} h={0.65} c={bronze} s={8} />
+        <Round y={13.15} z={1.8} r={0.1} h={0.65} c={bronze} s={8} />
       </group>
 
       {/* ===================================================================== */}
@@ -194,8 +195,7 @@ export function GrandHotel() {
                 <Round key={px + ':' + pz} x={px} z={pz} y={0.68} r={0.045} h={1.24} c={darkBronze} s={6} />
               )),
             )}
-            <Block y={1.32} w={2.05} h={0.12} d={1.9} c={ivory} />
-            <Block y={1.4} w={1.85} h={0.06} d={1.7} c={bronze} />
+            <HipRoof y={1.32} w={1.9} d={1.75} h={0.62} c={PH.nipa} eave={0.5} trim={PH.nipaDark} soffit={cedar} rafters={false} />
             {/* Resort daybed */}
             <Block x={0.15} y={0.22} w={1.15} h={0.2} d={1.1} c={ivory} />
           </group>
@@ -206,7 +206,7 @@ export function GrandHotel() {
           <Block y={0.92} w={7.6} h={1.76} d={1.65} c={travertine} />
           <Block y={0.92} z={-0.84} w={6.4} h={1.25} d={0.08} c={warmGlow} shadow={false} />
           <Block y={1.88} w={8.1} h={0.18} d={2.15} c={ivory} />
-          <Block y={2.0} w={7.9} h={0.08} d={1.95} c={cedar} />
+          <HipRoof y={1.98} w={7.8} d={1.9} h={0.85} c={PH.manilaGreen} eave={0.58} trim={PH.manilaGreenDark} ridge={bronze} soffit={cedar} rafters={false} />
         </group>
 
         {/* Tropical Resort Corner Palm Trees */}
